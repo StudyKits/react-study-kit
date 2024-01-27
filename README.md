@@ -6,8 +6,8 @@ Dev: https://dev.reactstudykit.com/
 
 ## Tech Stack
 
-- Next.js
--
+- [Next.js](https://nextjs.org/)
+- [Tailwind](https://tailwindcss.com/)
 
 ## Getting Started
 
