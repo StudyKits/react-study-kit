@@ -6,8 +6,10 @@ Dev: https://dev.reactstudykit.com/
 
 ## Tech Stack
 
-- [Next.js](https://nextjs.org/)
-- [Tailwind](https://tailwindcss.com/)
+- [Next.js](https://nextjs.org/) - Full-stack React framework
+- [Tailwind](https://tailwindcss.com/) - utility-first CSS framework
+- [shadcn/ui](https://app.clickup.com/t/86az6140a) - open source component library
+- [useHooks](https://usehooks.com/) - collection of modern, server-safe React hooks
 
 ## Getting Started
 
