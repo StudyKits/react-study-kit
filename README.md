@@ -14,6 +14,7 @@ Dev: https://dev.reactstudykit.com/
 - [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) - resizable panel groups/layouts
 - [React Icons](https://react-icons.github.io/react-icons/) - popular icons
 - [heroicons](https://heroicons.com/) - icons from makers of Tailwind CSS
+- [Clerk](https://clerk.com/) - authentication and user management as a service
 
 ## Getting Started
 
