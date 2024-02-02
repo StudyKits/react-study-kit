@@ -1,5 +1,5 @@
 import Footer from "@/components/Footer";
-import { ThemeToggle } from "@/components/ThemeToggle";
+import Header from "@/components/Header";
 import {
   ArrowDownOnSquareIcon,
   ArrowPathIcon,
@@ -93,10 +93,7 @@ export default async function MarketingPage() {
   return (
     <div className="">
       {/* Header */}
-      <div>
-        Sample Header
-        <ThemeToggle />
-      </div>
+      <Header />
       {/* Main content */}
       <main>
         {/* Hero section */}

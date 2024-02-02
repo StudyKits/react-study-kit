@@ -1,6 +1,15 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu";
+import { Skeleton } from "@/components/ui/skeleton";
 import { ToastAction } from "@/components/ui/toast";
 import { useToast } from "@/components/ui/use-toast";
 
@@ -79,6 +88,41 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Navigation Menu
+  const navigationMenu = (
+    <div className="flex p-2">
+      <div className="flex-1 text-center justify-center">Navigation Menu</div>
+      <div className="flex-1 space-x-4">
+        <NavigationMenu>
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Item One</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <NavigationMenuLink>Link</NavigationMenuLink>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+      </div>
+    </div>
+  );
+
+  // Loading Skeleton
+  const loadingSkeleton = (
+    <div className="flex p-2">
+      <div className="flex-1 text-center justify-center">Loading Skeleton</div>
+      <div className="flex-1 space-x-4">
+        <div className="flex items-center space-x-4">
+          <Skeleton className="h-12 w-12 rounded-full" />
+          <div className="space-y-2">
+            <Skeleton className="h-4 w-[250px]" />
+            <Skeleton className="h-4 w-[200px]" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <h1 className="font-bold text-xl text-center mb-10">Design System</h1>
@@ -95,10 +139,12 @@ export default function DesignSystemPage() {
       <div className="flex flex-col mb-10">
         <h2 className="text-lg">Colors</h2>
       </div>
-      <div className="flex flex-col mb-10">
+      <div className="flex flex-col gap-5 mb-10">
         <h2 className="text-lg">Components</h2>
         {buttonVariants}
         {toastNotificationVariants}
+        {navigationMenu}
+        {loadingSkeleton}
       </div>
     </div>
   );
