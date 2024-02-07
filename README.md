@@ -15,12 +15,14 @@ Dev: https://dev.reactstudykit.com/
 - [React Icons](https://react-icons.github.io/react-icons/) - popular icons
 - [heroicons](https://heroicons.com/) - icons from makers of Tailwind CSS
 - [Clerk](https://clerk.com/) - authentication and user management as a service
+- [Convex](https://www.convex.dev/) - fullstack TypeScript backend as a service
+- [uploadstuff](https://uploadstuff.dev/) - file uploads
+- [svix](https://www.svix.com/) - webhooks as a service, used by clerk to validate webhooks
 
 ## Getting Started
 
 ### Recommended VS Code extensions
 
-- [Prisma](https://marketplace.visualstudio.com/items?itemName=Prisma.prisma)
 - [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=Prisma.prisma)
 - [Markdown Preview Github Styling](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles)
 

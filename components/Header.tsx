@@ -5,7 +5,7 @@ import {
   SignedIn,
   SignedOut,
   UserButton,
-  useUser,
+  useSession,
 } from "@clerk/nextjs";
 import Link from "next/link";
 import * as React from "react";
@@ -20,7 +20,9 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+
 import { cn } from "@/lib/utils";
+import { UpgradeButton } from "./UpgradeButton";
 import { Skeleton } from "./ui/skeleton";
 
 const study: { title: string; href: string; description: string }[] = [
@@ -57,7 +59,7 @@ const study: { title: string; href: string; description: string }[] = [
 ];
 
 export default function Header() {
-  const { isSignedIn, user, isLoaded } = useUser();
+  const { isSignedIn } = useSession();
 
   return (
     <header className="border-b flex justify-between p-1">
@@ -132,7 +134,8 @@ export default function Header() {
           <SignInButton />
         </SignedOut>
         <SignedIn>
-          {isLoaded ? (
+          <UpgradeButton />
+          {isSignedIn ? (
             <UserButton afterSignOutUrl="/" />
           ) : (
             <Skeleton className="h-8 w-8 rounded-full" />
