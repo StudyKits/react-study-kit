@@ -1,5 +1,6 @@
 "use client";
 
+import Banner from "@/components/Banner";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -34,9 +35,7 @@ export default function DesignSystemPage() {
   // Toast
   const toastNotificationVariants = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">
-        Toast Notifications
-      </div>
+      <div className="flex-1 text-center justify-center">Toast Notifications</div>
       <div className="flex-1 space-x-4">
         <Button
           variant="outline"
@@ -123,6 +122,18 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Banner
+  const banner = (
+    <div className="flex p-2">
+      <div className="flex-1 text-center justify-center">Banner</div>
+      <div className="flex-1 space-x-4">
+        <div className="flex items-center space-x-4">
+          <Banner message="Servers are down for maintenance. We'll be back soon." type="destructive" />
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <h1 className="font-bold text-xl text-center mb-10">Design System</h1>
@@ -145,6 +156,7 @@ export default function DesignSystemPage() {
         {toastNotificationVariants}
         {navigationMenu}
         {loadingSkeleton}
+        {banner}
       </div>
     </div>
   );
