@@ -127,8 +127,10 @@ export default function DesignSystemPage() {
     <div className="flex p-2">
       <div className="flex-1 text-center justify-center">Banner</div>
       <div className="flex-1 space-x-4">
-        <div className="flex items-center space-x-4">
-          <Banner message="Servers are down for maintenance. We'll be back soon." type="destructive" />
+        <div className="flex flex-col items-center space-y-4">
+          <Banner message="Servers are down for maintenance. We'll be back soon." type="banner-news" />
+          <Banner message="Servers are down for maintenance. We'll be back soon." type="banner-promotions" />
+          <Banner message="Servers are down for maintenance. We'll be back soon." type="banner-site-status" />
         </div>
       </div>
     </div>

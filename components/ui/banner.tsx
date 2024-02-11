@@ -3,50 +3,47 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-export type BannerVariant = "default" | "destructive" | "bannerDefault" | "bannerPromotional";
+export type BannerVariant = "banner-news" | "banner-promotions" | "banner-site-status";
 
 const bannerVariants = cva(
-  "relative w-full rounded-lg border p-4 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
+  "relative w-full px-4 py-2.5 bg-indigo-500 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
   {
     variants: {
       variant: {
-        default: "bg-background text-foreground",
-        destructive: "border-destructive/50 text-destructive dark:border-destructive [&>svg]:text-destructive",
-        bannerDefault: "border-bannerDefault/50 text-bannerDefault dark:border-bannerDefault",
-        bannerPromotional: "border-promotional/50 text-promotional dark:border-promotional",
+        "banner-news": "bg-background text-foreground",
+        "banner-promotions": "text-primary",
+        "banner-site-status": "text-destructive [&>svg]:text-destructive",
       },
     },
     defaultVariants: {
-      variant: "default",
+      variant: "banner-news",
     },
   }
 );
 
-const bannerDescriptionVariants = cva("text-sm [&_p]:leading-relaxed", {
+const bannerDescriptionVariants = cva("text-sm [&_p]:leading-relaxed text-center", {
   variants: {
     variant: {
-      default: "",
-      destructive: "text-center",
-      bannerDefault: "",
-      bannerPromotional: "text-center",
+      "banner-news": "",
+      "banner-promotions": "",
+      "banner-site-status": "",
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: "banner-news",
   },
 });
 
-const bannerTitleVariants = cva("mb-1 font-medium leading-none tracking-tight", {
+const bannerTitleVariants = cva("font-medium text-sm leading-none tracking-tight text-center", {
   variants: {
     variant: {
-      default: "",
-      destructive: "text-center",
-      bannerDefault: "",
-      bannerPromotional: "text-center",
+      "banner-news": "",
+      "banner-promotions": "",
+      "banner-site-status": "",
     },
   },
   defaultVariants: {
-    variant: "default",
+    variant: "banner-news",
   },
 });
 
