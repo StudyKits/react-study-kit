@@ -10,9 +10,9 @@ const bannerVariants = cva(
   {
     variants: {
       variant: {
-        "banner-news": "bg-background text-foreground",
+        "banner-news": "bg-accent text-foreground",
         "banner-promotions": "text-primary",
-        "banner-site-status": "text-destructive [&>svg]:text-destructive",
+        "banner-site-status": "bg-destructive [&>svg]:text-destructive",
       },
     },
     defaultVariants: {
