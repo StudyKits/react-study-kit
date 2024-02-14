@@ -1,6 +1,6 @@
 # Description
 
-#### [ClickUp Ticket Link](https://app.clickup.com/t/XXXX)
+#### [ClickUp Ticket Link](https://app.clickup.com/t/TICKET_NUMBER_HERE)
 
 ## Screenshots / Videos
 
