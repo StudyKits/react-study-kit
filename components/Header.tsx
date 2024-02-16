@@ -60,7 +60,7 @@ export default function Header() {
   const { isSignedIn, user, isLoaded } = useUser();
 
   return (
-    <header className="border-b flex justify-between p-1">
+    <header className="flex justify-between border-b p-1">
       <div className="flex items-center">
         <img src="./logo.png" className="h-8 w-8" />
         <div>ReactStudyKit </div>
@@ -154,7 +154,7 @@ const ListItem = React.forwardRef<
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-            className
+            className,
           )}
           {...props}
         >

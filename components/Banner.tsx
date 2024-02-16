@@ -12,7 +12,10 @@ interface BannerProps {
 }
 
 export default function Banner({ message, type }: BannerProps) {
-  const [dismissed, setDismissed] = useLocalStorage(`dismissed-banner-${type}-${message}`, false);
+  const [dismissed, setDismissed] = useLocalStorage(
+    `dismissed-banner-${type}-${message}`,
+    false,
+  );
 
   const handleDismiss = () => {
     setDismissed(true);
