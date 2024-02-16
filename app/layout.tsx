@@ -1,9 +1,10 @@
-import { Toaster } from "@/components/ui/toaster";
-import { siteConfig } from "@/config/site";
-import { ThemeProvider } from "@/providers/theme-provider";
 import { ClerkProvider } from "@clerk/nextjs";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+
+import { Toaster } from "@/components/ui/toaster";
+import { siteConfig } from "@/config/site";
+import { ThemeProvider } from "@/providers/theme-provider";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });

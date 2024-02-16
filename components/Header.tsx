@@ -1,5 +1,7 @@
 "use client";
 
+import * as React from "react";
+
 import {
   SignInButton,
   SignedIn,
@@ -8,8 +10,6 @@ import {
   useUser,
 } from "@clerk/nextjs";
 import Link from "next/link";
-import * as React from "react";
-import { ThemeToggle } from "./ThemeToggle";
 
 import {
   NavigationMenu,
@@ -21,6 +21,8 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
+
+import { ThemeToggle } from "./ThemeToggle";
 import { Skeleton } from "./ui/skeleton";
 
 const study: { title: string; href: string; description: string }[] = [

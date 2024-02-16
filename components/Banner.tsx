@@ -1,8 +1,9 @@
 "use client";
 
 import { XMarkIcon } from "@heroicons/react/20/solid";
-import { Banner as BannerUI, BannerTitle, BannerVariant } from "./ui/banner";
 import { useLocalStorage } from "@uidotdev/usehooks";
+
+import { Banner as BannerUI, BannerTitle, BannerVariant } from "./ui/banner";
 import { Button } from "./ui/button";
 
 interface BannerProps {
