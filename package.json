@@ -48,8 +48,9 @@
   },
   "lint-staged": {
     "*.{ts,tsx}": [
-      "prettier -w",
-      "eslint"
+      "eslint",
+      "tsc",
+      "prettier -w"
     ]
   }
 }
