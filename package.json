@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "stripe:listen": "stripe listen --forward-to https://terrific-goat-30.convex.site/stripe",
-    "stripe:trigger": "stripe trigger payment_intent.succeeded"
+    "stripe:trigger": "stripe trigger payment_intent.succeeded",
+    "prepare": "husky"
   },
   "dependencies": {
     "@clerk/clerk-sdk-node": "^4.13.8",
@@ -50,8 +51,21 @@
     "autoprefixer": "^10.0.1",
     "eslint": "^8",
     "eslint-config-next": "14.1.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2",
     "postcss": "^8",
+    "prettier": "^3.2.5",
+    "prettier-plugin-tailwindcss": "^0.5.11",
     "tailwindcss": "^3.3.0",
     "typescript": "^5"
+  },
+  "lint-staged": {
+    "*.{ts,tsx}": [
+      "eslint",
+      "tsc",
+      "prettier -w"
+    ]
   }
 }

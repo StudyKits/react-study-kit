@@ -1,5 +1,3 @@
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import {
   ArrowDownOnSquareIcon,
   ArrowPathIcon,
@@ -18,6 +16,10 @@ import {
   SiReact,
   SiTypescript,
 } from "react-icons/si";
+
+import Banner from "@/components/Banner";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 
 const primaryFeatures = [
   {
@@ -93,6 +95,10 @@ export default async function MarketingPage() {
   return (
     <div className="">
       {/* Header */}
+      <Banner
+        message="Enjoy 20% off all plans by following us on social media. Check out other promotions!"
+        type="banner-promotions"
+      />
       <Header />
       {/* Main content */}
       <main>
@@ -140,7 +146,7 @@ export default async function MarketingPage() {
             />
           </div>
           <div className="mx-auto max-w-7xl px-6 pb-24 pt-10 sm:pb-40 lg:flex lg:px-8 lg:pt-40">
-            <div className="my-auto mx-auto max-w-2xl flex-shrink-0 lg:mx-0 lg:max-w-xl lg:pt-8">
+            <div className="mx-auto my-auto max-w-2xl flex-shrink-0 lg:mx-0 lg:max-w-xl lg:pt-8">
               <div className="">
                 <a href="#" className="inline-flex space-x-6">
                   {/* <span className="rounded-full bg-indigo-500/10 px-3 py-1 text-sm font-semibold leading-6 text-indigo-400 ring-1 ring-inset ring-indigo-500/20">
@@ -170,7 +176,7 @@ export default async function MarketingPage() {
               <div className="mt-10 flex items-center gap-x-6">
                 <a
                   href="#pricing"
-                  className="rounded-md bg-indigo-500 px-3.5 py-2.5 text-sm font-semibold dark:text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+                  className="rounded-md bg-indigo-500 px-3.5 py-2.5 text-sm font-semibold shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:text-white"
                 >
                   Get full access
                 </a>
@@ -204,32 +210,32 @@ export default async function MarketingPage() {
           <div className="mx-auto mt-10 grid max-w-lg grid-cols-2 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-3 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-6">
             {/* React Icon */}
             <div className="flex flex-col items-center">
-              <SiReact className="text-[color] text-6xl" />
+              <SiReact className="text-6xl text-[color]" />
               <span className="mt-2 text-sm text-gray-300">React</span>
             </div>
             {/* React Native Icon */}
             <div className="flex flex-col items-center">
-              <SiReact className="text-[color] text-6xl" />
+              <SiReact className="text-6xl text-[color]" />
               <span className="mt-2 text-sm text-gray-300">React Native</span>
             </div>
             {/* TypeScript Icon */}
             <div className="flex flex-col items-center">
-              <SiTypescript className="text-[color] text-6xl" />
+              <SiTypescript className="text-6xl text-[color]" />
               <span className="mt-2 text-sm text-gray-300">TypeScript</span>
             </div>
             {/* JavaScript Icon */}
             <div className="flex flex-col items-center">
-              <SiJavascript className="text-[color] text-6xl" />
+              <SiJavascript className="text-6xl text-[color]" />
               <span className="mt-2 text-sm text-gray-300">JavaScript</span>
             </div>
             {/* HTML Icon */}
             <div className="flex flex-col items-center">
-              <SiHtml5 className="text-[color] text-6xl" />
+              <SiHtml5 className="text-6xl text-[color]" />
               <span className="mt-2 text-sm text-gray-300">HTML</span>
             </div>
             {/* CSS Icon */}
             <div className="flex flex-col items-center">
-              <SiCss3 className="text-[color] text-6xl" />
+              <SiCss3 className="text-6xl text-[color]" />
               <span className="mt-2 text-sm text-gray-300">CSS</span>
             </div>
           </div>

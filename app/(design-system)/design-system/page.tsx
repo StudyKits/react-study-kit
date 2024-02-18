@@ -1,5 +1,6 @@
 "use client";
 
+import Banner from "@/components/Banner";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -55,7 +56,7 @@ export default function DesignSystemPage() {
   // Button
   const buttonVariants = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">Button</div>
+      <div className="flex-1 justify-center text-center">Button</div>
       <div className="flex-1 space-x-4">
         <Button variant="default">default</Button>
         <Button variant="destructive">destructive</Button>
@@ -70,7 +71,7 @@ export default function DesignSystemPage() {
   // Toast
   const toastNotificationVariants = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">
+      <div className="flex-1 justify-center text-center">
         Toast Notifications
       </div>
       <div className="flex-1 space-x-4">
@@ -127,7 +128,7 @@ export default function DesignSystemPage() {
   // Navigation Menu
   const navigationMenu = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">Navigation Menu</div>
+      <div className="flex-1 justify-center text-center">Navigation Menu</div>
       <div className="flex-1 space-x-4">
         <NavigationMenu>
           <NavigationMenuList>
@@ -146,7 +147,7 @@ export default function DesignSystemPage() {
   // Loading Skeleton
   const loadingSkeleton = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">Loading Skeleton</div>
+      <div className="flex-1 justify-center text-center">Loading Skeleton</div>
       <div className="flex-1 space-x-4">
         <div className="flex items-center space-x-4">
           <Skeleton className="h-12 w-12 rounded-full" />
@@ -284,10 +285,24 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Banner
+  const banner = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Banner</div>
+      <div className="flex-1 space-x-4">
+        <div className="flex flex-col items-center space-y-4">
+          <Banner message="News" type="banner-news" />
+          <Banner message="Promotions" type="banner-promotions" />
+          <Banner message="Site Status" type="banner-site-status" />
+        </div>
+      </div>
+    </div>
+  );
+
   return (
-    <div className="p-2">
-      <h1 className="font-bold text-xl text-center mb-10">Design System</h1>
-      <div className="flex flex-col mb-10">
+    <div>
+      <h1 className="mb-10 text-center text-xl font-bold">Design System</h1>
+      <div className="mb-10 flex flex-col">
         <h2>Typography</h2>
         <div className="ml-4">
           <p className="text-sm">The quick brown fox ... text-sm</p>
@@ -297,10 +312,10 @@ export default function DesignSystemPage() {
           <p className="text-2xl">The quick brown fox ... text-2xl</p>
         </div>
       </div>
-      <div className="flex flex-col mb-10">
+      <div className="mb-10 flex flex-col">
         <h2 className="text-lg">Colors</h2>
       </div>
-      <div className="flex flex-col gap-8 mb-10">
+      <div className="mb-10 flex flex-col gap-5">
         <h2 className="text-lg">Components</h2>
         {buttonVariants}
         {toastNotificationVariants}
@@ -313,6 +328,7 @@ export default function DesignSystemPage() {
         {resizablePanels}
         {switchControl}
         {carousel}
+        {banner}
       </div>
     </div>
   );
