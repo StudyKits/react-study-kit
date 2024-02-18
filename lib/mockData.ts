@@ -11,6 +11,7 @@ import {
   SiReact,
   SiTypescript,
 } from "react-icons/si";
+
 import { Deck, Flashcard } from "./types";
 
 const react: Flashcard[] = [
