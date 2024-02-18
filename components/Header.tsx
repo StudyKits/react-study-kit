@@ -119,9 +119,9 @@ export default function Header() {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <Link href="/resources/guides" legacyBehavior passHref>
+              <Link href="/flashcards" legacyBehavior passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                  Guides
+                  Flashcards
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
