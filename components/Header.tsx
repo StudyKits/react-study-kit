@@ -1,5 +1,7 @@
 "use client";
 
+import * as React from "react";
+
 import {
   SignInButton,
   SignedIn,
@@ -8,8 +10,6 @@ import {
   useUser,
 } from "@clerk/nextjs";
 import Link from "next/link";
-import * as React from "react";
-import { ThemeToggle } from "./ThemeToggle";
 
 import {
   NavigationMenu,
@@ -21,6 +21,8 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
+
+import { ThemeToggle } from "./ThemeToggle";
 import { Skeleton } from "./ui/skeleton";
 
 const study: { title: string; href: string; description: string }[] = [
@@ -60,7 +62,7 @@ export default function Header() {
   const { isSignedIn, user, isLoaded } = useUser();
 
   return (
-    <header className="border-b flex justify-between p-1">
+    <header className="flex justify-between border-b p-1">
       <div className="flex items-center">
         <img src="./logo.png" className="h-8 w-8" />
         <div>ReactStudyKit </div>
@@ -154,7 +156,7 @@ const ListItem = React.forwardRef<
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-            className
+            className,
           )}
           {...props}
         >

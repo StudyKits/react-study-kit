@@ -143,7 +143,7 @@ export default function Footer() {
                     <li key={item.name}>
                       <a
                         href={item.href}
-                        className="text-sm leading-6 dark:text-gray-300 hover:text-white"
+                        className="text-sm leading-6 hover:text-white dark:text-gray-300"
                       >
                         {item.name}
                       </a>
