@@ -7,6 +7,7 @@ import {
   RectangleStackIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
+
 import { Hint } from "./Hint";
 
 const navigation = [
@@ -72,7 +73,7 @@ interface SidebarProps {
 export default function Sidebar({ storageKey }: SidebarProps) {
   return (
     <div className="h-screen">
-      <div className={"hidden h-screen md:flex md:flex-col border-r w-14"}>
+      <div className={"hidden h-screen w-14 border-r md:flex md:flex-col"}>
         <nav
           className={classNames("flex flex-1 flex-col border-r ")}
           aria-label="Sidebar"
@@ -81,14 +82,14 @@ export default function Sidebar({ storageKey }: SidebarProps) {
           <a
             href="/"
             className={classNames(
-              "flex flex-col items-center border-b border-gray-800 space-x-2 py-2 h-14"
+              "flex h-14 flex-col items-center space-x-2 border-b border-gray-800 py-2",
             )}
           >
             <img className="h-12 w-12" src="/logo.png" alt="" />
           </a>
 
           {/* Navigation Panel */}
-          <div className="flex flex-col h-full justify-between w-full">
+          <div className="flex h-full w-full flex-col justify-between">
             <ul role="list" className="space-y-4 p-4">
               {navigation.map((item) => (
                 <li key={item.name}>
@@ -99,7 +100,7 @@ export default function Sidebar({ storageKey }: SidebarProps) {
                       item.current
                         ? "bg-gray-50 text-indigo-600"
                         : "text-white hover:text-indigo-600",
-                      "group flex gap-x-3 rounded-md text-sm font-semibold items-center"
+                      "group flex items-center gap-x-3 rounded-md text-sm font-semibold",
                     )}
                   >
                     <Hint description={item.name} sideOffset={15}>
@@ -107,8 +108,8 @@ export default function Sidebar({ storageKey }: SidebarProps) {
                         className={classNames(
                           item.current
                             ? "text-indigo-600"
-                            : "text-gray-400 group-hover:text-indigo-600 h-6 w-6",
-                          ""
+                            : "h-6 w-6 text-gray-400 group-hover:text-indigo-600",
+                          "",
                         )}
                         aria-hidden="true"
                       />
@@ -121,17 +122,17 @@ export default function Sidebar({ storageKey }: SidebarProps) {
             {/* bottom */}
             <div
               className={classNames(
-                "flex-col items-center space-y-4 mb-2",
-                "flex px-4 py-2 "
+                "mb-2 flex-col items-center space-y-4",
+                "flex px-4 py-2 ",
               )}
             >
               <Link
                 href={"/settings"}
-                className="hover:text-indigo-600 flex gap-x-3 rounded-md text-sm leading-6 font-semibold items-center"
+                className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
               >
                 <Hint description={"Settings"} sideOffset={15}>
                   <Cog6ToothIcon
-                    className="hover:text-indigo-600 h-6 w-6"
+                    className="h-6 w-6 hover:text-indigo-600"
                     aria-hidden="true"
                   />
                 </Hint>
