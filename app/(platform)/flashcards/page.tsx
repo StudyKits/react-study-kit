@@ -1,6 +1,9 @@
 "use client";
 
-import Whiteboard from "@/components/Whiteboard";
+import { useState } from "react";
+
+import { CheckIcon, XMarkIcon } from "@heroicons/react/24/outline";
+
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -15,10 +18,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import Whiteboard from "@/components/Whiteboard";
 import { standardDecks } from "@/lib/mockData";
 import { Deck } from "@/lib/types";
-import { CheckIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { useState } from "react";
 
 export default function FlashcardsPage() {
   const [selectedDeck, setSelectedDeck] = useState<Deck>(standardDecks[0]);
@@ -26,7 +28,7 @@ export default function FlashcardsPage() {
   const [flipped, setFlipped] = useState(false);
   const [knowCards, setKnowCards] = useState<Set<string>>(new Set());
   const [stillLearningCards, setStillLearningCards] = useState<Set<string>>(
-    new Set()
+    new Set(),
   );
   const [filter, setFilter] = useState<"all" | "know" | "stillLearning">("all");
 
@@ -71,7 +73,7 @@ export default function FlashcardsPage() {
 
   const markAsStillLearning = () => {
     const updatedStillLearningCards = new Set(
-      stillLearningCards.add(currentCard.id)
+      stillLearningCards.add(currentCard.id),
     );
     const updatedKnowCards = new Set(knowCards);
     updatedKnowCards.delete(currentCard.id);
@@ -91,7 +93,7 @@ export default function FlashcardsPage() {
     <div className="h-full">
       <ResizablePanelGroup direction="horizontal">
         <ResizablePanel defaultSize={25}>
-          <div className="p-4 overflow-auto">
+          <div className="overflow-auto p-4">
             <Select onValueChange={handleValueChange} defaultValue="1">
               <SelectTrigger className="">
                 <SelectValue placeholder="Decks" />
@@ -114,7 +116,7 @@ export default function FlashcardsPage() {
               onClick={() => handleFilterChange("all")}
               className={
                 filter === "all"
-                  ? "bg-blue-500 text-white text-xs"
+                  ? "bg-blue-500 text-xs text-white"
                   : "bg-gray-200 text-black"
               }
             >
@@ -141,17 +143,17 @@ export default function FlashcardsPage() {
               Still Learning
             </Button>
           </div>
-          <div className="p-5 h-full">
+          <div className="h-full p-5">
             {filteredCards.map((card, index) => (
               <div
-                className={`mt-3 p-2 cursor-pointer ${
-                  currentIndex === index ? "ring-2 ring-offset-2 font-bold" : ""
+                className={`mt-3 cursor-pointer p-2 ${
+                  currentIndex === index ? "font-bold ring-2 ring-offset-2" : ""
                 } ${
                   knowCards.has(card.id)
                     ? "bg-green-300 text-green-800"
                     : stillLearningCards.has(card.id)
-                    ? "bg-red-300 text-red-800"
-                    : "bg-white text-black"
+                      ? "bg-red-300 text-red-800"
+                      : "bg-white text-black"
                 }`}
                 key={card.id}
                 onClick={() => setCurrentIndex(index)}
@@ -165,26 +167,26 @@ export default function FlashcardsPage() {
         <ResizablePanel defaultSize={75}>
           <ResizablePanelGroup direction="vertical">
             <ResizablePanel defaultSize={50}>
-              <div className="flex flex-col p-4 h-full">
+              <div className="flex h-full flex-col p-4">
                 <div className="flex justify-between p-4">
-                  <div className="text-red-500 flex items-center space-x-2">
-                    <div className="text-xs border-red-500 border p-2">
+                  <div className="flex items-center space-x-2 text-red-500">
+                    <div className="border border-red-500 p-2 text-xs">
                       {stillLearningCards.size}
                     </div>
                     <div className="text-sm">Still Learning</div>
                   </div>
                   <div>{currentCard.topic}</div>
-                  <div className="text-green-500 flex items-center space-x-2">
-                    <div className="text-xs border-green-500 border p-2">
+                  <div className="flex items-center space-x-2 text-green-500">
+                    <div className="border border-green-500 p-2 text-xs">
                       {knowCards.size}
                     </div>
                     <div className="text-sm">Know</div>
                   </div>
                 </div>
-                <Card className="h-full w-full p-4 shadow-md rounded-lg flex flex-col justify-between">
+                <Card className="flex h-full w-full flex-col justify-between rounded-lg p-4 shadow-md">
                   <div
                     onClick={flipCard}
-                    className="flex flex-col cursor-pointer flex-1 items-center justify-center"
+                    className="flex flex-1 cursor-pointer flex-col items-center justify-center"
                   >
                     {flipped ? (
                       <>
@@ -199,7 +201,7 @@ export default function FlashcardsPage() {
                                 href={resource.url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-blue-500 hover:text-blue-600 block"
+                                className="block text-blue-500 hover:text-blue-600"
                               >
                                 {resource.title}
                               </a>
@@ -216,13 +218,13 @@ export default function FlashcardsPage() {
                   <div className="flex justify-center space-x-4">
                     <Button
                       onClick={markAsStillLearning}
-                      className="border p-3 rounded-lg hover:bg-red-300"
+                      className="rounded-lg border p-3 hover:bg-red-300"
                     >
                       <XMarkIcon className="h-7 w-7 text-red-500" />
                     </Button>
                     <Button
                       onClick={markAsKnow}
-                      className="border p-3 rounded-lg hover:bg-green-300"
+                      className="rounded-lg border p-3 hover:bg-green-300"
                     >
                       <CheckIcon className="h-7 w-7 text-green-500" />
                     </Button>
@@ -248,7 +250,7 @@ export default function FlashcardsPage() {
             </ResizablePanel>
             <ResizableHandle withHandle />
             <ResizablePanel defaultSize={50}>
-              <div className="flex flex-col p-4 h-full">
+              <div className="flex h-full flex-col p-4">
                 <Whiteboard />
               </div>
             </ResizablePanel>
