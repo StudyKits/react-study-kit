@@ -96,4 +96,4 @@ const BannerDescription = React.forwardRef<
 ));
 BannerDescription.displayName = "BannerDescription";
 
-export { Banner, BannerTitle, BannerDescription };
+export { Banner, BannerDescription, BannerTitle };

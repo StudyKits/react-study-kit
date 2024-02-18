@@ -25,7 +25,7 @@ export const Hint = ({
         <TooltipContent
           sideOffset={sideOffset}
           side={side}
-          className="text-xs max-w-[220px] break-words"
+          className="max-w-[220px] break-words text-xs"
         >
           {description}
         </TooltipContent>

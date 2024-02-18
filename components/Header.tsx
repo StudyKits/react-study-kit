@@ -20,11 +20,11 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-
 import { cn } from "@/lib/utils";
-import { UpgradeButton } from "./UpgradeButton";
 
 import { ThemeToggle } from "./ThemeToggle";
+import { UpgradeButton } from "./UpgradeButton";
+// eslint-disable-next-line import/order
 import { Skeleton } from "./ui/skeleton";
 
 const study: { title: string; href: string; description: string }[] = [

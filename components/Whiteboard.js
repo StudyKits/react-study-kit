@@ -7,7 +7,7 @@ export default function Whiteboard() {
 
   useEffect(() => {
     import("@excalidraw/excalidraw").then((comp) =>
-      setExcalidraw(comp.Excalidraw)
+      setExcalidraw(comp.Excalidraw),
     );
   }, []);
 
@@ -18,7 +18,7 @@ export default function Whiteboard() {
       {Excalidraw ? (
         <Excalidraw theme={"dark"} UIOptions={UIOptions} />
       ) : (
-        <div className="text-lg flex min-h-full justify-center items-center">
+        <div className="flex min-h-full items-center justify-center text-lg">
           <div>Loading whiteboard ...</div>
         </div>
       )}

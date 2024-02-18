@@ -337,7 +337,7 @@ export default async function MarketingPage() {
         </div>
 
         {/* Stats */}
-        <div className="mx-auto mt-32 max-w-7xl px-6 sm:mt-56 lg:px-8 mb-20">
+        <div className="mx-auto mb-20 mt-32 max-w-7xl px-6 sm:mt-56 lg:px-8">
           <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-xl">
             <h2 className="text-base font-semibold leading-8 text-indigo-400">
               Our track record

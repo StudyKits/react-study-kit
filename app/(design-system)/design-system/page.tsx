@@ -163,7 +163,7 @@ export default function DesignSystemPage() {
   // Tooltip
   const tooltip = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">Tooltip</div>
+      <div className="flex-1 justify-center text-center">Tooltip</div>
       <div className="flex-1 space-x-4">
         <TooltipProvider>
           <Tooltip>
@@ -180,7 +180,7 @@ export default function DesignSystemPage() {
   // Card
   const card = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">Card</div>
+      <div className="flex-1 justify-center text-center">Card</div>
       <div className="flex-1 space-x-4">
         <Card>
           <CardHeader>
@@ -201,7 +201,7 @@ export default function DesignSystemPage() {
   // Select
   const select = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">Select</div>
+      <div className="flex-1 justify-center text-center">Select</div>
       <div className="flex-1 space-x-4">
         <Select>
           <SelectTrigger className="w-[180px]">
@@ -220,7 +220,7 @@ export default function DesignSystemPage() {
   // Label
   const label = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">Label</div>
+      <div className="flex-1 justify-center text-center">Label</div>
       <div className="flex-1 space-x-4">
         <div className="flex items-center space-x-2">
           <Checkbox id="terms" />
@@ -233,8 +233,8 @@ export default function DesignSystemPage() {
   // Resizable Panels
   const resizablePanels = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">Resizable Panels</div>
-      <div className="flex-1 h-20">
+      <div className="flex-1 justify-center text-center">Resizable Panels</div>
+      <div className="h-20 flex-1">
         <ResizablePanelGroup direction="horizontal">
           <ResizablePanel>One</ResizablePanel>
           <ResizableHandle withHandle />
@@ -247,8 +247,8 @@ export default function DesignSystemPage() {
   // Carousel
   const carousel = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">Carousel</div>
-      <div className="flex-1 h-20 p-10">
+      <div className="flex-1 justify-center text-center">Carousel</div>
+      <div className="h-20 flex-1 p-10">
         <Carousel className="w-full max-w-xs">
           <CarouselContent>
             {Array.from({ length: 5 }).map((_, index) => (
@@ -275,7 +275,7 @@ export default function DesignSystemPage() {
   // Switch
   const switchControl = (
     <div className="flex p-2">
-      <div className="flex-1 text-center justify-center">Label</div>
+      <div className="flex-1 justify-center text-center">Label</div>
       <div className="flex-1 space-x-4">
         <div className="flex items-center space-x-2">
           <Switch id="airplane-mode" />
