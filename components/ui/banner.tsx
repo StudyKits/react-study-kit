@@ -1,8 +1,7 @@
 import * as React from "react";
 
-import { cva, type VariantProps } from "class-variance-authority";
-
 import { cn } from "@/lib/utils";
+import { cva, type VariantProps } from "class-variance-authority";
 
 export type BannerVariant =
   | "banner-news"
@@ -42,7 +41,7 @@ const bannerDescriptionVariants = cva(
 );
 
 const bannerTitleVariants = cva(
-  "font-medium text-sm leading-none tracking-tight text-center",
+  "font-medium text-sm text-white leading-none tracking-tight text-center",
   {
     variants: {
       variant: {
