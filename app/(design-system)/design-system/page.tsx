@@ -3,6 +3,23 @@
 import Banner from "@/components/Banner";
 import { Button } from "@/components/ui/button";
 import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
@@ -10,8 +27,27 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Switch } from "@/components/ui/switch";
 import { ToastAction } from "@/components/ui/toast";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useToast } from "@/components/ui/use-toast";
 
 export default function DesignSystemPage() {
@@ -138,6 +174,131 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Tooltip
+  const tooltip = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Tooltip</div>
+      <div className="flex-1 space-x-4">
+        <TooltipProvider>
+          <Tooltip>
+            <TooltipTrigger>Hover</TooltipTrigger>
+            <TooltipContent>
+              <p>Add to library</p>
+            </TooltipContent>
+          </Tooltip>
+        </TooltipProvider>
+      </div>
+    </div>
+  );
+
+  // Card
+  const card = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Card</div>
+      <div className="flex-1 space-x-4">
+        <Card>
+          <CardHeader>
+            <CardTitle>Card Title</CardTitle>
+            <CardDescription>Card Description</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p>Card Content</p>
+          </CardContent>
+          <CardFooter>
+            <p>Card Footer</p>
+          </CardFooter>
+        </Card>
+      </div>
+    </div>
+  );
+
+  // Select
+  const select = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Select</div>
+      <div className="flex-1 space-x-4">
+        <Select>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Theme" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="light">Light</SelectItem>
+            <SelectItem value="dark">Dark</SelectItem>
+            <SelectItem value="system">System</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+    </div>
+  );
+
+  // Label
+  const label = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Label</div>
+      <div className="flex-1 space-x-4">
+        <div className="flex items-center space-x-2">
+          <Checkbox id="terms" />
+          <Label htmlFor="terms">Accept terms and conditions</Label>
+        </div>
+      </div>
+    </div>
+  );
+
+  // Resizable Panels
+  const resizablePanels = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Resizable Panels</div>
+      <div className="h-20 flex-1">
+        <ResizablePanelGroup direction="horizontal">
+          <ResizablePanel>One</ResizablePanel>
+          <ResizableHandle withHandle />
+          <ResizablePanel>Two</ResizablePanel>
+        </ResizablePanelGroup>
+      </div>
+    </div>
+  );
+
+  // Carousel
+  const carousel = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Carousel</div>
+      <div className="h-20 flex-1 p-10">
+        <Carousel className="w-full max-w-xs">
+          <CarouselContent>
+            {Array.from({ length: 5 }).map((_, index) => (
+              <CarouselItem key={index}>
+                <div className="p-1">
+                  <Card>
+                    <CardContent className="flex aspect-square items-center justify-center p-6">
+                      <span className="text-4xl font-semibold">
+                        {index + 1}
+                      </span>
+                    </CardContent>
+                  </Card>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious />
+          <CarouselNext />
+        </Carousel>
+      </div>
+    </div>
+  );
+
+  // Switch
+  const switchControl = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Label</div>
+      <div className="flex-1 space-x-4">
+        <div className="flex items-center space-x-2">
+          <Switch id="airplane-mode" />
+          <Label htmlFor="airplane-mode">Airplane Mode</Label>
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <h1 className="mb-10 text-center text-xl font-bold">Design System</h1>
@@ -161,6 +322,13 @@ export default function DesignSystemPage() {
         {navigationMenu}
         {loadingSkeleton}
         {banner}
+        {tooltip}
+        {card}
+        {select}
+        {label}
+        {resizablePanels}
+        {switchControl}
+        {carousel}
       </div>
     </div>
   );

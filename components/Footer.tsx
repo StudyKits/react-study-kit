@@ -216,7 +216,7 @@ export default function Footer() {
             ))}
           </div>
           <p className="mt-8 text-xs leading-5 dark:text-gray-400 md:order-1 md:mt-0">
-            &copy; 2023 Study Kits LLC. All rights reserved.
+            &copy; 2024 Study Kits LLC. All rights reserved.
           </p>
         </div>
       </div>
