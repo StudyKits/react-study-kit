@@ -2,6 +2,7 @@
 
 import Banner from "@/components/Banner";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -138,6 +139,16 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Input
+  const input = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Input</div>
+      <div className="flex-1 space-x-4">
+        <Input type="email" placeholder="Email" />
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <h1 className="mb-10 text-center text-xl font-bold">Design System</h1>
@@ -161,6 +172,7 @@ export default function DesignSystemPage() {
         {navigationMenu}
         {loadingSkeleton}
         {banner}
+        {input}
       </div>
     </div>
   );
