@@ -27,6 +27,7 @@ export default function ConvexPage() {
   const handleUpdateTask = (id: any, isCompleted: boolean) => {
     updateTask({ id: id, isCompleted: isCompleted });
   };
+
   return (
     <main className="flex flex-col p-24">
       <div className="mb-10 flex w-full max-w-sm items-center space-x-2">
