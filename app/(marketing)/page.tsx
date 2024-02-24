@@ -1,8 +1,5 @@
 "use client";
 
-import Banner from "@/components/Banner";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import {
   ArrowDownOnSquareIcon,
   ArrowPathIcon,
@@ -23,6 +20,10 @@ import {
   SiReact,
   SiTypescript,
 } from "react-icons/si";
+
+import Banner from "@/components/Banner";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 
 const primaryFeatures = [
   {
