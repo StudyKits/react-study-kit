@@ -49,7 +49,7 @@
   "lint-staged": {
     "*.{ts,tsx}": [
       "eslint",
-      "tsc",
+      "sh -c tsc",
       "prettier -w"
     ]
   }
