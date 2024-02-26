@@ -142,6 +142,9 @@ export default function Header() {
         </NavigationMenu>
       </div>
       <div className="flex items-center space-x-4">
+        <Link className="text-md" href="/pricing">
+          Pricing
+        </Link>
         <ThemeToggle />
         <SignedOut>
           <SignInButton />
