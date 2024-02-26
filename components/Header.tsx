@@ -132,9 +132,9 @@ export default function Header() {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <Link href="/resources/guides" legacyBehavior passHref>
+              <Link href="/flashcards" legacyBehavior passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                  Guides
+                  Flashcards
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
@@ -150,7 +150,7 @@ export default function Header() {
           <SignInButton />
         </SignedOut>
         <SignedIn>
-          {isLoaded ? (
+          {isSignedIn ? (
             <UserButton afterSignOutUrl="/" />
           ) : (
             <Skeleton className="h-8 w-8 rounded-full" />
