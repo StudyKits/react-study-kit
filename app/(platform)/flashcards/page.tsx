@@ -6,6 +6,7 @@ import { CheckIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -18,9 +19,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import Whiteboard from "@/components/Whiteboard";
 import { standardDecks } from "@/lib/mockData";
-import { Deck } from "@/lib/types";
+import { Deck, Flashcard } from "@/lib/types";
 
 export default function FlashcardsPage() {
   const [selectedDeck, setSelectedDeck] = useState<Deck>(standardDecks[0]);
@@ -31,17 +33,37 @@ export default function FlashcardsPage() {
     new Set(),
   );
   const [filter, setFilter] = useState<"all" | "know" | "stillLearning">("all");
-
-  const currentCard = selectedDeck.cards[currentIndex];
+  const [hideKnown, setHideKnown] = useState(false);
 
   const filteredCards = selectedDeck.cards.filter((card) => {
-    if (filter === "know") return knowCards.has(card.id);
-    if (filter === "stillLearning") return stillLearningCards.has(card.id);
-    return true;
+    switch (filter) {
+      case "know":
+        return knowCards.has(card.id);
+      case "stillLearning":
+        return stillLearningCards.has(card.id);
+      default:
+      case "all":
+        if (hideKnown && knowCards.has(card.id)) {
+          return false;
+        }
+
+        return true;
+    }
   });
+
+  // TODO: Consider enabling TypeScript's `noUncheckedIndexedAccess` to enforce stricter type
+  // checks. If we do enable this, we can safely remove this cast.
+  const currentCard = filteredCards[
+    Math.min(currentIndex, filteredCards.length - 1)
+  ] as Flashcard | undefined;
 
   const handleFilterChange = (newFilter: "all" | "know" | "stillLearning") => {
     setFilter(newFilter);
+    setCurrentIndex(0);
+  };
+
+  const handleShowKnownChange = () => {
+    setHideKnown((hideKnown) => !hideKnown);
     setCurrentIndex(0);
   };
 
@@ -50,17 +72,21 @@ export default function FlashcardsPage() {
   const goToPrevCard = () => {
     setFlipped(false);
     setCurrentIndex((prevIndex) => {
-      const totalCards = selectedDeck.cards.length;
+      const totalCards = filteredCards.length;
       return (prevIndex - 1 + totalCards) % totalCards;
     });
   };
 
   const goToNextCard = () => {
     setFlipped(false);
-    setCurrentIndex((prevIndex) => (prevIndex + 1) % selectedDeck.cards.length);
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % filteredCards.length);
   };
 
   const markAsKnow = () => {
+    if (!currentCard) {
+      return;
+    }
+
     const updatedKnowCards = new Set(knowCards.add(currentCard.id));
     const updatedStillLearningCards = new Set(stillLearningCards);
     updatedStillLearningCards.delete(currentCard.id);
@@ -72,6 +98,10 @@ export default function FlashcardsPage() {
   };
 
   const markAsStillLearning = () => {
+    if (!currentCard) {
+      return;
+    }
+
     const updatedStillLearningCards = new Set(
       stillLearningCards.add(currentCard.id),
     );
@@ -143,6 +173,17 @@ export default function FlashcardsPage() {
               Still Learning
             </Button>
           </div>
+          <div className="flex justify-center">
+            <div className="flex items-center space-x-2">
+              <Switch
+                checked={hideKnown}
+                disabled={filter !== "all"}
+                id="hide-known"
+                onCheckedChange={handleShowKnownChange}
+              />
+              <Label htmlFor="hide-known">Hide Known</Label>
+            </div>
+          </div>
           <div className="h-full p-5">
             {filteredCards.map((card, index) => (
               <div
@@ -175,7 +216,7 @@ export default function FlashcardsPage() {
                     </div>
                     <div className="text-sm">Still Learning</div>
                   </div>
-                  <div>{currentCard.topic}</div>
+                  <div>{currentCard?.topic}</div>
                   <div className="flex items-center space-x-2 text-green-500">
                     <div className="border border-green-500 p-2 text-xs">
                       {knowCards.size}
@@ -191,9 +232,9 @@ export default function FlashcardsPage() {
                     {flipped ? (
                       <>
                         <div className="text-center text-xl font-semibold">
-                          {currentCard.answer}
+                          {currentCard?.answer}
                         </div>
-                        {currentCard.resources && (
+                        {currentCard?.resources && (
                           <div className="mt-4">
                             {currentCard.resources.map((resource, index) => (
                               <a
@@ -211,7 +252,7 @@ export default function FlashcardsPage() {
                       </>
                     ) : (
                       <div className="text-center text-xl font-semibold">
-                        {currentCard.question}
+                        {currentCard?.question}
                       </div>
                     )}
                   </div>
