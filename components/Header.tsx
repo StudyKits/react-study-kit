@@ -9,6 +9,7 @@ import {
   UserButton,
   useUser,
 } from "@clerk/nextjs";
+import Image from "next/image";
 import Link from "next/link";
 
 import {
@@ -64,7 +65,12 @@ export default function Header() {
   return (
     <header className="flex justify-between border-b p-1">
       <div className="flex items-center">
-        <img src="./logo.png" className="h-8 w-8" />
+        <Image
+          alt="ReactStudyKit logo"
+          src="/logo.png"
+          width={32}
+          height={32}
+        />
         <div>ReactStudyKit </div>
       </div>
       <div className="flex">
@@ -80,7 +86,14 @@ export default function Header() {
                         className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
                         href="/"
                       >
-                        <img src="./logo.png" className="h-18 w-18" />
+                        <div className="relative h-full w-full overflow-hidden">
+                          <Image
+                            alt="ReactStudyKit logo"
+                            src="/logo.png"
+                            fill
+                            objectFit="contain"
+                          />
+                        </div>
                         <div className="mb-2 mt-4 text-lg font-medium">
                           ReactStudyKit
                         </div>
@@ -119,9 +132,9 @@ export default function Header() {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <Link href="/resources/guides" legacyBehavior passHref>
+              <Link href="/flashcards" legacyBehavior passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                  Guides
+                  Flashcards
                 </NavigationMenuLink>
               </Link>
             </NavigationMenuItem>
@@ -129,12 +142,15 @@ export default function Header() {
         </NavigationMenu>
       </div>
       <div className="flex items-center space-x-4">
+        <Link className="text-md" href="/pricing">
+          Pricing
+        </Link>
         <ThemeToggle />
         <SignedOut>
           <SignInButton />
         </SignedOut>
         <SignedIn>
-          {isLoaded ? (
+          {isSignedIn ? (
             <UserButton afterSignOutUrl="/" />
           ) : (
             <Skeleton className="h-8 w-8 rounded-full" />

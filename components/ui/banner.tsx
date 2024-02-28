@@ -42,7 +42,7 @@ const bannerDescriptionVariants = cva(
 );
 
 const bannerTitleVariants = cva(
-  "font-medium text-sm leading-none tracking-tight text-center",
+  "font-medium text-sm text-white leading-none tracking-tight text-center",
   {
     variants: {
       variant: {

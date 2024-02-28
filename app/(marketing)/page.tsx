@@ -1,3 +1,5 @@
+"use client";
+
 import {
   ArrowDownOnSquareIcon,
   ArrowPathIcon,
@@ -9,6 +11,8 @@ import {
   LifebuoyIcon,
 } from "@heroicons/react/20/solid";
 import { UsersIcon } from "@heroicons/react/24/outline";
+import Image from "next/image";
+import { useTheme } from "next-themes";
 import {
   SiCss3,
   SiHtml5,
@@ -91,7 +95,9 @@ const stats = [
   { id: 4, name: "System Design Questions", value: "50+" },
 ];
 
-export default async function MarketingPage() {
+export default function MarketingPage() {
+  const { theme } = useTheme();
+
   return (
     <div className="">
       {/* Header */}
@@ -103,36 +109,39 @@ export default async function MarketingPage() {
       {/* Main content */}
       <main>
         {/* Hero section */}
+
         <div className="relative isolate overflow-hidden">
-          <svg
-            className="absolute inset-0 -z-10 h-full w-full stroke-white/10 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]"
-            aria-hidden="true"
-          >
-            <defs>
-              <pattern
-                id="983e3e4c-de6d-4c3f-8d64-b9761d1534cc"
-                width={200}
-                height={200}
-                x="50%"
-                y={-1}
-                patternUnits="userSpaceOnUse"
-              >
-                <path d="M.5 200V.5H200" fill="none" />
-              </pattern>
-            </defs>
-            <svg x="50%" y={-1} className="overflow-visible fill-gray-800/20">
-              <path
-                d="M-200 0h201v201h-201Z M600 0h201v201h-201Z M-400 600h201v201h-201Z M200 800h201v201h-201Z"
+          {theme === "dark" && (
+            <svg
+              className="absolute inset-0 -z-10 h-full w-full stroke-white/10 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]"
+              aria-hidden="true"
+            >
+              <defs>
+                <pattern
+                  id="983e3e4c-de6d-4c3f-8d64-b9761d1534cc"
+                  width={200}
+                  height={200}
+                  x="50%"
+                  y={-1}
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path d="M.5 200V.5H200" fill="none" />
+                </pattern>
+              </defs>
+              <svg x="50%" y={-1} className="overflow-visible fill-gray-800/20">
+                <path
+                  d="M-200 0h201v201h-201Z M600 0h201v201h-201Z M-400 600h201v201h-201Z M200 800h201v201h-201Z"
+                  strokeWidth={0}
+                />
+              </svg>
+              <rect
+                width="100%"
+                height="100%"
                 strokeWidth={0}
+                fill="url(#983e3e4c-de6d-4c3f-8d64-b9761d1534cc)"
               />
             </svg>
-            <rect
-              width="100%"
-              height="100%"
-              strokeWidth={0}
-              fill="url(#983e3e4c-de6d-4c3f-8d64-b9761d1534cc)"
-            />
-          </svg>
+          )}
           <div
             className="absolute left-[calc(50%-4rem)] top-10 -z-10 transform-gpu blur-3xl sm:left-[calc(50%-18rem)] lg:left-48 lg:top-[calc(50%-30rem)] xl:left-[calc(50%-24rem)]"
             aria-hidden="true"
@@ -164,7 +173,7 @@ export default async function MarketingPage() {
               <h1 className="mt-10 text-4xl font-bold tracking-tight dark:text-white sm:text-6xl">
                 Elevate Your Skills with ReactStudyKit!
               </h1>
-              <p className="mt-6 text-lg leading-8 text-gray-300">
+              <p className="mt-6 text-lg leading-8 text-muted-foreground">
                 Step into a world where keeping your React skills sharp is not
                 just a goal, but a fun and engaging journey. Whether it’s
                 brushing up on the basics or tackling advanced topics,
@@ -176,7 +185,7 @@ export default async function MarketingPage() {
               <div className="mt-10 flex items-center gap-x-6">
                 <a
                   href="#pricing"
-                  className="rounded-md bg-indigo-500 px-3.5 py-2.5 text-sm font-semibold shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 dark:text-white"
+                  className="rounded-md bg-indigo-500 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
                 >
                   Get full access
                 </a>
@@ -190,7 +199,7 @@ export default async function MarketingPage() {
             </div>
             <div className="mx-auto mt-16 flex max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:max-w-none lg:flex-none xl:ml-32">
               <div className="max-w-3xl flex-none sm:max-w-5xl lg:max-w-none">
-                <img
+                <Image
                   src="https://tailwindui.com/img/component-images/dark-project-app-screenshot.png"
                   alt="App screenshot"
                   width={2432}
@@ -211,32 +220,38 @@ export default async function MarketingPage() {
             {/* React Icon */}
             <div className="flex flex-col items-center">
               <SiReact className="text-6xl text-[color]" />
-              <span className="mt-2 text-sm text-gray-300">React</span>
+              <span className="mt-2 text-sm text-muted-foreground">React</span>
             </div>
             {/* React Native Icon */}
             <div className="flex flex-col items-center">
               <SiReact className="text-6xl text-[color]" />
-              <span className="mt-2 text-sm text-gray-300">React Native</span>
+              <span className="mt-2 text-sm text-muted-foreground">
+                React Native
+              </span>
             </div>
             {/* TypeScript Icon */}
             <div className="flex flex-col items-center">
               <SiTypescript className="text-6xl text-[color]" />
-              <span className="mt-2 text-sm text-gray-300">TypeScript</span>
+              <span className="mt-2 text-sm text-muted-foreground">
+                TypeScript
+              </span>
             </div>
             {/* JavaScript Icon */}
             <div className="flex flex-col items-center">
               <SiJavascript className="text-6xl text-[color]" />
-              <span className="mt-2 text-sm text-gray-300">JavaScript</span>
+              <span className="mt-2 text-sm text-muted-foreground">
+                JavaScript
+              </span>
             </div>
             {/* HTML Icon */}
             <div className="flex flex-col items-center">
               <SiHtml5 className="text-6xl text-[color]" />
-              <span className="mt-2 text-sm text-gray-300">HTML</span>
+              <span className="mt-2 text-sm text-muted-foreground">HTML</span>
             </div>
             {/* CSS Icon */}
             <div className="flex flex-col items-center">
               <SiCss3 className="text-6xl text-[color]" />
-              <span className="mt-2 text-sm text-gray-300">CSS</span>
+              <span className="mt-2 text-sm text-muted-foreground">CSS</span>
             </div>
           </div>
         </div>
@@ -250,7 +265,7 @@ export default async function MarketingPage() {
             <p className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl">
               All the tools you need to excel in React
             </p>
-            <p className="mt-6 text-lg leading-8 text-gray-300">
+            <p className="mt-6 text-lg leading-8 text-muted-foreground">
               From foundational concepts to advanced topics, ReactStudyKit
               offers an expansive suite of learning materials, interactive
               coding challenges, and community support to accelerate your
@@ -264,13 +279,13 @@ export default async function MarketingPage() {
                   <dt className="text-base font-semibold leading-7 dark:text-white">
                     <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-500">
                       <feature.icon
-                        className="h-6 w-6 dark:text-white"
+                        className="h-6 w-6 text-white"
                         aria-hidden="true"
                       />
                     </div>
                     {feature.name}
                   </dt>
-                  <dd className="mt-1 flex flex-auto flex-col text-base leading-7 text-gray-300">
+                  <dd className="mt-1 flex flex-auto flex-col text-base leading-7 text-muted-foreground">
                     <p className="flex-auto">{feature.description}</p>
                     <p className="mt-6">
                       <a
@@ -297,7 +312,7 @@ export default async function MarketingPage() {
               <p className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl">
                 Code, Test, and Deploy – All in One Place
               </p>
-              <p className="mt-6 text-lg leading-8 text-gray-300">
+              <p className="mt-6 text-lg leading-8 text-muted-foreground">
                 Our powerful online IDE allows you to write, test, and view
                 results directly in your browser. Practice React development
                 with instant feedback, no setup required.
@@ -306,7 +321,7 @@ export default async function MarketingPage() {
           </div>
           <div className="relative overflow-hidden pt-16">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
-              <img
+              <Image
                 src="https://tailwindui.com/img/component-images/dark-project-app-screenshot.png"
                 alt="App screenshot"
                 className="mb-[-12%] rounded-xl shadow-2xl ring-1 ring-white/10"
@@ -319,7 +334,7 @@ export default async function MarketingPage() {
             </div>
           </div>
           <div className="mx-auto mt-16 max-w-7xl px-6 sm:mt-20 md:mt-24 lg:px-8">
-            <dl className="mx-auto grid max-w-2xl grid-cols-1 gap-x-6 gap-y-10 text-base leading-7 text-gray-300 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
+            <dl className="mx-auto grid max-w-2xl grid-cols-1 gap-x-6 gap-y-10 text-base leading-7 text-muted-foreground sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
               {secondaryFeatures.map((feature) => (
                 <div key={feature.name} className="relative pl-9">
                   <dt className="inline font-semibold dark:text-white">
@@ -345,7 +360,7 @@ export default async function MarketingPage() {
             <p className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl">
               Trusted by thousands of developers worldwide
             </p>
-            <p className="mt-6 text-lg leading-8 text-gray-300">
+            <p className="mt-6 text-lg leading-8 text-muted-foreground">
               With a wide array of resources and an active community, React
               Study Kit is the go-to platform for React developers looking to
               level up their skills.
