@@ -6,6 +6,8 @@ import { siteConfig } from "@/config/site";
 import { ConvexClientProvider } from "@/providers/convex-client-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 import "./globals.css";
+import "github-markdown-css";
+import "highlight.js/styles/github-dark.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
