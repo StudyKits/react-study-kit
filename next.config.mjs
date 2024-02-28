@@ -2,9 +2,9 @@
 const nextConfig = {
   experimental: {
     missingSuspenseWithCSRBailout: false,
-    images: {
-      domains: ["tailwindui.com"],
-    },
+  },
+  images: {
+    domains: ["tailwindui.com"],
   },
 };
 
