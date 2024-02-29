@@ -70,7 +70,21 @@
   * {
     @apply border-border;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.markdown-body ul {
+  list-style: disc outside none;
+}
+
+.markdown-body ol {
+  list-style: decimal outside none;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  padding-left: 2em;
 }
