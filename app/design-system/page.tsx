@@ -41,6 +41,7 @@ import {
 } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ToastAction } from "@/components/ui/toast";
 import {
   Tooltip,
@@ -262,7 +263,7 @@ export default function DesignSystemPage() {
   const carousel = (
     <div className="flex p-2">
       <div className="flex-1 justify-center text-center">Carousel</div>
-      <div className="h-20 flex-1 p-10">
+      <div className=" flex-1 p-10">
         <Carousel className="w-full max-w-xs">
           <CarouselContent>
             {Array.from({ length: 5 }).map((_, index) => (
@@ -299,6 +300,25 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Tabs
+  const tabs = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Tabs</div>
+      <div className="flex-1 space-x-4">
+        <Tabs defaultValue="account" className="w-[400px]">
+          <TabsList>
+            <TabsTrigger value="account">Account</TabsTrigger>
+            <TabsTrigger value="password">Password</TabsTrigger>
+          </TabsList>
+          <TabsContent value="account">
+            Make changes to your account here.
+          </TabsContent>
+          <TabsContent value="password">Change your password here.</TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <h1 className="mb-10 text-center text-xl font-bold">Design System</h1>
@@ -315,7 +335,7 @@ export default function DesignSystemPage() {
       <div className="mb-10 flex flex-col">
         <h2 className="text-lg">Colors</h2>
       </div>
-      <div className="mb-10 flex flex-col gap-5">
+      <div className="mb-10 flex flex-col gap-10">
         <h2 className="text-lg">Components</h2>
         {buttonVariants}
         {toastNotificationVariants}
@@ -329,6 +349,7 @@ export default function DesignSystemPage() {
         {resizablePanels}
         {switchControl}
         {carousel}
+        {tabs}
       </div>
     </div>
   );

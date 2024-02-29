@@ -15,6 +15,7 @@ Dev: https://dev.reactstudykit.com/
 - [React Icons](https://react-icons.github.io/react-icons/) - popular icons
 - [heroicons](https://heroicons.com/) - icons from makers of Tailwind CSS
 - [Clerk](https://clerk.com/) - authentication and user management as a service
+- [TanStack Table](https://tanstack.com/table/latest) - headless UI for building powerful tables & datagrids
 
 ## Getting Started
 

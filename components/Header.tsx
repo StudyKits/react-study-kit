@@ -26,36 +26,36 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "./ThemeToggle";
 import { Skeleton } from "./ui/skeleton";
 
-const study: { title: string; href: string; description: string }[] = [
+const topics: { title: string; href: string; description: string }[] = [
   {
     title: "React",
     description: "Component-based UI & hooks",
-    href: "/questions/react",
+    href: "/topics/react",
   },
   {
     title: "React Native",
     description: "Mobile component-based UI & hooks",
-    href: "/questions/react-native",
+    href: "/topics/react-native",
   },
   {
     title: "JavaScript",
     description: "Cover ES6+ features, closures, and event loop intricacies.",
-    href: "/questions/javascript",
+    href: "/topics/javascript",
   },
   {
     title: "TypeScript",
     description: "JavaScript with types",
-    href: "/questions/typescript",
+    href: "/topics/typescript",
   },
   {
     title: "HTML",
     description: "Webpage structure essentials",
-    href: "/questions/html",
+    href: "/topics/html",
   },
   {
     title: "CSS",
     description: "Styling & layout basics",
-    href: "/questions/css",
+    href: "/topics/css",
   },
 ];
 
@@ -103,10 +103,10 @@ export default function Header() {
                       </a>
                     </NavigationMenuLink>
                   </li>
-                  <ListItem href="/study/react" title="React">
+                  <ListItem href="/topics/react" title="React">
                     Build an accessible button component.
                   </ListItem>
-                  <ListItem href="/study/javascript" title="JavaScript">
+                  <ListItem href="/topics/javascript" title="JavaScript">
                     Make a countdown timer.
                   </ListItem>
                   <ListItem href="/resources/guides/resume" title="Guides">
@@ -116,19 +116,29 @@ export default function Header() {
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <NavigationMenuTrigger>Study Questions</NavigationMenuTrigger>
+              <NavigationMenuTrigger>Topics</NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-                  {study.map((component) => (
+                  {topics.map((topic) => (
                     <ListItem
-                      key={component.title}
-                      title={component.title}
-                      href={component.href}
+                      key={topic.title}
+                      title={topic.title}
+                      href={topic.href}
                     >
-                      {component.description}
+                      {topic.description}
                     </ListItem>
                   ))}
                 </ul>
+                <Link href="/topics" legacyBehavior passHref>
+                  <NavigationMenuLink
+                    className={cn(
+                      navigationMenuTriggerStyle(),
+                      "mb-2 flex w-full justify-end p-4",
+                    )}
+                  >
+                    Go to all Topics -&gt;
+                  </NavigationMenuLink>
+                </Link>
               </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
