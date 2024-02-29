@@ -1,6 +1,7 @@
 "use client";
 
 import Banner from "@/components/Banner";
+import PomodoroTimer from "@/components/PomodoroTimer";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -50,8 +51,10 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useToast } from "@/components/ui/use-toast";
+import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 
 export default function DesignSystemPage() {
+  const pomodoroTimer = usePomodoroTimer();
   const { toast } = useToast();
 
   // Button
@@ -263,7 +266,7 @@ export default function DesignSystemPage() {
   const carousel = (
     <div className="flex p-2">
       <div className="flex-1 justify-center text-center">Carousel</div>
-      <div className=" flex-1 p-10">
+      <div className="flex-1">
         <Carousel className="w-full max-w-xs">
           <CarouselContent>
             {Array.from({ length: 5 }).map((_, index) => (
@@ -319,6 +322,18 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Pomodoro Timer
+  const timer = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Pomodoro Timer</div>
+      <div className="flex-1 space-x-4">
+        <div className="flex items-center space-x-2">
+          <PomodoroTimer {...pomodoroTimer} />
+        </div>
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <h1 className="mb-10 text-center text-xl font-bold">Design System</h1>
@@ -350,6 +365,7 @@ export default function DesignSystemPage() {
         {switchControl}
         {carousel}
         {tabs}
+        {timer}
       </div>
     </div>
   );
