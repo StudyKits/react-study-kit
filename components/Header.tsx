@@ -64,7 +64,7 @@ export default function Header() {
 
   return (
     <header className="flex justify-between border-b p-1">
-      <div className="flex items-center">
+      <Link className="flex items-center" href="/">
         <Image
           alt="ReactStudyKit logo"
           src="/logo.png"
@@ -72,7 +72,7 @@ export default function Header() {
           height={32}
         />
         <div>ReactStudyKit </div>
-      </div>
+      </Link>
       <div className="flex">
         <NavigationMenu>
           <NavigationMenuList>
