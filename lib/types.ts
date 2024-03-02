@@ -23,3 +23,22 @@ export type Deck = {
   icon: ElementType;
   shared: boolean;
 };
+
+export type Question = {
+  id: number;
+  title: string;
+  description: string;
+  difficulty: string;
+  topic: "React" | "HTML" | "CSS" | "JavaScript" | "TypeScript";
+  completed: boolean;
+  lastViewed: string;
+  numberOfAttempts: number;
+  href: string;
+  status?: "Not completed" | "Complete" | "Attempted";
+};
+
+export type Topic = {
+  name: string;
+  icon: ElementType;
+  questions: Question[];
+};

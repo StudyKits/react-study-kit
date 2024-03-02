@@ -13,17 +13,17 @@ import { Hint } from "./Hint";
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: HomeIcon, current: false },
   {
-    name: "Questions",
-    href: "/questions",
+    name: "Topics",
+    href: "/topics",
     icon: CommandLineIcon,
     current: false,
     children: [
-      { name: "React", href: "/questions/react", current: false },
-      { name: "React Native", href: "/questions/react-native", current: false },
-      { name: "JavaScript", href: "/questions/javascript", current: false },
-      { name: "TypeScript", href: "/questions/typescript", current: false },
-      { name: "HTML", href: "/questions/html", current: false },
-      { name: "CSS", href: "/questions/css", current: false },
+      { name: "React", href: "/topics/react", current: false },
+      { name: "React Native", href: "/topics/react-native", current: false },
+      { name: "JavaScript", href: "/topics/javascript", current: false },
+      { name: "TypeScript", href: "/topics/typescript", current: false },
+      { name: "HTML", href: "/topics/html", current: false },
+      { name: "CSS", href: "/topics/css", current: false },
     ],
   },
   {
