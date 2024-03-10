@@ -226,32 +226,21 @@ export const usePomodoroTimer = () => {
         });
       }
     }
-    /* eslint-disable-next-line react-hooks/exhaustive-deps -- There's currently a bug within the
-     * `useCountdown` hook where `resetCountdown()` and `startCountdown()` are recreated every time
-     * we call either `startCountdown()` or `resetCountdown()`, so we can't add either into the
-     * dependency array. */
-  }, [count, timerTab, toast]);
+  }, [count, resetCountdown, timerTab, toast]);
 
   useEffect(() => {
-    resetCountdown();
-
     // Timer should start immediately once the Pomodoro timer transitions from "pomodoro" to
     // "*-break".
-    if (
-      timerTab === "pomodoro" &&
-      isTimerStarted &&
-      !pomodoroStep.includes("pomodoro")
-    ) {
+    if (timerTab === "pomodoro" && !pomodoroStep.includes("pomodoro")) {
+      resetCountdown();
       startCountdown();
       return;
     }
+  }, [countdownStep, pomodoroStep, resetCountdown, startCountdown, timerTab]);
 
-    setIsTimerStarted(false);
-    /* eslint-disable-next-line react-hooks/exhaustive-deps -- There's currently a bug within the
-     * `useCountdown` hook where `resetCountdown()` and `startCountdown()` are recreated every time
-     * we call either `startCountdown()` or `resetCountdown()`, so we can't add either into the
-     * dependency array. */
-  }, [countdownStep, pomodoroStep, timerTab]);
+  useEffect(() => {
+    resetCountdown();
+  }, [countdownStep, pomodoroStep, resetCountdown, timerTab]);
 
   useEffect(() => {
     return () => {
