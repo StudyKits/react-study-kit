@@ -1,0 +1,202 @@
+import { Dispatch, SetStateAction, useEffect, useState } from "react";
+
+import {
+  SandpackCodeEditor,
+  SandpackConsole,
+  SandpackLayout,
+  SandpackPreview,
+  SandpackProvider,
+  SandpackTests,
+  useSandpack,
+  useSandpackNavigation,
+} from "@codesandbox/sandpack-react";
+import { ArrowPathIcon, BackspaceIcon } from "@heroicons/react/24/outline";
+
+import { Button } from "@/components/ui/button";
+import { FileConfiguration, template } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+export type mode = "result" | "console" | "tests";
+
+interface TitleBarProps {
+  title?: string;
+}
+
+function TitleBar({ title = "Code Playground" }: TitleBarProps) {
+  const { sandpack } = useSandpack();
+  const { resetAllFiles } = sandpack;
+
+  return (
+    <div className="flex h-10 items-center justify-between bg-zinc-900 px-3 sm:rounded-t-lg">
+      <span className="text-sm font-bold text-white">{title}</span>
+      <span className="align-center flex">
+        <Button variant="ghost" onClick={() => resetAllFiles()}>
+          <BackspaceIcon className="h-5 w-5 text-zinc-300" />
+        </Button>
+      </span>
+    </div>
+  );
+}
+
+interface ConsoleProps {
+  mode: mode;
+  setMode: Dispatch<SetStateAction<mode>>;
+}
+
+function Actions({ mode, setMode }: ConsoleProps) {
+  const [reloading, setReloading] = useState(false);
+  const { sandpack, listen } = useSandpack();
+  const { refresh } = useSandpackNavigation();
+  const activeClass = "text-white bb-1";
+
+  useEffect(() => {
+    const stopListening = listen((msg: any) => {
+      if (msg?.status === "idle") {
+        setReloading(false);
+      }
+    });
+
+    return () => {
+      stopListening();
+    };
+  }, [listen]);
+
+  return (
+    <div className="flex items-center justify-between border border-zinc-700 bg-zinc-900 px-3 text-white">
+      <div>
+        <Button
+          className={cn("mr-6 py-3", mode === "result" ? activeClass : null)}
+          onClick={() => setMode("result")}
+          variant={"link"}
+        >
+          Preview
+        </Button>
+        <Button
+          className={cn("mr-6 py-3", mode === "console" ? activeClass : null)}
+          onClick={() => setMode("console")}
+          variant={"link"}
+        >
+          Console
+        </Button>
+        <Button
+          className={cn("py-3", mode === "tests" ? activeClass : null)}
+          onClick={() => setMode("tests")}
+          variant={"link"}
+        >
+          Tests
+        </Button>
+      </div>
+      <div>
+        <button
+          onClick={() => {
+            setReloading(true);
+            refresh();
+          }}
+          disabled={sandpack?.status === "idle"}
+        >
+          <ArrowPathIcon
+            className={cn(
+              "h-5 w-5 text-zinc-400",
+              reloading && "animate-spin",
+              sandpack?.status === "idle" && "text-zinc-600",
+            )}
+          />
+        </button>
+      </div>
+    </div>
+  );
+}
+
+interface PreviewProps {
+  mode: mode;
+}
+
+function Preview({ mode }: PreviewProps) {
+  return (
+    <>
+      <div className="flex-auto rounded-b-lg bg-zinc-900 p-4">
+        <div
+          className={cn(
+            mode === "result" ? "block" : "hidden",
+            "h-full overflow-hidden rounded bg-white",
+          )}
+        >
+          <SandpackPreview
+            showOpenInCodeSandbox={false}
+            showRefreshButton={false}
+            id="SandpackPreview"
+          />
+        </div>
+
+        <div
+          className={cn(
+            mode === "console" ? "block" : "hidden",
+            "h-full overflow-hidden rounded",
+          )}
+        >
+          <SandpackConsole
+            standalone
+            resetOnPreviewRestart
+            showHeader={false}
+            id="SandpackConsole"
+          />
+        </div>
+
+        <div
+          className={cn(
+            mode === "tests" ? "block" : "hidden",
+            "h-full overflow-hidden rounded",
+          )}
+        >
+          <SandpackTests
+            hideTestsAndSupressLogs
+            verbose={true}
+            watchMode={false}
+            id="SandpackTests"
+          />
+        </div>
+      </div>
+    </>
+  );
+}
+
+interface CodePlaygroundProps {
+  files: { [filePath: string]: FileConfiguration };
+  customSetup: {
+    dependencies: { [libraryName: string]: string };
+  };
+  template: template;
+}
+
+export default function CodePlayground({
+  template,
+  files,
+  customSetup,
+}: CodePlaygroundProps) {
+  const [mode, setMode] = useState<mode>("result");
+
+  const previewProps = {
+    mode,
+    setMode,
+  };
+
+  return (
+    <SandpackProvider
+      template={template}
+      theme="auto"
+      files={files}
+      customSetup={customSetup}
+      id="SandpackProvider"
+    >
+      <SandpackLayout
+        id="SandpackLayout"
+        className="flex h-screen flex-col bg-inherit p-2"
+      >
+        <TitleBar />
+        <SandpackCodeEditor showTabs showLineNumbers={true} className="" />
+        <Actions {...previewProps} />
+        <Preview {...previewProps} />
+      </SandpackLayout>
+    </SandpackProvider>
+  );
+}

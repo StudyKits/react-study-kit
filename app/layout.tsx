@@ -3,11 +3,12 @@ import { Inter } from "next/font/google";
 
 import { Toaster } from "@/components/ui/toaster";
 import { siteConfig } from "@/config/site";
+import { cn } from "@/lib/utils";
 import { ConvexClientProvider } from "@/providers/convex-client-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
-import "./globals.css";
 import "github-markdown-css";
 import "highlight.js/styles/github-dark.css";
+import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -24,7 +25,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={inter.className}>
+      <body className={cn(inter.className)}>
         <ConvexClientProvider>
           <Toaster />
           <ThemeProvider

@@ -1,54 +1,71 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
+import { useParams } from "next/navigation";
+
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { QuestionConfiguration } from "@/lib/types";
 
-export default function QuestionPage({
-  params,
-}: {
-  params: { question: string };
-}) {
-  const questionRef = params.question;
+import CodePlayground from "./CodePlayground";
+
+export default function QuestionPage() {
+  const { topic, question } = useParams<{ topic: "react"; question: string }>();
+  const [currentConfig, setCurrentConfig] =
+    useState<QuestionConfiguration | null>(null);
+
+  useEffect(() => {
+    async function fetchQuestionConfig() {
+      try {
+        const configModule = await import(
+          `../../../../../lib/questions/${topic}/${question}`
+        );
+        setCurrentConfig(configModule.default);
+      } catch (error) {
+        console.error("Failed to fetch question configuration:", error);
+      }
+    }
+
+    fetchQuestionConfig();
+  }, [topic, question]);
+
+  if (!currentConfig) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <LoadingSpinner size={50} />
+      </div>
+    );
+  }
 
   return (
     <ResizablePanelGroup direction="horizontal" className="rounded-lg border">
-      <ResizablePanel defaultSize={50}>
-        <div className="flex justify-center p-2">
-          <Tabs defaultValue="question" className="overflow-auto">
-            <TabsList>
-              <TabsTrigger value="question">Question</TabsTrigger>
-              <TabsTrigger value="solution">Solution</TabsTrigger>
-              <TabsTrigger value="notes">Notes</TabsTrigger>
-              <TabsTrigger value="submissions">Submissions</TabsTrigger>
-            </TabsList>
-            <TabsContent value="question">
-              {questionRef} Description
-            </TabsContent>
-            <TabsContent value="solution">Solution to the question</TabsContent>
-            <TabsContent value="notes">Your Notes</TabsContent>
-            <TabsContent value="submissions">Code Submissions</TabsContent>
-          </Tabs>
-        </div>
+      <ResizablePanel defaultSize={25}>
+        <Tabs defaultValue="question" className="p-2">
+          <TabsList>
+            <TabsTrigger value="question">Question</TabsTrigger>
+            <TabsTrigger value="solution">Solution</TabsTrigger>
+            <TabsTrigger value="notes">Notes</TabsTrigger>
+            <TabsTrigger value="submissions">Submissions</TabsTrigger>
+          </TabsList>
+          <TabsContent value="question">{question} Description</TabsContent>
+          <TabsContent value="solution">Solution to the question</TabsContent>
+          <TabsContent value="notes">Your Notes</TabsContent>
+          <TabsContent value="submissions">Code Submissions</TabsContent>
+        </Tabs>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={50}>
-        <ResizablePanelGroup direction="vertical">
-          <ResizablePanel defaultSize={75}>
-            <div className="flex h-full items-center justify-center p-6">
-              <span className="font-semibold">Playground</span>
-            </div>
-          </ResizablePanel>
-          <ResizableHandle withHandle />
-          <ResizablePanel defaultSize={25}>
-            <div className="flex h-full items-center justify-center p-6">
-              <span className="font-semibold">Console/Tests</span>
-            </div>
-          </ResizablePanel>
-        </ResizablePanelGroup>
+      <ResizablePanel defaultSize={75}>
+        <CodePlayground
+          files={currentConfig.files}
+          customSetup={currentConfig.customSetup}
+          template={currentConfig.template}
+        />
       </ResizablePanel>
     </ResizablePanelGroup>
   );

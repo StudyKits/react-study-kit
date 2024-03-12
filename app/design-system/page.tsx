@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/carousel";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -319,6 +320,16 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Loading Spinner
+  const loadingSpinner = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Loading Spinner</div>
+      <div className="flex-1 space-x-4">
+        <LoadingSpinner />
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <h1 className="mb-10 text-center text-xl font-bold">Design System</h1>
@@ -350,6 +361,7 @@ export default function DesignSystemPage() {
         {switchControl}
         {carousel}
         {tabs}
+        {loadingSpinner}
       </div>
     </div>
   );
