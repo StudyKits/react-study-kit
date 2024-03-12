@@ -25,6 +25,7 @@ export default function MonacoEditor() {
             key={sandpack.activeFile}
             defaultValue={code}
             onChange={(value) => updateCode(value || "")}
+            options={{ minimap: { enabled: false } }}
           />
         )}
       </div>

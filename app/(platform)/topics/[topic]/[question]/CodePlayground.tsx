@@ -1,7 +1,6 @@
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 
 import {
-  SandpackCodeEditor,
   SandpackConsole,
   SandpackLayout,
   SandpackPreview,
@@ -15,6 +14,8 @@ import { ArrowPathIcon, BackspaceIcon } from "@heroicons/react/24/outline";
 import { Button } from "@/components/ui/button";
 import { FileConfiguration, template } from "@/lib/types";
 import { cn } from "@/lib/utils";
+
+import MonacoEditor from "./MonacoEditor";
 
 export type mode = "result" | "console" | "tests";
 
@@ -193,7 +194,7 @@ export default function CodePlayground({
         className="flex h-screen flex-col bg-inherit p-2"
       >
         <TitleBar />
-        <SandpackCodeEditor showTabs showLineNumbers={true} className="" />
+        <MonacoEditor />
         <Actions {...previewProps} />
         <Preview {...previewProps} />
       </SandpackLayout>
