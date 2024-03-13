@@ -42,8 +42,10 @@ export type Question = {
   status?: "Not completed" | "Complete" | "Attempted";
 };
 
+export type TopicName = "React" | "HTML" | "CSS" | "JavaScript" | "TypeScript";
+
 export type Topic = {
-  name: string;
+  name: TopicName;
   icon: ElementType;
   questions: Question[];
 };
