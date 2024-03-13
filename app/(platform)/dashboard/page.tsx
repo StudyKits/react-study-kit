@@ -8,10 +8,10 @@ import Link from "next/link";
 import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { topics } from "@/lib/mockData";
 import type { TopicName } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-import { topics } from "../topics/page";
 import QuestionsTable from "../topics/questionsTable";
 
 interface QuestionProgress {
