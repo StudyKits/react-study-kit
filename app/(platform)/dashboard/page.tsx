@@ -67,7 +67,7 @@ const QuestionProgress = () => {
 };
 
 const StreakCalendar = () => {
-  const streak = 5;
+  const streak = 6;
 
   return (
     <div className="flex flex-col items-center space-y-2">
