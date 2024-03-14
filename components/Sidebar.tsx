@@ -6,7 +6,11 @@ import {
   CommandLineIcon,
   RectangleStackIcon,
 } from "@heroicons/react/24/outline";
+import Image from "next/image";
 import Link from "next/link";
+import { SiDiscord } from "react-icons/si";
+
+import { joinDiscord } from "@/lib/constants";
 
 import { Hint } from "./Hint";
 
@@ -85,7 +89,7 @@ export default function Sidebar({ storageKey }: SidebarProps) {
               "flex h-14 flex-col items-center space-x-2 border-b border-gray-800 py-2",
             )}
           >
-            <img className="h-12 w-12" src="/logo.png" alt="" />
+            <Image width="48" height="48" src="/logo.png" alt="" />
           </a>
 
           {/* Navigation Panel */}
@@ -126,6 +130,17 @@ export default function Sidebar({ storageKey }: SidebarProps) {
                 "flex px-4 py-2 ",
               )}
             >
+              <Link
+                href={joinDiscord}
+                className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
+              >
+                <Hint description={"Join Discord"} sideOffset={15}>
+                  <SiDiscord
+                    className="h-6 w-6 hover:text-indigo-600"
+                    aria-hidden="true"
+                  />
+                </Hint>
+              </Link>
               <Link
                 href={"/settings"}
                 className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
