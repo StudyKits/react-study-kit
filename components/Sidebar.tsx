@@ -8,11 +8,17 @@ import {
 } from "@heroicons/react/24/outline";
 import Image from "next/image";
 import Link from "next/link";
+import { FaCoffee, FaHourglass, FaStopwatch, FaTree } from "react-icons/fa";
 import { SiDiscord } from "react-icons/si";
 
 import { joinDiscord } from "@/lib/constants";
+import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
+import { cn } from "@/lib/utils";
 
 import { Hint } from "./Hint";
+import PomodoroTimer from "./PomodoroTimer";
+import { Button } from "./ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: HomeIcon, current: false },
@@ -66,30 +72,49 @@ const navigation = [
   },
 ];
 
-function classNames(...classes: string[]) {
-  return classes.filter(Boolean).join(" ");
-}
-
 interface SidebarProps {
   storageKey?: string;
 }
 
 export default function Sidebar({ storageKey }: SidebarProps) {
+  const pomodoroTimer = usePomodoroTimer();
+
+  const renderTimerIcon = () => {
+    if (pomodoroTimer.isTimerStarted) {
+      if (pomodoroTimer.pomodoroStep.includes("short-break")) {
+        return <FaCoffee size={22} />;
+      }
+
+      if (pomodoroTimer.pomodoroStep === "long-break") {
+        return <FaTree size={22} />;
+      }
+
+      return <FaHourglass size={22} />;
+    }
+
+    return <FaStopwatch size={22} />;
+  };
+
   return (
     <div className="h-screen">
       <div className={"hidden h-screen w-14 border-r md:flex md:flex-col"}>
         <nav
-          className={classNames("flex flex-1 flex-col border-r ")}
+          className={cn("flex flex-1 flex-col border-r ")}
           aria-label="Sidebar"
         >
           {/* React Study Kit Panel */}
           <a
             href="/"
-            className={classNames(
+            className={cn(
               "flex h-14 flex-col items-center space-x-2 border-b border-gray-800 py-2",
             )}
           >
-            <Image width="48" height="48" src="/logo.png" alt="" />
+            <Image
+              src="/logo.png"
+              alt="ReactStudyKit logo"
+              width={48}
+              height={48}
+            />
           </a>
 
           {/* Navigation Panel */}
@@ -99,7 +124,7 @@ export default function Sidebar({ storageKey }: SidebarProps) {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className={classNames(
+                    className={cn(
                       "justify-center",
                       item.current
                         ? "bg-gray-50 text-indigo-600"
@@ -109,7 +134,7 @@ export default function Sidebar({ storageKey }: SidebarProps) {
                   >
                     <Hint description={item.name} sideOffset={15}>
                       <item.icon
-                        className={classNames(
+                        className={cn(
                           item.current
                             ? "text-indigo-600"
                             : "h-6 w-6 text-gray-400 group-hover:text-indigo-600",
@@ -125,11 +150,36 @@ export default function Sidebar({ storageKey }: SidebarProps) {
 
             {/* bottom */}
             <div
-              className={classNames(
+              className={cn(
                 "mb-2 flex-col items-center space-y-4",
                 "flex px-4 py-2 ",
               )}
             >
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    className={cn(
+                      "text-gray-400 hover:text-indigo-600 hover:no-underline",
+                      pomodoroTimer.isTimerStarted && "text-indigo-600",
+                    )}
+                    size="icon-sm"
+                    variant="link"
+                  >
+                    <Hint description="Timer" sideOffset={15}>
+                      <div className="flex flex-col items-center">
+                        {renderTimerIcon()}
+                        {pomodoroTimer.isTimerStarted && (
+                          <span>{pomodoroTimer.timeDisplay}</span>
+                        )}
+                      </div>
+                    </Hint>
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent align="end" side="right" sideOffset={20}>
+                  <PomodoroTimer {...pomodoroTimer} />
+                </PopoverContent>
+              </Popover>
+
               <Link
                 href={joinDiscord}
                 className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
@@ -147,7 +197,7 @@ export default function Sidebar({ storageKey }: SidebarProps) {
               >
                 <Hint description={"Settings"} sideOffset={15}>
                   <Cog6ToothIcon
-                    className="h-6 w-6 hover:text-indigo-600"
+                    className="h-6 w-6 text-gray-400 hover:text-indigo-600"
                     aria-hidden="true"
                   />
                 </Hint>
