@@ -1,7 +1,7 @@
 "use client";
 
 import { XMarkIcon } from "@heroicons/react/20/solid";
-import { useIsClient, useLocalStorage } from "@uidotdev/usehooks";
+import { useLocalStorage } from "usehooks-ts";
 
 import { Banner as BannerUI, BannerTitle, BannerVariant } from "./ui/banner";
 import { Button } from "./ui/button";
@@ -12,10 +12,11 @@ interface BannerProps {
   type: BannerVariant;
 }
 
-const BannerClient = ({ message, type }: BannerProps) => {
+export default function Banner({ message, type }: BannerProps) {
   const [dismissed, setDismissed] = useLocalStorage(
     `dismissed-banner-${type}-${message}`,
     false,
+    { initializeWithValue: false },
   );
 
   const handleDismiss = () => {
@@ -36,14 +37,4 @@ const BannerClient = ({ message, type }: BannerProps) => {
       </div>
     </BannerUI>
   );
-};
-
-export default function Banner(props: BannerProps) {
-  const isClient = useIsClient();
-
-  if (!isClient) {
-    return null;
-  }
-
-  return <BannerClient {...props} />;
 }
