@@ -5,6 +5,11 @@ export type Resource = {
   url: string;
 };
 
+export type topic = "React" | "HTML" | "CSS" | "JavaScript" | "TypeScript";
+
+// Templates Ref: https://sandpack.codesandbox.io/docs/getting-started/usage#templates
+export type template = "vanilla" | "static" | "react";
+
 export type Flashcard = {
   id: string;
   topic: string;
@@ -29,7 +34,7 @@ export type Question = {
   title: string;
   description: string;
   difficulty: string;
-  topic: "React" | "HTML" | "CSS" | "JavaScript" | "TypeScript";
+  topic: topic;
   completed: boolean;
   lastViewed: string;
   numberOfAttempts: number;
@@ -42,3 +47,18 @@ export type Topic = {
   icon: ElementType;
   questions: Question[];
 };
+
+export interface FileConfiguration {
+  code: string;
+  readOnly: boolean;
+  active: boolean;
+  hidden: boolean;
+}
+
+export interface QuestionConfiguration {
+  files: { [filePath: string]: FileConfiguration };
+  customSetup: {
+    dependencies: { [libraryName: string]: string };
+  };
+  template: template;
+}

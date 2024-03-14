@@ -1,0 +1,64 @@
+import { QuestionConfiguration } from "../../types";
+
+const questionCode = `import React from 'react';
+
+const ClickMe = () => {
+    return (
+      <button data-testid="button" onClick={() => console.log('Clicked!')}>
+        Click me!
+      </button>
+   );
+};
+  
+export default ClickMe;
+`;
+
+const testCode = `import React from 'react';
+import { render, fireEvent, screen } from '@testing-library/react';
+import "@testing-library/jest-dom";
+import ClickMe from './App';
+
+describe('ClickMe Component', () => {
+  it('renders a button and responds to click events', () => {
+    render(<ClickMe />);
+
+    const button = screen.getByTestId('button');
+    expect(button).toBeInTheDocument();
+
+    const consoleSpy = jest.spyOn(console, 'log');
+    fireEvent.click(button);
+    expect(consoleSpy).toHaveBeenCalledWith('Clicked!');
+    consoleSpy.mockRestore();
+  });
+});
+`;
+
+const clickMeConfiguration: QuestionConfiguration = {
+  files: {
+    "/App.js": {
+      code: questionCode,
+      readOnly: false,
+      active: true,
+      hidden: false,
+    },
+    "/App.test.js": {
+      code: testCode,
+      readOnly: true,
+      active: false,
+      hidden: true,
+    },
+  },
+  customSetup: {
+    dependencies: {
+      react: "latest",
+      "react-dom": "latest",
+      "react-scripts": "latest",
+      "@testing-library/react": "^12.1.2",
+      "@testing-library/jest-dom": "^5.14.1",
+      "@testing-library/user-event": "^13.2.1",
+    },
+  },
+  template: "react",
+};
+
+export default clickMeConfiguration;

@@ -150,14 +150,14 @@ export default function StudyPage() {
       questions: [
         {
           id: 1,
-          title: "Variables",
-          description: "Demonstrate the use of let, const, and var",
+          title: "Add",
+          description: "A function that adds two variables together",
           difficulty: "Easy",
           topic: "JavaScript",
           completed: true,
           lastViewed: "2023-07-30",
           numberOfAttempts: 1,
-          href: "/topics/javascript/variables",
+          href: "/topics/javascript/add",
         },
         {
           id: 2,
