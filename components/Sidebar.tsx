@@ -186,7 +186,7 @@ export default function Sidebar({ storageKey }: SidebarProps) {
               >
                 <Hint description={"Join Discord"} sideOffset={15}>
                   <SiDiscord
-                    className="h-6 w-6 hover:text-indigo-600"
+                    className="h-6 w-6 text-gray-400 hover:text-indigo-600"
                     aria-hidden="true"
                   />
                 </Hint>
