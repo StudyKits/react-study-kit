@@ -2,20 +2,30 @@
 
 import { useEffect, useState } from "react";
 
+import {
+  Bars3Icon,
+  InboxStackIcon,
+  LightBulbIcon,
+  NewspaperIcon,
+  PencilIcon,
+  PlusIcon,
+} from "@heroicons/react/24/outline";
 import { useParams } from "next/navigation";
 
+import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { QuestionConfiguration } from "@/lib/types";
 
 import CodePlayground from "./CodePlayground";
 
 export default function QuestionPage() {
+  const [activeTab, setActiveTab] = useState("question");
+
   const { topic, question } = useParams<{ topic: "react"; question: string }>();
   const [currentConfig, setCurrentConfig] =
     useState<QuestionConfiguration | null>(null);
@@ -45,22 +55,81 @@ export default function QuestionPage() {
 
   return (
     <ResizablePanelGroup direction="horizontal" className="rounded-lg border">
-      <ResizablePanel defaultSize={25}>
-        <Tabs defaultValue="question" className="p-2">
-          <TabsList>
-            <TabsTrigger value="question">Question</TabsTrigger>
-            <TabsTrigger value="solution">Solution</TabsTrigger>
-            <TabsTrigger value="notes">Notes</TabsTrigger>
-            <TabsTrigger value="submissions">Submissions</TabsTrigger>
-          </TabsList>
-          <TabsContent value="question">{question} Description</TabsContent>
-          <TabsContent value="solution">Solution to the question</TabsContent>
-          <TabsContent value="notes">Your Notes</TabsContent>
-          <TabsContent value="submissions">Code Submissions</TabsContent>
-        </Tabs>
+      <ResizablePanel defaultSize={40}>
+        <div className="m-2">
+          <div className="flex h-10 items-center justify-between bg-zinc-900 sm:rounded-t-lg">
+            <div className="flex">
+              {/* Left menu */}
+              <Button variant={"ghost"}>
+                <PlusIcon className="h-5 w-5 text-zinc-300" />
+              </Button>
+            </div>
+
+            <div className="flex overflow-auto">
+              {/* Center menu */}
+              <Button
+                className={
+                  activeTab === "description"
+                    ? "font-bold text-white"
+                    : "text-zinc-300"
+                }
+                variant="ghost"
+                onClick={() => setActiveTab("description")}
+              >
+                <NewspaperIcon className="m-2 h-4 w-4" />
+                Description
+              </Button>
+              <Button
+                className={
+                  activeTab === "notes"
+                    ? "font-bold text-white"
+                    : "text-zinc-300"
+                }
+                variant="ghost"
+                onClick={() => setActiveTab("notes")}
+              >
+                <PencilIcon className="m-2 h-4 w-4" />
+                Notes
+              </Button>
+              <Button
+                className={
+                  activeTab === "solutions"
+                    ? "font-bold text-white"
+                    : "text-zinc-300"
+                }
+                variant="ghost"
+                onClick={() => setActiveTab("solutions")}
+              >
+                <LightBulbIcon className="m-2 h-4 w-4" />
+                Solutions
+              </Button>
+              <Button
+                className={
+                  activeTab === "submissions"
+                    ? "font-bold text-white"
+                    : "text-zinc-300"
+                }
+                variant="ghost"
+                onClick={() => setActiveTab("submissions")}
+              >
+                <InboxStackIcon className="m-2 h-4 w-4" />
+                Submissions
+              </Button>
+            </div>
+
+            <div className="flex">
+              {/* Right menu */}
+              <Button variant={"ghost"}>
+                <Bars3Icon className="h-5 w-5 text-zinc-300" />
+              </Button>
+            </div>
+          </div>
+
+          <div className="">{activeTab}Content</div>
+        </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={75}>
+      <ResizablePanel defaultSize={60}>
         <CodePlayground
           files={currentConfig.files}
           customSetup={currentConfig.customSetup}
