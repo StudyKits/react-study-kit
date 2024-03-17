@@ -1,6 +1,14 @@
+import { useState } from "react";
+
+import { useClerk } from "@clerk/nextjs";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "convex/react";
+import { usePathname } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+
+import { api } from "@/convex/_generated/api";
+import { Id } from "@/convex/_generated/dataModel";
 
 import { Button } from "./ui/button";
 import {
@@ -11,7 +19,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "./ui/dialog";
-import { Form, FormControl, FormField, FormItem, FormMessage } from "./ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "./ui/form";
 import { Textarea } from "./ui/textarea";
 
 const feedbackFormSchema = z.object({
@@ -23,13 +38,47 @@ const feedbackFormSchema = z.object({
 type FeedbackForm = z.infer<typeof feedbackFormSchema>;
 
 export const FeedbackDialog = () => {
+  const pathname = usePathname();
+  const sendFeedback = useMutation(api.feedback.sendFeedback);
+  const { user } = useClerk();
+
+  const [isError, setIsError] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
   const form = useForm<FeedbackForm>({
     resolver: zodResolver(feedbackFormSchema),
     defaultValues: { message: "" },
   });
 
-  const handleFeedbackSubmit = (values: FeedbackForm) => {
-    console.log("Feedback:", values);
+  const handleChange = () => {
+    if (isError) {
+      setIsError(false);
+    }
+
+    if (isSuccess) {
+      setIsSuccess(false);
+    }
+  };
+
+  const handleFeedbackSubmit = async (values: FeedbackForm) => {
+    try {
+      await sendFeedback({
+        message: values.message,
+        pathname,
+        user: user?.id as Id<"users">,
+        userAgent: navigator.userAgent,
+        windowDimensions: {
+          height: window.innerHeight,
+          width: window.innerWidth,
+        },
+      });
+
+      form.reset();
+      setIsSuccess(true);
+    } catch (error) {
+      console.error(error);
+      setIsError(true);
+    }
   };
 
   return (
@@ -39,16 +88,20 @@ export const FeedbackDialog = () => {
         <DialogDescription>Send us your feedback here!</DialogDescription>
       </DialogHeader>
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(handleFeedbackSubmit)}>
+        <form
+          onChange={handleChange}
+          onSubmit={form.handleSubmit(handleFeedbackSubmit)}
+        >
           <FormField
             control={form.control}
             name="message"
             render={({ field }) => (
               <FormItem>
+                <FormLabel>Message</FormLabel>
                 <FormControl>
                   <Textarea
                     className="min-h-[200px]"
-                    placeholder="Message"
+                    placeholder="Your feedback"
                     {...field}
                   />
                 </FormControl>
@@ -60,7 +113,9 @@ export const FeedbackDialog = () => {
             <DialogClose>
               <Button variant="secondary">Cancel</Button>
             </DialogClose>
-            <Button type="submit">Submit</Button>
+            <Button disabled={isError || isSuccess} type="submit">
+              {isError ? "Error!" : isSuccess ? "Submitted!" : "Submit"}
+            </Button>
           </DialogFooter>
         </form>
       </Form>
