@@ -10,6 +10,7 @@ import {
   PencilIcon,
   PlusIcon,
 } from "@heroicons/react/24/outline";
+import { MDXProvider } from "@mdx-js/react";
 import { useParams } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
@@ -20,11 +21,12 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
 import { QuestionConfiguration } from "@/lib/types";
+import MDXQuestion from "@/mdx/click-me.mdx";
 
 import CodePlayground from "./CodePlayground";
 
 export default function QuestionPage() {
-  const [activeTab, setActiveTab] = useState("question");
+  const [activeTab, setActiveTab] = useState("description");
 
   const { topic, question } = useParams<{ topic: "react"; question: string }>();
   const [currentConfig, setCurrentConfig] =
@@ -56,7 +58,7 @@ export default function QuestionPage() {
   return (
     <ResizablePanelGroup direction="horizontal" className="rounded-lg border">
       <ResizablePanel defaultSize={40}>
-        <div className="m-2">
+        <div className="m-2 h-screen overflow-auto">
           <div className="flex h-10 items-center justify-between bg-zinc-900 sm:rounded-t-lg">
             <div className="flex">
               {/* Left menu */}
@@ -125,7 +127,13 @@ export default function QuestionPage() {
             </div>
           </div>
 
-          <div className="">{activeTab}Content</div>
+          <div className="">
+            <MDXProvider>
+              <div className="markdown-body p-4">
+                <MDXQuestion />
+              </div>
+            </MDXProvider>
+          </div>
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
