@@ -13,7 +13,7 @@ import {
 } from "react-icons/si";
 import * as SiIcons from "react-icons/si";
 
-import { Deck, Flashcard, Topic } from "./types";
+import { Deck, Flashcard, QuestionProgress, Topic, TopicName } from "./types";
 
 const react: Flashcard[] = [
   {
@@ -766,3 +766,28 @@ export const topics: Topic[] = [
     ],
   },
 ];
+
+export const questionProgress: Record<TopicName, QuestionProgress> = {
+  CSS: {
+    numCompleted: 3,
+    totalQuestions: 9,
+  },
+  HTML: {
+    numCompleted: 4,
+    totalQuestions: 9,
+  },
+  JavaScript: {
+    numCompleted: 5,
+    totalQuestions: 9,
+  },
+  React: {
+    numCompleted: 6,
+    totalQuestions: 9,
+  },
+  TypeScript: {
+    numCompleted: 7,
+    totalQuestions: 9,
+  },
+};
+
+export const streakDays = 6;

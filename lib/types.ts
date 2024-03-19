@@ -64,3 +64,8 @@ export interface QuestionConfiguration {
   };
   template: template;
 }
+
+export interface QuestionProgress {
+  numCompleted: number;
+  totalQuestions: number;
+}

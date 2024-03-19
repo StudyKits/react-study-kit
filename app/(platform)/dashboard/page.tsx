@@ -8,41 +8,13 @@ import Link from "next/link";
 import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { topics } from "@/lib/mockData";
-import type { TopicName } from "@/lib/types";
+import { ONE_DAY_IN_MS } from "@/lib/constants";
+import { questionProgress, streakDays, topics } from "@/lib/mockData";
 import { cn } from "@/lib/utils";
 
 import QuestionsTable from "../topics/questionsTable";
 
-interface QuestionProgress {
-  numCompleted: number;
-  totalQuestions: number;
-}
-
 const QuestionProgress = () => {
-  const questionProgress: Record<TopicName, QuestionProgress> = {
-    CSS: {
-      numCompleted: 3,
-      totalQuestions: 9,
-    },
-    HTML: {
-      numCompleted: 4,
-      totalQuestions: 9,
-    },
-    JavaScript: {
-      numCompleted: 5,
-      totalQuestions: 9,
-    },
-    React: {
-      numCompleted: 6,
-      totalQuestions: 9,
-    },
-    TypeScript: {
-      numCompleted: 7,
-      totalQuestions: 9,
-    },
-  };
-
   return (
     <Card className="flex w-full flex-wrap justify-center p-2">
       {Object.entries(questionProgress).map(([topic, progress]) => {
@@ -67,18 +39,16 @@ const QuestionProgress = () => {
 };
 
 const StreakCalendar = () => {
-  const streak = 6;
-
   return (
     <div className="flex flex-col items-center space-y-2">
-      {streak > 3 && (
-        <h3 className="text-lg font-medium">{`You're on a ${streak} day streak!`}</h3>
+      {streakDays > 2 && (
+        <h3 className="text-lg font-medium">{`You're on a ${streakDays} day streak!`}</h3>
       )}
       <Card className="p-4">
         <Calendar
           mode="range"
           selected={{
-            from: new Date(new Date().getTime() - streak * 24 * 60 * 60 * 1000),
+            from: new Date(new Date().getTime() - streakDays * ONE_DAY_IN_MS),
             to: new Date(),
           }}
         />
