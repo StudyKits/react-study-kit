@@ -58,7 +58,7 @@ export interface FileConfiguration {
 export interface QuestionConfiguration {
   files: { [filePath: string]: FileConfiguration };
   customSetup: {
-    dependencies: { [libraryName: string]: string };
+    dependencies: { [packageName: string]: string };
   };
   template: template;
 }

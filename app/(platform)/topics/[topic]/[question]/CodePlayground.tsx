@@ -115,7 +115,7 @@ interface PreviewProps {
 function Preview({ mode }: PreviewProps) {
   return (
     <>
-      <div className="flex-auto rounded-b-lg bg-zinc-900 p-4">
+      <div className="flex-auto rounded-b-lg bg-zinc-900">
         <div
           className={cn(
             mode === "result" ? "block" : "hidden",
@@ -191,7 +191,7 @@ export default function CodePlayground({
     >
       <SandpackLayout
         id="SandpackLayout"
-        className="flex h-screen flex-col bg-inherit p-2"
+        className="flex h-screen w-full flex-col bg-primary-foreground"
       >
         <TitleBar />
         <MonacoEditor />

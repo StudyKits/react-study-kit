@@ -13,7 +13,7 @@ export default function MonacoEditor() {
   const { sandpack } = useSandpack();
 
   return (
-    <SandpackStack className="h-full">
+    <SandpackStack className="size-full">
       <FileTabs />
       <div className="flex-1 bg-inherit">
         {clerk.loaded && (
