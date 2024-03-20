@@ -9,7 +9,9 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { FaCoffee, FaHourglass, FaStopwatch, FaTree } from "react-icons/fa";
+import { SiDiscord } from "react-icons/si";
 
+import { joinDiscord } from "@/lib/constants";
 import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 import { cn } from "@/lib/utils";
 
@@ -178,6 +180,17 @@ export default function Sidebar({ storageKey }: SidebarProps) {
                 </PopoverContent>
               </Popover>
 
+              <Link
+                href={joinDiscord}
+                className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
+              >
+                <Hint description={"Join Discord"} sideOffset={15}>
+                  <SiDiscord
+                    className="h-6 w-6 text-gray-400 hover:text-indigo-600"
+                    aria-hidden="true"
+                  />
+                </Hint>
+              </Link>
               <Link
                 href={"/settings"}
                 className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
