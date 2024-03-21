@@ -20,7 +20,6 @@ import { FeedbackDialog } from "./FeedbackDialog";
 import { Hint } from "./Hint";
 import PomodoroTimer from "./PomodoroTimer";
 import { Button } from "./ui/button";
-import { Dialog, DialogTrigger } from "./ui/dialog";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 
 const navigation = [
@@ -182,21 +181,16 @@ export default function Sidebar({ storageKey }: SidebarProps) {
                   <PomodoroTimer {...pomodoroTimer} />
                 </PopoverContent>
               </Popover>
-
-              <Dialog>
-                <DialogTrigger asChild>
-                  <div className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600">
-                    <Hint description="Feedback" sideOffset={15}>
-                      <MdOutlineFeedback
-                        className="h-6 w-6 text-gray-400 hover:text-indigo-600"
-                        aria-hidden="true"
-                      />
-                    </Hint>
-                  </div>
-                </DialogTrigger>
-                <FeedbackDialog />
-              </Dialog>
-
+              <FeedbackDialog>
+                <div className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600">
+                  <Hint description="Feedback" sideOffset={15}>
+                    <MdOutlineFeedback
+                      className="h-6 w-6 text-gray-400 hover:text-indigo-600"
+                      aria-hidden="true"
+                    />
+                  </Hint>
+                </div>
+              </FeedbackDialog>
               <Link
                 href={joinDiscord}
                 className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"

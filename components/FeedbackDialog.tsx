@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { PropsWithChildren, useState } from "react";
 
 import { useClerk } from "@clerk/nextjs";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,12 +12,14 @@ import { Id } from "@/convex/_generated/dataModel";
 
 import { Button } from "./ui/button";
 import {
+  Dialog,
   DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
 } from "./ui/dialog";
 import {
   Form,
@@ -28,6 +30,7 @@ import {
   FormMessage,
 } from "./ui/form";
 import { Textarea } from "./ui/textarea";
+import { useToast } from "./ui/use-toast";
 
 const feedbackFormSchema = z.object({
   message: z
@@ -37,13 +40,14 @@ const feedbackFormSchema = z.object({
 });
 type FeedbackForm = z.infer<typeof feedbackFormSchema>;
 
-export const FeedbackDialog = () => {
+export const FeedbackDialog = ({ children }: PropsWithChildren) => {
   const pathname = usePathname();
   const sendFeedback = useMutation(api.feedback.sendFeedback);
+  const { toast } = useToast();
   const { user } = useClerk();
 
   const [isError, setIsError] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
+  const [open, setOpen] = useState(false);
 
   const form = useForm<FeedbackForm>({
     resolver: zodResolver(feedbackFormSchema),
@@ -53,10 +57,6 @@ export const FeedbackDialog = () => {
   const handleChange = () => {
     if (isError) {
       setIsError(false);
-    }
-
-    if (isSuccess) {
-      setIsSuccess(false);
     }
   };
 
@@ -74,7 +74,12 @@ export const FeedbackDialog = () => {
       });
 
       form.reset();
-      setIsSuccess(true);
+      setOpen(false);
+      toast({
+        title: "Feedback Submitted!",
+        description:
+          "Thank you for your feedback. We appreciate you taking the time to share your thoughts with us.",
+      });
     } catch (error) {
       console.error(error);
       setIsError(true);
@@ -82,43 +87,46 @@ export const FeedbackDialog = () => {
   };
 
   return (
-    <DialogContent>
-      <DialogHeader>
-        <DialogTitle>Feedback</DialogTitle>
-        <DialogDescription>Send us your feedback here!</DialogDescription>
-      </DialogHeader>
-      <Form {...form}>
-        <form
-          onChange={handleChange}
-          onSubmit={form.handleSubmit(handleFeedbackSubmit)}
-        >
-          <FormField
-            control={form.control}
-            name="message"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Message</FormLabel>
-                <FormControl>
-                  <Textarea
-                    className="min-h-[200px]"
-                    placeholder="Your feedback"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <DialogFooter className="mt-4 sm:justify-between">
-            <DialogClose>
-              <Button variant="secondary">Cancel</Button>
-            </DialogClose>
-            <Button disabled={isError || isSuccess} type="submit">
-              {isError ? "Error!" : isSuccess ? "Submitted!" : "Submit"}
-            </Button>
-          </DialogFooter>
-        </form>
-      </Form>
-    </DialogContent>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild>{children}</DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Feedback</DialogTitle>
+          <DialogDescription>Send us your feedback here!</DialogDescription>
+        </DialogHeader>
+        <Form {...form}>
+          <form
+            onChange={handleChange}
+            onSubmit={form.handleSubmit(handleFeedbackSubmit)}
+          >
+            <FormField
+              control={form.control}
+              name="message"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Message</FormLabel>
+                  <FormControl>
+                    <Textarea
+                      className="min-h-[200px]"
+                      placeholder="Your feedback"
+                      {...field}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <DialogFooter className="mt-4 sm:justify-between">
+              <DialogClose>
+                <Button variant="secondary">Cancel</Button>
+              </DialogClose>
+              <Button disabled={isError} type="submit">
+                {isError ? "Error!" : "Submit"}
+              </Button>
+            </DialogFooter>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
   );
 };
