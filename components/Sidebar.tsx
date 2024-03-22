@@ -185,10 +185,12 @@ export default function Sidebar({ storageKey }: SidebarProps) {
                 className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
               >
                 <Hint description={"Join Discord"} sideOffset={15}>
-                  <SiDiscord
-                    className="h-6 w-6 text-gray-400 hover:text-indigo-600"
-                    aria-hidden="true"
-                  />
+                  <div>
+                    <SiDiscord
+                      className="h-6 w-6 text-gray-400 hover:text-indigo-600"
+                      aria-hidden="true"
+                    />
+                  </div>
                 </Hint>
               </Link>
               <Link
