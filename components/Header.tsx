@@ -2,15 +2,16 @@
 
 import * as React from "react";
 
+import { SignInButton, UserButton, useUser } from "@clerk/nextjs";
 import {
-  SignInButton,
-  SignedIn,
-  SignedOut,
-  UserButton,
-  useUser,
-} from "@clerk/nextjs";
+  AuthLoading,
+  Authenticated,
+  Unauthenticated,
+  useAction,
+} from "convex/react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import {
   NavigationMenu,
@@ -21,9 +22,12 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import { api } from "@/convex/_generated/api";
+import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 import { cn } from "@/lib/utils";
 
 import { ThemeToggle } from "./ThemeToggle";
+import { Button } from "./ui/button";
 import { Skeleton } from "./ui/skeleton";
 
 const topics: { title: string; href: string; description: string }[] = [
@@ -59,8 +63,44 @@ const topics: { title: string; href: string; description: string }[] = [
   },
 ];
 
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a">
+>(({ className, title, children, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            className,
+          )}
+          {...props}
+        >
+          <div className="text-sm font-medium leading-none">{title}</div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </a>
+      </NavigationMenuLink>
+    </li>
+  );
+});
+ListItem.displayName = "ListItem";
+
 export default function Header() {
-  const { isSignedIn, user, isLoaded } = useUser();
+  const { user } = useUser();
+
+  const pay = useAction(api.stripe.pay);
+  const router = useRouter();
+
+  async function handleUpgradeClick() {
+    const url = await pay();
+    router.push(url);
+  }
+
+  const isSubscribed = useIsSubscribed();
 
   return (
     <header className="flex justify-between border-b p-1">
@@ -156,43 +196,25 @@ export default function Header() {
           Pricing
         </Link>
         <ThemeToggle />
-        <SignedOut>
-          <SignInButton />
-        </SignedOut>
-        <SignedIn>
-          {isSignedIn ? (
+        <>
+          <Authenticated>
+            <span>Logged in as {user?.firstName}</span>
+            {!isSubscribed && (
+              <Button onClick={handleUpgradeClick}>Upgrade</Button>
+            )}
             <UserButton afterSignOutUrl="/" />
-          ) : (
-            <Skeleton className="h-8 w-8 rounded-full" />
-          )}
-        </SignedIn>
+          </Authenticated>
+          <Unauthenticated>
+            <SignInButton mode="modal" />
+          </Unauthenticated>
+          <AuthLoading>
+            <div className="flex space-x-4">
+              <Skeleton className="h-8 w-[200px]" />
+              <Skeleton className="h-8 w-8 rounded-full" />
+            </div>
+          </AuthLoading>
+        </>
       </div>
     </header>
   );
 }
-
-const ListItem = React.forwardRef<
-  React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a">
->(({ className, title, children, ...props }, ref) => {
-  return (
-    <li>
-      <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
-            className,
-          )}
-          {...props}
-        >
-          <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
-          </p>
-        </a>
-      </NavigationMenuLink>
-    </li>
-  );
-});
-ListItem.displayName = "ListItem";

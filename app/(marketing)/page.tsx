@@ -11,8 +11,9 @@ import {
   LifebuoyIcon,
 } from "@heroicons/react/20/solid";
 import { UsersIcon } from "@heroicons/react/24/outline";
-import Image from "next/image";
 import { useTheme } from "next-themes";
+// eslint-disable-next-line import/order
+import Image from "next/image";
 import {
   SiCss3,
   SiHtml5,
