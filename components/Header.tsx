@@ -84,7 +84,6 @@ ListItem.displayName = "ListItem";
 
 export default function Header() {
   const { user } = useUser();
-
   const isSubscribed = useIsSubscribed();
 
   return (
