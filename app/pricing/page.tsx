@@ -1,7 +1,11 @@
+"use client";
+
 import { CheckIcon } from "@heroicons/react/20/solid";
 
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import SubscribeButton from "@/components/SubscribeButton";
+import { Button } from "@/components/ui/button";
 
 const includedFeatures = [
   "Got questions on React, HTML, or CSS? Dive into our huge pile of resources and get all the answers you need.",
@@ -45,7 +49,7 @@ const faqs = [
     id: 6,
     question: "How does the monthly subscription work?",
     answer:
-      "Our monthly subscription is your all-access pass to learning bliss. For just $9 a month, you get unlimited access to our resources, tools, and support. It's like having a study buffet – feast on knowledge to your heart's content!",
+      "Our monthly subscription is your all-access pass to learning bliss. For just $19.99 a month, you get unlimited access to our resources, tools, and support. It's like having a study buffet – feast on knowledge to your heart's content!",
   },
 ];
 
@@ -75,7 +79,7 @@ export default function PricingPage() {
                 trove of study goodies.
               </p>
               <div className="mt-10 flex items-center gap-x-4">
-                <h4 className="flex-none text-sm font-semibold leading-6 text-indigo-600">
+                <h4 className="flex-none text-sm font-semibold leading-6 text-primary">
                   Here&apos;s what you get when you join us:
                 </h4>
                 <div className="h-px flex-auto bg-gray-100" />
@@ -87,7 +91,7 @@ export default function PricingPage() {
                 {includedFeatures.map((feature) => (
                   <li key={feature} className="flex gap-x-3">
                     <CheckIcon
-                      className="h-6 w-5 flex-none text-indigo-600"
+                      className="h-6 w-5 flex-none text-primary"
                       aria-hidden="true"
                     />
                     {feature}
@@ -103,18 +107,13 @@ export default function PricingPage() {
                   </p>
                   <p className="mt-6 flex items-baseline justify-center gap-x-2">
                     <span className="text-5xl font-bold tracking-tight text-gray-900">
-                      $9
+                      $19.99
                     </span>
                     <span className="text-sm font-semibold leading-6 tracking-wide text-gray-600">
                       USD
                     </span>
                   </p>
-                  <a
-                    href="#"
-                    className="mt-10 block w-full rounded-md bg-indigo-600 px-3 py-2 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-                  >
-                    Get access
-                  </a>
+                  <SubscribeButton className="mt-10 block w-full rounded-md px-3 py-2 text-center text-sm font-semibold text-white shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" />
                   <p className="mt-6 text-xs leading-5 text-gray-600">
                     Think of it as your study buddy in a box - all the perks, no
                     strings attached, and for just a few bucks a month. Because
@@ -134,12 +133,9 @@ export default function PricingPage() {
         <p className="mt-6 max-w-2xl text-base leading-7 text-gray-600 dark:text-gray-300">
           Have a different question and can’t find the answer you’re looking
           for? Reach out to our support team by{" "}
-          <a
-            href="#"
-            className="font-semibold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
-          >
+          <Button variant="link" className="m-0 p-0 text-base">
             sending us an email
-          </a>{" "}
+          </Button>{" "}
           and we’ll get back to you as soon as we can.
         </p>
         <div className="mt-20">

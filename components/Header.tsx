@@ -3,15 +3,9 @@
 import * as React from "react";
 
 import { SignInButton, UserButton, useUser } from "@clerk/nextjs";
-import {
-  AuthLoading,
-  Authenticated,
-  Unauthenticated,
-  useAction,
-} from "convex/react";
+import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 import {
   NavigationMenu,
@@ -22,12 +16,11 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { api } from "@/convex/_generated/api";
 import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 import { cn } from "@/lib/utils";
 
+import SubscribeButton from "./SubscribeButton";
 import { ThemeToggle } from "./ThemeToggle";
-import { Button } from "./ui/button";
 import { Skeleton } from "./ui/skeleton";
 
 const topics: { title: string; href: string; description: string }[] = [
@@ -91,14 +84,6 @@ ListItem.displayName = "ListItem";
 
 export default function Header() {
   const { user } = useUser();
-
-  const pay = useAction(api.stripe.pay);
-  const router = useRouter();
-
-  async function handleUpgradeClick() {
-    const url = await pay();
-    router.push(url);
-  }
 
   const isSubscribed = useIsSubscribed();
 
@@ -199,9 +184,7 @@ export default function Header() {
         <>
           <Authenticated>
             <span>Logged in as {user?.firstName}</span>
-            {!isSubscribed && (
-              <Button onClick={handleUpgradeClick}>Upgrade</Button>
-            )}
+            {!isSubscribed && <SubscribeButton text="Upgrade" />}
             <UserButton afterSignOutUrl="/" />
           </Authenticated>
           <Unauthenticated>
