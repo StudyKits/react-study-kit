@@ -11,19 +11,14 @@ import {
   LifebuoyIcon,
 } from "@heroicons/react/20/solid";
 import { UsersIcon } from "@heroicons/react/24/outline";
-import Image from "next/image";
 import { useTheme } from "next-themes";
-import {
-  SiCss3,
-  SiHtml5,
-  SiJavascript,
-  SiReact,
-  SiTypescript,
-} from "react-icons/si";
+// eslint-disable-next-line import/order
+import Image from "next/image";
 
 import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import SVGIcon from "@/components/SVGIcon";
 
 const primaryFeatures = [
   {
@@ -31,14 +26,14 @@ const primaryFeatures = [
     description:
       "Practice your React coding skills with our built-in code editor. Write code, run tests, and get immediate feedback on your solutions.",
     href: "#",
-    icon: CommandLineIcon, // You would import this from @heroicons/react
+    icon: CommandLineIcon,
   },
   {
     name: "Custom Flashcard Decks",
     description:
       "Create and customize flashcard decks on React, JavaScript, TypeScript, HTML, and CSS to test your knowledge and prepare for technical interviews.",
     href: "#",
-    icon: ArrowDownOnSquareIcon, // You would import this from @heroicons/react
+    icon: ArrowDownOnSquareIcon,
   },
   {
     name: "Community Collaboration",
@@ -54,37 +49,37 @@ const secondaryFeatures = [
     name: "Curated Interview Questions",
     description:
       "Get access to a curated list of interview questions that cover beginner to advanced topics, ensuring a comprehensive preparation journey.",
-    icon: ClipboardDocumentListIcon, // You would import this from @heroicons/react
+    icon: ClipboardDocumentListIcon,
   },
   {
     name: "Resume Guidance",
     description:
       "Craft an impressive resume with our guidance and tips tailored for React engineers looking to stand out in the job market.",
-    icon: BriefcaseIcon, // You would import this from @heroicons/react
+    icon: BriefcaseIcon,
   },
   {
     name: "Automated Tests",
     description:
       "Validate your solutions with automated tests that simulate real-world review processes, helping you write cleaner and more efficient code.",
-    icon: CheckCircleIcon, // You would import this from @heroicons/react
+    icon: CheckCircleIcon,
   },
   {
     name: "Up-to-date Materials",
     description:
       "Our materials are regularly updated to reflect the latest trends and best practices in the React ecosystem, keeping you current and informed.",
-    icon: ArrowPathIcon, // You would import this from @heroicons/react
+    icon: ArrowPathIcon,
   },
   {
     name: "Progress Tracking",
     description:
       "Monitor your learning progress with personalized dashboards that track your study habits, problem-solving skills, and overall progress.",
-    icon: ChartBarIcon, // You would import this from @heroicons/react
+    icon: ChartBarIcon,
   },
   {
     name: "Expert Support",
     description:
       "Have a question or stuck on a problem? Our expert mentors are ready to assist you with personalized support and advice.",
-    icon: LifebuoyIcon, // You would import this from @heroicons/react
+    icon: LifebuoyIcon,
   },
 ];
 
@@ -156,20 +151,6 @@ export default function MarketingPage() {
           </div>
           <div className="mx-auto max-w-7xl px-6 pb-24 pt-10 sm:pb-40 lg:flex lg:px-8 lg:pt-40">
             <div className="mx-auto my-auto max-w-2xl flex-shrink-0 lg:mx-0 lg:max-w-xl lg:pt-8">
-              <div className="">
-                <a href="#" className="inline-flex space-x-6">
-                  {/* <span className="rounded-full bg-indigo-500/10 px-3 py-1 text-sm font-semibold leading-6 text-indigo-400 ring-1 ring-inset ring-indigo-500/20">
-                    {currently ? currently.greeting : "Loading..."}
-                  </span> */}
-                  {/* <span className="inline-flex items-center space-x-2 text-sm font-medium leading-6 dark:text-gray-300">
-                    <span>Looking for testers</span>
-                    <ChevronRightIcon
-                      className="h-5 w-5 dark:text-gray-500"
-                      aria-hidden="true"
-                    />
-                  </span> */}
-                </a>
-              </div>
               <h1 className="mt-10 text-4xl font-bold tracking-tight dark:text-white sm:text-6xl">
                 Elevate Your Skills with ReactStudyKit!
               </h1>
@@ -217,40 +198,36 @@ export default function MarketingPage() {
             Elevate Your Code: Tackle Web Dev with Engaging Challenges!
           </h2>
           <div className="mx-auto mt-10 grid max-w-lg grid-cols-2 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-3 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-6">
-            {/* React Icon */}
             <div className="flex flex-col items-center">
-              <SiReact className="text-6xl text-[color]" />
+              <SVGIcon name="react" />
               <span className="mt-2 text-sm text-muted-foreground">React</span>
             </div>
-            {/* React Native Icon */}
             <div className="flex flex-col items-center">
-              <SiReact className="text-6xl text-[color]" />
+              <SVGIcon name="reactNative" />
               <span className="mt-2 text-sm text-muted-foreground">
                 React Native
               </span>
             </div>
-            {/* TypeScript Icon */}
             <div className="flex flex-col items-center">
-              <SiTypescript className="text-6xl text-[color]" />
+              <SVGIcon name="typeScript" />
               <span className="mt-2 text-sm text-muted-foreground">
                 TypeScript
               </span>
             </div>
-            {/* JavaScript Icon */}
             <div className="flex flex-col items-center">
-              <SiJavascript className="text-6xl text-[color]" />
+              <SVGIcon name="javaScript" />
               <span className="mt-2 text-sm text-muted-foreground">
                 JavaScript
               </span>
             </div>
             {/* HTML Icon */}
             <div className="flex flex-col items-center">
-              <SiHtml5 className="text-6xl text-[color]" />
+              <SVGIcon name="html" />
               <span className="mt-2 text-sm text-muted-foreground">HTML</span>
             </div>
             {/* CSS Icon */}
             <div className="flex flex-col items-center">
-              <SiCss3 className="text-6xl text-[color]" />
+              <SVGIcon name="css" />
               <span className="mt-2 text-sm text-muted-foreground">CSS</span>
             </div>
           </div>
