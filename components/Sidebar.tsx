@@ -96,10 +96,10 @@ export default function Sidebar({ storageKey }: SidebarProps) {
   };
 
   return (
-    <div className="h-screen">
+    <div className="sticky top-0 h-screen">
       <div className={"hidden h-screen w-14 border-r md:flex md:flex-col"}>
         <nav
-          className={cn("flex flex-1 flex-col border-r ")}
+          className={cn("flex flex-1 flex-col border-r")}
           aria-label="Sidebar"
         >
           {/* React Study Kit Panel */}
@@ -185,10 +185,12 @@ export default function Sidebar({ storageKey }: SidebarProps) {
                 className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
               >
                 <Hint description={"Join Discord"} sideOffset={15}>
-                  <SiDiscord
-                    className="h-6 w-6 text-gray-400 hover:text-indigo-600"
-                    aria-hidden="true"
-                  />
+                  <div>
+                    <SiDiscord
+                      className="h-6 w-6 text-gray-400 hover:text-indigo-600"
+                      aria-hidden="true"
+                    />
+                  </div>
                 </Hint>
               </Link>
               <Link
