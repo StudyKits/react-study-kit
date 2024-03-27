@@ -96,10 +96,10 @@ export default function Sidebar({ storageKey }: SidebarProps) {
   };
 
   return (
-    <div className="h-screen">
+    <div className="sticky top-0 h-screen">
       <div className={"hidden h-screen w-14 border-r md:flex md:flex-col"}>
         <nav
-          className={cn("flex flex-1 flex-col border-r ")}
+          className={cn("flex flex-1 flex-col border-r")}
           aria-label="Sidebar"
         >
           {/* React Study Kit Panel */}
