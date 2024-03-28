@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { useRouter, useSearchParams } from "next/navigation";
 
+import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
 import {
   ResizableHandle,
@@ -16,7 +17,7 @@ import { cn } from "@/lib/utils";
 
 import QuestionsTable from "./questionsTable";
 
-export default function StudyPage() {
+export default function TopicsPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -45,10 +46,7 @@ export default function StudyPage() {
                   )}
                   onClick={() => setSelectedTopic(topic.name)}
                 >
-                  <topic.icon
-                    className="h-14 w-14 shrink-0"
-                    aria-hidden="true"
-                  />
+                  <SVGIcon name={topic.name} />
                   <div className="flex flex-col space-y-1 text-start">
                     <div className="text-sm">{topic.name}</div>
                     <div className="text-xs">3 questions</div>
