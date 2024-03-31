@@ -19,6 +19,7 @@ import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SVGIcon from "@/components/SVGIcon";
+import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 
 const primaryFeatures = [
   {
@@ -92,6 +93,7 @@ const stats = [
 
 export default function MarketingPage() {
   const { theme } = useTheme();
+  const isSubscribed = useIsSubscribed();
 
   return (
     <div className="">
@@ -165,10 +167,10 @@ export default function MarketingPage() {
 
               <div className="mt-10 flex items-center gap-x-6">
                 <a
-                  href="#pricing"
+                  href="/pricing"
                   className="rounded-md bg-indigo-500 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
                 >
-                  Get full access
+                  {isSubscribed ? "Subscribed" : "Get full access"}
                 </a>
                 <a
                   href="#"

@@ -6,7 +6,10 @@ import { mutation, query } from "./_generated/server";
 export const createTask = mutation({
   args: { text: v.string() },
   handler: async (ctx, args) => {
-    const newTaskId = await ctx.db.insert("tasks", { text: args.text });
+    const newTaskId = await ctx.db.insert("tasks", {
+      text: args.text,
+      isCompleted: false,
+    });
     return newTaskId;
   },
 });
