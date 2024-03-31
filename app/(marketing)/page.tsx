@@ -33,14 +33,14 @@ const primaryFeatures = [
     description:
       "Practice your React coding skills with our built-in code editor. Write code, run tests, and get immediate feedback on your solutions.",
     href: "#",
-    icon: CommandLineIcon, // You would import this from @heroicons/react
+    icon: CommandLineIcon,
   },
   {
     name: "Custom Flashcard Decks",
     description:
       "Create and customize flashcard decks on React, JavaScript, TypeScript, HTML, and CSS to test your knowledge and prepare for technical interviews.",
     href: "#",
-    icon: ArrowDownOnSquareIcon, // You would import this from @heroicons/react
+    icon: ArrowDownOnSquareIcon,
   },
   {
     name: "Community Collaboration",
@@ -56,37 +56,37 @@ const secondaryFeatures = [
     name: "Curated Interview Questions",
     description:
       "Get access to a curated list of interview questions that cover beginner to advanced topics, ensuring a comprehensive preparation journey.",
-    icon: ClipboardDocumentListIcon, // You would import this from @heroicons/react
+    icon: ClipboardDocumentListIcon,
   },
   {
     name: "Resume Guidance",
     description:
       "Craft an impressive resume with our guidance and tips tailored for React engineers looking to stand out in the job market.",
-    icon: BriefcaseIcon, // You would import this from @heroicons/react
+    icon: BriefcaseIcon,
   },
   {
     name: "Automated Tests",
     description:
       "Validate your solutions with automated tests that simulate real-world review processes, helping you write cleaner and more efficient code.",
-    icon: CheckCircleIcon, // You would import this from @heroicons/react
+    icon: CheckCircleIcon,
   },
   {
     name: "Up-to-date Materials",
     description:
       "Our materials are regularly updated to reflect the latest trends and best practices in the React ecosystem, keeping you current and informed.",
-    icon: ArrowPathIcon, // You would import this from @heroicons/react
+    icon: ArrowPathIcon,
   },
   {
     name: "Progress Tracking",
     description:
       "Monitor your learning progress with personalized dashboards that track your study habits, problem-solving skills, and overall progress.",
-    icon: ChartBarIcon, // You would import this from @heroicons/react
+    icon: ChartBarIcon,
   },
   {
     name: "Expert Support",
     description:
       "Have a question or stuck on a problem? Our expert mentors are ready to assist you with personalized support and advice.",
-    icon: LifebuoyIcon, // You would import this from @heroicons/react
+    icon: LifebuoyIcon,
   },
 ];
 
