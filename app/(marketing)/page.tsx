@@ -14,17 +14,11 @@ import { UsersIcon } from "@heroicons/react/24/outline";
 import { useTheme } from "next-themes";
 // eslint-disable-next-line import/order
 import Image from "next/image";
-import {
-  SiCss3,
-  SiHtml5,
-  SiJavascript,
-  SiReact,
-  SiTypescript,
-} from "react-icons/si";
 
 import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import SVGIcon from "@/components/SVGIcon";
 import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 
 const primaryFeatures = [
@@ -159,20 +153,6 @@ export default function MarketingPage() {
           </div>
           <div className="mx-auto max-w-7xl px-6 pb-24 pt-10 sm:pb-40 lg:flex lg:px-8 lg:pt-40">
             <div className="mx-auto my-auto max-w-2xl flex-shrink-0 lg:mx-0 lg:max-w-xl lg:pt-8">
-              <div className="">
-                <a href="#" className="inline-flex space-x-6">
-                  {/* <span className="rounded-full bg-indigo-500/10 px-3 py-1 text-sm font-semibold leading-6 text-indigo-400 ring-1 ring-inset ring-indigo-500/20">
-                    {currently ? currently.greeting : "Loading..."}
-                  </span> */}
-                  {/* <span className="inline-flex items-center space-x-2 text-sm font-medium leading-6 dark:text-gray-300">
-                    <span>Looking for testers</span>
-                    <ChevronRightIcon
-                      className="h-5 w-5 dark:text-gray-500"
-                      aria-hidden="true"
-                    />
-                  </span> */}
-                </a>
-              </div>
               <h1 className="mt-10 text-4xl font-bold tracking-tight dark:text-white sm:text-6xl">
                 Elevate Your Skills with ReactStudyKit!
               </h1>
@@ -220,40 +200,36 @@ export default function MarketingPage() {
             Elevate Your Code: Tackle Web Dev with Engaging Challenges!
           </h2>
           <div className="mx-auto mt-10 grid max-w-lg grid-cols-2 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-3 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-6">
-            {/* React Icon */}
             <div className="flex flex-col items-center">
-              <SiReact className="text-6xl text-[color]" />
+              <SVGIcon name="react" />
               <span className="mt-2 text-sm text-muted-foreground">React</span>
             </div>
-            {/* React Native Icon */}
             <div className="flex flex-col items-center">
-              <SiReact className="text-6xl text-[color]" />
+              <SVGIcon name="reactNative" />
               <span className="mt-2 text-sm text-muted-foreground">
                 React Native
               </span>
             </div>
-            {/* TypeScript Icon */}
             <div className="flex flex-col items-center">
-              <SiTypescript className="text-6xl text-[color]" />
+              <SVGIcon name="typeScript" />
               <span className="mt-2 text-sm text-muted-foreground">
                 TypeScript
               </span>
             </div>
-            {/* JavaScript Icon */}
             <div className="flex flex-col items-center">
-              <SiJavascript className="text-6xl text-[color]" />
+              <SVGIcon name="javaScript" />
               <span className="mt-2 text-sm text-muted-foreground">
                 JavaScript
               </span>
             </div>
             {/* HTML Icon */}
             <div className="flex flex-col items-center">
-              <SiHtml5 className="text-6xl text-[color]" />
+              <SVGIcon name="html" />
               <span className="mt-2 text-sm text-muted-foreground">HTML</span>
             </div>
             {/* CSS Icon */}
             <div className="flex flex-col items-center">
-              <SiCss3 className="text-6xl text-[color]" />
+              <SVGIcon name="css" />
               <span className="mt-2 text-sm text-muted-foreground">CSS</span>
             </div>
           </div>
