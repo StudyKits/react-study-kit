@@ -6,11 +6,18 @@ export const sendFeedback = mutation({
   args: {
     message: v.string(),
     pathname: v.string(),
-    user: v.optional(v.string()), // TODO: use `v.id("users")` once `users` table is populated
+    userId: v.optional(v.string()),
     userAgent: v.string(),
     windowDimensions: v.object({ height: v.number(), width: v.number() }),
   },
   handler: async (ctx, args) => {
-    return ctx.db.insert("feedback", { ...args });
+    const { userId: userIdArgs } = args;
+    const user = userIdArgs
+      ? await ctx.db
+          .query("users")
+          .withIndex("by_userId", (q) => q.eq("userId", userIdArgs))
+          .first()
+      : undefined;
+    return ctx.db.insert("feedback", { ...args, userId: user?._id });
   },
 });

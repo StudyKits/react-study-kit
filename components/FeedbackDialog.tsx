@@ -65,7 +65,7 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
       await sendFeedback({
         message: values.message,
         pathname,
-        user: user?.id as Id<"users">,
+        userId: user?.id as Id<"users"> | undefined,
         userAgent: navigator.userAgent,
         windowDimensions: {
           height: window.innerHeight,
@@ -117,7 +117,7 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
               )}
             />
             <DialogFooter className="mt-4 sm:justify-between">
-              <DialogClose>
+              <DialogClose asChild>
                 <Button variant="secondary">Cancel</Button>
               </DialogClose>
               <Button disabled={isError} type="submit">

@@ -184,10 +184,12 @@ export default function Sidebar({ storageKey }: SidebarProps) {
               <FeedbackDialog>
                 <div className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600">
                   <Hint description="Feedback" sideOffset={15}>
-                    <MdOutlineFeedback
-                      className="h-6 w-6 text-gray-400 hover:text-indigo-600"
-                      aria-hidden="true"
-                    />
+                    <div>
+                      <MdOutlineFeedback
+                        className="h-6 w-6 text-gray-400 hover:text-indigo-600"
+                        aria-hidden="true"
+                      />
+                    </div>
                   </Hint>
                 </div>
               </FeedbackDialog>
