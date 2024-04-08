@@ -19,6 +19,16 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
@@ -304,6 +314,35 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Dialog
+  const dialog = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Dialog</div>
+      <div className="flex-1 space-x-4">
+        <div className="flex items-center space-x-2">
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button variant="outline">Show Dialog</Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-md">
+              <DialogHeader>
+                <DialogTitle>Dialog</DialogTitle>
+                <DialogDescription>This is a dialog!</DialogDescription>
+              </DialogHeader>
+              <DialogFooter className="sm:justify-start">
+                <DialogClose asChild>
+                  <Button type="button" variant="secondary">
+                    Close
+                  </Button>
+                </DialogClose>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+        </div>
+      </div>
+    </div>
+  );
+
   // Tabs
   const tabs = (
     <div className="flex p-2">
@@ -376,6 +415,7 @@ export default function DesignSystemPage() {
         {switchControl}
         {carousel}
         {tabs}
+        {dialog}
         {timer}
         {loadingSpinner}
       </div>

@@ -2,6 +2,13 @@ import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
 export default defineSchema({
+  feedback: defineTable({
+    message: v.string(),
+    pathname: v.string(),
+    userId: v.optional(v.id("users")),
+    userAgent: v.string(),
+    windowDimensions: v.object({ height: v.number(), width: v.number() }),
+  }),
   tasks: defineTable({
     isCompleted: v.boolean(),
     text: v.string(),
