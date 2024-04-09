@@ -201,9 +201,9 @@ export default function FlashcardsPage() {
                   "mt-3 cursor-pointer p-2",
                   { "bg-muted": currentIndex === index },
                   knowCards.has(card.id)
-                    ? "bg-green-400 text-green-900 hover:bg-green-200"
+                    ? "bg-green-400 text-[#070503] hover:bg-green-200"
                     : stillLearningCards.has(card.id)
-                      ? "bg-red-400 text-red-900 hover:bg-red-200"
+                      ? "bg-red-400 text-[#070503] hover:bg-red-200"
                       : "hover:bg-accent",
                 )}
                 key={card.id}
