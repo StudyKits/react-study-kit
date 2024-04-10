@@ -44,6 +44,7 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Textarea } from "@/components/ui/textarea";
 import { ToastAction } from "@/components/ui/toast";
 import {
   Tooltip,
@@ -345,6 +346,16 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Text Area
+  const textArea = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Text Area</div>
+      <div className="flex-1 space-x-4">
+        <Textarea placeholder="Type your message here." />
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <h1 className="mb-10 text-center text-xl font-bold">Design System</h1>
@@ -378,6 +389,7 @@ export default function DesignSystemPage() {
         {tabs}
         {timer}
         {loadingSpinner}
+        {textArea}
       </div>
     </div>
   );
