@@ -3,9 +3,18 @@
 import { useState } from "react";
 
 import { CheckIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { MoreHorizontal } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
 import {
   ResizableHandle,
@@ -23,6 +32,7 @@ import { Switch } from "@/components/ui/switch";
 import Whiteboard from "@/components/Whiteboard";
 import { standardDecks } from "@/lib/mockData";
 import { Deck, Flashcard } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 export default function FlashcardsPage() {
   const [selectedDeck, setSelectedDeck] = useState<Deck>(standardDecks[0]);
@@ -186,21 +196,43 @@ export default function FlashcardsPage() {
           </div>
           <div className="h-full p-5">
             {filteredCards.map((card, index) => (
-              <div
-                className={`mt-3 cursor-pointer p-2 ${
-                  currentIndex === index ? "font-bold ring-2 ring-offset-2" : ""
-                } ${
+              <Card
+                className={cn(
+                  "mt-3 cursor-pointer p-2",
+                  { "bg-muted": currentIndex === index },
                   knowCards.has(card.id)
-                    ? "bg-green-300 text-green-800"
+                    ? "bg-green-400 text-[#070503] hover:bg-green-200"
                     : stillLearningCards.has(card.id)
-                      ? "bg-red-300 text-red-800"
-                      : "bg-white text-black"
-                }`}
+                      ? "bg-red-400 text-[#070503] hover:bg-red-200"
+                      : "hover:bg-accent",
+                )}
                 key={card.id}
                 onClick={() => setCurrentIndex(index)}
               >
-                {card.topic}
-              </div>
+                <div className="flex justify-between">
+                  <p>{card.topic}</p>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" className="h-8 w-8 p-0">
+                        <span className="sr-only">Open menu</span>
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem>Edit</DropdownMenuItem>
+                      <DropdownMenuItem>Delete</DropdownMenuItem>
+                      <DropdownMenuItem>Duplicate</DropdownMenuItem>
+                      <DropdownMenuItem>Add to Custom Deck</DropdownMenuItem>
+                      <DropdownMenuItem>Remove from Deck</DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </div>
+                <div className="mt-2">
+                  <p className="line-clamp-3 text-xs font-light">
+                    {card.question}
+                  </p>
+                </div>
+              </Card>
             ))}
           </div>
         </ResizablePanel>

@@ -9,12 +9,14 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { FaCoffee, FaHourglass, FaStopwatch, FaTree } from "react-icons/fa";
+import { MdOutlineFeedback } from "react-icons/md";
 import { SiDiscord } from "react-icons/si";
 
 import { joinDiscord } from "@/lib/constants";
 import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 import { cn } from "@/lib/utils";
 
+import { FeedbackDialog } from "./FeedbackDialog";
 import { Hint } from "./Hint";
 import PomodoroTimer from "./PomodoroTimer";
 import { Button } from "./ui/button";
@@ -179,7 +181,18 @@ export default function Sidebar({ storageKey }: SidebarProps) {
                   <PomodoroTimer {...pomodoroTimer} />
                 </PopoverContent>
               </Popover>
-
+              <FeedbackDialog>
+                <div className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600">
+                  <Hint description="Feedback" sideOffset={15}>
+                    <div>
+                      <MdOutlineFeedback
+                        className="h-6 w-6 text-gray-400 hover:text-indigo-600"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  </Hint>
+                </div>
+              </FeedbackDialog>
               <Link
                 href={joinDiscord}
                 className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
