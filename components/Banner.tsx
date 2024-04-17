@@ -3,7 +3,7 @@
 import { XMarkIcon } from "@heroicons/react/20/solid";
 import { useLocalStorage } from "usehooks-ts";
 
-import { Banner as BannerUI, BannerTitle, BannerVariant } from "./ui/banner";
+import { BannerTitle, Banner as BannerUI, BannerVariant } from "./ui/banner";
 import { Button } from "./ui/button";
 
 interface BannerProps {
@@ -32,7 +32,7 @@ export default function Banner({ message, type }: BannerProps) {
       <BannerTitle variant={type}>{message}</BannerTitle>
       <div className="absolute inset-y-0 right-2 flex h-full items-center sm:pt-0">
         <Button size="icon-sm" variant="ghost" onClick={handleDismiss}>
-          <XMarkIcon height={20} width={20} />
+          <XMarkIcon height={20} width={20} className="text-white" />
         </Button>
       </div>
     </BannerUI>

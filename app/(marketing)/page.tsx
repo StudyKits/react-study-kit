@@ -99,12 +99,12 @@ export default function MarketingPage() {
     <div className="">
       {/* Header */}
       <Banner
-        message="Enjoy 20% off all plans by following us on social media. Check out other promotions!"
+        message="Join our free beta and shape our learning platform with your feedback!"
         type="banner-promotions"
       />
       <Header />
       {/* Main content */}
-      <main>
+      <main className="pb-24">
         {/* Hero section */}
 
         <div className="relative isolate overflow-hidden">
