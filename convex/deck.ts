@@ -224,10 +224,11 @@ export const renameDeck = mutation({
     const duplicateDeck = await ctx.db
       .query("decks")
       .withIndex("by_userId")
-      .filter(
-        (q) =>
-          q.eq(q.field("userId"), user._id) &&
+      .filter((q) =>
+        q.and(
+          q.eq(q.field("userId"), user._id),
           q.eq(q.field("handle"), newDeckHandle),
+        ),
       )
       .unique();
 

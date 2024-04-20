@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "convex/react";
@@ -90,8 +90,17 @@ export const EditDeckDialog = ({
     }
   };
 
+  const handleOpenChange = (open: boolean) => {
+    form.setValue("title", deck.title);
+    onOpenChange(open);
+  };
+
+  useEffect(() => {
+    form.setValue("title", deck.title);
+  }, [deck.title, form]);
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{`Edit ${deck.title}`}</DialogTitle>
