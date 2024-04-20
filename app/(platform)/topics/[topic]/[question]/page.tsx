@@ -120,7 +120,7 @@ export default function QuestionPage() {
         );
       case "notes":
         return (
-          <Card className="w-full max-w-lg">
+          <Card className="w-full">
             <CardHeader>
               <div className="space-y-1.5">
                 <p className="text-sm leading-5 text-gray-500 dark:text-gray-400">
