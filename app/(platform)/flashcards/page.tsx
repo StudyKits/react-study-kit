@@ -3,16 +3,18 @@
 import { useState } from "react";
 
 import { CheckIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { MoreHorizontal } from "lucide-react";
 
+import { CreateDeckDialog } from "@/components/CreateDeckDialog";
+import { DeleteDeckDialog } from "@/components/DeleteDeckDialog";
+import { EditDeckDialog } from "@/components/EditDeckDialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
@@ -24,18 +26,46 @@ import {
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
+  SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
+import { toast } from "@/components/ui/use-toast";
 import Whiteboard from "@/components/Whiteboard";
+import { api } from "@/convex/_generated/api";
+import { Id } from "@/convex/_generated/dataModel";
 import { standardDecks } from "@/lib/mockData";
 import { Deck, Flashcard } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 export default function FlashcardsPage() {
-  const [selectedDeck, setSelectedDeck] = useState<Deck>(standardDecks[0]);
+  const { isAuthenticated } = useConvexAuth();
+  const convex = useConvex();
+
+  const customDecks = useQuery(
+    api.deck.getDecks,
+    isAuthenticated ? undefined : "skip",
+  );
+  const duplicateDeck = useMutation(api.deck.duplicateDeck);
+  const duplicateStandardDeck = useMutation(api.deck.duplicateStandardDeck);
+
+  const normalizedCustomDecks =
+    customDecks?.map(
+      (deck) =>
+        ({
+          id: deck._id,
+          title: deck.title,
+          shared: deck.shared,
+          type: deck.type,
+        }) as Deck,
+    ) ?? [];
+  const decks = [...standardDecks, ...normalizedCustomDecks];
+
+  const [selectedDeckId, setSelectedDeckId] = useState(standardDecks[0].id);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [knowCards, setKnowCards] = useState<Set<string>>(new Set());
@@ -44,8 +74,16 @@ export default function FlashcardsPage() {
   );
   const [filter, setFilter] = useState<"all" | "know" | "stillLearning">("all");
   const [hideKnown, setHideKnown] = useState(false);
+  const [isCreateDeckDialogOpen, setIsCreateDeckDialogOpen] = useState(false);
+  const [isDeleteDeckDialogOpen, setIsDeleteDeckDialogOpen] = useState(false);
+  const [isEditDeckDialogOpen, setIsEditDeckDialogOpen] = useState(false);
+  const [modifyingDeck, setModifyingDeck] = useState<Deck>();
 
-  const filteredCards = selectedDeck.cards.filter((card) => {
+  const selectedDeck =
+    decks.find((deck) => deck.id === selectedDeckId) ?? decks[0];
+  const selectedDeckCards = selectedDeck.cards ?? [];
+
+  const filteredCards = selectedDeckCards.filter((card) => {
     switch (filter) {
       case "know":
         return knowCards.has(card.id);
@@ -125,8 +163,58 @@ export default function FlashcardsPage() {
   };
 
   const handleValueChange = (value: string) => {
-    const selectedDeck = standardDecks.find((deck) => deck.id === value);
-    if (selectedDeck) setSelectedDeck(selectedDeck);
+    if (value === "_create") {
+      setIsCreateDeckDialogOpen(true);
+      return;
+    }
+
+    setSelectedDeckId(value);
+  };
+
+  const handleDeckDeleteClick = (deck: Deck) => () => {
+    setModifyingDeck(deck);
+    setIsDeleteDeckDialogOpen(true);
+  };
+
+  const handleDeckDuplicateClick = (deck: Deck) => async () => {
+    try {
+      const duplicatedDeckId = await duplicateDeck({
+        id: deck.id as Id<"decks">,
+      });
+      const duplicatedDeck = await convex.query(api.deck.getDeck, {
+        id: duplicatedDeckId,
+      });
+
+      if (duplicatedDeck) {
+        toast({ title: `Deck "${duplicatedDeck.title}" created!` });
+      }
+    } catch (error) {
+      console.error(error);
+      toast({ title: `Error duplicating deck!`, variant: "destructive" });
+    }
+  };
+
+  const handleDeckEditClick = (deck: Deck) => () => {
+    setModifyingDeck(deck);
+    setIsEditDeckDialogOpen(true);
+  };
+
+  const handleStandardDeckDuplicateClick = (deck: Deck) => async () => {
+    try {
+      const duplicatedDeckId = await duplicateStandardDeck({
+        deckTitle: deck.title,
+      });
+      const duplicatedDeck = await convex.query(api.deck.getDeck, {
+        id: duplicatedDeckId,
+      });
+
+      if (duplicatedDeck) {
+        toast({ title: `Deck "${duplicatedDeck.title}" created!` });
+      }
+    } catch (error) {
+      console.error(error);
+      toast({ title: `Error duplicating deck!`, variant: "destructive" });
+    }
   };
 
   return (
@@ -134,22 +222,116 @@ export default function FlashcardsPage() {
       <ResizablePanelGroup direction="horizontal">
         <ResizablePanel defaultSize={25}>
           <div className="overflow-auto p-4">
-            <Select onValueChange={handleValueChange} defaultValue="1">
+            <Select
+              defaultValue="1"
+              onValueChange={handleValueChange}
+              value={selectedDeck.id}
+            >
               <SelectTrigger className="">
-                <SelectValue placeholder="Decks" />
+                <SelectValue placeholder="Decks">
+                  {selectedDeck.title}
+                </SelectValue>
               </SelectTrigger>
-              <SelectContent>
-                {standardDecks.map((deck) => (
-                  <SelectItem
-                    key={deck.id}
-                    className="w-full text-left"
-                    value={deck.id}
-                  >
-                    {deck.title}
-                  </SelectItem>
-                ))}
+              <SelectContent position="popper">
+                <SelectGroup>
+                  <SelectLabel>Standard Decks</SelectLabel>
+                  {standardDecks.map((deck) => (
+                    <div className="flex items-center" key={deck.id}>
+                      <SelectItem value={deck.id}>{deck.title}</SelectItem>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            className="-my-2 h-full w-8 p-2"
+                            variant="ghost"
+                          >
+                            <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent
+                          align="start"
+                          side="right"
+                          sideOffset={-1}
+                        >
+                          <DropdownMenuItem
+                            onSelect={handleStandardDeckDuplicateClick(deck)}
+                          >
+                            Duplicate
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+                  ))}
+                </SelectGroup>
+                {!!customDecks?.length && (
+                  <SelectGroup>
+                    <SelectSeparator />
+                    <SelectLabel>Custom Decks</SelectLabel>
+                    {normalizedCustomDecks.map((deck) => (
+                      <div className="flex items-center" key={deck.id}>
+                        <SelectItem overrideItemText value={deck.id}>
+                          <div className="flex items-center justify-between">
+                            <p>{deck.title}</p>
+                          </div>
+                        </SelectItem>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              className="-my-2 h-full w-8 p-2"
+                              variant="ghost"
+                            >
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent
+                            align="start"
+                            side="right"
+                            sideOffset={-1}
+                          >
+                            <DropdownMenuItem
+                              onSelect={handleDeckEditClick(deck)}
+                            >
+                              Edit
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onSelect={handleDeckDeleteClick(deck)}
+                            >
+                              Delete
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onSelect={handleDeckDuplicateClick(deck)}
+                            >
+                              Duplicate
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    ))}
+                  </SelectGroup>
+                )}
+                <SelectSeparator />
+                <SelectItem overrideItemText value="_create">
+                  <span className="font-semibold">Create New Deck</span>
+                </SelectItem>
               </SelectContent>
             </Select>
+            <CreateDeckDialog
+              open={isCreateDeckDialogOpen}
+              onOpenChange={setIsCreateDeckDialogOpen}
+            />
+            {modifyingDeck && (
+              <>
+                <DeleteDeckDialog
+                  deck={modifyingDeck}
+                  open={isDeleteDeckDialogOpen}
+                  onOpenChange={setIsDeleteDeckDialogOpen}
+                />
+                <EditDeckDialog
+                  deck={modifyingDeck}
+                  open={isEditDeckDialogOpen}
+                  onOpenChange={setIsEditDeckDialogOpen}
+                />
+              </>
+            )}
           </div>
           <div className="flex justify-center space-x-2 p-4">
             <Button
