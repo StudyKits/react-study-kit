@@ -2,6 +2,11 @@ import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
 export default defineSchema({
+  notes: defineTable({
+    userId: v.id("users"),
+    questionName: v.string(),
+    text: v.string(),
+  }).index("by_userId", ["userId"]),
   decks: defineTable({
     handle: v.string(),
     shared: v.boolean(),

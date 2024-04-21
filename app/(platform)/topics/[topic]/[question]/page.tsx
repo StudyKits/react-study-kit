@@ -10,15 +10,19 @@ import {
   PencilIcon,
   PlusIcon,
 } from "@heroicons/react/24/outline";
+import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useParams } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
+import { Textarea } from "@/components/ui/textarea";
+import { api } from "@/convex/_generated/api";
 import { QuestionConfiguration, topic } from "@/lib/types";
 
 import CodePlayground from "./CodePlayground";
@@ -55,7 +59,11 @@ const TabButton = ({
 );
 
 export default function QuestionPage() {
+  const { isAuthenticated } = useConvexAuth();
+  const convex = useConvex();
+
   const [activeTab, setActiveTab] = useState("description");
+
   const { topic, question } = useParams<{ topic: topic; question: string }>();
   const [currentConfig, setCurrentConfig] =
     useState<QuestionConfiguration | null>(null);
@@ -74,6 +82,29 @@ export default function QuestionPage() {
 
     fetchQuestionConfig();
   }, [topic, question]);
+
+  // Notes
+  const createNote = useMutation(api.notes.createNote);
+  const getNotes = useQuery(
+    api.notes.get,
+    isAuthenticated ? undefined : "skip",
+  );
+  const updateNote = useMutation(api.notes.updateNote);
+  const [userNote, setUserNote] = useState("");
+
+  useEffect(() => {
+    if (getNotes && getNotes.length > 0) {
+      setUserNote(getNotes[0].text);
+    }
+  }, [getNotes]);
+
+  const handleCreateorUpdateNote = () => {
+    if (getNotes && getNotes.length > 0) {
+      updateNote({ id: getNotes[0]._id, text: userNote });
+    } else {
+      createNote({ text: userNote, questionName: question });
+    }
+  };
 
   if (!currentConfig) {
     return (
@@ -94,7 +125,28 @@ export default function QuestionPage() {
           <DynamicMDX topic={topic} type="solutions" question={question} />
         );
       case "notes":
-        return <div>Notes editor goes here.</div>;
+        return (
+          <Card className="w-full">
+            <CardHeader>
+              <div className="space-y-1.5">
+                <p className="text-sm leading-5 text-gray-500 dark:text-gray-400">
+                  Add your notes and thoughts about this problem. Your notes are
+                  private and are not shared with others.
+                </p>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Textarea
+                className="min-h-[300px]"
+                value={userNote}
+                onChange={(e) => setUserNote(e.target.value)}
+              />
+              <div className="flex w-full justify-end">
+                <Button onClick={handleCreateorUpdateNote}>Save</Button>
+              </div>
+            </CardContent>
+          </Card>
+        );
       case "submissions":
         return <div>Submissions table goes here.</div>;
       default:
