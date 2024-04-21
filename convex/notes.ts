@@ -1,20 +1,17 @@
 import { v } from "convex/values";
 
 import { mutation, query } from "./_generated/server";
-import { getUserId } from "./util";
+import { getConvexUser } from "./util";
 
 // Create a new note
 export const createNote = mutation({
-  args: { text: v.string(), questionId: v.string() },
+  args: { text: v.string(), questionName: v.string() },
   handler: async (ctx, args) => {
-    const userId = await getUserId(ctx);
-    if (userId === undefined) {
-      return null;
-    }
+    const user = await getConvexUser(ctx);
     const newNoteId = await ctx.db.insert("notes", {
-      userId: userId,
+      userId: user._id,
       text: args.text,
-      questionId: args.questionId,
+      questionName: args.questionName,
     });
     return newNoteId;
   },
@@ -23,14 +20,12 @@ export const createNote = mutation({
 // Get all notes for a user
 export const get = query({
   args: {},
-  handler: async (ctx) => {
-    const userId = await getUserId(ctx);
-    if (userId === undefined) {
-      return null;
-    }
+  handler: async (ctx, args) => {
+    const user = await getConvexUser(ctx);
     const notes = await ctx.db
       .query("notes")
-      .withIndex("by_userId", (q) => q.eq("userId", userId))
+      .withIndex("by_userId")
+      .filter((q) => q.eq(q.field("userId"), user._id))
       .collect();
 
     return notes;

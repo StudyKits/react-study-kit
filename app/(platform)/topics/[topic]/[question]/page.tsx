@@ -10,7 +10,7 @@ import {
   PencilIcon,
   PlusIcon,
 } from "@heroicons/react/24/outline";
-import { useMutation, useQuery } from "convex/react";
+import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useParams } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
@@ -59,6 +59,9 @@ const TabButton = ({
 );
 
 export default function QuestionPage() {
+  const { isAuthenticated } = useConvexAuth();
+  const convex = useConvex();
+
   const [activeTab, setActiveTab] = useState("description");
 
   const { topic, question } = useParams<{ topic: topic; question: string }>();
@@ -82,7 +85,10 @@ export default function QuestionPage() {
 
   // Notes
   const createNote = useMutation(api.notes.createNote);
-  const getNotes = useQuery(api.notes.get);
+  const getNotes = useQuery(
+    api.notes.get,
+    isAuthenticated ? undefined : "skip",
+  );
   const updateNote = useMutation(api.notes.updateNote);
   const [userNote, setUserNote] = useState("");
 
@@ -96,7 +102,7 @@ export default function QuestionPage() {
     if (getNotes && getNotes.length > 0) {
       updateNote({ id: getNotes[0]._id, text: userNote });
     } else {
-      createNote({ text: userNote, questionId: question });
+      createNote({ text: userNote, questionName: question });
     }
   };
 
