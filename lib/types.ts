@@ -23,9 +23,9 @@ export type Flashcard = {
 export type Deck = {
   id: string;
   title: string;
-  cards: Flashcard[];
+  cards?: Flashcard[];
   type: "standard" | "custom" | "community";
-  icon: ElementType;
+  icon?: ElementType;
   shared: boolean;
 };
 
