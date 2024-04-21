@@ -181,12 +181,7 @@ export default function Header() {
             </NavigationMenuItem>
 
             <NavigationMenuItem>
-              <Link
-                // TODO: replace this string value when the resources page is ready
-                href="/"
-                legacyBehavior
-                passHref
-              >
+              <Link href="/resources" legacyBehavior passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                   Resources
                 </NavigationMenuLink>
