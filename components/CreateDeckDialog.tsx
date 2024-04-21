@@ -47,7 +47,7 @@ export const CreateDeckDialog = ({
   open,
   onOpenChange,
 }: CreateDeckDialogProps) => {
-  const createDeck = useMutation(api.deck.createDeck);
+  const createDeck = useMutation(api.decks.createDeck);
 
   const [isError, setIsError] = useState(false);
 

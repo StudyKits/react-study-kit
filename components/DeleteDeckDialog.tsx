@@ -29,7 +29,7 @@ export const DeleteDeckDialog = ({
   open,
   onOpenChange,
 }: DeleteDeckDialogProps) => {
-  const deleteDeck = useMutation(api.deck.deleteDeck);
+  const deleteDeck = useMutation(api.decks.deleteDeck);
 
   const [isError, setIsError] = useState(false);
 

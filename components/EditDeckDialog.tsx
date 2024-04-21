@@ -50,7 +50,7 @@ export const EditDeckDialog = ({
   open,
   onOpenChange,
 }: EditDeckDialogProps) => {
-  const editDeck = useMutation(api.deck.renameDeck);
+  const editDeck = useMutation(api.decks.renameDeck);
 
   const [isError, setIsError] = useState(false);
 

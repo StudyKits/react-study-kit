@@ -47,11 +47,11 @@ export default function FlashcardsPage() {
   const convex = useConvex();
 
   const customDecks = useQuery(
-    api.deck.getDecks,
+    api.decks.getDecks,
     isAuthenticated ? undefined : "skip",
   );
-  const duplicateDeck = useMutation(api.deck.duplicateDeck);
-  const duplicateStandardDeck = useMutation(api.deck.duplicateStandardDeck);
+  const duplicateDeck = useMutation(api.decks.duplicateDeck);
+  const duplicateStandardDeck = useMutation(api.decks.duplicateStandardDeck);
 
   const normalizedCustomDecks =
     customDecks?.map(
@@ -181,7 +181,7 @@ export default function FlashcardsPage() {
       const duplicatedDeckId = await duplicateDeck({
         id: deck.id as Id<"decks">,
       });
-      const duplicatedDeck = await convex.query(api.deck.getDeck, {
+      const duplicatedDeck = await convex.query(api.decks.getDeck, {
         id: duplicatedDeckId,
       });
 
@@ -204,7 +204,7 @@ export default function FlashcardsPage() {
       const duplicatedDeckId = await duplicateStandardDeck({
         deckTitle: deck.title,
       });
-      const duplicatedDeck = await convex.query(api.deck.getDeck, {
+      const duplicatedDeck = await convex.query(api.decks.getDeck, {
         id: duplicatedDeckId,
       });
 

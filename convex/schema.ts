@@ -22,6 +22,21 @@ export default defineSchema({
     userAgent: v.string(),
     windowDimensions: v.object({ height: v.number(), width: v.number() }),
   }),
+  flashcards: defineTable({
+    answer: v.string(),
+    deckId: v.id("decks"),
+    level: v.union(
+      v.literal("beginner"),
+      v.literal("intermediate"),
+      v.literal("advanced"),
+    ),
+    question: v.string(),
+    topic: v.string(),
+    userId: v.id("users"),
+  })
+    .index("by_userId", ["userId"])
+    .index("by_deckId", ["deckId"])
+    .searchIndex("title_search", { searchField: "question" }),
   tasks: defineTable({
     isCompleted: v.boolean(),
     text: v.string(),
