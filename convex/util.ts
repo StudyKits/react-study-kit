@@ -16,10 +16,8 @@ export const getConvexUser = async (
   ctx: QueryCtx | MutationCtx | ActionCtx,
 ) => {
   const userId = await getUserId(ctx);
-  console.log("->", userId);
 
   if (!userId) {
-    console.log("1", userId);
     throw new ConvexError("User is not logged in.");
   }
 
@@ -27,7 +25,6 @@ export const getConvexUser = async (
     const user = await getFullUser(ctx, userId);
 
     if (!user) {
-      console.log("2", userId);
       throw new ConvexError("User is not logged in.");
     }
 

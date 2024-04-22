@@ -41,4 +41,11 @@ export default defineSchema({
   })
     .index("by_userId", ["userId"])
     .index("by_subscriptionId", ["subscriptionId"]),
+  submissions: defineTable({
+    title: v.string(),
+    code: v.string(),
+    topic: v.string(),
+    questionName: v.string(),
+    userId: v.id("users"),
+  }).index("by_userId", ["userId"]),
 });
