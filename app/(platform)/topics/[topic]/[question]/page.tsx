@@ -21,12 +21,21 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/convex/_generated/api";
 import { QuestionConfiguration, topic } from "@/lib/types";
 
 import CodePlayground from "./CodePlayground";
 import DynamicMDX from "./DynamicMDX";
+
 const tabs = [
   { key: "description", label: "Description", Icon: NewspaperIcon },
   { key: "notes", label: "Notes", Icon: PencilIcon },
@@ -62,7 +71,11 @@ export default function QuestionPage() {
   const { isAuthenticated } = useConvexAuth();
   const convex = useConvex();
 
-  const [activeTab, setActiveTab] = useState("description");
+  // Submissions
+  const userSubmissions =
+    useQuery(api.submissions.get, isAuthenticated ? undefined : "skip") || [];
+
+  const [activeTab, setActiveTab] = useState("submissions");
 
   const { topic, question } = useParams<{ topic: topic; question: string }>();
   const [currentConfig, setCurrentConfig] =
@@ -148,7 +161,54 @@ export default function QuestionPage() {
           </Card>
         );
       case "submissions":
-        return <div>Submissions table goes here.</div>;
+        return (
+          <div>
+            <Table>
+              <TableCaption>A list of your recent submissions.</TableCaption>
+              <TableHeader>
+                <TableRow>
+                  {/* <TableHead>Submission Name and Date</TableHead> */}
+                  {/* <TableHead>Test Status</TableHead> */}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {userSubmissions?.map((submission) => {
+                  const date = new Date(submission._creationTime);
+                  const formattedSubmissionDateTime = date.toLocaleString(
+                    "en-US",
+                    {
+                      weekday: "long", // "Monday" to "Sunday"
+                      year: "numeric", // "2023"
+                      month: "long", // "January" to "December"
+                      day: "numeric", // 1 to 31
+                      hour: "numeric", // 12-hour format, could use '2-digit'
+                      minute: "2-digit", // 00 to 59, always 2 digits
+                      hour12: true, // Use 12-hour time format with AM/PM
+                    },
+                  );
+
+                  return (
+                    <TableRow key={submission._id}>
+                      <TableCell>
+                        <div className="font-medium">{submission.title}</div>
+                        <div className="hidden text-sm text-muted-foreground md:inline">
+                          {formattedSubmissionDateTime}
+                        </div>
+                      </TableCell>
+                      {/* <TableCell>
+                        {submission.testStatus ? (
+                          <CheckIcon className="h-7 w-7 text-green-500" />
+                        ) : (
+                          <XMarkIcon className="h-7 w-7 text-red-500" />
+                        )}
+                      </TableCell> */}
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </div>
+        );
       default:
         return <div>No tab content available.</div>;
     }
@@ -156,8 +216,8 @@ export default function QuestionPage() {
 
   return (
     <ResizablePanelGroup direction="horizontal" className="rounded-lg border">
-      <ResizablePanel defaultSize={40} className="h-screen">
-        <div className="m-4 h-full">
+      <ResizablePanel defaultSize={40} className="m-4">
+        <div className="h-full">
           <div className="flex h-10 items-center justify-between bg-zinc-900 sm:rounded-t-lg">
             <div className="flex">
               {/* Left menu */}
@@ -187,7 +247,7 @@ export default function QuestionPage() {
             </div>
           </div>
 
-          <div className="flex-1 overflow-auto rounded-b-lg bg-primary-foreground">
+          <div className="h-full flex-1 overflow-auto rounded-b-lg bg-primary-foreground">
             {getContentForTab(activeTab)}
           </div>
         </div>
