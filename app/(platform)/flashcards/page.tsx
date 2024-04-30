@@ -258,7 +258,8 @@ export default function FlashcardsPage() {
   const handleDuplicateStandardDeckSelect = (deck: Deck) => async () => {
     try {
       const duplicatedDeckId = await duplicateStandardDeck({
-        deckTitle: deck.title,
+        cards: deck.cards?.map(({ id, resources, ...card }) => card) ?? [],
+        title: deck.title,
       });
       const duplicatedDeck = await convex.query(api.decks.getDeck, {
         id: duplicatedDeckId,

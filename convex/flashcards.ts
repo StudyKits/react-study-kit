@@ -112,19 +112,43 @@ export const duplicateFlashcard = mutation({
   },
 });
 
+export const duplicateFlashcards = mutation({
+  args: {
+    cards: v.array(
+      v.object({
+        answer: v.string(),
+        hint: v.optional(v.string()),
+        question: v.string(),
+        topic: v.string(),
+        userId: v.id("users"),
+      }),
+    ),
+    targetDeckId: v.id("decks"),
+  },
+  handler: async (ctx, args) => {
+    return Promise.all(
+      args.cards.map((flashcard) =>
+        ctx.db.insert("flashcards", {
+          ...flashcard,
+          deckId: args.targetDeckId,
+        }),
+      ),
+    );
+  },
+});
+
 export const duplicateFlashcardsByDeckId = mutation({
-  args: { originalDeckId: v.id("decks"), duplicatedDeckId: v.id("decks") },
+  args: { sourceDeckId: v.id("decks"), targetDeckId: v.id("decks") },
   handler: async (ctx, args) => {
     const deckFlashcards = await getFlashcardsByDeck(ctx, {
-      deckId: args.originalDeckId,
+      deckId: args.sourceDeckId,
     });
-    console.log(deckFlashcards);
 
     return Promise.all(
       deckFlashcards.map(({ _id, _creationTime, ...flashcard }) =>
         ctx.db.insert("flashcards", {
           ...flashcard,
-          deckId: args.duplicatedDeckId,
+          deckId: args.targetDeckId,
         }),
       ),
     );

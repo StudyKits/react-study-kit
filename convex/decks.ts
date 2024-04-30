@@ -4,6 +4,7 @@ import { Doc } from "./_generated/dataModel";
 import { mutation, query } from "./_generated/server";
 import {
   deleteFlashcardsByDeckId,
+  duplicateFlashcards,
   duplicateFlashcardsByDeckId,
 } from "./flashcards";
 import { getConvexUser } from "./util";
@@ -143,8 +144,8 @@ export const duplicateDeck = mutation({
     });
 
     await duplicateFlashcardsByDeckId(ctx, {
-      originalDeckId: args.id,
-      duplicatedDeckId: duplicatedDeckId,
+      sourceDeckId: args.id,
+      targetDeckId: duplicatedDeckId,
     });
 
     return duplicatedDeckId;
@@ -152,7 +153,17 @@ export const duplicateDeck = mutation({
 });
 
 export const duplicateStandardDeck = mutation({
-  args: { deckTitle: v.string() },
+  args: {
+    cards: v.array(
+      v.object({
+        answer: v.string(),
+        hint: v.optional(v.string()),
+        question: v.string(),
+        topic: v.string(),
+      }),
+    ),
+    title: v.string(),
+  },
   handler: async (ctx, args) => {
     const user = await getConvexUser(ctx);
 
@@ -167,20 +178,27 @@ export const duplicateStandardDeck = mutation({
     }
 
     const originalDeck = existingDecks.find(
-      (deck) => deck.title === args.deckTitle,
+      (deck) => deck.title === args.title,
     );
 
     const uniqueTitle = originalDeck
       ? await generateUniqueTitle(originalDeck.title, existingDecks)
-      : args.deckTitle;
+      : args.title;
 
-    return ctx.db.insert("decks", {
+    const duplicatedDeckId = await ctx.db.insert("decks", {
       handle: uniqueTitle.toLowerCase().replace(/\s/g, "-"),
       shared: false,
       title: uniqueTitle,
       type: "custom",
       userId: user._id,
     });
+
+    await duplicateFlashcards(ctx, {
+      cards: args.cards.map((card) => ({ ...card, userId: user._id })),
+      targetDeckId: duplicatedDeckId,
+    });
+
+    return duplicatedDeckId;
   },
 });
 
