@@ -71,7 +71,7 @@ export const CreateFlashcardDialog = ({
 
   const form = useForm<CreateFlashcardForm>({
     resolver: zodResolver(createFlashcardFormSchema),
-    defaultValues: { answer: "", question: "" },
+    defaultValues: { answer: "", hint: "", question: "", topic: "" },
   });
 
   const handleChange = () => {
