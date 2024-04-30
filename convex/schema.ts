@@ -25,18 +25,13 @@ export default defineSchema({
   flashcards: defineTable({
     answer: v.string(),
     deckId: v.id("decks"),
-    level: v.union(
-      v.literal("beginner"),
-      v.literal("intermediate"),
-      v.literal("advanced"),
-    ),
+    hint: v.optional(v.string()),
     question: v.string(),
     topic: v.string(),
     userId: v.id("users"),
   })
     .index("by_userId", ["userId"])
-    .index("by_deckId", ["deckId"])
-    .searchIndex("title_search", { searchField: "question" }),
+    .index("by_deckId", ["deckId"]),
   tasks: defineTable({
     isCompleted: v.boolean(),
     text: v.string(),

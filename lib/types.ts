@@ -12,12 +12,11 @@ export type template = "vanilla" | "static" | "react";
 
 export type Flashcard = {
   id: string;
-  topic: string;
-  question: string;
   answer: string;
-  level: "Beginner" | "Intermediate" | "Advanced";
   hint?: string;
+  question: string;
   resources?: Resource[];
+  topic: string;
 };
 
 export type Deck = {

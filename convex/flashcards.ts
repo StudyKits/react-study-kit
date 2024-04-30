@@ -7,20 +7,20 @@ export const createFlashcard = mutation({
   args: {
     answer: v.string(),
     deckId: v.id("decks"),
-    level: v.union(
-      v.literal("beginner"),
-      v.literal("intermediate"),
-      v.literal("advanced"),
-    ),
+    hint: v.optional(v.string()),
     question: v.string(),
     topic: v.string(),
   },
   handler: async (ctx, args) => {
-    if (args.answer.length < 2 || args.answer.length > 100) {
+    if (args.answer.length < 2 || args.answer.length > 1000) {
       throw new ConvexError("Invalid flashcard answer.");
     }
 
-    if (args.question.length < 2 || args.question.length > 100) {
+    if (args.hint && args.hint.length > 1000) {
+      throw new ConvexError("Invalid flashcard hint.");
+    }
+
+    if (args.question.length < 2 || args.question.length > 500) {
       throw new ConvexError("Invalid flashcard question.");
     }
 
@@ -41,11 +41,7 @@ export const createFlashcard = mutation({
     }
 
     return ctx.db.insert("flashcards", {
-      answer: args.answer,
-      deckId: args.deckId,
-      level: args.level,
-      question: args.question,
-      topic: args.topic,
+      ...args,
       userId: user._id,
     });
   },
@@ -69,14 +65,29 @@ export const deleteFlashcard = mutation({
   },
 });
 
+export const deleteFlashcardsByDeckId = mutation({
+  args: { deckId: v.id("decks") },
+  handler: async (ctx, args) => {
+    const deckFlashcards = await getFlashcardsByDeck(ctx, {
+      deckId: args.deckId,
+    });
+
+    return Promise.all(
+      deckFlashcards.map((flashcard) => ctx.db.delete(flashcard._id)),
+    );
+  },
+});
+
 export const duplicateFlashcard = mutation({
   args: { id: v.id("flashcards"), deckId: v.id("decks") },
   handler: async (ctx, args) => {
-    const originalFlashcard = await ctx.db.get(args.id);
+    const originalFlashcardData = await ctx.db.get(args.id);
 
-    if (!originalFlashcard) {
+    if (!originalFlashcardData) {
       throw new ConvexError("Flashcard not found.");
     }
+
+    const { _id, _creationTime, ...originalFlashcard } = originalFlashcardData;
 
     const user = await getConvexUser(ctx);
     const existingFlashcards = await ctx.db
@@ -95,39 +106,57 @@ export const duplicateFlashcard = mutation({
     }
 
     return ctx.db.insert("flashcards", {
-      answer: originalFlashcard.answer,
-      deckId: originalFlashcard.deckId,
-      level: originalFlashcard.level,
-      question: originalFlashcard.question,
-      topic: originalFlashcard.topic,
+      ...originalFlashcard,
       userId: user._id,
     });
+  },
+});
+
+export const duplicateFlashcardsByDeckId = mutation({
+  args: { originalDeckId: v.id("decks"), duplicatedDeckId: v.id("decks") },
+  handler: async (ctx, args) => {
+    const deckFlashcards = await getFlashcardsByDeck(ctx, {
+      deckId: args.originalDeckId,
+    });
+    console.log(deckFlashcards);
+
+    return Promise.all(
+      deckFlashcards.map(({ _id, _creationTime, ...flashcard }) =>
+        ctx.db.insert("flashcards", {
+          ...flashcard,
+          deckId: args.duplicatedDeckId,
+        }),
+      ),
+    );
   },
 });
 
 export const editFlashcard = mutation({
   args: {
     id: v.id("flashcards"),
-    answer: v.string(),
-    deckId: v.id("decks"),
-    level: v.union(
-      v.literal("beginner"),
-      v.literal("intermediate"),
-      v.literal("advanced"),
-    ),
-    question: v.string(),
-    topic: v.string(),
+    answer: v.optional(v.string()),
+    deckId: v.optional(v.id("decks")),
+    hint: v.optional(v.string()),
+    question: v.optional(v.string()),
+    topic: v.optional(v.string()),
   },
-  handler: async (ctx, args) => {
-    if (args.answer.length < 2 || args.answer.length > 100) {
+  handler: async (ctx, { id, ...args }) => {
+    if (args.answer && (args.answer.length < 2 || args.answer.length > 1000)) {
       throw new ConvexError("Invalid flashcard answer.");
     }
 
-    if (args.question.length < 2 || args.question.length > 100) {
+    if (args.hint && args.hint.length > 1000) {
+      throw new ConvexError("Invalid flashcard hint.");
+    }
+
+    if (
+      args.question &&
+      (args.question.length < 2 || args.question.length > 500)
+    ) {
       throw new ConvexError("Invalid flashcard question.");
     }
 
-    const flashcard = await ctx.db.get(args.id);
+    const flashcard = await ctx.db.get(id);
     const user = await getConvexUser(ctx);
 
     if (!flashcard) {
@@ -138,13 +167,27 @@ export const editFlashcard = mutation({
       throw new ConvexError("Unauthorized.");
     }
 
-    return ctx.db.patch(args.id, {
-      answer: args.answer,
-      deckId: args.deckId,
-      level: args.level,
-      question: args.question,
-      topic: args.topic,
+    return ctx.db.patch(id, {
+      ...args,
     });
+  },
+});
+
+export const getFlashcard = query({
+  args: { id: v.id("flashcards") },
+  handler: async (ctx, args) => {
+    const flashcard = await ctx.db.get(args.id);
+    const user = await getConvexUser(ctx);
+
+    if (!flashcard) {
+      throw new ConvexError("Flashcard not found.");
+    }
+
+    if (flashcard.userId !== user._id) {
+      throw new ConvexError("Unauthorized");
+    }
+
+    return flashcard;
   },
 });
 
@@ -162,14 +205,5 @@ export const getFlashcardsByDeck = query({
         ),
       )
       .collect();
-  },
-});
-
-export const moveFlashcardToDeck = mutation({
-  args: { id: v.id("flashcards"), deckId: v.id("decks") },
-  handler: async (ctx, args) => {
-    return ctx.db.patch(args.id, {
-      deckId: args.deckId,
-    });
   },
 });
