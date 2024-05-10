@@ -27,6 +27,16 @@ export default defineSchema({
     userAgent: v.string(),
     windowDimensions: v.object({ height: v.number(), width: v.number() }),
   }),
+  flashcards: defineTable({
+    answer: v.string(),
+    deckId: v.id("decks"),
+    hint: v.optional(v.string()),
+    question: v.string(),
+    topic: v.string(),
+    userId: v.id("users"),
+  })
+    .index("by_userId", ["userId"])
+    .index("by_deckId", ["deckId"]),
   tasks: defineTable({
     isCompleted: v.boolean(),
     text: v.string(),

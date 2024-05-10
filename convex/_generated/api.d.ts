@@ -15,8 +15,9 @@ import type {
   FunctionReference,
 } from "convex/server";
 import type * as clerk from "../clerk.js";
-import type * as deck from "../deck.js";
+import type * as decks from "../decks.js";
 import type * as feedback from "../feedback.js";
+import type * as flashcards from "../flashcards.js";
 import type * as http from "../http.js";
 import type * as notes from "../notes.js";
 import type * as stripe from "../stripe.js";
@@ -35,8 +36,9 @@ import type * as util from "../util.js";
  */
 declare const fullApi: ApiFromModules<{
   clerk: typeof clerk;
-  deck: typeof deck;
+  decks: typeof decks;
   feedback: typeof feedback;
+  flashcards: typeof flashcards;
   http: typeof http;
   notes: typeof notes;
   stripe: typeof stripe;

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "convex/react";
@@ -7,18 +7,19 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
+import { Id } from "@/convex/_generated/dataModel";
+import { Deck } from "@/lib/types";
 import { validateData } from "@/lib/utils";
 
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import {
   Dialog,
   DialogClose,
   DialogContent,
-  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
+} from "../ui/dialog";
 import {
   Form,
   FormControl,
@@ -26,33 +27,35 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "./ui/form";
-import { Input } from "./ui/input";
-import { toast } from "./ui/use-toast";
+} from "../ui/form";
+import { Input } from "../ui/input";
+import { toast } from "../ui/use-toast";
 
-interface CreateDeckDialogProps {
+interface EditDeckDialogProps {
+  deck: Deck;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
 
-const createDeckFormSchema = z.object({
+const editDeckFormSchema = z.object({
   title: z
     .string()
     .min(2, { message: "Deck name must be at least 2 characters." })
     .max(100, { message: "Deck name must be less than 100 characters." }),
 });
-type CreateDeckForm = z.infer<typeof createDeckFormSchema>;
+type EditDeckForm = z.infer<typeof editDeckFormSchema>;
 
-export const CreateDeckDialog = ({
+export const EditDeckDialog = ({
+  deck,
   open,
   onOpenChange,
-}: CreateDeckDialogProps) => {
-  const createDeck = useMutation(api.deck.createDeck);
+}: EditDeckDialogProps) => {
+  const editDeck = useMutation(api.decks.renameDeck);
 
   const [isError, setIsError] = useState(false);
 
-  const form = useForm<CreateDeckForm>({
-    resolver: zodResolver(createDeckFormSchema),
+  const form = useForm<EditDeckForm>({
+    resolver: zodResolver(editDeckFormSchema),
     defaultValues: { title: "" },
   });
 
@@ -62,13 +65,18 @@ export const CreateDeckDialog = ({
     }
   };
 
-  const handleCreateDeckSubmit = async (values: CreateDeckForm) => {
+  const handleEditDeckSubmit = async (values: EditDeckForm) => {
     try {
-      await createDeck({ title: values.title.trim() });
+      await editDeck({
+        id: deck.id as Id<"decks">,
+        title: values.title.trim(),
+      });
 
       form.reset();
       onOpenChange(false);
-      toast({ title: `Deck "${values.title}" created!` });
+      toast({
+        title: `Deck "${values.title}" updated!`,
+      });
     } catch (error) {
       console.error(error);
       const errorMessage = validateData<Partial<ConvexError<string>>>(
@@ -82,17 +90,25 @@ export const CreateDeckDialog = ({
     }
   };
 
+  const handleOpenChange = (open: boolean) => {
+    form.setValue("title", deck.title);
+    onOpenChange(open);
+  };
+
+  useEffect(() => {
+    form.setValue("title", deck.title);
+  }, [deck.title, form]);
+
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
-          <DialogTitle>Create Deck</DialogTitle>
-          <DialogDescription>Create a new custom deck.</DialogDescription>
+          <DialogTitle>{`Edit ${deck.title}`}</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form
             onChange={handleChange}
-            onSubmit={form.handleSubmit(handleCreateDeckSubmit)}
+            onSubmit={form.handleSubmit(handleEditDeckSubmit)}
           >
             <FormField
               control={form.control}
