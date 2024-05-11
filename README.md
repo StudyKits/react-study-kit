@@ -16,12 +16,12 @@ Dev: https://dev.reactstudykit.com/
 - [heroicons](https://heroicons.com/) - icons from makers of Tailwind CSS
 - [Clerk](https://clerk.com/) - authentication and user management as a service
 - [TanStack Table](https://tanstack.com/table/latest) - headless UI for building powerful tables & datagrids
+- [Tiptapr](https://tiptap.dev/) - rich text editor
 
 ## Getting Started
 
 ### Recommended VS Code extensions
 
-- [Prisma](https://marketplace.visualstudio.com/items?itemName=Prisma.prisma)
 - [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=Prisma.prisma)
 - [Markdown Preview Github Styling](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles)
 
