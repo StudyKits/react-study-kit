@@ -11,7 +11,7 @@ import { Id } from "@/convex/_generated/dataModel";
 import { Deck } from "@/lib/types";
 import { validateData } from "@/lib/utils";
 
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import {
   Dialog,
   DialogClose,
@@ -19,7 +19,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
+} from "../ui/dialog";
 import {
   Form,
   FormControl,
@@ -27,9 +27,9 @@ import {
   FormItem,
   FormLabel,
   FormMessage,
-} from "./ui/form";
-import { Input } from "./ui/input";
-import { toast } from "./ui/use-toast";
+} from "../ui/form";
+import { Input } from "../ui/input";
+import { toast } from "../ui/use-toast";
 
 interface EditDeckDialogProps {
   deck: Deck;
@@ -50,7 +50,7 @@ export const EditDeckDialog = ({
   open,
   onOpenChange,
 }: EditDeckDialogProps) => {
-  const editDeck = useMutation(api.deck.renameDeck);
+  const editDeck = useMutation(api.decks.renameDeck);
 
   const [isError, setIsError] = useState(false);
 

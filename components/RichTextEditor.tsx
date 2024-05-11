@@ -58,7 +58,7 @@ const RichTextEditorToolbar = ({ editor }: { editor: Editor }) => {
           <ListOrdered className="h-4 w-4" />
         </Toggle>
       </div>
-      <div className="flex text-sm">
+      <div className="mr-1 flex text-sm">
         {editor.storage.characterCount.characters()}/{limit} characters
       </div>
     </div>

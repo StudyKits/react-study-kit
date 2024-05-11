@@ -6,7 +6,7 @@ import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import { Deck } from "@/lib/types";
 
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import {
   Dialog,
   DialogClose,
@@ -15,8 +15,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "./ui/dialog";
-import { toast } from "./ui/use-toast";
+} from "../ui/dialog";
+import { toast } from "../ui/use-toast";
 
 interface DeleteDeckDialogProps {
   deck: Deck;
@@ -29,7 +29,7 @@ export const DeleteDeckDialog = ({
   open,
   onOpenChange,
 }: DeleteDeckDialogProps) => {
-  const deleteDeck = useMutation(api.deck.deleteDeck);
+  const deleteDeck = useMutation(api.decks.deleteDeck);
 
   const [isError, setIsError] = useState(false);
 

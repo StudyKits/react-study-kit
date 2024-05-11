@@ -2,6 +2,11 @@ import { ConvexError, v } from "convex/values";
 
 import { Doc } from "./_generated/dataModel";
 import { mutation, query } from "./_generated/server";
+import {
+  deleteFlashcardsByDeckId,
+  duplicateFlashcards,
+  duplicateFlashcardsByDeckId,
+} from "./flashcards";
 import { getConvexUser } from "./util";
 
 export const createDeck = mutation({
@@ -55,6 +60,7 @@ export const deleteDeck = mutation({
       throw new ConvexError("Unauthorized.");
     }
 
+    await deleteFlashcardsByDeckId(ctx, { deckId: args.id }); // Cascade delete flashcards
     return ctx.db.delete(args.id);
   },
 });
@@ -129,18 +135,35 @@ export const duplicateDeck = mutation({
       existingDecks,
     );
 
-    return ctx.db.insert("decks", {
+    const duplicatedDeckId = await ctx.db.insert("decks", {
       handle: uniqueTitle.toLowerCase().replace(/\s/g, "-"),
       shared: originalDeck.shared,
       title: uniqueTitle,
       type: originalDeck.type,
       userId: user._id,
     });
+
+    await duplicateFlashcardsByDeckId(ctx, {
+      sourceDeckId: args.id,
+      targetDeckId: duplicatedDeckId,
+    });
+
+    return duplicatedDeckId;
   },
 });
 
 export const duplicateStandardDeck = mutation({
-  args: { deckTitle: v.string() },
+  args: {
+    cards: v.array(
+      v.object({
+        answer: v.string(),
+        hint: v.optional(v.string()),
+        question: v.string(),
+        topic: v.string(),
+      }),
+    ),
+    title: v.string(),
+  },
   handler: async (ctx, args) => {
     const user = await getConvexUser(ctx);
 
@@ -155,28 +178,35 @@ export const duplicateStandardDeck = mutation({
     }
 
     const originalDeck = existingDecks.find(
-      (deck) => deck.title === args.deckTitle,
+      (deck) => deck.title === args.title,
     );
 
     const uniqueTitle = originalDeck
       ? await generateUniqueTitle(originalDeck.title, existingDecks)
-      : args.deckTitle;
+      : args.title;
 
-    return ctx.db.insert("decks", {
+    const duplicatedDeckId = await ctx.db.insert("decks", {
       handle: uniqueTitle.toLowerCase().replace(/\s/g, "-"),
       shared: false,
       title: uniqueTitle,
       type: "custom",
       userId: user._id,
     });
+
+    await duplicateFlashcards(ctx, {
+      cards: args.cards.map((card) => ({ ...card, userId: user._id })),
+      targetDeckId: duplicatedDeckId,
+    });
+
+    return duplicatedDeckId;
   },
 });
 
 export const getDeck = query({
   args: { id: v.id("decks") },
   handler: async (ctx, args) => {
-    const user = await getConvexUser(ctx);
     const deck = await ctx.db.get(args.id);
+    const user = await getConvexUser(ctx);
 
     if (!deck) {
       throw new ConvexError("Deck not found.");

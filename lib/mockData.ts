@@ -19,7 +19,6 @@ const react: Flashcard[] = [
   {
     id: "21",
     topic: "React Fundamentals",
-    level: "Beginner",
     hint: "test hint",
     question:
       "What are the differences between functional and class components in React?",
@@ -43,7 +42,6 @@ const react: Flashcard[] = [
   {
     id: "22",
     topic: "React State Management",
-    level: "Beginner",
     question: "How would you lift state up in React and why might you do it?",
     answer:
       "Lifting state up involves moving state to the closest common ancestor of the components that need it. This is done so multiple components can share and have access to the same state.",
@@ -65,7 +63,6 @@ const react: Flashcard[] = [
   {
     id: "23",
     topic: "React Lifecycle",
-    level: "Beginner",
     question: "Can you describe the lifecycle of a React component?",
     answer:
       "A React component lifecycle can be defined in three stages: Mounting (component being inserted into the DOM), Updating (component being re-rendered due to state or props changes), and Unmounting (component being removed from the DOM).",
@@ -73,7 +70,6 @@ const react: Flashcard[] = [
   {
     id: "24",
     topic: "React Hooks",
-    level: "Beginner",
     question: "What is the use of the useEffect hook in React?",
     answer:
       "The useEffect hook is used to perform side effects in functional components, such as data fetching, subscriptions, or manually changing the DOM. It's similar to lifecycle methods like componentDidMount, componentDidUpdate, and componentWillUnmount in class components.",
@@ -81,7 +77,6 @@ const react: Flashcard[] = [
   {
     id: "25",
     topic: "React Performance",
-    level: "Beginner",
     question: "How can you prevent unnecessary re-renders in React?",
     answer:
       "Unnecessary re-renders can be prevented using PureComponent, React.memo for functional components, and shouldComponentUpdate lifecycle method for class components. Additionally, avoiding anonymous functions or objects in render methods can help.",
@@ -103,7 +98,6 @@ const react: Flashcard[] = [
   {
     id: "26",
     topic: "React Patterns",
-    level: "Beginner",
     question: "What is a higher-order component in React?",
     answer:
       "A higher-order component (HOC) is a function that takes a component and returns a new component, thereby extending the original component's functionality.",
@@ -111,7 +105,6 @@ const react: Flashcard[] = [
   {
     id: "27",
     topic: "React Data Flow",
-    level: "Beginner",
     question: "What is the significance of keys in React lists?",
     answer:
       "Keys help React identify which items have changed, are added, or are removed. Keys should be given to the elements inside the array to give the elements a stable identity.",
@@ -119,7 +112,6 @@ const react: Flashcard[] = [
   {
     id: "28",
     topic: "React Context API",
-    level: "Beginner",
     question: "What is the purpose of the Context API in React?",
     answer:
       "The Context API allows passing data through the component tree without having to pass props down manually at every level. It's useful for sharing data that can be considered “global” for a tree of React components, such as the current authenticated user or theme.",
@@ -127,7 +119,6 @@ const react: Flashcard[] = [
   {
     id: "29",
     topic: "React Best Practices",
-    level: "Beginner",
     question:
       "Why is it not recommended to modify the state directly in React?",
     answer:
@@ -136,7 +127,6 @@ const react: Flashcard[] = [
   {
     id: "30",
     topic: "React Testing",
-    level: "Beginner",
     question: "How would you test a React component?",
     answer:
       "React components can be tested using tools like Jest for unit testing and Enzyme or React Testing Library for component testing. These tests can include snapshot testing, rendering tests, and event simulation.",
@@ -144,7 +134,6 @@ const react: Flashcard[] = [
   {
     id: "31",
     topic: "React Best Practices",
-    level: "Beginner",
     question:
       "Why is it not recommended to modify the state directly in React?",
     answer:
@@ -153,7 +142,6 @@ const react: Flashcard[] = [
   {
     id: "32",
     topic: "React Testing",
-    level: "Beginner",
     question: "How would you test a React component?",
     answer:
       "React components can be tested using tools like Jest for unit testing and Enzyme or React Testing Library for component testing. These tests can include snapshot testing, rendering tests, and event simulation.",
@@ -161,7 +149,6 @@ const react: Flashcard[] = [
   {
     id: "33",
     topic: "React Best Practices",
-    level: "Beginner",
     question:
       "Why is it not recommended to modify the state directly in React?",
     answer:
@@ -170,7 +157,6 @@ const react: Flashcard[] = [
   {
     id: "34",
     topic: "React Testing",
-    level: "Beginner",
     question: "How would you test a React component?",
     answer:
       "React components can be tested using tools like Jest for unit testing and Enzyme or React Testing Library for component testing. These tests can include snapshot testing, rendering tests, and event simulation.",
@@ -178,7 +164,6 @@ const react: Flashcard[] = [
   {
     id: "35",
     topic: "React Best Practices",
-    level: "Beginner",
     question:
       "Why is it not recommended to modify the state directly in React?",
     answer:
@@ -187,7 +172,6 @@ const react: Flashcard[] = [
   {
     id: "36",
     topic: "React Testing",
-    level: "Beginner",
     question: "How would you test a React component?",
     answer:
       "React components can be tested using tools like Jest for unit testing and Enzyme or React Testing Library for component testing. These tests can include snapshot testing, rendering tests, and event simulation.",
@@ -197,35 +181,30 @@ const react: Flashcard[] = [
 // const javascript: Flashcard[] = [
 //   {
 //     topic: "JavaScript Fundamentals",
-//     level: "Beginner",
 //     question: "What is a variable in JavaScript?",
 //     answer:
 //       "A variable in JavaScript is a named space in memory that stores values. You declare it using 'var', 'let', or 'const'.",
 //   },
 //   {
 //     topic: "JavaScript Fundamentals",
-//     level: "Beginner",
 //     question: "What is the difference between '=='' and '===' in JavaScript?",
 //     answer:
 //       "'==' checks for equality with coercion allowed, while '===' checks for equality without coercion (value and type must be the same).",
 //   },
 //   {
 //     topic: "JavaScript Functions",
-//     level: "Beginner",
 //     question: "How do you create a function in JavaScript?",
 //     answer:
 //       "You can create a function using the 'function' keyword followed by a name, or by assigning a function to a variable.",
 //   },
 //   {
 //     topic: "JavaScript Arrays",
-//     level: "Beginner",
 //     question: "How do you add an element to the end of an array?",
 //     answer:
 //       "You can add an element to the end of an array using the 'push()' method.",
 //   },
 //   {
 //     topic: "JavaScript Objects",
-//     level: "Beginner",
 //     question: "How do you access the property 'age' of an object?",
 //     answer:
 //       "You can access the 'age' property of an object using dot notation (object.age) or bracket notation (object['age']).",
@@ -235,70 +214,60 @@ const react: Flashcard[] = [
 // const typescript: Flashcard[] = [
 //   {
 //     topic: "TypeScript Fundamentals",
-//     level: "Beginner",
 //     question: "What is TypeScript and how is it different from JavaScript?",
 //     answer:
 //       "TypeScript is a superset of JavaScript that adds static typing to the language. It is transpiled to plain JavaScript, and it helps catch errors early through its type system.",
 //   },
 //   {
 //     topic: "TypeScript Types",
-//     level: "Beginner",
 //     question: "What are type annotations in TypeScript?",
 //     answer:
 //       "Type annotations in TypeScript are a way to record the intended contract of the function or variable. They can be used to specify the types of variables, function parameters, and object properties.",
 //   },
 //   {
 //     topic: "TypeScript Compiler",
-//     level: "Beginner",
 //     question: "What is the purpose of the 'tsc' command?",
 //     answer:
 //       "The 'tsc' command is the TypeScript compiler and is used to compile TypeScript files (.ts) into JavaScript files (.js).",
 //   },
 //   {
 //     topic: "TypeScript Interfaces",
-//     level: "Beginner",
 //     question: "What is an interface in TypeScript?",
 //     answer:
 //       "An interface in TypeScript is a structure that defines the contract in your application. It defines the syntax that any entity must adhere to.",
 //   },
 //   {
 //     topic: "TypeScript Classes",
-//     level: "Beginner",
 //     question: "How do you define a class in TypeScript?",
 //     answer:
 //       "A class in TypeScript is defined with the 'class' keyword, and can include properties and methods. It can also implement interfaces for type checking.",
 //   },
 //   {
 //     topic: "TypeScript Generics",
-//     level: "Intermediate",
 //     question: "What are generics in TypeScript?",
 //     answer:
 //       "Generics in TypeScript allow you to create reusable code components that work with any data type and maintain consistency. It's like providing a variable for types.",
 //   },
 //   {
 //     topic: "TypeScript Utility Types",
-//     level: "Intermediate",
 //     question: "What are utility types and can you give an example?",
 //     answer:
 //       "Utility types in TypeScript provide common type transformations. For example, 'Partial<Type>' converts all properties of 'Type' to optional.",
 //   },
 //   {
 //     topic: "TypeScript Enums",
-//     level: "Beginner",
 //     question: "What is an enum and how do you define one in TypeScript?",
 //     answer:
 //       "An enum is a way in TypeScript to give more friendly names to sets of numeric values. Define it using the 'enum' keyword followed by a set of named constants.",
 //   },
 //   {
 //     topic: "TypeScript Advanced Types",
-//     level: "Intermediate",
 //     question: "What is a union type and how do you define one?",
 //     answer:
 //       "A union type is a type formed from two or more other types, representing values that may be any one of those types. You define it using the pipe ('|') symbol between the types.",
 //   },
 //   {
 //     topic: "TypeScript Type Guards",
-//     level: "Intermediate",
 //     question: "What is a type guard in TypeScript?",
 //     answer:
 //       "A type guard is some expression that performs a runtime check that guarantees the type in some scope. For example, 'if (typeof x === 'string')' is a type guard.",
@@ -309,21 +278,18 @@ const html: Flashcard[] = [
   {
     id: "1",
     topic: "HTML Basics",
-    level: "Beginner",
     question: "What does HTML stand for?",
     answer: "HTML stands for HyperText Markup Language.",
   },
   {
     id: "2",
     topic: "HTML Tags",
-    level: "Beginner",
     question: "What is the purpose of the <p> tag in HTML?",
     answer: "The <p> tag defines a paragraph in an HTML document.",
   },
   {
     id: "3",
     topic: "HTML Structure",
-    level: "Beginner",
     question: "How do you create a hyperlink in HTML?",
     answer:
       "You create a hyperlink using the <a> tag, with the 'href' attribute specifying the URL.",
@@ -331,7 +297,6 @@ const html: Flashcard[] = [
   {
     id: "4",
     topic: "HTML Images",
-    level: "Beginner",
     question: "How do you add an image to an HTML page?",
     answer:
       "You add an image using the <img> tag with the 'src' attribute specifying the path to the image file.",
@@ -339,7 +304,6 @@ const html: Flashcard[] = [
   {
     id: "5",
     topic: "HTML Forms",
-    level: "Beginner",
     question: "How do you create a dropdown list in HTML?",
     answer:
       "You create a dropdown list using the <select> tag and nested <option> tags for each list item.",
@@ -350,14 +314,12 @@ const css: Flashcard[] = [
   {
     id: "6",
     topic: "CSS Basics",
-    level: "Beginner",
     question: "What does CSS stand for?",
     answer: "CSS stands for Cascading Style Sheets.",
   },
   {
     id: "7",
     topic: "CSS Selectors",
-    level: "Beginner",
     question: "How do you select an element with a class name 'button'?",
     answer:
       "You select an element with a class 'button' using the '.button' selector in CSS.",
@@ -365,7 +327,6 @@ const css: Flashcard[] = [
   {
     id: "8",
     topic: "CSS Styling",
-    level: "Beginner",
     question: "How do you make text bold in CSS?",
     answer:
       "You make text bold using the 'font-weight' property set to 'bold' in CSS.",
@@ -373,7 +334,6 @@ const css: Flashcard[] = [
   {
     id: "9",
     topic: "CSS Box Model",
-    level: "Beginner",
     question: "What properties make up the CSS Box Model?",
     answer:
       "The CSS Box Model is comprised of 'margin', 'border', 'padding', and 'content'.",
@@ -381,7 +341,6 @@ const css: Flashcard[] = [
   {
     id: "10",
     topic: "CSS Layout",
-    level: "Beginner",
     question: "How do you center a block element horizontally?",
     answer:
       "You can center a block element horizontally by setting the left and right 'margin' to 'auto'.",
@@ -392,14 +351,12 @@ const temp: Flashcard[] = [
   {
     id: "11",
     topic: "CSS Basics",
-    level: "Beginner",
     question: "What does CSS stand for?",
     answer: "CSS stands for Cascading Style Sheets.",
   },
   {
     id: "12",
     topic: "CSS Selectors",
-    level: "Beginner",
     question: "How do you select an element with a class name 'button'?",
     answer:
       "You select an element with a class 'button' using the '.button' selector in CSS.",
@@ -407,7 +364,6 @@ const temp: Flashcard[] = [
   {
     id: "13",
     topic: "CSS Styling",
-    level: "Beginner",
     question: "How do you make text bold in CSS?",
     answer:
       "You make text bold using the 'font-weight' property set to 'bold' in CSS.",
@@ -415,7 +371,6 @@ const temp: Flashcard[] = [
   {
     id: "14",
     topic: "CSS Box Model",
-    level: "Beginner",
     question: "What properties make up the CSS Box Model?",
     answer:
       "The CSS Box Model is comprised of 'margin', 'border', 'padding', and 'content'.",
@@ -423,7 +378,6 @@ const temp: Flashcard[] = [
   {
     id: "15",
     topic: "CSS Layout",
-    level: "Beginner",
     question: "How do you center a block element horizontally?",
     answer:
       "You can center a block element horizontally by setting the left and right 'margin' to 'auto'.",

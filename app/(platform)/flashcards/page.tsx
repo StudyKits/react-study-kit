@@ -6,9 +6,13 @@ import { CheckIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { MoreHorizontal } from "lucide-react";
 
-import { CreateDeckDialog } from "@/components/CreateDeckDialog";
-import { DeleteDeckDialog } from "@/components/DeleteDeckDialog";
-import { EditDeckDialog } from "@/components/EditDeckDialog";
+import { CopyFlashcardToDeckDialog } from "@/components/flashcards/CopyFlashcardToDeckDialog";
+import { CreateDeckDialog } from "@/components/flashcards/CreateDeckDialog";
+import { CreateFlashcardDialog } from "@/components/flashcards/CreateFlashcardDialog";
+import { DeleteDeckDialog } from "@/components/flashcards/DeleteDeckDialog";
+import { DeleteFlashcardDialog } from "@/components/flashcards/DeleteFlashcardDialog";
+import { EditDeckDialog } from "@/components/flashcards/EditDeckDialog";
+import { EditFlashcardDialog } from "@/components/flashcards/EditFlashcardDialog";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -47,21 +51,22 @@ export default function FlashcardsPage() {
   const convex = useConvex();
 
   const customDecks = useQuery(
-    api.deck.getDecks,
+    api.decks.getDecks,
     isAuthenticated ? undefined : "skip",
   );
-  const duplicateDeck = useMutation(api.deck.duplicateDeck);
-  const duplicateStandardDeck = useMutation(api.deck.duplicateStandardDeck);
+  const duplicateDeck = useMutation(api.decks.duplicateDeck);
+  const duplicateFlashcard = useMutation(api.flashcards.duplicateFlashcard);
+  const duplicateStandardDeck = useMutation(api.decks.duplicateStandardDeck);
 
-  const normalizedCustomDecks =
+  const normalizedCustomDecks: Deck[] =
     customDecks?.map(
       (deck) =>
         ({
           id: deck._id,
-          title: deck.title,
           shared: deck.shared,
+          title: deck.title,
           type: deck.type,
-        }) as Deck,
+        }) satisfies Deck,
     ) ?? [];
   const decks = [...standardDecks, ...normalizedCustomDecks];
 
@@ -74,15 +79,42 @@ export default function FlashcardsPage() {
   );
   const [filter, setFilter] = useState<"all" | "know" | "stillLearning">("all");
   const [hideKnown, setHideKnown] = useState(false);
+  const [isAddToDeckDialogOpen, setIsAddToDeckDialogOpen] = useState(false);
   const [isCreateDeckDialogOpen, setIsCreateDeckDialogOpen] = useState(false);
+  const [isCreateFlashcardDialogOpen, setIsCreateFlashcardDialogOpen] =
+    useState(false);
   const [isDeleteDeckDialogOpen, setIsDeleteDeckDialogOpen] = useState(false);
+  const [isDeleteFlashcardDialogOpen, setIsDeleteFlashcardDialogOpen] =
+    useState(false);
+  const [isEditFlashcardDialogOpen, setIsEditFlashcardDialogOpen] =
+    useState(false);
   const [isEditDeckDialogOpen, setIsEditDeckDialogOpen] = useState(false);
   const [modifyingDeck, setModifyingDeck] = useState<Deck>();
+  const [modifyingFlashcard, setModifyingFlashcard] = useState<Flashcard>();
 
   const selectedDeck =
     decks.find((deck) => deck.id === selectedDeckId) ?? decks[0];
-  const selectedDeckCards = selectedDeck.cards ?? [];
 
+  const customFlashcards = useQuery(
+    api.flashcards.getFlashcardsByDeck,
+    selectedDeck.type === "standard"
+      ? "skip"
+      : {
+          deckId: selectedDeckId as Id<"decks">,
+        },
+  );
+  const normalizedCustomFlashcards: Flashcard[] =
+    customFlashcards?.map(
+      (flashcard) =>
+        ({
+          id: flashcard._id,
+          answer: flashcard.answer,
+          hint: flashcard.hint,
+          question: flashcard.question,
+          topic: flashcard.topic,
+        }) satisfies Flashcard,
+    ) ?? [];
+  const selectedDeckCards = selectedDeck.cards ?? normalizedCustomFlashcards;
   const filteredCards = selectedDeckCards.filter((card) => {
     switch (filter) {
       case "know":
@@ -104,6 +136,10 @@ export default function FlashcardsPage() {
   const currentCard = filteredCards[
     Math.min(currentIndex, filteredCards.length - 1)
   ] as Flashcard | undefined;
+
+  const hasCustomDecks = !!customDecks?.length;
+  const selectedDeckIsCustom = selectedDeck.type === "custom";
+  const showFlashcardMore = hasCustomDecks || selectedDeckIsCustom;
 
   const handleFilterChange = (newFilter: "all" | "know" | "stillLearning") => {
     setFilter(newFilter);
@@ -162,6 +198,92 @@ export default function FlashcardsPage() {
     goToNextCard();
   };
 
+  const handleCopyToDeckSelect = (flashcard: Flashcard) => () => {
+    setModifyingFlashcard(flashcard);
+    setIsAddToDeckDialogOpen(true);
+  };
+
+  const handleCreateNewFlashcardClick = () => {
+    setIsCreateFlashcardDialogOpen(true);
+  };
+
+  const handleDeleteDeckSelect = (deck: Deck) => () => {
+    setModifyingDeck(deck);
+    setIsDeleteDeckDialogOpen(true);
+  };
+
+  const handleDeleteFlashcardSelect = (flashcard: Flashcard) => () => {
+    setModifyingFlashcard(flashcard);
+    setIsDeleteFlashcardDialogOpen(true);
+  };
+
+  const handleDuplicateDeckSelect = (deck: Deck) => async () => {
+    try {
+      const duplicatedDeckId = await duplicateDeck({
+        id: deck.id as Id<"decks">,
+      });
+      const duplicatedDeck = await convex.query(api.decks.getDeck, {
+        id: duplicatedDeckId,
+      });
+
+      if (duplicatedDeck) {
+        toast({ title: `Deck "${duplicatedDeck.title}" created!` });
+      }
+    } catch (error) {
+      console.error(error);
+      toast({ title: `Error duplicating deck!`, variant: "destructive" });
+    }
+  };
+
+  const handleDuplicateFlashcardSelect = (flashcard: Flashcard) => async () => {
+    try {
+      const duplicatedFlashcardId = await duplicateFlashcard({
+        id: flashcard.id as Id<"flashcards">,
+        deckId: selectedDeck.id as Id<"decks">,
+      });
+      const duplicatedFlashcard = await convex.query(
+        api.flashcards.getFlashcard,
+        { id: duplicatedFlashcardId },
+      );
+
+      if (duplicatedFlashcard) {
+        toast({ title: `Flashcard duplicated!` });
+      }
+    } catch (error) {
+      console.error(error);
+      toast({ title: `Error duplicating flashcard!`, variant: "destructive" });
+    }
+  };
+
+  const handleDuplicateStandardDeckSelect = (deck: Deck) => async () => {
+    try {
+      const duplicatedDeckId = await duplicateStandardDeck({
+        cards: deck.cards?.map(({ id, resources, ...card }) => card) ?? [],
+        title: deck.title,
+      });
+      const duplicatedDeck = await convex.query(api.decks.getDeck, {
+        id: duplicatedDeckId,
+      });
+
+      if (duplicatedDeck) {
+        toast({ title: `Deck "${duplicatedDeck.title}" created!` });
+      }
+    } catch (error) {
+      console.error(error);
+      toast({ title: `Error duplicating deck!`, variant: "destructive" });
+    }
+  };
+
+  const handleEditDeckSelect = (deck: Deck) => () => {
+    setModifyingDeck(deck);
+    setIsEditDeckDialogOpen(true);
+  };
+
+  const handleEditFlashcardSelect = (flashcard: Flashcard) => () => {
+    setModifyingFlashcard(flashcard);
+    setIsEditFlashcardDialogOpen(true);
+  };
+
   const handleValueChange = (value: string) => {
     if (value === "_create") {
       setIsCreateDeckDialogOpen(true);
@@ -169,52 +291,6 @@ export default function FlashcardsPage() {
     }
 
     setSelectedDeckId(value);
-  };
-
-  const handleDeckDeleteClick = (deck: Deck) => () => {
-    setModifyingDeck(deck);
-    setIsDeleteDeckDialogOpen(true);
-  };
-
-  const handleDeckDuplicateClick = (deck: Deck) => async () => {
-    try {
-      const duplicatedDeckId = await duplicateDeck({
-        id: deck.id as Id<"decks">,
-      });
-      const duplicatedDeck = await convex.query(api.deck.getDeck, {
-        id: duplicatedDeckId,
-      });
-
-      if (duplicatedDeck) {
-        toast({ title: `Deck "${duplicatedDeck.title}" created!` });
-      }
-    } catch (error) {
-      console.error(error);
-      toast({ title: `Error duplicating deck!`, variant: "destructive" });
-    }
-  };
-
-  const handleDeckEditClick = (deck: Deck) => () => {
-    setModifyingDeck(deck);
-    setIsEditDeckDialogOpen(true);
-  };
-
-  const handleStandardDeckDuplicateClick = (deck: Deck) => async () => {
-    try {
-      const duplicatedDeckId = await duplicateStandardDeck({
-        deckTitle: deck.title,
-      });
-      const duplicatedDeck = await convex.query(api.deck.getDeck, {
-        id: duplicatedDeckId,
-      });
-
-      if (duplicatedDeck) {
-        toast({ title: `Deck "${duplicatedDeck.title}" created!` });
-      }
-    } catch (error) {
-      console.error(error);
-      toast({ title: `Error duplicating deck!`, variant: "destructive" });
-    }
   };
 
   return (
@@ -253,7 +329,7 @@ export default function FlashcardsPage() {
                           sideOffset={-1}
                         >
                           <DropdownMenuItem
-                            onSelect={handleStandardDeckDuplicateClick(deck)}
+                            onSelect={handleDuplicateStandardDeckSelect(deck)}
                           >
                             Duplicate
                           </DropdownMenuItem>
@@ -288,17 +364,17 @@ export default function FlashcardsPage() {
                             sideOffset={-1}
                           >
                             <DropdownMenuItem
-                              onSelect={handleDeckEditClick(deck)}
+                              onSelect={handleEditDeckSelect(deck)}
                             >
                               Edit
                             </DropdownMenuItem>
                             <DropdownMenuItem
-                              onSelect={handleDeckDeleteClick(deck)}
+                              onSelect={handleDeleteDeckSelect(deck)}
                             >
                               Delete
                             </DropdownMenuItem>
                             <DropdownMenuItem
-                              onSelect={handleDeckDuplicateClick(deck)}
+                              onSelect={handleDuplicateDeckSelect(deck)}
                             >
                               Duplicate
                             </DropdownMenuItem>
@@ -310,13 +386,18 @@ export default function FlashcardsPage() {
                 )}
                 <SelectSeparator />
                 <SelectItem overrideItemText value="_create">
-                  <span className="font-semibold">Create New Deck</span>
+                  <span className="font-semibold">New Deck</span>
                 </SelectItem>
               </SelectContent>
             </Select>
             <CreateDeckDialog
               open={isCreateDeckDialogOpen}
               onOpenChange={setIsCreateDeckDialogOpen}
+            />
+            <CreateFlashcardDialog
+              deck={selectedDeck}
+              open={isCreateFlashcardDialogOpen}
+              onOpenChange={setIsCreateFlashcardDialogOpen}
             />
             {modifyingDeck && (
               <>
@@ -329,6 +410,26 @@ export default function FlashcardsPage() {
                   deck={modifyingDeck}
                   open={isEditDeckDialogOpen}
                   onOpenChange={setIsEditDeckDialogOpen}
+                />
+              </>
+            )}
+            {modifyingFlashcard && (
+              <>
+                <CopyFlashcardToDeckDialog
+                  decks={normalizedCustomDecks}
+                  flashcard={modifyingFlashcard}
+                  open={isAddToDeckDialogOpen}
+                  onOpenChange={setIsAddToDeckDialogOpen}
+                />
+                <DeleteFlashcardDialog
+                  flashcard={modifyingFlashcard}
+                  open={isDeleteFlashcardDialogOpen}
+                  onOpenChange={setIsDeleteFlashcardDialogOpen}
+                />
+                <EditFlashcardDialog
+                  flashcard={modifyingFlashcard}
+                  open={isEditFlashcardDialogOpen}
+                  onOpenChange={setIsEditFlashcardDialogOpen}
                 />
               </>
             )}
@@ -377,45 +478,78 @@ export default function FlashcardsPage() {
             </div>
           </div>
           <div className="h-full p-5">
-            {filteredCards.map((card, index) => (
+            {filteredCards.map((flashcard, index) => (
               <Card
                 className={cn(
                   "mt-3 cursor-pointer p-2",
                   { "bg-muted": currentIndex === index },
-                  knowCards.has(card.id)
+                  knowCards.has(flashcard.id)
                     ? "bg-green-400 text-[#070503] hover:bg-green-200"
-                    : stillLearningCards.has(card.id)
+                    : stillLearningCards.has(flashcard.id)
                       ? "bg-red-400 text-[#070503] hover:bg-red-200"
                       : "hover:bg-accent",
                 )}
-                key={card.id}
+                key={flashcard.id}
                 onClick={() => setCurrentIndex(index)}
               >
                 <div className="flex justify-between">
-                  <p>{card.topic}</p>
+                  <p>{flashcard.topic}</p>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" className="h-8 w-8 p-0">
-                        <span className="sr-only">Open menu</span>
-                        <MoreHorizontal className="h-4 w-4" />
-                      </Button>
+                      {showFlashcardMore && (
+                        <Button variant="ghost" className="h-8 w-8 p-0">
+                          <span className="sr-only">Open menu</span>
+                          <MoreHorizontal className="h-4 w-4" />
+                        </Button>
+                      )}
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end">
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>Delete</DropdownMenuItem>
-                      <DropdownMenuItem>Duplicate</DropdownMenuItem>
-                      <DropdownMenuItem>Add to Custom Deck</DropdownMenuItem>
-                      <DropdownMenuItem>Remove from Deck</DropdownMenuItem>
+                      {selectedDeckIsCustom && (
+                        <>
+                          <DropdownMenuItem
+                            onSelect={handleEditFlashcardSelect(flashcard)}
+                          >
+                            Edit
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onSelect={handleDeleteFlashcardSelect(flashcard)}
+                          >
+                            Delete
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onSelect={handleDuplicateFlashcardSelect(flashcard)}
+                          >
+                            Duplicate
+                          </DropdownMenuItem>
+                        </>
+                      )}
+                      {hasCustomDecks && (
+                        <DropdownMenuItem
+                          onSelect={handleCopyToDeckSelect(flashcard)}
+                        >
+                          Copy to Deck
+                        </DropdownMenuItem>
+                      )}
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
                 <div className="mt-2">
                   <p className="line-clamp-3 text-xs font-light">
-                    {card.question}
+                    {flashcard.question}
                   </p>
                 </div>
               </Card>
             ))}
+            {selectedDeckIsCustom && (
+              <Card
+                className={cn("mt-3 cursor-pointer p-2 hover:bg-accent")}
+                onClick={handleCreateNewFlashcardClick}
+              >
+                <div className="flex justify-center">
+                  <span className="font-medium">New Flashcard</span>
+                </div>
+              </Card>
+            )}
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />

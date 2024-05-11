@@ -1,3 +1,5 @@
+"use client";
+
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 
 import {
@@ -6,18 +8,21 @@ import {
   SandpackPreview,
   SandpackProvider,
   SandpackTests,
+  useActiveCode,
   useSandpack,
   useSandpackNavigation,
 } from "@codesandbox/sandpack-react";
 import { ArrowPathIcon, BackspaceIcon } from "@heroicons/react/24/outline";
+import { useParams } from "next/navigation";
 
+import { SaveProgressDialog } from "@/components/SaveProgressDialog";
 import { Button } from "@/components/ui/button";
-import { FileConfiguration, template } from "@/lib/types";
+import { FileConfiguration, template, topic } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 import MonacoEditor from "./MonacoEditor";
 
-export type mode = "result" | "console" | "tests";
+export type mode = "result" | "console" | "tests" | "save";
 
 interface TitleBarProps {
   title?: string;
@@ -45,10 +50,14 @@ interface ConsoleProps {
 }
 
 function Actions({ mode, setMode }: ConsoleProps) {
+  const [isSaveProgressDialogOpen, setIsSaveProgressDialogOpen] =
+    useState(false);
   const [reloading, setReloading] = useState(false);
   const { sandpack, listen } = useSandpack();
   const { refresh } = useSandpackNavigation();
   const activeClass = "text-white bb-1";
+  const { code } = useActiveCode();
+  const { topic, question } = useParams<{ topic: topic; question: string }>();
 
   useEffect(() => {
     const stopListening = listen((msg: any) => {
@@ -80,14 +89,21 @@ function Actions({ mode, setMode }: ConsoleProps) {
           Console
         </Button>
         <Button
-          className={cn("py-3", mode === "tests" ? activeClass : null)}
+          className={cn("mr-6 py-3", mode === "tests" ? activeClass : null)}
           onClick={() => setMode("tests")}
           variant={"link"}
         >
           Tests
         </Button>
       </div>
-      <div>
+      <div className="flex items-center px-3">
+        <Button
+          className="text-green-500"
+          onClick={() => setIsSaveProgressDialogOpen(true)}
+          variant={"ghost"}
+        >
+          Save
+        </Button>
         <button
           onClick={() => {
             setReloading(true);
@@ -104,6 +120,13 @@ function Actions({ mode, setMode }: ConsoleProps) {
           />
         </button>
       </div>
+      <SaveProgressDialog
+        open={isSaveProgressDialogOpen}
+        onOpenChange={setIsSaveProgressDialogOpen}
+        code={code}
+        topic={topic}
+        questionName={question}
+      />
     </div>
   );
 }

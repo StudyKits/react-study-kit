@@ -21,6 +21,14 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import { api } from "@/convex/_generated/api";
 import { QuestionConfiguration, topic } from "@/lib/types";
 
@@ -61,6 +69,10 @@ const TabButton = ({
 export default function QuestionPage() {
   const { isAuthenticated } = useConvexAuth();
   const convex = useConvex();
+
+  // Submissions
+  const userSubmissions =
+    useQuery(api.submissions.get, isAuthenticated ? undefined : "skip") || [];
 
   const [activeTab, setActiveTab] = useState("description");
 
@@ -132,7 +144,54 @@ export default function QuestionPage() {
           />
         );
       case "submissions":
-        return <div>Submissions table goes here.</div>;
+        return (
+          <div>
+            <Table>
+              <TableCaption>A list of your recent submissions.</TableCaption>
+              <TableHeader>
+                <TableRow>
+                  {/* <TableHead>Submission Name and Date</TableHead> */}
+                  {/* <TableHead>Test Status</TableHead> */}
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {userSubmissions?.map((submission) => {
+                  const date = new Date(submission._creationTime);
+                  const formattedSubmissionDateTime = date.toLocaleString(
+                    "en-US",
+                    {
+                      weekday: "long", // "Monday" to "Sunday"
+                      year: "numeric", // "2023"
+                      month: "long", // "January" to "December"
+                      day: "numeric", // 1 to 31
+                      hour: "numeric", // 12-hour format, could use '2-digit'
+                      minute: "2-digit", // 00 to 59, always 2 digits
+                      hour12: true, // Use 12-hour time format with AM/PM
+                    },
+                  );
+
+                  return (
+                    <TableRow key={submission._id}>
+                      <TableCell>
+                        <div className="font-medium">{submission.title}</div>
+                        <div className="hidden text-sm text-muted-foreground md:inline">
+                          {formattedSubmissionDateTime}
+                        </div>
+                      </TableCell>
+                      {/* <TableCell>
+                        {submission.testStatus ? (
+                          <CheckIcon className="h-7 w-7 text-green-500" />
+                        ) : (
+                          <XMarkIcon className="h-7 w-7 text-red-500" />
+                        )}
+                      </TableCell> */}
+                    </TableRow>
+                  );
+                })}
+              </TableBody>
+            </Table>
+          </div>
+        );
       default:
         return <div className="p-4">No tab content available.</div>;
     }
