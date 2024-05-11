@@ -11,7 +11,7 @@ import { Bold, Italic, List, ListOrdered, Strikethrough } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Toggle } from "@/components/ui/toggle";
 
-const limit = 10;
+const limit = 10000;
 
 const RichTextEditorToolbar = ({ editor }: { editor: Editor }) => {
   return (
