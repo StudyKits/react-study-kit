@@ -11,15 +11,17 @@ import {
 } from "@/components/ui/resizable";
 import { topics } from "@/lib/mockData";
 import { TopicName } from "@/lib/types";
-import { cn } from "@/lib/utils";
+import { cn, topicRoutingMap } from "@/lib/utils";
 
 import QuestionsTable from "./questionsTable";
 
 export default function TopicsPage({ params }: { params: { topic: string } }) {
-  const [selectedTopic, setSelectedTopic] = useState(params.topic);
+  const [selectedTopic, setSelectedTopic] = useState(
+    topicRoutingMap[params.topic],
+  );
 
   function topicSelection(topic: TopicName) {
-    // Update url without refresh
+    // Update url without refresh and convert url to lowercase lettering
     const newPath = `/topics/${topic.toLowerCase()}`;
     window.history.replaceState(null, "", newPath);
 
@@ -41,11 +43,11 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
             <div className="w-full space-y-4">
               {topics.map((topic) => (
                 <Button
-                  key={topic.name.toLowerCase()}
+                  key={topic.name}
                   variant="ghost"
                   className={cn(
                     "flex h-full w-full justify-start space-x-4 text-lg",
-                    selectedTopic === topic.name.toLowerCase() && "bg-blue-600",
+                    selectedTopic === topic.name && "bg-blue-600",
                   )}
                   onClick={() => topicSelection(topic.name)}
                 >
