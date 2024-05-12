@@ -1,11 +1,71 @@
-export default function TopicPage() {
+"use client";
+
+import { useState } from "react";
+
+import SVGIcon from "@/components/SVGIcon";
+import { Button } from "@/components/ui/button";
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable";
+import { topics } from "@/lib/mockData";
+import { TopicName } from "@/lib/types";
+import { cn } from "@/lib/utils";
+
+import QuestionsTable from "./questionsTable";
+
+export default function TopicsPage({ params }: { params: { topic: string } }) {
+  const [selectedTopic, setSelectedTopic] = useState(params.topic);
+
+  function topicSelection(topic: TopicName) {
+    // Update url without refresh
+    const newPath = `/topics/${topic.toLowerCase()}`;
+    window.history.replaceState(null, "", newPath);
+
+    setSelectedTopic(topic);
+  }
+
+  const topicData =
+    topics.find((topic) => topic.name === selectedTopic) || topics[0];
+
   return (
-    <div>
-      <h1>Topic Page</h1>
-      <p>
-        Custom page for topic with references to all relevant resources as well
-        as progress
-      </p>
-    </div>
+    <ResizablePanelGroup
+      direction="horizontal"
+      className="min-h-[200px] rounded-lg border"
+    >
+      <ResizablePanel defaultSize={25} minSize={25} maxSize={50}>
+        <div className="flex h-full flex-col items-start gap-10 p-6">
+          <div className="w-full space-y-5">
+            <div className="text-xl font-semibold">Topics</div>
+            <div className="w-full space-y-4">
+              {topics.map((topic) => (
+                <Button
+                  key={topic.name.toLowerCase()}
+                  variant="ghost"
+                  className={cn(
+                    "flex h-full w-full justify-start space-x-4 text-lg",
+                    selectedTopic === topic.name.toLowerCase() && "bg-blue-600",
+                  )}
+                  onClick={() => topicSelection(topic.name)}
+                >
+                  <SVGIcon name={topic.name} />
+                  <div className="flex flex-col space-y-1 text-start">
+                    <div className="text-sm">{topic.name}</div>
+                    <div className="text-xs">3 questions</div>
+                  </div>
+                </Button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </ResizablePanel>
+      <ResizableHandle withHandle />
+      <ResizablePanel defaultSize={75}>
+        <div className="flex h-full flex-col gap-10 p-6">
+          <QuestionsTable data={topicData.questions} />
+        </div>
+      </ResizablePanel>
+    </ResizablePanelGroup>
   );
 }

@@ -12,7 +12,7 @@ import { ONE_DAY_IN_MS } from "@/lib/constants";
 import { questionProgress, streakDays, topics } from "@/lib/mockData";
 import { cn } from "@/lib/utils";
 
-import QuestionsTable from "../topics/questionsTable";
+import QuestionsTable from "../topics/[topic]/questionsTable";
 
 const QuestionProgress = () => {
   return (
