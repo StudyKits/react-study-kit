@@ -58,4 +58,15 @@ export default defineSchema({
     questionName: v.string(),
     userId: v.id("users"),
   }).index("by_userId", ["userId"]),
+  activities: defineTable({
+    contentId: v.optional(v.string()),
+    details: v.optional(v.string()),
+    type: v.union(
+      v.literal("daily-visit"),
+      v.literal("deck-create"),
+      v.literal("deck-delete"),
+      v.literal("submission-create"),
+    ),
+    userId: v.id("users"),
+  }).index("by_userId", ["userId"]),
 });

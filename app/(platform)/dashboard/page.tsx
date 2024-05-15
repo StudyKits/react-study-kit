@@ -5,6 +5,7 @@ import { PropsWithChildren } from "react";
 import { useClerk } from "@clerk/nextjs";
 import Link from "next/link";
 
+import { ActivityList } from "@/components/ActivityList";
 import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -178,6 +179,9 @@ export default function DashboardPage() {
           <DashboardColumn>
             <DashboardItem compress>
               <StreakCalendar />
+            </DashboardItem>
+            <DashboardItem compress title="Activity List">
+              <ActivityList />
             </DashboardItem>
           </DashboardColumn>
         </DashboardRow>
