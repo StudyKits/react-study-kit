@@ -30,11 +30,6 @@ const topics: { title: string; href: string; description: string }[] = [
     href: "/topics/react",
   },
   {
-    title: "React Native",
-    description: "Mobile component-based UI & hooks",
-    href: "/topics/react-native",
-  },
-  {
     title: "JavaScript",
     description: "Cover ES6+ features, closures, and event loop intricacies.",
     href: "/topics/javascript",

@@ -5,7 +5,6 @@ import { joinDiscord } from "@/lib/constants";
 const navigation = {
   questions: [
     { name: "React", href: "/questions/react" },
-    { name: "React Native", href: "/questions/react-native" },
     { name: "JavaScript", href: "/javascript" },
     { name: "TypeScript", href: "/typescript" },
     { name: "HTML", href: "/html" },

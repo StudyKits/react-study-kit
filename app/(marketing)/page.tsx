@@ -205,12 +205,6 @@ export default function MarketingPage() {
               <span className="mt-2 text-sm text-muted-foreground">React</span>
             </div>
             <div className="flex flex-col items-center">
-              <SVGIcon name="reactNative" />
-              <span className="mt-2 text-sm text-muted-foreground">
-                React Native
-              </span>
-            </div>
-            <div className="flex flex-col items-center">
               <SVGIcon name="typeScript" />
               <span className="mt-2 text-sm text-muted-foreground">
                 TypeScript

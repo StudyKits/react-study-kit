@@ -31,7 +31,6 @@ const navigation = [
     current: false,
     children: [
       { name: "React", href: "/topics/react", current: false },
-      { name: "React Native", href: "/topics/react-native", current: false },
       { name: "JavaScript", href: "/topics/javascript", current: false },
       { name: "TypeScript", href: "/topics/typescript", current: false },
       { name: "HTML", href: "/topics/html", current: false },
@@ -45,11 +44,6 @@ const navigation = [
     current: false,
     children: [
       { name: "React", href: "/flashcards/react", current: false },
-      {
-        name: "React Native",
-        href: "/flashcards/react-native",
-        current: false,
-      },
       { name: "JavaScript", href: "/flashcards/javascript", current: false },
       { name: "TypeScript", href: "/flashcards/typescript", current: false },
       { name: "HTML", href: "/flashcards/html", current: false },
