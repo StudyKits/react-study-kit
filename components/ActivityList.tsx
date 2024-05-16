@@ -14,7 +14,7 @@ export const ActivityList = () => {
   } = usePaginatedQuery(
     api.activities.getActivities,
     {},
-    { initialNumItems: 1 },
+    { initialNumItems: 10 },
   );
 
   const handleLoadMoreClick = () => {
