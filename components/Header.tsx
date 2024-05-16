@@ -152,7 +152,6 @@ export default function Header() {
         <Link className="text-md" href="/pricing">
           Pricing
         </Link>
-        <ThemeToggle />
         <>
           <Authenticated>
             <span>Logged in as {user?.firstName}</span>
