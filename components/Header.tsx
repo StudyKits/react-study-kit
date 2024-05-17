@@ -95,52 +95,15 @@ export default function Header() {
       <div className="flex">
         <NavigationMenu>
           <NavigationMenuList>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Try us out</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                  <li className="row-span-3">
-                    <NavigationMenuLink asChild>
-                      <a
-                        className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
-                        href="/"
-                      >
-                        <div className="relative h-full w-full overflow-hidden">
-                          <Image
-                            alt="ReactStudyKit logo"
-                            src="/logo.png"
-                            fill
-                            objectFit="contain"
-                          />
-                        </div>
-                        <div className="mb-2 mt-4 text-lg font-medium">
-                          ReactStudyKit
-                        </div>
-                        <p className="text-sm leading-tight text-muted-foreground">
-                          A study kit designed to keep your skills sharp.
-                        </p>
-                      </a>
-                    </NavigationMenuLink>
-                  </li>
-                  <ListItem href="/topics/react" title="React">
-                    Build an accessible button component.
-                  </ListItem>
-                  <ListItem href="/topics/javascript" title="JavaScript">
-                    Make a countdown timer.
-                  </ListItem>
-                  <ListItem href="/resources/guides/resume" title="Guides">
-                    Sample our popular resume guide.
-                  </ListItem>
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <Link href="/dashboard" legacyBehavior passHref>
-                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                  Dashboard
-                </NavigationMenuLink>
-              </Link>
-            </NavigationMenuItem>
+            <Authenticated>
+              <NavigationMenuItem>
+                <Link href="/dashboard" legacyBehavior passHref>
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Dashboard
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+            </Authenticated>
             <NavigationMenuItem>
               <NavigationMenuTrigger>Topics</NavigationMenuTrigger>
               <NavigationMenuContent>
@@ -189,7 +152,6 @@ export default function Header() {
         <Link className="text-md" href="/pricing">
           Pricing
         </Link>
-        <ThemeToggle />
         <>
           <Authenticated>
             <span>Logged in as {user?.firstName}</span>
