@@ -6,9 +6,9 @@ export default function PlatformLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="flex size-full bg-black">
+    <div className="flex bg-black">
       <Sidebar />
-      <div className="w-[calc(100%-55px)]">{children}</div>
+      <div className="h-screen w-[calc(100%-55px)]">{children}</div>
     </div>
   );
 }

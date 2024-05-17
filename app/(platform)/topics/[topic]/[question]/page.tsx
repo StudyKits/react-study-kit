@@ -13,8 +13,8 @@ import {
 import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useParams } from "next/navigation";
 
+import RichTextEditor from "@/components/RichTextEditor";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
   ResizableHandle,
@@ -29,7 +29,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/convex/_generated/api";
 import { QuestionConfiguration, topic } from "@/lib/types";
 
@@ -75,7 +74,7 @@ export default function QuestionPage() {
   const userSubmissions =
     useQuery(api.submissions.get, isAuthenticated ? undefined : "skip") || [];
 
-  const [activeTab, setActiveTab] = useState("submissions");
+  const [activeTab, setActiveTab] = useState("description");
 
   const { topic, question } = useParams<{ topic: topic; question: string }>();
   const [currentConfig, setCurrentConfig] =
@@ -111,18 +110,18 @@ export default function QuestionPage() {
     }
   }, [getNotes]);
 
-  const handleCreateorUpdateNote = () => {
+  const handleCreateorUpdateNote = (value: string) => {
     if (getNotes && getNotes.length > 0) {
-      updateNote({ id: getNotes[0]._id, text: userNote });
+      updateNote({ id: getNotes[0]._id, text: value });
     } else {
-      createNote({ text: userNote, questionName: question });
+      createNote({ text: value, questionName: question });
     }
   };
 
   if (!currentConfig) {
     return (
-      <div className="flex h-screen items-center justify-center">
-        <LoadingSpinner size={50} />
+      <div className="flex h-screen flex-col items-center justify-center gap-y-2">
+        <LoadingSpinner size={50} /> <div>Loading code playground</div>
       </div>
     );
   }
@@ -139,26 +138,10 @@ export default function QuestionPage() {
         );
       case "notes":
         return (
-          <Card className="w-full">
-            <CardHeader>
-              <div className="space-y-1.5">
-                <p className="text-sm leading-5 text-gray-500 dark:text-gray-400">
-                  Add your notes and thoughts about this problem. Your notes are
-                  private and are not shared with others.
-                </p>
-              </div>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <Textarea
-                className="min-h-[300px]"
-                value={userNote}
-                onChange={(e) => setUserNote(e.target.value)}
-              />
-              <div className="flex w-full justify-end">
-                <Button onClick={handleCreateorUpdateNote}>Save</Button>
-              </div>
-            </CardContent>
-          </Card>
+          <RichTextEditor
+            value={userNote}
+            onChange={handleCreateorUpdateNote}
+          />
         );
       case "submissions":
         return (
@@ -210,13 +193,13 @@ export default function QuestionPage() {
           </div>
         );
       default:
-        return <div>No tab content available.</div>;
+        return <div className="p-4">No tab content available.</div>;
     }
   };
 
   return (
-    <ResizablePanelGroup direction="horizontal" className="rounded-lg border">
-      <ResizablePanel defaultSize={40} className="m-4">
+    <ResizablePanelGroup direction="horizontal" className="w-full">
+      <ResizablePanel defaultSize={40} className="m-4 w-full">
         <div className="h-full">
           <div className="flex h-10 items-center justify-between bg-zinc-900 sm:rounded-t-lg">
             <div className="flex">
@@ -247,20 +230,18 @@ export default function QuestionPage() {
             </div>
           </div>
 
-          <div className="h-full flex-1 overflow-auto rounded-b-lg bg-primary-foreground">
+          <div className="rounded-b-lg bg-primary-foreground">
             {getContentForTab(activeTab)}
           </div>
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={60} className="h-screen w-full">
-        <div className="m-4">
-          <CodePlayground
-            files={currentConfig.files}
-            customSetup={currentConfig.customSetup}
-            template={currentConfig.template}
-          />
-        </div>
+      <ResizablePanel defaultSize={60} className="m-4 w-full">
+        <CodePlayground
+          files={currentConfig.files}
+          customSetup={currentConfig.customSetup}
+          template={currentConfig.template}
+        />
       </ResizablePanel>
     </ResizablePanelGroup>
   );

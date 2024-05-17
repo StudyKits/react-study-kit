@@ -214,7 +214,7 @@ export default function CodePlayground({
     >
       <SandpackLayout
         id="SandpackLayout"
-        className="flex h-screen w-full flex-col bg-primary-foreground"
+        className="flex h-screen flex-col bg-primary-foreground"
       >
         <TitleBar />
         <MonacoEditor />
