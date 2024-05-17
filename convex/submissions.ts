@@ -1,6 +1,7 @@
 import { v } from "convex/values";
 
 import { mutation, query } from "./_generated/server";
+import { createActivity } from "./activities";
 import { getConvexUser } from "./util";
 
 // Create a new submission
@@ -20,6 +21,11 @@ export const createSubmission = mutation({
       topic: topic,
       questionName: questionName,
       userId: user._id,
+    });
+    await createActivity(ctx, {
+      contentId: newSubmissionId,
+      details: `Submitted ${title} for ${questionName}.`,
+      type: "submission-create",
     });
     return newSubmissionId;
   },
