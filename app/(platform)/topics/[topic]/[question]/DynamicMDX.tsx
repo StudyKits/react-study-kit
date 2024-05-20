@@ -17,7 +17,7 @@ export default function DynamicMDX({ topic, type, question }: DynamicMDXProps) {
 
   return (
     <MDXProvider>
-      <div className="markdown-body h-screen bg-inherit p-4">
+      <div className="markdown-body h-screen overflow-auto p-4 ">
         <MDXComponent />
       </div>
     </MDXProvider>

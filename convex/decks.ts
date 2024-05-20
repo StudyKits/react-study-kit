@@ -36,13 +36,15 @@ export const createDeck = mutation({
       throw new ConvexError("Deck already exists.");
     }
 
-    return ctx.db.insert("decks", {
+    const deckId = await ctx.db.insert("decks", {
       handle: deckHandle,
       shared: false,
       title: args.title.trim(),
       type: "custom",
       userId: user._id,
     });
+
+    return deckId;
   },
 });
 
@@ -61,6 +63,7 @@ export const deleteDeck = mutation({
     }
 
     await deleteFlashcardsByDeckId(ctx, { deckId: args.id }); // Cascade delete flashcards
+
     return ctx.db.delete(args.id);
   },
 });
