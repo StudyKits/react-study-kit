@@ -2,6 +2,8 @@ import { QuestionConfiguration } from "../../types";
 
 const questionCode = `import React from 'react';
 
+import './tailwind-config.js';
+
 const ClickMe = () => {
     return (
       <button data-testid="button" onClick={() => console.log('Clicked!')}>
@@ -33,6 +35,10 @@ describe('ClickMe Component', () => {
 });
 `;
 
+const tailwindCode = `tailwind.config = {
+  important: true,
+};`;
+
 const clickMeConfiguration: QuestionConfiguration = {
   files: {
     "/App.js": {
@@ -43,6 +49,12 @@ const clickMeConfiguration: QuestionConfiguration = {
     },
     "/App.test.js": {
       code: testCode,
+      readOnly: true,
+      active: false,
+      hidden: true,
+    },
+    "/tailwind-config.js": {
+      code: tailwindCode,
       readOnly: true,
       active: false,
       hidden: true,

@@ -236,6 +236,9 @@ export default function CodePlayground({
       files={files}
       customSetup={customSetup}
       id="SandpackProvider"
+      options={{
+        externalResources: ["https://cdn.tailwindcss.com"],
+      }}
     >
       <SandpackLayout
         id="SandpackLayout"
