@@ -14,9 +14,12 @@ import {
 } from "@codesandbox/sandpack-react";
 import { ArrowPathIcon, BackspaceIcon } from "@heroicons/react/24/outline";
 import { useParams } from "next/navigation";
+import { useLocalStorage } from "usehooks-ts";
 
+import { Hint } from "@/components/Hint";
 import { SaveProgressDialog } from "@/components/SaveProgressDialog";
 import { Button } from "@/components/ui/button";
+import { toast } from "@/components/ui/use-toast";
 import { FileConfiguration, template, topic } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -26,18 +29,32 @@ export type mode = "result" | "console" | "tests" | "save";
 
 interface TitleBarProps {
   title?: string;
+  resetToDefaultConfig: () => void;
 }
 
-function TitleBar({ title = "Code Playground" }: TitleBarProps) {
+function TitleBar({
+  title = "Code Playground",
+  resetToDefaultConfig,
+}: TitleBarProps) {
   const { sandpack } = useSandpack();
   const { resetAllFiles } = sandpack;
+
+  const handleResetToDefault = () => {
+    resetToDefaultConfig();
+    resetAllFiles();
+    toast({
+      title: `Code playground reset to default`,
+    });
+  };
 
   return (
     <div className="flex h-10 items-center justify-between bg-zinc-900 px-3 sm:rounded-t-lg">
       <span className="text-sm font-bold text-white">{title}</span>
       <span className="align-center flex">
-        <Button variant="ghost" onClick={() => resetAllFiles()}>
-          <BackspaceIcon className="h-5 w-5 text-zinc-300" />
+        <Button variant="ghost" onClick={handleResetToDefault}>
+          <Hint description={"Reset to default"} sideOffset={15}>
+            <BackspaceIcon className="h-5 w-5 text-zinc-300" />
+          </Hint>
         </Button>
       </span>
     </div>
@@ -58,6 +75,12 @@ function Actions({ mode, setMode }: ConsoleProps) {
   const activeClass = "text-white bb-1";
   const { code } = useActiveCode();
   const { topic, question } = useParams<{ topic: topic; question: string }>();
+  const [value, setValue] = useLocalStorage(`${topic}:${question}`, "");
+
+  // Update local storage with latest code
+  useEffect(() => {
+    setValue(code);
+  }, [code]);
 
   useEffect(() => {
     const stopListening = listen((msg: any) => {
@@ -102,7 +125,7 @@ function Actions({ mode, setMode }: ConsoleProps) {
           onClick={() => setIsSaveProgressDialogOpen(true)}
           variant={"ghost"}
         >
-          Save
+          Save to Cloud
         </Button>
         <button
           onClick={() => {
@@ -190,12 +213,14 @@ interface CodePlaygroundProps {
     dependencies: { [libraryName: string]: string };
   };
   template: template;
+  resetToDefaultConfig: () => void;
 }
 
 export default function CodePlayground({
   template,
   files,
   customSetup,
+  resetToDefaultConfig,
 }: CodePlaygroundProps) {
   const [mode, setMode] = useState<mode>("result");
 
@@ -216,7 +241,7 @@ export default function CodePlayground({
         id="SandpackLayout"
         className="flex h-screen w-full flex-col bg-primary-foreground"
       >
-        <TitleBar />
+        <TitleBar resetToDefaultConfig={resetToDefaultConfig} />
         <MonacoEditor />
         <Actions {...previewProps} />
         <Preview {...previewProps} />

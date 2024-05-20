@@ -56,6 +56,7 @@ const clickMeConfiguration: QuestionConfiguration = {
       "@testing-library/react": "^12.1.2",
       "@testing-library/jest-dom": "^5.14.1",
       "@testing-library/user-event": "^13.2.1",
+      tailwindcss: "^3.3.0",
     },
   },
   template: "react",

@@ -20,3 +20,17 @@ export const topicRoutingMap: { [key: string]: TopicName } = {
   javascript: "JavaScript",
   typescript: "TypeScript",
 };
+export const copyCodeToClipboard = (code: string) => {
+  navigator.clipboard.writeText(code);
+};
+
+export const formattedSubmissionDateTime = (date: Date) =>
+  date.toLocaleString("en-US", {
+    weekday: "long", // "Monday" to "Sunday"
+    year: "numeric", // "2023"
+    month: "long", // "January" to "December"
+    day: "numeric", // 1 to 31
+    hour: "numeric", // 12-hour format, could use '2-digit'
+    minute: "2-digit", // 00 to 59, always 2 digits
+    hour12: true, // Use 12-hour time format with AM/PM
+  });
