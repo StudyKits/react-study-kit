@@ -22,6 +22,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -294,10 +295,15 @@ export default function FlashcardsPage() {
   };
 
   return (
-    <div className="h-full">
-      <ResizablePanelGroup direction="horizontal">
-        <ResizablePanel defaultSize={25}>
-          <div className="overflow-auto p-4">
+    <div className="flex h-screen w-full">
+      <ResizablePanelGroup direction="horizontal" className="flex-grow">
+        <ResizablePanel
+          defaultSize={25}
+          minSize={20}
+          className="flex flex-col overflow-hidden"
+        >
+          <div className="flex flex-col p-4">
+            <Label className="mb-2">Flashcard Deck:</Label>
             <Select
               defaultValue="1"
               onValueChange={handleValueChange}
@@ -434,129 +440,146 @@ export default function FlashcardsPage() {
               </>
             )}
           </div>
-          <div className="flex justify-center space-x-2 p-4">
-            <Button
-              onClick={() => handleFilterChange("all")}
-              className={
-                filter === "all"
-                  ? "bg-blue-500 text-xs text-white"
-                  : "bg-gray-200 text-black"
-              }
-            >
-              Show All
-            </Button>
-            <Button
-              onClick={() => handleFilterChange("know")}
-              className={
-                filter === "know"
-                  ? "bg-blue-500 text-white"
-                  : "bg-gray-200 text-black"
-              }
-            >
-              Know
-            </Button>
-            <Button
-              onClick={() => handleFilterChange("stillLearning")}
-              className={
-                filter === "stillLearning"
-                  ? "bg-blue-500 text-white"
-                  : "bg-gray-200 text-black"
-              }
-            >
-              Still Learning
-            </Button>
+
+          <div className="flex space-x-2 p-4">
+            <Label>Filters:</Label>
+            <RadioGroup defaultValue="showAll">
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem
+                  value="showAll"
+                  id="r1"
+                  onClick={() => handleFilterChange("all")}
+                />
+                <Label htmlFor="r1">Show All</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem
+                  value="showKnow"
+                  id="r2"
+                  onClick={() => handleFilterChange("know")}
+                />
+                <Label htmlFor="r2">Show Know</Label>
+              </div>
+              <div className="flex items-center space-x-2">
+                <RadioGroupItem
+                  value="showStillLearning"
+                  id="r3"
+                  onClick={() => handleFilterChange("stillLearning")}
+                />
+                <Label htmlFor="r3">Show Still Learning</Label>
+              </div>
+            </RadioGroup>
           </div>
-          <div className="flex justify-center">
-            <div className="flex items-center space-x-2">
-              <Switch
-                checked={hideKnown}
-                disabled={filter !== "all"}
-                id="hide-known"
-                onCheckedChange={handleShowKnownChange}
-              />
-              <Label htmlFor="hide-known">Hide Known</Label>
+
+          <div className="mt-4 flex items-center justify-start space-x-2 pl-4 pr-4">
+            <Switch
+              checked={hideKnown}
+              disabled={filter !== "all"}
+              id="hide-known"
+              onCheckedChange={handleShowKnownChange}
+            />
+            <Label htmlFor="hide-known">Hide Known in list below</Label>
+          </div>
+
+          <div className="mb-4 flex justify-center overflow-y-auto  p-4">
+            <div className="flex flex-col space-y-2">
+              {filteredCards.map((flashcard, index) => (
+                <Card
+                  className={cn(
+                    "cursor-pointer p-2",
+                    { "bg-muted": currentIndex === index },
+                    knowCards.has(flashcard.id)
+                      ? cn("bg-green-400 text-[#070503] hover:bg-green-200", {
+                          "bg-green-200": currentIndex === index,
+                        })
+                      : stillLearningCards.has(flashcard.id)
+                        ? cn("bg-red-400 text-[#070503] hover:bg-red-200", {
+                            "bg-red-200": currentIndex === index,
+                          })
+                        : "hover:bg-accent",
+                  )}
+                  key={flashcard.id}
+                  onClick={() => setCurrentIndex(index)}
+                >
+                  <div className="flex justify-between">
+                    <p>{flashcard.topic}</p>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        {showFlashcardMore && (
+                          <Button variant="ghost" className="h-8 w-8 p-0">
+                            <span className="sr-only">Open menu</span>
+                            <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                        )}
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        {selectedDeckIsCustom && (
+                          <>
+                            <DropdownMenuItem
+                              onSelect={handleEditFlashcardSelect(flashcard)}
+                            >
+                              Edit
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onSelect={handleDeleteFlashcardSelect(flashcard)}
+                            >
+                              Delete
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onSelect={handleDuplicateFlashcardSelect(
+                                flashcard,
+                              )}
+                            >
+                              Duplicate
+                            </DropdownMenuItem>
+                          </>
+                        )}
+                        {hasCustomDecks && (
+                          <DropdownMenuItem
+                            onSelect={handleCopyToDeckSelect(flashcard)}
+                          >
+                            Copy to Deck
+                          </DropdownMenuItem>
+                        )}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
+                  <div className="mt-2">
+                    <p className="line-clamp-3 text-xs font-light">
+                      {flashcard.question}
+                    </p>
+                  </div>
+                </Card>
+              ))}
+              {selectedDeckIsCustom && (
+                <Card
+                  className={cn("cursor-pointer p-2 hover:bg-accent")}
+                  onClick={handleCreateNewFlashcardClick}
+                >
+                  <div className="flex justify-center">
+                    <span className="font-medium">New Flashcard</span>
+                  </div>
+                </Card>
+              )}
             </div>
-          </div>
-          <div className="h-full p-5">
-            {filteredCards.map((flashcard, index) => (
-              <Card
-                className={cn(
-                  "mt-3 cursor-pointer p-2",
-                  { "bg-muted": currentIndex === index },
-                  knowCards.has(flashcard.id)
-                    ? "bg-green-400 text-[#070503] hover:bg-green-200"
-                    : stillLearningCards.has(flashcard.id)
-                      ? "bg-red-400 text-[#070503] hover:bg-red-200"
-                      : "hover:bg-accent",
-                )}
-                key={flashcard.id}
-                onClick={() => setCurrentIndex(index)}
-              >
-                <div className="flex justify-between">
-                  <p>{flashcard.topic}</p>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      {showFlashcardMore && (
-                        <Button variant="ghost" className="h-8 w-8 p-0">
-                          <span className="sr-only">Open menu</span>
-                          <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                      )}
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      {selectedDeckIsCustom && (
-                        <>
-                          <DropdownMenuItem
-                            onSelect={handleEditFlashcardSelect(flashcard)}
-                          >
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onSelect={handleDeleteFlashcardSelect(flashcard)}
-                          >
-                            Delete
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onSelect={handleDuplicateFlashcardSelect(flashcard)}
-                          >
-                            Duplicate
-                          </DropdownMenuItem>
-                        </>
-                      )}
-                      {hasCustomDecks && (
-                        <DropdownMenuItem
-                          onSelect={handleCopyToDeckSelect(flashcard)}
-                        >
-                          Copy to Deck
-                        </DropdownMenuItem>
-                      )}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-                <div className="mt-2">
-                  <p className="line-clamp-3 text-xs font-light">
-                    {flashcard.question}
-                  </p>
-                </div>
-              </Card>
-            ))}
-            {selectedDeckIsCustom && (
-              <Card
-                className={cn("mt-3 cursor-pointer p-2 hover:bg-accent")}
-                onClick={handleCreateNewFlashcardClick}
-              >
-                <div className="flex justify-center">
-                  <span className="font-medium">New Flashcard</span>
-                </div>
-              </Card>
-            )}
           </div>
         </ResizablePanel>
         <ResizableHandle withHandle />
-        <ResizablePanel defaultSize={75}>
-          <ResizablePanelGroup direction="vertical">
-            <ResizablePanel defaultSize={50}>
-              <div className="flex h-full flex-col p-4">
+        <ResizablePanel
+          defaultSize={75}
+          minSize={50}
+          className="flex flex-col overflow-hidden"
+        >
+          <ResizablePanelGroup
+            direction="vertical"
+            className="h-full flex-grow"
+          >
+            <ResizablePanel
+              defaultSize={50}
+              minSize={40}
+              className="flex flex-col overflow-hidden"
+            >
+              <div className="flex h-full flex-col overflow-hidden p-4">
                 <div className="flex justify-between p-4">
                   <div className="flex items-center space-x-2 text-red-500">
                     <div className="border border-red-500 p-2 text-xs">
@@ -638,7 +661,11 @@ export default function FlashcardsPage() {
               </div>
             </ResizablePanel>
             <ResizableHandle withHandle />
-            <ResizablePanel defaultSize={50}>
+            <ResizablePanel
+              defaultSize={50}
+              minSize={40}
+              className="flex flex-col overflow-hidden"
+            >
               <div className="flex h-full flex-col p-4">
                 <Whiteboard />
               </div>

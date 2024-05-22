@@ -175,7 +175,7 @@ export default function QuestionsTable({ data }: { data: Question[] }) {
   });
 
   return (
-    <div className="w-ful h-full">
+    <div className="h-full w-full">
       <div className="flex items-center py-4">
         <Input
           placeholder="Search by question title..."

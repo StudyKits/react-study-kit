@@ -39,6 +39,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -395,6 +396,29 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Radio Group
+  const radioGroup = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Radio Group</div>
+      <div className="flex-1 space-x-4">
+        <RadioGroup defaultValue="comfortable">
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="default" id="r1" />
+            <Label htmlFor="r1">Default</Label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="comfortable" id="r2" />
+            <Label htmlFor="r2">Comfortable</Label>
+          </div>
+          <div className="flex items-center space-x-2">
+            <RadioGroupItem value="compact" id="r3" />
+            <Label htmlFor="r3">Compact</Label>
+          </div>
+        </RadioGroup>{" "}
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <h1 className="mb-10 text-center text-xl font-bold">Design System</h1>
@@ -430,6 +454,7 @@ export default function DesignSystemPage() {
         {timer}
         {loadingSpinner}
         {textArea}
+        {radioGroup}
       </div>
     </div>
   );
