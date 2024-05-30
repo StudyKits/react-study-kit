@@ -25,7 +25,7 @@ export const pay = action({
 
     const domain = process.env.HOSTING_URL ?? "http://localhost:4000";
     const stripe = new Stripe(process.env.STRIPE_KEY!, {
-      apiVersion: "2023-10-16",
+      apiVersion: "2024-04-10",
     });
     const session = await stripe.checkout.sessions.create({
       line_items: [{ price: process.env.PRICE_ID_MONTHLY!, quantity: 1 }],
@@ -46,7 +46,7 @@ export const fulfill = internalAction({
   args: { signature: v.string(), payload: v.string() },
   handler: async (ctx, args) => {
     const stripe = new Stripe(process.env.STRIPE_KEY!, {
-      apiVersion: "2023-10-16",
+      apiVersion: "2024-04-10",
     });
 
     const webhookSecret = process.env.STRIPE_WEBHOOKS_SECRET!;
