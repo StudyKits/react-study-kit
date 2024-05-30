@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import {
   Bars3Icon,
@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/table";
 import { api } from "@/convex/_generated/api";
 import { QuestionConfiguration, topic } from "@/lib/types";
+import { debounce } from "@/lib/utils";
 
 import CodePlayground from "./CodePlayground";
 import DynamicMDX from "./DynamicMDX";
@@ -118,6 +119,12 @@ export default function QuestionPage() {
     }
   };
 
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const debouncedHandleCreateorUpdateNote = useCallback(
+    debounce(handleCreateorUpdateNote, 3000),
+    [handleCreateorUpdateNote],
+  );
+
   if (!currentConfig) {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-y-2">
@@ -140,7 +147,7 @@ export default function QuestionPage() {
         return (
           <RichTextEditor
             content={userNote}
-            onChange={handleCreateorUpdateNote}
+            onChange={debouncedHandleCreateorUpdateNote}
           />
         );
       case "submissions":
