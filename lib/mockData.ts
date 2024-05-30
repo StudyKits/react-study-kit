@@ -743,5 +743,3 @@ export const questionProgress: Record<TopicName, QuestionProgress> = {
     totalQuestions: 9,
   },
 };
-
-export const streakDays = 6;

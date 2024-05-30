@@ -5,12 +5,11 @@ import { PropsWithChildren } from "react";
 import { useClerk } from "@clerk/nextjs";
 import Link from "next/link";
 
+import { ActivityCalendar } from "@/components/ActivityCalendar";
 import { ActivityList } from "@/components/ActivityList";
-import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { ONE_DAY_IN_MS } from "@/lib/constants";
-import { questionProgress, streakDays, topics } from "@/lib/mockData";
+import { questionProgress, topics } from "@/lib/mockData";
 import { cn } from "@/lib/utils";
 
 import QuestionsTable from "../topics/[topic]/questionsTable";
@@ -36,25 +35,6 @@ const QuestionProgress = () => {
         );
       })}
     </Card>
-  );
-};
-
-const StreakCalendar = () => {
-  return (
-    <div className="flex flex-col items-center space-y-2">
-      {streakDays > 2 && (
-        <h3 className="text-lg font-medium">{`You're on a ${streakDays} day streak!`}</h3>
-      )}
-      <Card className="p-4">
-        <Calendar
-          mode="range"
-          selected={{
-            from: new Date(new Date().getTime() - streakDays * ONE_DAY_IN_MS),
-            to: new Date(),
-          }}
-        />
-      </Card>
-    </div>
   );
 };
 
@@ -177,12 +157,16 @@ export default function DashboardPage() {
             </DashboardItem>
           </DashboardColumn>
           <DashboardColumn>
-            <DashboardItem compress>
-              <StreakCalendar />
-            </DashboardItem>
-            <DashboardItem compress title="Activity List">
-              <ActivityList />
-            </DashboardItem>
+            {user && (
+              <DashboardItem compress>
+                <ActivityCalendar />
+              </DashboardItem>
+            )}
+            {user && (
+              <DashboardItem compress title="Activity List">
+                <ActivityList />
+              </DashboardItem>
+            )}
           </DashboardColumn>
         </DashboardRow>
         <DashboardItem>

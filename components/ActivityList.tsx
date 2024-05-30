@@ -27,8 +27,15 @@ export const ActivityList = () => {
         const date = new Date(activity._creationTime);
 
         return (
-          <Card className="my-4 p-4" key={activity._id}>
-            {`${format(date, "MMM d h:m a")} - ${activity.details}`}
+          <Card className="my-4 p-4 pt-3" key={activity._id}>
+            <div>
+              <span className="text-xs text-muted-foreground">
+                {format(date, "MMM d, h:mm a")}
+              </span>
+            </div>
+            <div>
+              <span className="text-sm">{activity.details}</span>
+            </div>
           </Card>
         );
       })}
