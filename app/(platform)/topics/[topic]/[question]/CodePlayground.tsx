@@ -75,10 +75,11 @@ function Actions({ mode, setMode }: ConsoleProps) {
   const activeClass = "text-white bb-1";
   const { code } = useActiveCode();
   const { topic, question } = useParams<{ topic: topic; question: string }>();
-  const [value, setValue] = useLocalStorage(`${topic}:${question}`, "");
+  const [, setValue] = useLocalStorage(`${topic}:${question}`, "");
 
   // Update local storage with latest code
   useEffect(() => {
+    console.log("setValue", code);
     setValue(code);
   }, [code]);
 

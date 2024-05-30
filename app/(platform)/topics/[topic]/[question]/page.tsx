@@ -20,7 +20,6 @@ import {
 } from "@heroicons/react/24/outline";
 import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useParams } from "next/navigation";
-import { useLocalStorage } from "usehooks-ts";
 
 import { Hint } from "@/components/Hint";
 import RichTextEditor from "@/components/RichTextEditor";
@@ -106,18 +105,20 @@ export default function QuestionPage() {
     });
   };
 
-  const [activeTab, setActiveTab] = useState("notes");
+  const [activeTab, setActiveTab] = useState("description");
 
   const { topic, question } = useParams<{ topic: topic; question: string }>();
   const [defaultConfig, setDefaultConfig] =
     useState<QuestionConfiguration | null>(null);
   const [selectedSubmissionConfig, setSelectedSubmissionConfig] =
     useState<QuestionConfiguration | null>(null);
-  const [value, setValue] = useLocalStorage(`${topic}:${question}`, "");
 
   useEffect(() => {
     async function fetchQuestionConfig() {
       try {
+        const value = JSON.parse(
+          localStorage.getItem(`${topic}:${question}`) ?? "",
+        );
         const configModule = await import(
           `../../../../../lib/questions/${topic}/${question}`
         );
