@@ -46,6 +46,37 @@ export const getActivities = query({
   },
 });
 
+export const getActivitiesByMonth = query({
+  args: {
+    month: v.number(),
+    year: v.number(),
+  },
+  handler: async (ctx, args) => {
+    const user = await getConvexUser(ctx);
+
+    const startDate = new Date(args.year, args.month - 1, 1);
+    const endDate = new Date(args.year, args.month, 1);
+
+    return ctx.db
+      .query("activities")
+      .withIndex("by_userId", (q) => q.eq("userId", user._id))
+      .filter((q) =>
+        q.and(
+          q.or(
+            q.eq(q.field("type"), "daily-visit"),
+            q.eq(q.field("type"), "deck-create"),
+            q.eq(q.field("type"), "deck-delete"),
+            q.eq(q.field("type"), "submission-create"),
+          ),
+          q.gte(q.field("_creationTime"), startDate.getTime()),
+          q.lt(q.field("_creationTime"), endDate.getTime()),
+        ),
+      )
+      .order("desc")
+      .collect();
+  },
+});
+
 export const getLastDailyVisit = query({
   handler: async (ctx) => {
     const user = await getConvexUser(ctx);

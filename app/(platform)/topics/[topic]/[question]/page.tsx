@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import {
   SandpackCodeEditor,
@@ -43,7 +43,11 @@ import { toast } from "@/components/ui/use-toast";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
 import { QuestionConfiguration, topic } from "@/lib/types";
-import { copyCodeToClipboard, formattedSubmissionDateTime } from "@/lib/utils";
+import {
+  copyCodeToClipboard,
+  debounce,
+  formattedSubmissionDateTime,
+} from "@/lib/utils";
 
 import CodePlayground from "./CodePlayground";
 import DynamicMDX from "./DynamicMDX";
@@ -102,7 +106,7 @@ export default function QuestionPage() {
     });
   };
 
-  const [activeTab, setActiveTab] = useState("description");
+  const [activeTab, setActiveTab] = useState("notes");
 
   const { topic, question } = useParams<{ topic: topic; question: string }>();
   const [defaultConfig, setDefaultConfig] =
@@ -179,7 +183,7 @@ export default function QuestionPage() {
     if (getNotes && getNotes.length > 0) {
       setUserNote(getNotes[0].text);
     }
-  }, [getNotes]);
+  }, [getNotes, createNote]);
 
   const handleCreateorUpdateNote = (value: string) => {
     if (getNotes && getNotes.length > 0) {
@@ -188,6 +192,12 @@ export default function QuestionPage() {
       createNote({ text: value, questionName: question });
     }
   };
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const debouncedHandleCreateorUpdateNote = useCallback(
+    debounce(handleCreateorUpdateNote, 3000),
+    [handleCreateorUpdateNote],
+  );
 
   if (!defaultConfig) {
     return (
@@ -210,8 +220,8 @@ export default function QuestionPage() {
       case "notes":
         return (
           <RichTextEditor
-            value={userNote}
-            onChange={handleCreateorUpdateNote}
+            content={userNote}
+            onChange={debouncedHandleCreateorUpdateNote}
           />
         );
       case "submissions":
