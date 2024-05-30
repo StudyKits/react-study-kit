@@ -74,7 +74,7 @@ export default function QuestionPage() {
   const userSubmissions =
     useQuery(api.submissions.get, isAuthenticated ? undefined : "skip") || [];
 
-  const [activeTab, setActiveTab] = useState("description");
+  const [activeTab, setActiveTab] = useState("notes");
 
   const { topic, question } = useParams<{ topic: topic; question: string }>();
   const [currentConfig, setCurrentConfig] =
@@ -108,7 +108,7 @@ export default function QuestionPage() {
     if (getNotes && getNotes.length > 0) {
       setUserNote(getNotes[0].text);
     }
-  }, [getNotes]);
+  }, [getNotes, createNote]);
 
   const handleCreateorUpdateNote = (value: string) => {
     if (getNotes && getNotes.length > 0) {
@@ -139,7 +139,7 @@ export default function QuestionPage() {
       case "notes":
         return (
           <RichTextEditor
-            value={userNote}
+            content={userNote}
             onChange={handleCreateorUpdateNote}
           />
         );

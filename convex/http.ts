@@ -48,8 +48,8 @@ http.route({
       switch (result.type) {
         case "user.created":
           await ctx.runMutation(internal.users.createUser, {
-            firstName: result.data.first_name,
-            lastName: result.data.last_name,
+            firstName: result.data.first_name ?? "",
+            lastName: result.data.last_name ?? "",
             email: result.data.email_addresses[0]?.email_address,
             userId: result.data.id,
           });
