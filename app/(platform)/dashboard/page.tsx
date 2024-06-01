@@ -137,7 +137,7 @@ export default function DashboardPage() {
   const challenges = topics.flatMap((topic) => topic.challenges);
 
   return (
-    <div className="flex w-screen justify-center overflow-auto md:w-full">
+    <div className="flex h-full w-screen justify-center overflow-auto md:w-full">
       <div className="flex max-w-screen-2xl flex-col space-y-6 px-10 py-20 md:px-20 xl:px-40">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">
