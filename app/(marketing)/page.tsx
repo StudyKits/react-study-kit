@@ -49,7 +49,7 @@ const secondaryFeatures = [
   {
     name: "Curated Interview Questions",
     description:
-      "Get access to a curated list of questions challenges that cover beginner to advanced topics, ensuring a comprehensive preparation journey.",
+      "Get access to a curated list of questions that cover beginner to advanced topics, ensuring a comprehensive preparation journey.",
     icon: ClipboardDocumentListIcon,
   },
   {
