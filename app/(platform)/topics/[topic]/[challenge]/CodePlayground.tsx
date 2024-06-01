@@ -74,12 +74,11 @@ function Actions({ mode, setMode }: ConsoleProps) {
   const { refresh } = useSandpackNavigation();
   const activeClass = "text-white bb-1";
   const { code } = useActiveCode();
-  const { topic, question } = useParams<{ topic: topic; question: string }>();
-  const [, setValue] = useLocalStorage(`${topic}:${question}`, "");
+  const { topic, challenge } = useParams<{ topic: topic; challenge: string }>();
+  const [, setValue] = useLocalStorage(`${topic}:${challenge}`, "");
 
   // Update local storage with latest code
   useEffect(() => {
-    console.log("setValue", code);
     setValue(code);
   }, [code]);
 
@@ -149,7 +148,7 @@ function Actions({ mode, setMode }: ConsoleProps) {
         onOpenChange={setIsSaveProgressDialogOpen}
         code={code}
         topic={topic}
-        questionName={question}
+        challengeName={challenge}
       />
     </div>
   );

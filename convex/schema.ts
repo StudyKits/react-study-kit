@@ -4,7 +4,7 @@ import { v } from "convex/values";
 export default defineSchema({
   notes: defineTable({
     userId: v.id("users"),
-    questionName: v.string(),
+    challengeName: v.string(),
     text: v.string(),
   }).index("by_userId", ["userId"]),
   decks: defineTable({
@@ -37,10 +37,6 @@ export default defineSchema({
   })
     .index("by_userId", ["userId"])
     .index("by_deckId", ["deckId"]),
-  tasks: defineTable({
-    isCompleted: v.boolean(),
-    text: v.string(),
-  }),
   users: defineTable({
     firstName: v.string(),
     lastName: v.string(),
@@ -55,7 +51,7 @@ export default defineSchema({
     title: v.string(),
     code: v.string(),
     topic: v.string(),
-    questionName: v.string(),
+    challengeName: v.string(),
     userId: v.id("users"),
   }).index("by_userId", ["userId"]),
   activities: defineTable({

@@ -40,9 +40,9 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Question } from "@/lib/types";
+import { Challenge } from "@/lib/types";
 
-export const columns: ColumnDef<Question>[] = [
+export const columns: ColumnDef<Challenge>[] = [
   // {
   //   id: "select",
   //   header: ({ table }) => (
@@ -118,7 +118,7 @@ export const columns: ColumnDef<Question>[] = [
     id: "actions",
     enableHiding: false,
     cell: ({ row }) => {
-      const question = row.original;
+      const challenge = row.original;
 
       return (
         <DropdownMenu>
@@ -131,9 +131,9 @@ export const columns: ColumnDef<Question>[] = [
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
             <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(question.href)}
+              onClick={() => navigator.clipboard.writeText(challenge.href)}
             >
-              Copy question link
+              Copy challenge link
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Add to playlist</DropdownMenuItem>
@@ -145,7 +145,7 @@ export const columns: ColumnDef<Question>[] = [
   },
 ];
 
-export default function QuestionsTable({ data }: { data: Question[] }) {
+export default function ChallengesTable({ data }: { data: Challenge[] }) {
   const router = useRouter();
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
@@ -178,7 +178,7 @@ export default function QuestionsTable({ data }: { data: Question[] }) {
     <div className="h-full w-full">
       <div className="flex items-center py-4">
         <Input
-          placeholder="Search by question title..."
+          placeholder="Search by challenge title..."
           value={(table.getColumn("title")?.getFilterValue() as string) ?? ""}
           onChange={(event) =>
             table.getColumn("title")?.setFilterValue(event.target.value)

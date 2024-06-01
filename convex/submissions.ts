@@ -10,21 +10,21 @@ export const createSubmission = mutation({
     title: v.string(),
     code: v.string(),
     topic: v.string(),
-    questionName: v.string(),
+    challengeName: v.string(),
   },
   handler: async (ctx, args) => {
     const user = await getConvexUser(ctx);
-    const { title, code, topic, questionName } = args;
+    const { title, code, topic, challengeName } = args;
     const newSubmissionId = await ctx.db.insert("submissions", {
       title: title,
       code: code,
       topic: topic,
-      questionName: questionName,
+      challengeName: challengeName,
       userId: user._id,
     });
     await createActivity(ctx, {
       contentId: newSubmissionId,
-      details: `Submitted ${title} for ${questionName}.`,
+      details: `Submitted ${title} for ${challengeName}.`,
       type: "submission-create",
     });
     return newSubmissionId;

@@ -30,7 +30,7 @@ export type Deck = {
   shared: boolean;
 };
 
-export type Question = {
+export type Challenge = {
   id: number;
   title: string;
   description: string;
@@ -48,7 +48,7 @@ export type TopicName = "React" | "HTML" | "CSS" | "JavaScript" | "TypeScript";
 export type Topic = {
   name: TopicName;
   icon: ElementType;
-  questions: Question[];
+  challenges: Challenge[];
 };
 
 export interface FileConfiguration {
@@ -58,7 +58,7 @@ export interface FileConfiguration {
   hidden: boolean;
 }
 
-export interface QuestionConfiguration {
+export interface ChallengeConfiguration {
   files: { [filePath: string]: FileConfiguration };
   customSetup: {
     dependencies: { [packageName: string]: string };
@@ -66,7 +66,7 @@ export interface QuestionConfiguration {
   template: template;
 }
 
-export interface QuestionProgress {
+export interface ChallengeProgress {
   numCompleted: number;
-  totalQuestions: number;
+  totalChallenges: number;
 }

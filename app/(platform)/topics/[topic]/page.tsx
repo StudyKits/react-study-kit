@@ -13,7 +13,7 @@ import { topics } from "@/lib/mockData";
 import { TopicName } from "@/lib/types";
 import { cn, topicRoutingMap } from "@/lib/utils";
 
-import QuestionsTable from "./questionsTable";
+import ChallengesTable from "./challengesTable";
 
 export default function TopicsPage({ params }: { params: { topic: string } }) {
   const [selectedTopic, setSelectedTopic] = useState(
@@ -54,7 +54,7 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
                   <SVGIcon name={topic.name} />
                   <div className="flex flex-col space-y-1 text-start">
                     <div className="text-sm">{topic.name}</div>
-                    <div className="text-xs">3 questions</div>
+                    <div className="text-xs">3 challenges</div>
                   </div>
                 </Button>
               ))}
@@ -65,7 +65,7 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={75}>
         <div className="flex h-full flex-col gap-10 p-6">
-          <QuestionsTable data={topicData.questions} />
+          <ChallengesTable data={topicData.challenges} />
         </div>
       </ResizablePanel>
     </ResizablePanelGroup>

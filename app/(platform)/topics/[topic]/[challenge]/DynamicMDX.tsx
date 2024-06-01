@@ -6,13 +6,19 @@ import { topic } from "@/lib/types";
 interface DynamicMDXProps {
   topic: topic;
   type: "description" | "solutions";
-  question: string;
+  challenge: string;
 }
 
-export default function DynamicMDX({ topic, type, question }: DynamicMDXProps) {
+export default function DynamicMDX({
+  topic,
+  type,
+  challenge,
+}: DynamicMDXProps) {
   const MDXComponent = dynamic(
     () =>
-      import(`../../../../../lib/questions/${topic}/${question}-${type}.mdx`),
+      import(
+        `../../../../../content/challenges/${topic}/${challenge}/${type}.mdx`
+      ),
   );
 
   return (

@@ -9,18 +9,18 @@ import { ActivityCalendar } from "@/components/ActivityCalendar";
 import { ActivityList } from "@/components/ActivityList";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { questionProgress, topics } from "@/lib/mockData";
+import { challengeProgress, topics } from "@/lib/mockData";
 import { cn } from "@/lib/utils";
 
-import QuestionsTable from "../topics/[topic]/questionsTable";
+import ChallengesTable from "../topics/[topic]/challengesTable";
 
-const QuestionProgress = () => {
+const ChallengeProgress = () => {
   return (
     <Card className="flex w-full flex-wrap justify-center p-2">
-      {Object.entries(questionProgress).map(([topic, progress]) => {
-        const { numCompleted, totalQuestions } = progress;
+      {Object.entries(challengeProgress).map(([topic, progress]) => {
+        const { numCompleted, totalChallenges } = progress;
         const progressPercent = Math.floor(
-          (numCompleted / totalQuestions) * 100,
+          (numCompleted / totalChallenges) * 100,
         );
 
         return (
@@ -30,7 +30,7 @@ const QuestionProgress = () => {
               <Progress className="mr-2 mt-1" value={progressPercent} />
               <p className="text-sm font-medium">{`${progressPercent}%`}</p>
             </div>
-            <p className="text-xs text-muted-foreground">{`${numCompleted}/${totalQuestions} completed`}</p>
+            <p className="text-xs text-muted-foreground">{`${numCompleted}/${totalChallenges} completed`}</p>
           </div>
         );
       })}
@@ -134,7 +134,7 @@ const DashboardItem = ({ children, compress, title }: DashboardItemProps) => {
 export default function DashboardPage() {
   const { user } = useClerk();
 
-  const questions = topics.flatMap((topic) => topic.questions);
+  const challenges = topics.flatMap((topic) => topic.challenges);
 
   return (
     <div className="flex w-screen justify-center overflow-auto md:w-full">
@@ -150,7 +150,7 @@ export default function DashboardPage() {
         <DashboardRow>
           <DashboardColumn flex>
             <DashboardItem>
-              <QuestionProgress />
+              <ChallengeProgress />
             </DashboardItem>
             <DashboardItem title="Quick Links">
               <QuickLinks />
@@ -170,7 +170,7 @@ export default function DashboardPage() {
           </DashboardColumn>
         </DashboardRow>
         <DashboardItem>
-          <QuestionsTable data={questions} />
+          <ChallengesTable data={challenges} />
         </DashboardItem>
       </div>
     </div>

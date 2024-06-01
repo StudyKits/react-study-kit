@@ -5,13 +5,13 @@ import { getConvexUser } from "./util";
 
 // Create a new note
 export const createNote = mutation({
-  args: { text: v.string(), questionName: v.string() },
+  args: { text: v.string(), challengeName: v.string() },
   handler: async (ctx, args) => {
     const user = await getConvexUser(ctx);
     const newNoteId = await ctx.db.insert("notes", {
       userId: user._id,
       text: args.text,
-      questionName: args.questionName,
+      challengeName: args.challengeName,
     });
     return newNoteId;
   },

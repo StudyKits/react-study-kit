@@ -41,7 +41,7 @@ import {
 import { toast } from "@/components/ui/use-toast";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
-import { QuestionConfiguration, topic } from "@/lib/types";
+import { ChallengeConfiguration, topic } from "@/lib/types";
 import {
   copyCodeToClipboard,
   debounce,
@@ -82,7 +82,7 @@ const TabButton = ({
   </Button>
 );
 
-export default function QuestionPage() {
+export default function ChallengesPage() {
   const { isAuthenticated } = useConvexAuth();
   const convex = useConvex();
 
@@ -107,20 +107,20 @@ export default function QuestionPage() {
 
   const [activeTab, setActiveTab] = useState("description");
 
-  const { topic, question } = useParams<{ topic: topic; question: string }>();
+  const { topic, challenge } = useParams<{ topic: topic; challenge: string }>();
   const [defaultConfig, setDefaultConfig] =
-    useState<QuestionConfiguration | null>(null);
+    useState<ChallengeConfiguration | null>(null);
   const [selectedSubmissionConfig, setSelectedSubmissionConfig] =
-    useState<QuestionConfiguration | null>(null);
+    useState<ChallengeConfiguration | null>(null);
 
   useEffect(() => {
-    async function fetchQuestionConfig() {
+    async function fetchChallengeConfig() {
       try {
         const value = JSON.parse(
-          localStorage.getItem(`${topic}:${question}`) ?? "",
+          localStorage.getItem(`${topic}:${challenge}`) ?? "",
         );
         const configModule = await import(
-          `../../../../../lib/questions/${topic}/${question}`
+          `../../../../../content/challenges/${topic}/${challenge}/starterCode`
         );
         const defaultConfig = configModule.default;
         setDefaultConfig(defaultConfig);
@@ -142,12 +142,12 @@ export default function QuestionPage() {
           });
         }
       } catch (error) {
-        console.error("Failed to fetch question configuration:", error);
+        console.error("Failed to fetch challenge configuration:", error);
       }
     }
 
-    fetchQuestionConfig();
-  }, [question, topic]);
+    fetchChallengeConfig();
+  }, [challenge, topic]);
 
   const handleSendToCodePlayground = (submission: Doc<"submissions">) => {
     if (defaultConfig) {
@@ -190,7 +190,7 @@ export default function QuestionPage() {
     if (getNotes && getNotes.length > 0) {
       updateNote({ id: getNotes[0]._id, text: value });
     } else {
-      createNote({ text: value, questionName: question });
+      createNote({ text: value, challengeName: challenge });
     }
   };
 
@@ -212,11 +212,11 @@ export default function QuestionPage() {
     switch (tabKey) {
       case "description":
         return (
-          <DynamicMDX topic={topic} type="description" question={question} />
+          <DynamicMDX topic={topic} type="description" challenge={challenge} />
         );
       case "solutions":
         return (
-          <DynamicMDX topic={topic} type="solutions" question={question} />
+          <DynamicMDX topic={topic} type="solutions" challenge={challenge} />
         );
       case "notes":
         return (

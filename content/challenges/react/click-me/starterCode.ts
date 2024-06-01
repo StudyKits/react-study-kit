@@ -1,6 +1,6 @@
-import { QuestionConfiguration } from "../../types";
+import { ChallengeConfiguration } from "@/lib/types";
 
-const questionCode = `import React from 'react';
+const challengeCode = `import React from 'react';
 
 import './tailwind-config.js';
 
@@ -39,10 +39,10 @@ const tailwindCode = `tailwind.config = {
   important: true,
 };`;
 
-const clickMeConfiguration: QuestionConfiguration = {
+const clickMeConfiguration: ChallengeConfiguration = {
   files: {
     "/App.js": {
-      code: questionCode,
+      code: challengeCode,
       readOnly: false,
       active: true,
       hidden: false,

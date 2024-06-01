@@ -1,4 +1,5 @@
 import { PiCards } from "react-icons/pi";
+import * as SiIcons from "react-icons/si";
 import {
   SiAmazon,
   SiApple,
@@ -11,9 +12,8 @@ import {
   SiReact,
   SiTypescript,
 } from "react-icons/si";
-import * as SiIcons from "react-icons/si";
 
-import { Deck, Flashcard, QuestionProgress, Topic, TopicName } from "./types";
+import { ChallengeProgress, Deck, Flashcard, Topic, TopicName } from "./types";
 
 const react: Flashcard[] = [
   {
@@ -521,7 +521,7 @@ export const topics: Topic[] = [
   {
     name: "React",
     icon: SiIcons.SiReact,
-    questions: [
+    challenges: [
       {
         id: 1,
         title: "Click me",
@@ -564,7 +564,7 @@ export const topics: Topic[] = [
   {
     name: "HTML",
     icon: SiIcons.SiHtml5,
-    questions: [
+    challenges: [
       {
         id: 1,
         title: "Basic Page Structure",
@@ -603,7 +603,7 @@ export const topics: Topic[] = [
   {
     name: "CSS",
     icon: SiIcons.SiCss3,
-    questions: [
+    challenges: [
       {
         id: 1,
         title: "Box Model",
@@ -642,7 +642,7 @@ export const topics: Topic[] = [
   {
     name: "JavaScript",
     icon: SiIcons.SiJavascript,
-    questions: [
+    challenges: [
       {
         id: 1,
         title: "Add",
@@ -681,7 +681,7 @@ export const topics: Topic[] = [
   {
     name: "TypeScript",
     icon: SiIcons.SiTypescript,
-    questions: [
+    challenges: [
       {
         id: 1,
         title: "Basic Types",
@@ -721,25 +721,25 @@ export const topics: Topic[] = [
   },
 ];
 
-export const questionProgress: Record<TopicName, QuestionProgress> = {
+export const challengeProgress: Record<TopicName, ChallengeProgress> = {
   CSS: {
     numCompleted: 3,
-    totalQuestions: 9,
+    totalChallenges: 9,
   },
   HTML: {
     numCompleted: 4,
-    totalQuestions: 9,
+    totalChallenges: 9,
   },
   JavaScript: {
     numCompleted: 5,
-    totalQuestions: 9,
+    totalChallenges: 9,
   },
   React: {
     numCompleted: 6,
-    totalQuestions: 9,
+    totalChallenges: 9,
   },
   TypeScript: {
     numCompleted: 7,
-    totalQuestions: 9,
+    totalChallenges: 9,
   },
 };

@@ -33,7 +33,7 @@ import { toast } from "./ui/use-toast";
 interface SaveProgressProps {
   code: string;
   topic: string;
-  questionName: string;
+  challengeName: string;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }
@@ -49,7 +49,7 @@ type SaveProgressForm = z.infer<typeof saveProgressFormSchema>;
 export const SaveProgressDialog = ({
   code,
   topic,
-  questionName,
+  challengeName,
   open,
   onOpenChange,
 }: SaveProgressProps) => {
@@ -74,7 +74,7 @@ export const SaveProgressDialog = ({
         title: values.title.trim(),
         code: code,
         topic: topic,
-        questionName: questionName,
+        challengeName: challengeName,
       });
 
       form.reset();
