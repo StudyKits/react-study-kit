@@ -3,16 +3,25 @@
 import { useCallback, useEffect, useState } from "react";
 
 import {
+  SandpackCodeEditor,
+  SandpackLayout,
+  SandpackProvider,
+} from "@codesandbox/sandpack-react";
+import {
   Bars3Icon,
+  ClipboardDocumentListIcon,
   InboxStackIcon,
   LightBulbIcon,
   NewspaperIcon,
+  PaperAirplaneIcon,
   PencilIcon,
   PlusIcon,
+  TrashIcon,
 } from "@heroicons/react/24/outline";
 import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useParams } from "next/navigation";
 
+import { Hint } from "@/components/Hint";
 import RichTextEditor from "@/components/RichTextEditor";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
@@ -29,9 +38,15 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { toast } from "@/components/ui/use-toast";
 import { api } from "@/convex/_generated/api";
+import { Doc } from "@/convex/_generated/dataModel";
 import { QuestionConfiguration, topic } from "@/lib/types";
-import { debounce } from "@/lib/utils";
+import {
+  copyCodeToClipboard,
+  debounce,
+  formattedSubmissionDateTime,
+} from "@/lib/utils";
 
 import CodePlayground from "./CodePlayground";
 import DynamicMDX from "./DynamicMDX";
@@ -72,29 +87,89 @@ export default function QuestionPage() {
   const convex = useConvex();
 
   // Submissions
+  const [selectedSubmission, setSelectedSubmission] =
+    useState<Doc<"submissions">>();
   const userSubmissions =
     useQuery(api.submissions.get, isAuthenticated ? undefined : "skip") || [];
+  const deleteSubmission = useMutation(api.submissions.deleteSubmission);
 
-  const [activeTab, setActiveTab] = useState("notes");
+  const handleDeleteSubmission = (submission: Doc<"submissions">) => {
+    deleteSubmission({ id: submission._id });
+    toast({ title: `Submission: '${submission.title}' deleted` });
+  };
+
+  const handleCopyCode = (submission: Doc<"submissions">) => {
+    copyCodeToClipboard(submission.code);
+    toast({
+      title: `Submission: '${submission.title}' code copied to clipboard`,
+    });
+  };
+
+  const [activeTab, setActiveTab] = useState("description");
 
   const { topic, question } = useParams<{ topic: topic; question: string }>();
-  const [currentConfig, setCurrentConfig] =
+  const [defaultConfig, setDefaultConfig] =
+    useState<QuestionConfiguration | null>(null);
+  const [selectedSubmissionConfig, setSelectedSubmissionConfig] =
     useState<QuestionConfiguration | null>(null);
 
   useEffect(() => {
     async function fetchQuestionConfig() {
       try {
+        const value = JSON.parse(
+          localStorage.getItem(`${topic}:${question}`) ?? "",
+        );
         const configModule = await import(
           `../../../../../lib/questions/${topic}/${question}`
         );
-        setCurrentConfig(configModule.default);
+        const defaultConfig = configModule.default;
+        setDefaultConfig(defaultConfig);
+
+        // check local storage for previously loaded code (if different than default)
+        if (value !== defaultConfig.files["/App.js"].code) {
+          setSelectedSubmissionConfig({
+            ...defaultConfig,
+            files: {
+              ...defaultConfig.files,
+              "/App.js": {
+                ...defaultConfig.files["/App.js"],
+                code: value,
+              },
+            },
+          });
+          toast({
+            title: `Auto saved code loaded into Code Playground`,
+          });
+        }
       } catch (error) {
         console.error("Failed to fetch question configuration:", error);
       }
     }
 
     fetchQuestionConfig();
-  }, [topic, question]);
+  }, [question, topic]);
+
+  const handleSendToCodePlayground = (submission: Doc<"submissions">) => {
+    if (defaultConfig) {
+      setSelectedSubmissionConfig({
+        ...defaultConfig,
+        files: {
+          ...defaultConfig.files,
+          "/App.js": {
+            ...defaultConfig.files["/App.js"],
+            code: submission.code,
+          },
+        },
+      });
+    }
+    toast({
+      title: `Submission: '${submission.title}' loaded into Code Playground`,
+    });
+  };
+
+  const handleResetToDefaultConfig = () => {
+    setSelectedSubmissionConfig(null);
+  };
 
   // Notes
   const createNote = useMutation(api.notes.createNote);
@@ -125,7 +200,7 @@ export default function QuestionPage() {
     [handleCreateorUpdateNote],
   );
 
-  if (!currentConfig) {
+  if (!defaultConfig) {
     return (
       <div className="flex h-screen flex-col items-center justify-center gap-y-2">
         <LoadingSpinner size={50} /> <div>Loading code playground</div>
@@ -152,51 +227,107 @@ export default function QuestionPage() {
         );
       case "submissions":
         return (
-          <div>
-            <Table>
-              <TableCaption>A list of your recent submissions.</TableCaption>
-              <TableHeader>
-                <TableRow>
-                  {/* <TableHead>Submission Name and Date</TableHead> */}
-                  {/* <TableHead>Test Status</TableHead> */}
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {userSubmissions?.map((submission) => {
-                  const date = new Date(submission._creationTime);
-                  const formattedSubmissionDateTime = date.toLocaleString(
-                    "en-US",
-                    {
-                      weekday: "long", // "Monday" to "Sunday"
-                      year: "numeric", // "2023"
-                      month: "long", // "January" to "December"
-                      day: "numeric", // 1 to 31
-                      hour: "numeric", // 12-hour format, could use '2-digit'
-                      minute: "2-digit", // 00 to 59, always 2 digits
-                      hour12: true, // Use 12-hour time format with AM/PM
-                    },
-                  );
+          <div className="flex flex-col">
+            <div className="m-4">
+              <h1 className="mb-2">
+                {selectedSubmission
+                  ? `Viewing - ${selectedSubmission.title}`
+                  : "View Your Submission Code:"}
+              </h1>
+              <SandpackProvider
+                theme="auto"
+                id="SubmissionCodeViewProvider"
+                template={defaultConfig.template}
+                files={{
+                  "/App.js": selectedSubmission
+                    ? selectedSubmission?.code
+                    : "Click submission to view code here",
+                }}
+              >
+                <SandpackLayout id="SubmissionCodeViewLayout" className="flex">
+                  <SandpackCodeEditor readOnly showReadOnly />
+                </SandpackLayout>
+              </SandpackProvider>
+            </div>
+            <div className="max-h-[calc(100vh-450px)] overflow-auto">
+              <Table className="h-full">
+                <TableCaption>
+                  A list of your recent submissions. Click to view code.
+                </TableCaption>
+                <TableHeader>
+                  <TableRow>
+                    {/* <TableHead>Submission Name and Date</TableHead> */}
+                    {/* <TableHead>Test Status</TableHead> */}
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {userSubmissions?.map((submission) => {
+                    const date = formattedSubmissionDateTime(
+                      new Date(submission._creationTime),
+                    );
 
-                  return (
-                    <TableRow key={submission._id}>
-                      <TableCell>
-                        <div className="font-medium">{submission.title}</div>
-                        <div className="hidden text-sm text-muted-foreground md:inline">
-                          {formattedSubmissionDateTime}
-                        </div>
-                      </TableCell>
-                      {/* <TableCell>
+                    return (
+                      <TableRow key={submission._id}>
+                        <TableCell
+                          className="cursor-pointer"
+                          onClick={() => setSelectedSubmission(submission)}
+                        >
+                          <div className="font-medium">{submission.title}</div>
+                          <div className="hidden text-sm text-muted-foreground md:inline">
+                            {date}
+                          </div>
+                        </TableCell>
+                        <TableCell className="flex justify-end">
+                          <Button
+                            variant={"ghost"}
+                            onClick={() =>
+                              defaultConfig &&
+                              handleSendToCodePlayground(submission)
+                            }
+                          >
+                            <Hint
+                              description={"Send to Code Playground"}
+                              sideOffset={15}
+                            >
+                              <PaperAirplaneIcon className="" width={20} />
+                            </Hint>
+                          </Button>
+                          <Button
+                            variant={"ghost"}
+                            onClick={() => handleCopyCode(submission)}
+                          >
+                            <Hint description={"Copy Code"} sideOffset={15}>
+                              <ClipboardDocumentListIcon
+                                className=""
+                                width={20}
+                              />
+                            </Hint>
+                          </Button>
+                          <Button
+                            variant={"ghost"}
+                            onClick={() => handleDeleteSubmission(submission)}
+                          >
+                            <Hint
+                              description={"Delete Submission"}
+                              sideOffset={15}
+                            >
+                              <TrashIcon className="text-red-500" width={20} />
+                            </Hint>
+                          </Button>
+                        </TableCell>
+                        {/* <TableCell>
                         {submission.testStatus ? (
                           <CheckIcon className="h-7 w-7 text-green-500" />
                         ) : (
                           <XMarkIcon className="h-7 w-7 text-red-500" />
                         )}
                       </TableCell> */}
-                    </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
+                      </TableRow>
+                    );
+                  })}
+                </TableBody>
+              </Table>
+            </div>
           </div>
         );
       default:
@@ -243,12 +374,27 @@ export default function QuestionPage() {
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={60} className="m-4 w-full">
-        <CodePlayground
-          files={currentConfig.files}
-          customSetup={currentConfig.customSetup}
-          template={currentConfig.template}
-        />
+      <ResizablePanel defaultSize={60} className="h-screen w-full">
+        <div className="m-4 w-full">
+          <CodePlayground
+            files={
+              selectedSubmissionConfig
+                ? selectedSubmissionConfig.files
+                : defaultConfig.files
+            }
+            customSetup={
+              selectedSubmissionConfig
+                ? selectedSubmissionConfig.customSetup
+                : defaultConfig.customSetup
+            }
+            template={
+              selectedSubmissionConfig
+                ? selectedSubmissionConfig.template
+                : defaultConfig.template
+            }
+            resetToDefaultConfig={handleResetToDefaultConfig}
+          />
+        </div>
       </ResizablePanel>
     </ResizablePanelGroup>
   );

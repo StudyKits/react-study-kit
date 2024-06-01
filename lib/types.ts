@@ -19,6 +19,8 @@ export type Flashcard = {
   topic: string;
 };
 
+export type Submission = {};
+
 export type Deck = {
   id: string;
   title: string;
