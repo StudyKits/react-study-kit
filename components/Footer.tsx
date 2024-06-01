@@ -3,12 +3,12 @@ import { JSX, SVGProps } from "react";
 import { joinDiscord } from "@/lib/constants";
 
 const navigation = {
-  questions: [
-    { name: "React", href: "/questions/react" },
-    { name: "JavaScript", href: "/javascript" },
-    { name: "TypeScript", href: "/typescript" },
-    { name: "HTML", href: "/html" },
-    { name: "CSS", href: "/css" },
+  topics: [
+    { name: "React", href: "/topics/react" },
+    { name: "JavaScript", href: "/topics/javascript" },
+    { name: "TypeScript", href: "/topics/typescript" },
+    { name: "HTML", href: "/topics/html" },
+    { name: "CSS", href: "/topics/css" },
   ],
   resources: [
     { name: "Resume Guides", href: "/resources/resume-guides" },
@@ -74,10 +74,10 @@ export default function Footer() {
             <div className="md:grid md:grid-cols-2 md:gap-8">
               <div>
                 <h3 className="text-sm font-semibold leading-6 dark:text-white">
-                  Questions
+                  Topics
                 </h3>
                 <ul role="list" className="mt-6 space-y-4">
-                  {navigation.questions.map((item) => (
+                  {navigation.topics.map((item) => (
                     <li key={item.name}>
                       <a
                         href={item.href}

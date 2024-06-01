@@ -49,7 +49,7 @@ const secondaryFeatures = [
   {
     name: "Curated Interview Questions",
     description:
-      "Get access to a curated list of interview questions that cover beginner to advanced topics, ensuring a comprehensive preparation journey.",
+      "Get access to a curated list of questions that cover beginner to advanced topics, ensuring a comprehensive preparation journey.",
     icon: ClipboardDocumentListIcon,
   },
   {
@@ -85,10 +85,10 @@ const secondaryFeatures = [
 ];
 
 const stats = [
-  { id: 1, name: "Practice Questions", value: "200+" },
+  { id: 1, name: "Practice Challenges", value: "200+" },
   { id: 2, name: "Flashcards", value: "1,000+" },
   { id: 3, name: "Interview Questions", value: "100+" },
-  { id: 4, name: "System Design Questions", value: "50+" },
+  { id: 4, name: "System Design Guides", value: "50+" },
 ];
 
 export default function MarketingPage() {

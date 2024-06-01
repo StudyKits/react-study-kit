@@ -23,7 +23,6 @@ import type * as http from "../http.js";
 import type * as notes from "../notes.js";
 import type * as stripe from "../stripe.js";
 import type * as submissions from "../submissions.js";
-import type * as tasks from "../tasks.js";
 import type * as users from "../users.js";
 import type * as util from "../util.js";
 
@@ -45,7 +44,6 @@ declare const fullApi: ApiFromModules<{
   notes: typeof notes;
   stripe: typeof stripe;
   submissions: typeof submissions;
-  tasks: typeof tasks;
   users: typeof users;
   util: typeof util;
 }>;
