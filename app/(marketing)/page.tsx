@@ -230,7 +230,10 @@ export default function MarketingPage() {
         </div>
 
         {/* Feature section */}
-        <div className="mx-auto mt-32 max-w-7xl px-6 sm:mt-56 lg:px-8">
+        <div
+          className="mx-auto mt-32 max-w-7xl px-6 sm:mt-56 lg:px-8"
+          id="features"
+        >
           <div className="mx-auto max-w-2xl text-center">
             <h2 className="text-base font-semibold leading-7 text-indigo-400">
               Your React Studying Begins Here
@@ -275,8 +278,8 @@ export default function MarketingPage() {
           </div>
         </div>
 
-        {/* Feature section */}
-        <div className="mt-32 sm:mt-56" id="features">
+        {/* Code Playground section */}
+        <div className="mt-32 sm:mt-56" id="code-playground">
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="mx-auto max-w-2xl sm:text-center">
               <h2 className="text-base font-semibold leading-7 text-indigo-400">
@@ -325,7 +328,10 @@ export default function MarketingPage() {
         </div>
 
         {/* Stats */}
-        <div className="mx-auto mt-32 max-w-7xl px-6 sm:mt-56 lg:px-8">
+        <div
+          className="mx-auto mt-32 max-w-7xl px-6 sm:mt-56 lg:px-8"
+          id="stats"
+        >
           <div className="mx-auto max-w-2xl lg:mx-0 lg:max-w-xl">
             <h2 className="text-base font-semibold leading-8 text-indigo-400">
               Our track record
