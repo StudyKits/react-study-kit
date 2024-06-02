@@ -17,7 +17,7 @@ import Image from "next/image";
 
 import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
-import Headerv2 from "@/components/Headerv2";
+import Header from "@/components/Header";
 import SVGIcon from "@/components/SVGIcon";
 import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 
@@ -102,8 +102,7 @@ export default function MarketingPage() {
         message="Join our free beta and shape our learning platform with your feedback!"
         type="banner-promotions"
       />
-      {/* <Header /> */}
-      <Headerv2 />
+      <Header />
       {/* Main content */}
       <main className="pb-24">
         {/* Hero section */}
