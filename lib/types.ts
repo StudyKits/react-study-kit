@@ -5,8 +5,6 @@ export type Resource = {
   url: string;
 };
 
-export type topic = "React" | "HTML" | "CSS" | "JavaScript" | "TypeScript";
-
 // Templates Ref: https://sandpack.codesandbox.io/docs/getting-started/usage#templates
 export type template = "vanilla" | "static" | "react";
 
@@ -31,24 +29,25 @@ export type Deck = {
 };
 
 export type Challenge = {
-  id: number;
-  title: string;
+  id: string;
   description: string;
   difficulty: string;
-  topic: topic;
-  completed: boolean;
-  lastViewed: string;
-  numberOfAttempts: number;
-  href: string;
-  status?: "Not completed" | "Complete" | "Attempted";
+  handle: string;
+  title: string;
+  topic: string;
 };
 
-export type TopicName = "React" | "HTML" | "CSS" | "JavaScript" | "TypeScript";
+export type TopicHandle =
+  | "css"
+  | "html"
+  | "javascript"
+  | "react"
+  | "typescript";
 
 export type Topic = {
-  name: TopicName;
+  handle: TopicHandle;
+  name: string;
   icon: ElementType;
-  challenges: Challenge[];
 };
 
 export interface FileConfiguration {

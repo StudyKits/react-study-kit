@@ -7,6 +7,23 @@ export default defineSchema({
     challengeName: v.string(),
     text: v.string(),
   }).index("by_userId", ["userId"]),
+  challenges: defineTable({
+    description: v.string(),
+    difficulty: v.union(
+      v.literal("easy"),
+      v.literal("medium"),
+      v.literal("hard"),
+    ),
+    handle: v.string(),
+    title: v.string(),
+    topic: v.union(
+      v.literal("css"),
+      v.literal("html"),
+      v.literal("javascript"),
+      v.literal("react"),
+      v.literal("typescript"),
+    ),
+  }),
   decks: defineTable({
     handle: v.string(),
     shared: v.boolean(),

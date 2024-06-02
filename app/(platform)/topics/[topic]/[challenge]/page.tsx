@@ -41,7 +41,7 @@ import {
 import { toast } from "@/components/ui/use-toast";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
-import { ChallengeConfiguration, topic } from "@/lib/types";
+import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
 import {
   copyCodeToClipboard,
   debounce,
@@ -107,7 +107,10 @@ export default function ChallengesPage() {
 
   const [activeTab, setActiveTab] = useState("description");
 
-  const { topic, challenge } = useParams<{ topic: topic; challenge: string }>();
+  const { topic, challenge } = useParams<{
+    topic: TopicHandle;
+    challenge: string;
+  }>();
   const [defaultConfig, setDefaultConfig] =
     useState<ChallengeConfiguration | null>(null);
   const [selectedSubmissionConfig, setSelectedSubmissionConfig] =
@@ -123,6 +126,8 @@ export default function ChallengesPage() {
           `../../../../../content/challenges/${topic}/${challenge}/starterCode`
         );
         const defaultConfig = configModule.default;
+
+        console.log({ test: defaultConfig });
         setDefaultConfig(defaultConfig);
 
         // check local storage for previously loaded code (if different than default)

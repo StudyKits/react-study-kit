@@ -3,13 +3,16 @@
 import { PropsWithChildren } from "react";
 
 import { useClerk } from "@clerk/nextjs";
+import { useQuery } from "convex/react";
 import Link from "next/link";
 
 import { ActivityCalendar } from "@/components/ActivityCalendar";
 import { ActivityList } from "@/components/ActivityList";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { api } from "@/convex/_generated/api";
 import { challengeProgress, topics } from "@/lib/mockData";
+import { Challenge } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 import ChallengesTable from "../topics/[topic]/challengesTable";
@@ -134,7 +137,17 @@ const DashboardItem = ({ children, compress, title }: DashboardItemProps) => {
 export default function DashboardPage() {
   const { user } = useClerk();
 
-  const challenges = topics.flatMap((topic) => topic.challenges);
+  const challengesData = useQuery(api.challenges.getChallengesByTopic, {
+    topic: "react",
+  });
+  const challenges = challengesData?.map<Challenge>((challenge) => ({
+    id: challenge._id,
+    description: challenge.description,
+    difficulty: challenge.difficulty,
+    handle: challenge.handle,
+    title: challenge.title,
+    topic: challenge.topic,
+  }));
 
   return (
     <div className="flex h-full w-screen justify-center overflow-auto md:w-full">
@@ -170,7 +183,7 @@ export default function DashboardPage() {
           </DashboardColumn>
         </DashboardRow>
         <DashboardItem>
-          <ChallengesTable data={challenges} />
+          {challenges && <ChallengesTable data={challenges} />}
         </DashboardItem>
       </div>
     </div>

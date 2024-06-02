@@ -20,7 +20,7 @@ import { Hint } from "@/components/Hint";
 import { SaveProgressDialog } from "@/components/SaveProgressDialog";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/use-toast";
-import { FileConfiguration, template, topic } from "@/lib/types";
+import { FileConfiguration, TopicHandle, template } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 import MonacoEditor from "./MonacoEditor";
@@ -74,7 +74,10 @@ function Actions({ mode, setMode }: ConsoleProps) {
   const { refresh } = useSandpackNavigation();
   const activeClass = "text-white bb-1";
   const { code } = useActiveCode();
-  const { topic, challenge } = useParams<{ topic: topic; challenge: string }>();
+  const { topic, challenge } = useParams<{
+    topic: TopicHandle;
+    challenge: string;
+  }>();
   const [, setValue] = useLocalStorage(`${topic}:${challenge}`, "");
 
   // Update local storage with latest code
