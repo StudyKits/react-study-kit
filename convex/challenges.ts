@@ -141,6 +141,12 @@ export const getChallengeByHandleAndTopic = query({
   },
 });
 
+export const getChallenges = query({
+  handler: async (ctx) => {
+    return ctx.db.query("challenges").collect();
+  },
+});
+
 export const getChallengesByTopic = query({
   args: { topic: v.string() },
   handler: async (ctx, args) => {

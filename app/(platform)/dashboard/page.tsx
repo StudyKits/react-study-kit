@@ -152,9 +152,7 @@ export default function DashboardPage() {
   const { user } = useClerk();
   const convexUser = useQuery(api.users.getUser);
 
-  const challengesData = useQuery(api.challenges.getChallengesByTopic, {
-    topic: "react",
-  });
+  const challengesData = useQuery(api.challenges.getChallenges);
 
   const challenges = challengesData?.map<Challenge>((challenge) => {
     const isCompleted =
