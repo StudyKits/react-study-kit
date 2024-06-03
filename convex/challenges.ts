@@ -1,5 +1,8 @@
 import { ConvexError, v } from "convex/values";
 
+import { topics } from "@/lib/mockData";
+import { TopicMetadata } from "@/lib/types";
+
 import { mutation, query } from "./_generated/server";
 
 export const createChallenge = mutation({
@@ -145,5 +148,23 @@ export const getChallengesByTopic = query({
       .query("challenges")
       .filter((q) => q.eq(q.field("topic"), args.topic))
       .collect();
+  },
+});
+
+export const getTopicsMetadata = query({
+  handler: async (ctx) => {
+    const challenges = await ctx.db.query("challenges").collect();
+    const metadata = topics.reduce(
+      (acc, topic) => ({
+        ...acc,
+        [topic.handle]: {
+          challengesCount: challenges.filter(
+            (challenge) => challenge.topic === topic.handle,
+          ).length,
+        },
+      }),
+      {} as Record<string, TopicMetadata>,
+    );
+    return metadata;
   },
 });

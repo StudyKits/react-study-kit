@@ -50,6 +50,10 @@ export type Topic = {
   icon: ElementType;
 };
 
+export type TopicMetadata = {
+  challengesCount: number;
+};
+
 export interface FileConfiguration {
   code: string;
   readOnly: boolean;

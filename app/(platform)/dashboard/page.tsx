@@ -18,17 +18,31 @@ import { cn } from "@/lib/utils";
 import ChallengesTable from "../topics/[topic]/challengesTable";
 
 const ChallengeProgress = () => {
+  const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
+  const user = useQuery(api.users.getUser);
+
+  if (!topicsMetadata) {
+    return null;
+  }
+
   return (
     <Card className="flex w-full flex-wrap justify-center p-2">
-      {Object.entries(challengeProgress).map(([topic, progress]) => {
-        const { numCompleted, totalChallenges } = progress;
-        const progressPercent = Math.floor(
-          (numCompleted / totalChallenges) * 100,
-        );
+      {topics.map((topic) => {
+        const numCompleted = Object.keys(
+          (user?.completedChallenges ?? {}) as Record<string, boolean>,
+        ).filter((challengeKey) =>
+          challengeKey.startsWith(topic.handle),
+        ).length;
+        const totalChallenges = topicsMetadata[topic.handle].challengesCount;
+
+        const progressPercent =
+          numCompleted !== undefined && totalChallenges !== undefined
+            ? Math.floor((numCompleted / totalChallenges) * 100)
+            : 0;
 
         return (
-          <div className="m-4 min-w-48" key={topic}>
-            <p className="text-sm font-medium leading-tight">{topic}</p>
+          <div className="m-4 min-w-48" key={topic.handle}>
+            <p className="text-sm font-medium leading-tight">{topic.name}</p>
             <div className="flex items-center">
               <Progress className="mr-2 mt-1" value={progressPercent} />
               <p className="text-sm font-medium">{`${progressPercent}%`}</p>
@@ -179,12 +193,12 @@ export default function DashboardPage() {
             </DashboardItem>
           </DashboardColumn>
           <DashboardColumn>
-            {user && (
+            {convexUser && (
               <DashboardItem compress>
                 <ActivityCalendar />
               </DashboardItem>
             )}
-            {user && (
+            {convexUser && (
               <DashboardItem compress title="Activity List">
                 <ActivityList />
               </DashboardItem>
