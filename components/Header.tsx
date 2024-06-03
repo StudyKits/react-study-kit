@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { SignInButton, UserButton, useUser } from "@clerk/nextjs";
+import { SignInButton, UserButton } from "@clerk/nextjs";
 import {
   Dialog,
   DialogPanel,
@@ -91,14 +91,13 @@ const company = [
 ];
 
 export default function Header() {
-  const { user } = useUser();
   const isSubscribed = useIsSubscribed();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <header>
       <nav
-        className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8"
+        className="mx-auto flex max-w-7xl items-center justify-between p-2"
         aria-label="Global"
       >
         <div className="flex items-center align-middle lg:flex-1">
@@ -236,13 +235,12 @@ export default function Header() {
           </Popover>
         </PopoverGroup>
         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          {/* <a href="#" className="text-sm font-semibold leading-6 text-white">
-            Log in <span aria-hidden="true">&rarr;</span>
-          </a> */}
           <>
             <Authenticated>
               <div className="flex space-x-4">
-                {!isSubscribed && <SubscribeButton text="Upgrade" />}
+                {!isSubscribed && (
+                  <SubscribeButton text="Upgrade" size={"xs"} />
+                )}
                 <UserButton afterSignOutUrl="/" />
               </div>
             </Authenticated>
@@ -332,39 +330,11 @@ export default function Header() {
                   >
                     Resources
                   </a>
-
-                  {/* {company.map((item) => (
-                    <a
-                      key={item.name}
-                      href={item.href}
-                      className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                    >
-                      {item.name}
-                    </a>
-                  ))} */}
                 </div>
-                {/* <div className="py-6">
-                  <a
-                    href="#"
-                    className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                  >
-                    Log in
-                  </a>
-                </div> */}
               </div>
             </div>
           </div>
           <div className="sticky bottom-0 grid grid-cols-2 divide-x divide-gray-900/5 bg-gray-50 text-center">
-            {/* {callsToAction.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="p-3 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100"
-              >
-                {item.name}
-              </a>
-            ))} */}
-
             <div className="w-full">
               {!isSubscribed && (
                 <SubscribeButton

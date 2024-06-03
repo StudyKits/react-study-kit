@@ -298,7 +298,7 @@ export default function FlashcardsPage() {
 
   const renderFlashcardsList = () => {
     return (
-      <div className="overflow-y-auto">
+      <div className="h-full w-full overflow-y-auto">
         <div className="flex flex-col p-4">
           <Label className="mb-2">Flashcard Deck:</Label>
           <Select
@@ -551,17 +551,13 @@ export default function FlashcardsPage() {
       <div className="flex h-full flex-col overflow-hidden p-4">
         <div className="flex justify-between p-4">
           <div className="flex items-center space-x-2 text-red-500">
-            <div className="border border-red-500 p-2 text-xs">
-              {stillLearningCards.size}
-            </div>
+            <div className="text-sm">{stillLearningCards.size}</div>
             <div className="text-sm">Still Learning</div>
           </div>
           <div>{currentCard?.topic}</div>
           <div className="flex items-center space-x-2 text-green-500">
-            <div className="border border-green-500 p-2 text-xs">
-              {knowCards.size}
-            </div>
-            <div className="text-sm">Know</div>
+            <div className="text-sm">{knowCards.size}</div>
+            <div className="text-sm">Known</div>
           </div>
         </div>
         <Card className="flex h-full w-full flex-col justify-between rounded-lg p-4 shadow-md">
@@ -600,12 +596,14 @@ export default function FlashcardsPage() {
             <Button
               onClick={markAsStillLearning}
               className="rounded-lg border p-3 hover:bg-red-300"
+              variant={"secondary"}
             >
               <XMarkIcon className="h-7 w-7 text-red-500" />
             </Button>
             <Button
               onClick={markAsKnow}
               className="rounded-lg border p-3 hover:bg-green-300"
+              variant={"secondary"}
             >
               <CheckIcon className="h-7 w-7 text-green-500" />
             </Button>
@@ -633,7 +631,7 @@ export default function FlashcardsPage() {
 
   if (screenWidth < 768) {
     return (
-      <div className="flex h-screen w-full">
+      <div className="flex h-full w-full">
         <ResizablePanelGroup direction="vertical" className="flex-grow">
           <ResizablePanel
             defaultSize={25}
@@ -667,7 +665,7 @@ export default function FlashcardsPage() {
   }
 
   return (
-    <div className="flex h-screen w-full">
+    <div className="flex h-full w-full">
       <ResizablePanelGroup direction="horizontal" className="flex-grow">
         <ResizablePanel
           defaultSize={25}
