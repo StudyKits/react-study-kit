@@ -41,7 +41,7 @@ import {
 import { toast } from "@/components/ui/use-toast";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
-import { ChallengeConfiguration, topic } from "@/lib/types";
+import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
 import {
   copyCodeToClipboard,
   debounce,
@@ -107,7 +107,10 @@ export default function ChallengesPage() {
 
   const [activeTab, setActiveTab] = useState("description");
 
-  const { topic, challenge } = useParams<{ topic: topic; challenge: string }>();
+  const { topic, challenge } = useParams<{
+    topic: TopicHandle;
+    challenge: string;
+  }>();
   const [defaultConfig, setDefaultConfig] =
     useState<ChallengeConfiguration | null>(null);
   const [selectedSubmissionConfig, setSelectedSubmissionConfig] =
@@ -116,24 +119,31 @@ export default function ChallengesPage() {
   useEffect(() => {
     async function fetchChallengeConfig() {
       try {
-        const value = JSON.parse(
-          localStorage.getItem(`${topic}:${challenge}`) ?? "",
-        );
+        const autosavedCodeData =
+          localStorage.getItem(`${topic}:${challenge}`) ?? "";
+        ``;
+        const autosavedCode = autosavedCodeData
+          ? JSON.parse(autosavedCodeData)
+          : undefined;
         const configModule = await import(
           `../../../../../content/challenges/${topic}/${challenge}/starterCode`
         );
         const defaultConfig = configModule.default;
+
         setDefaultConfig(defaultConfig);
 
         // check local storage for previously loaded code (if different than default)
-        if (value !== defaultConfig.files["/App.js"].code) {
+        if (
+          autosavedCode &&
+          autosavedCode !== defaultConfig.files["/App.js"].code
+        ) {
           setSelectedSubmissionConfig({
             ...defaultConfig,
             files: {
               ...defaultConfig.files,
               "/App.js": {
                 ...defaultConfig.files["/App.js"],
-                code: value,
+                code: autosavedCode,
               },
             },
           });

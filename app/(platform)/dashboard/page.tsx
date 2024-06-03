@@ -3,29 +3,46 @@
 import { PropsWithChildren } from "react";
 
 import { useClerk } from "@clerk/nextjs";
+import { useQuery } from "convex/react";
 import Link from "next/link";
 
 import { ActivityCalendar } from "@/components/ActivityCalendar";
 import { ActivityList } from "@/components/ActivityList";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { api } from "@/convex/_generated/api";
 import { challengeProgress, topics } from "@/lib/mockData";
+import { Challenge } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 import ChallengesTable from "../topics/[topic]/challengesTable";
 
 const ChallengeProgress = () => {
+  const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
+  const user = useQuery(api.users.getUser);
+
+  if (!topicsMetadata) {
+    return null;
+  }
+
   return (
     <Card className="flex w-full flex-wrap justify-center p-2">
-      {Object.entries(challengeProgress).map(([topic, progress]) => {
-        const { numCompleted, totalChallenges } = progress;
-        const progressPercent = Math.floor(
-          (numCompleted / totalChallenges) * 100,
-        );
+      {topics.map((topic) => {
+        const numCompleted = Object.keys(
+          (user?.completedChallenges ?? {}) as Record<string, boolean>,
+        ).filter((challengeKey) =>
+          challengeKey.startsWith(topic.handle),
+        ).length;
+        const totalChallenges = topicsMetadata[topic.handle].challengesCount;
+
+        const progressPercent =
+          numCompleted !== undefined && totalChallenges !== undefined
+            ? Math.floor((numCompleted / totalChallenges) * 100)
+            : 0;
 
         return (
-          <div className="m-4 min-w-48" key={topic}>
-            <p className="text-sm font-medium leading-tight">{topic}</p>
+          <div className="m-4 min-w-48" key={topic.handle}>
+            <p className="text-sm font-medium leading-tight">{topic.name}</p>
             <div className="flex items-center">
               <Progress className="mr-2 mt-1" value={progressPercent} />
               <p className="text-sm font-medium">{`${progressPercent}%`}</p>
@@ -133,8 +150,25 @@ const DashboardItem = ({ children, compress, title }: DashboardItemProps) => {
 
 export default function DashboardPage() {
   const { user } = useClerk();
+  const convexUser = useQuery(api.users.getUser);
 
-  const challenges = topics.flatMap((topic) => topic.challenges);
+  const challengesData = useQuery(api.challenges.getChallenges);
+
+  const challenges = challengesData?.map<Challenge>((challenge) => {
+    const isCompleted =
+      convexUser?.completedChallenges?.[
+        `${challenge.topic}/${challenge.handle}`
+      ];
+    return {
+      id: challenge._id,
+      description: challenge.description,
+      difficulty: challenge.difficulty,
+      handle: challenge.handle,
+      title: challenge.title,
+      topic: challenge.topic,
+      isCompleted,
+    };
+  });
 
   return (
     <div className="flex h-full w-screen justify-center overflow-auto md:w-full">
@@ -157,12 +191,12 @@ export default function DashboardPage() {
             </DashboardItem>
           </DashboardColumn>
           <DashboardColumn>
-            {user && (
+            {convexUser && (
               <DashboardItem compress>
                 <ActivityCalendar />
               </DashboardItem>
             )}
-            {user && (
+            {convexUser && (
               <DashboardItem compress title="Activity List">
                 <ActivityList />
               </DashboardItem>
@@ -170,7 +204,7 @@ export default function DashboardPage() {
           </DashboardColumn>
         </DashboardRow>
         <DashboardItem>
-          <ChallengesTable data={challenges} />
+          {challenges && <ChallengesTable data={challenges} />}
         </DashboardItem>
       </div>
     </div>

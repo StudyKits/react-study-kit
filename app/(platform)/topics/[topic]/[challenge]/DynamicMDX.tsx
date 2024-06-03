@@ -1,10 +1,10 @@
 import { MDXProvider } from "@mdx-js/react";
 import dynamic from "next/dynamic";
 
-import { topic } from "@/lib/types";
+import { TopicHandle } from "@/lib/types";
 
 interface DynamicMDXProps {
-  topic: topic;
+  topic: TopicHandle;
   type: "description" | "solutions";
   challenge: string;
 }

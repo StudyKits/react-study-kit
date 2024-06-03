@@ -7,6 +7,23 @@ export default defineSchema({
     challengeName: v.string(),
     text: v.string(),
   }).index("by_userId", ["userId"]),
+  challenges: defineTable({
+    description: v.string(),
+    difficulty: v.union(
+      v.literal("easy"),
+      v.literal("medium"),
+      v.literal("hard"),
+    ),
+    handle: v.string(),
+    title: v.string(),
+    topic: v.union(
+      v.literal("css"),
+      v.literal("html"),
+      v.literal("javascript"),
+      v.literal("react"),
+      v.literal("typescript"),
+    ),
+  }),
   decks: defineTable({
     handle: v.string(),
     shared: v.boolean(),
@@ -38,12 +55,13 @@ export default defineSchema({
     .index("by_userId", ["userId"])
     .index("by_deckId", ["deckId"]),
   users: defineTable({
+    completedChallenges: v.optional(v.any()), // TODO: update this with record validator once added
+    email: v.string(),
     firstName: v.string(),
     lastName: v.string(),
-    userId: v.string(),
-    email: v.string(),
-    subscriptionId: v.optional(v.string()),
     subscriptionEnd: v.optional(v.number()),
+    subscriptionId: v.optional(v.string()),
+    userId: v.string(),
   })
     .index("by_userId", ["userId"])
     .index("by_subscriptionId", ["subscriptionId"]),

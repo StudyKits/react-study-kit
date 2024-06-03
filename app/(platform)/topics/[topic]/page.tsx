@@ -2,34 +2,64 @@
 
 import { useState } from "react";
 
+import { useQuery } from "convex/react";
+
 import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
+import { api } from "@/convex/_generated/api";
 import { topics } from "@/lib/mockData";
-import { TopicName } from "@/lib/types";
+import { Challenge } from "@/lib/types";
 import { cn, topicRoutingMap } from "@/lib/utils";
 
 import ChallengesTable from "./challengesTable";
 
 export default function TopicsPage({ params }: { params: { topic: string } }) {
+  const convexUser = useQuery(api.users.getUser);
+
   const [selectedTopic, setSelectedTopic] = useState(
     topicRoutingMap[params.topic],
   );
 
-  function topicSelection(topic: TopicName) {
+  const challengesData = useQuery(
+    api.challenges.getChallengesByTopic,
+    selectedTopic
+      ? {
+          topic: selectedTopic,
+        }
+      : "skip",
+  );
+
+  const challenges = challengesData?.map<Challenge>((challenge) => {
+    const isCompleted =
+      convexUser?.completedChallenges?.[
+        `${challenge.topic}/${challenge.handle}`
+      ];
+    return {
+      id: challenge._id,
+      description: challenge.description,
+      difficulty: challenge.difficulty,
+      handle: challenge.handle,
+      title: challenge.title,
+      topic: challenge.topic,
+      isCompleted,
+    };
+  });
+
+  function topicSelection(topic: string) {
     // Update url without refresh and convert url to lowercase lettering
     const newPath = `/topics/${topic.toLowerCase()}`;
     window.history.replaceState(null, "", newPath);
 
-    setSelectedTopic(topic);
+    if (topic) {
+      setSelectedTopic(topic);
+    }
   }
-
-  const topicData =
-    topics.find((topic) => topic.name === selectedTopic) || topics[0];
 
   return (
     <ResizablePanelGroup
@@ -49,7 +79,7 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
                     "flex h-full w-full justify-start space-x-4 text-lg",
                     selectedTopic === topic.name && "bg-blue-600",
                   )}
-                  onClick={() => topicSelection(topic.name)}
+                  onClick={() => topicSelection(topic.handle)}
                 >
                   <SVGIcon name={topic.name} />
                   <div className="flex flex-col space-y-1 text-start">
@@ -64,9 +94,15 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
       </ResizablePanel>
       <ResizableHandle withHandle />
       <ResizablePanel defaultSize={75}>
-        <div className="flex h-full flex-col gap-10 p-6">
-          <ChallengesTable data={topicData.challenges} />
-        </div>
+        {challenges ? (
+          <div className="flex h-full flex-col gap-10 p-6">
+            <ChallengesTable data={challenges} />
+          </div>
+        ) : (
+          <div className="flex h-screen flex-col items-center justify-center">
+            <LoadingSpinner />
+          </div>
+        )}
       </ResizablePanel>
     </ResizablePanelGroup>
   );

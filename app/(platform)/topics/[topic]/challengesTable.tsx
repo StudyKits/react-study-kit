@@ -3,14 +3,10 @@
 import * as React from "react";
 
 import {
-  // eslint-disable-next-line import/named
-  ColumnDef,
-  // eslint-disable-next-line import/named
-  ColumnFiltersState,
-  // eslint-disable-next-line import/named
-  SortingState,
-  // eslint-disable-next-line import/named
-  VisibilityState,
+  type ColumnDef,
+  type ColumnFiltersState,
+  type SortingState,
+  type VisibilityState,
   flexRender,
   getCoreRowModel,
   getFilteredRowModel,
@@ -66,10 +62,12 @@ export const columns: ColumnDef<Challenge>[] = [
   //   enableHiding: false,
   // },
   {
-    accessorKey: "status",
+    accessorKey: "isCompleted",
     header: "Status",
     cell: ({ row }) => (
-      <div className="capitalize">{row.getValue("status")}</div>
+      <div className="capitalize">
+        {row.getValue("isCompleted") ? "Completed" : "Incomplete"}
+      </div>
     ),
   },
   {
@@ -131,7 +129,11 @@ export const columns: ColumnDef<Challenge>[] = [
           <DropdownMenuContent align="end">
             <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
             <DropdownMenuItem
-              onClick={() => navigator.clipboard.writeText(challenge.href)}
+              onClick={() =>
+                navigator.clipboard.writeText(
+                  `/topics/${challenge.topic}/${challenge.handle}`,
+                )
+              }
             >
               Copy challenge link
             </DropdownMenuItem>
@@ -238,7 +240,11 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
-                  onClick={() => router.push(row.original.href)}
+                  onClick={() =>
+                    router.push(
+                      `/topics/${row.original.topic}/${row.original.handle}`,
+                    )
+                  }
                   className="cursor-pointer"
                 >
                   {row.getVisibleCells().map((cell) => (

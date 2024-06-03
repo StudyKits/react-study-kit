@@ -51,7 +51,6 @@ export default function FlashcardsPage() {
   const { isAuthenticated } = useConvexAuth();
   const convex = useConvex();
   const { width: screenWidth } = useWindowSize();
-  console.log(screenWidth);
 
   const customDecks = useQuery(
     api.decks.getDecks,
