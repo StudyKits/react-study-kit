@@ -315,6 +315,12 @@ export default function Sidebar() {
                   />
                 </Hint>
               </Link>
+              <Authenticated>
+                <UserButton afterSignOutUrl="/" />
+              </Authenticated>
+              <AuthLoading>
+                <Skeleton className="h-8 w-8 rounded-full" />
+              </AuthLoading>
             </div>
           </div>
         </nav>
