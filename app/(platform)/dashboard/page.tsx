@@ -136,18 +136,27 @@ const DashboardItem = ({ children, compress, title }: DashboardItemProps) => {
 
 export default function DashboardPage() {
   const { user } = useClerk();
+  const convexUser = useQuery(api.users.getUser);
 
   const challengesData = useQuery(api.challenges.getChallengesByTopic, {
     topic: "react",
   });
-  const challenges = challengesData?.map<Challenge>((challenge) => ({
-    id: challenge._id,
-    description: challenge.description,
-    difficulty: challenge.difficulty,
-    handle: challenge.handle,
-    title: challenge.title,
-    topic: challenge.topic,
-  }));
+
+  const challenges = challengesData?.map<Challenge>((challenge) => {
+    const isCompleted =
+      convexUser?.completedChallenges?.[
+        `${challenge.topic}/${challenge.handle}`
+      ];
+    return {
+      id: challenge._id,
+      description: challenge.description,
+      difficulty: challenge.difficulty,
+      handle: challenge.handle,
+      title: challenge.title,
+      topic: challenge.topic,
+      isCompleted,
+    };
+  });
 
   return (
     <div className="flex h-full w-screen justify-center overflow-auto md:w-full">

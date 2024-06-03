@@ -62,10 +62,12 @@ export const columns: ColumnDef<Challenge>[] = [
   //   enableHiding: false,
   // },
   {
-    accessorKey: "status",
+    accessorKey: "isCompleted",
     header: "Status",
     cell: ({ row }) => (
-      <div className="capitalize">{row.getValue("status")}</div>
+      <div className="capitalize">
+        {row.getValue("isCompleted") ? "Completed" : "Incomplete"}
+      </div>
     ),
   },
   {

@@ -20,6 +20,8 @@ import { cn, topicRoutingMap } from "@/lib/utils";
 import ChallengesTable from "./challengesTable";
 
 export default function TopicsPage({ params }: { params: { topic: string } }) {
+  const convexUser = useQuery(api.users.getUser);
+
   const [selectedTopic, setSelectedTopic] = useState(
     topicRoutingMap[params.topic],
   );
@@ -33,14 +35,21 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
       : "skip",
   );
 
-  const challenges = challengesData?.map<Challenge>((challenge) => ({
-    id: challenge._id,
-    description: challenge.description,
-    difficulty: challenge.difficulty,
-    handle: challenge.handle,
-    title: challenge.title,
-    topic: challenge.topic,
-  }));
+  const challenges = challengesData?.map<Challenge>((challenge) => {
+    const isCompleted =
+      convexUser?.completedChallenges?.[
+        `${challenge.topic}/${challenge.handle}`
+      ];
+    return {
+      id: challenge._id,
+      description: challenge.description,
+      difficulty: challenge.difficulty,
+      handle: challenge.handle,
+      title: challenge.title,
+      topic: challenge.topic,
+      isCompleted,
+    };
+  });
 
   function topicSelection(topic: string) {
     // Update url without refresh and convert url to lowercase lettering
