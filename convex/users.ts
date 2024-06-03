@@ -1,8 +1,8 @@
-import { v } from "convex/values";
+import { ConvexError, v } from "convex/values";
 
 import type { MutationCtx, QueryCtx } from "./_generated/server";
-import { internalMutation, query } from "./_generated/server";
-import { getUserId } from "./util";
+import { internalMutation, mutation, query } from "./_generated/server";
+import { getConvexUser, getFullUser, getUserId } from "./util";
 
 export const getUser = query({
   args: {},
@@ -46,6 +46,38 @@ export const createUser = internalMutation({
   },
 });
 
+export const addCompletedChallenge = mutation({
+  args: {
+    challengeHandle: v.string(),
+    challengeTopic: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const user = await getConvexUser(ctx);
+    await ctx.db.patch(user._id, {
+      completedChallenges: {
+        ...((user.completedChallenges ?? {}) as Record<string, boolean>),
+        [`${args.challengeTopic}/${args.challengeHandle}`]: true,
+      },
+    });
+  },
+});
+
+export const removeCompletedChallenge = mutation({
+  args: {
+    challengeHandle: v.string(),
+    challengeTopic: v.string(),
+  },
+  handler: async (ctx, args) => {
+    const user = await getConvexUser(ctx);
+    delete user.completedChallenges[
+      `${args.challengeTopic}/${args.challengeHandle}`
+    ];
+    await ctx.db.patch(user._id, {
+      completedChallenges: user.completedChallenges,
+    });
+  },
+});
+
 export const updateSubscription = internalMutation({
   args: {
     subscriptionId: v.string(),
@@ -53,12 +85,7 @@ export const updateSubscription = internalMutation({
     subscriptionEnd: v.number(),
   },
   handler: async (ctx, args) => {
-    const user = await getFullUser(ctx, args.userId);
-
-    if (!user) {
-      throw new Error("no user found with that user id");
-    }
-
+    const user = await getConvexUser(ctx);
     await ctx.db.patch(user._id, {
       subscriptionId: args.subscriptionId,
       subscriptionEnd: args.subscriptionEnd,
@@ -85,10 +112,3 @@ export const updateSubscriptionBySubId = internalMutation({
     });
   },
 });
-
-export function getFullUser(ctx: QueryCtx | MutationCtx, userId: string) {
-  return ctx.db
-    .query("users")
-    .withIndex("by_userId", (q) => q.eq("userId", userId))
-    .first();
-}

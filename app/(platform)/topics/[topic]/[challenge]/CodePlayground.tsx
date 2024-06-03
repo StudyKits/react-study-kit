@@ -13,6 +13,7 @@ import {
   useSandpackNavigation,
 } from "@codesandbox/sandpack-react";
 import { ArrowPathIcon, BackspaceIcon } from "@heroicons/react/24/outline";
+import { useMutation, useQuery } from "convex/react";
 import { useParams } from "next/navigation";
 import { useLocalStorage } from "usehooks-ts";
 
@@ -20,6 +21,7 @@ import { Hint } from "@/components/Hint";
 import { SaveProgressDialog } from "@/components/SaveProgressDialog";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/use-toast";
+import { api } from "@/convex/_generated/api";
 import { FileConfiguration, TopicHandle, template } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -74,11 +76,36 @@ function Actions({ mode, setMode }: ConsoleProps) {
   const { refresh } = useSandpackNavigation();
   const activeClass = "text-white bb-1";
   const { code } = useActiveCode();
-  const { topic, challenge } = useParams<{
+  const { topic: challengeTopic, challenge: challengeHandle } = useParams<{
     topic: TopicHandle;
     challenge: string;
   }>();
-  const [, setValue] = useLocalStorage(`${topic}:${challenge}`, "");
+  const [, setValue] = useLocalStorage(
+    `${challengeTopic}:${challengeHandle}`,
+    "",
+  );
+  const markAsCompleted = useMutation(api.users.addCompletedChallenge);
+  const markAsIncomplete = useMutation(api.users.removeCompletedChallenge);
+  const user = useQuery(api.users.getUser);
+
+  const isCompleted =
+    user?.completedChallenges?.[`${challengeTopic}/${challengeHandle}`];
+
+  const handleMarkAsCompletedClick = async () => {
+    if (!challengeHandle || !challengeTopic) {
+      return;
+    }
+
+    if (isCompleted) {
+      await markAsIncomplete({ challengeHandle, challengeTopic });
+      return;
+    }
+
+    await markAsCompleted({
+      challengeHandle,
+      challengeTopic,
+    });
+  };
 
   // Update local storage with latest code
   useEffect(() => {
@@ -130,6 +157,13 @@ function Actions({ mode, setMode }: ConsoleProps) {
         >
           Save to Cloud
         </Button>
+        <Button
+          className="text-green-500"
+          onClick={handleMarkAsCompletedClick}
+          variant={"ghost"}
+        >
+          {isCompleted ? "Mark as Incomplete" : "Mark as Completed"}
+        </Button>
         <button
           onClick={() => {
             setReloading(true);
@@ -150,8 +184,8 @@ function Actions({ mode, setMode }: ConsoleProps) {
         open={isSaveProgressDialogOpen}
         onOpenChange={setIsSaveProgressDialogOpen}
         code={code}
-        topic={topic}
-        challengeName={challenge}
+        topic={challengeTopic}
+        challengeName={challengeHandle}
       />
     </div>
   );

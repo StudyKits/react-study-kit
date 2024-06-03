@@ -2,7 +2,13 @@ import { ConvexError } from "convex/values";
 
 import { api } from "./_generated/api";
 import type { ActionCtx, MutationCtx, QueryCtx } from "./_generated/server";
-import { getFullUser } from "./users";
+
+export const getFullUser = (ctx: QueryCtx | MutationCtx, userId: string) => {
+  return ctx.db
+    .query("users")
+    .withIndex("by_userId", (q) => q.eq("userId", userId))
+    .first();
+};
 
 export const getUserId = async (ctx: QueryCtx | MutationCtx | ActionCtx) => {
   return (await ctx.auth.getUserIdentity())?.subject;
