@@ -119,26 +119,31 @@ export default function ChallengesPage() {
   useEffect(() => {
     async function fetchChallengeConfig() {
       try {
-        const value = JSON.parse(
-          localStorage.getItem(`${topic}:${challenge}`) ?? "",
-        );
+        const autosavedCodeData =
+          localStorage.getItem(`${topic}:${challenge}`) ?? "";
+        ``;
+        const autosavedCode = autosavedCodeData
+          ? JSON.parse(autosavedCodeData)
+          : undefined;
         const configModule = await import(
           `../../../../../content/challenges/${topic}/${challenge}/starterCode`
         );
         const defaultConfig = configModule.default;
 
-        console.log({ test: defaultConfig });
         setDefaultConfig(defaultConfig);
 
         // check local storage for previously loaded code (if different than default)
-        if (value !== defaultConfig.files["/App.js"].code) {
+        if (
+          autosavedCode &&
+          autosavedCode !== defaultConfig.files["/App.js"].code
+        ) {
           setSelectedSubmissionConfig({
             ...defaultConfig,
             files: {
               ...defaultConfig.files,
               "/App.js": {
                 ...defaultConfig.files["/App.js"],
-                code: value,
+                code: autosavedCode,
               },
             },
           });
