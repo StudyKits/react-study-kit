@@ -461,7 +461,7 @@ export default function FlashcardsPage() {
           <Label htmlFor="hide-known">Hide Known in list below</Label>
         </div>
 
-        <div className="mb-4 flex justify-center overflow-y-auto  p-4">
+        <div className="mb-4 flex justify-center p-4">
           <div className="flex flex-col space-y-2">
             {filteredCards.map((flashcard, index) => (
               <Card
@@ -487,7 +487,6 @@ export default function FlashcardsPage() {
                     <DropdownMenuTrigger asChild>
                       {showFlashcardMore && (
                         <Button variant="ghost" className="h-8 w-8 p-0">
-                          <span className="sr-only">Open menu</span>
                           <MoreHorizontal className="h-4 w-4" />
                         </Button>
                       )}
