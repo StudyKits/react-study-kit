@@ -9,6 +9,7 @@ interface ConvexClientProviderProps {
 }
 
 const convexUrl = process.env.NEXT_PUBLIC_CONVEX_URL!;
+const clerkPublishableKey = process.env.NEXT_PUBLIC_PUBLISHABLE_KEY!;
 
 const convex = new ConvexReactClient(convexUrl);
 
@@ -16,7 +17,7 @@ export const ConvexClientProvider = ({
   children,
 }: ConvexClientProviderProps) => {
   return (
-    <ClerkProvider>
+    <ClerkProvider publishableKey={clerkPublishableKey}>
       <ConvexProviderWithClerk useAuth={useAuth} client={convex}>
         {children}
       </ConvexProviderWithClerk>
