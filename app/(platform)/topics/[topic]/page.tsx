@@ -20,7 +20,7 @@ import { cn, topicRoutingMap } from "@/lib/utils";
 import ChallengesTable from "./challengesTable";
 
 export default function TopicsPage({ params }: { params: { topic: string } }) {
-  const convexUser = useQuery(api.users.getUser);
+  const convexUser = useQuery(api.users.current);
 
   const [selectedTopic, setSelectedTopic] = useState(
     topicRoutingMap[params.topic],

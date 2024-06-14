@@ -56,15 +56,16 @@ export default defineSchema({
     .index("by_deckId", ["deckId"]),
   users: defineTable({
     completedChallenges: v.optional(v.any()), // TODO: update this with record validator once added
-    email: v.string(),
     firstName: v.string(),
     lastName: v.string(),
+    email: v.string(),
     subscriptionEnd: v.optional(v.number()),
     subscriptionId: v.optional(v.string()),
-    userId: v.string(),
+    // this the Clerk ID, stored in the subject JWT field
+    externalId: v.string(),
   })
-    .index("by_userId", ["userId"])
-    .index("by_subscriptionId", ["subscriptionId"]),
+    .index("by_subscriptionId", ["subscriptionId"])
+    .index("by_externalId", ["externalId"]),
   submissions: defineTable({
     title: v.string(),
     code: v.string(),

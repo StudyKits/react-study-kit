@@ -13,7 +13,7 @@
     "stripe:trigger": "stripe trigger payment_intent.succeeded"
   },
   "dependencies": {
-    "@clerk/clerk-react": "^5.2.0",
+    "@clerk/clerk-react": "^5.2.4",
     "@clerk/clerk-sdk-node": "^5.0.9",
     "@clerk/nextjs": "^5.1.0",
     "@codesandbox/sandpack-react": "^2.13.10",
@@ -68,7 +68,7 @@
     "highlight.js": "^11.9.0",
     "html-react-parser": "^5.1.10",
     "lucide-react": "^0.379.0",
-    "next": "^14.2.3",
+    "next": "^14.2.4",
     "next-themes": "^0.3.0",
     "react": "^18.3.1",
     "react-day-picker": "^8.10.1",

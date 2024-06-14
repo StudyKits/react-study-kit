@@ -11,7 +11,7 @@ import { ActivityList } from "@/components/ActivityList";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { api } from "@/convex/_generated/api";
-import { challengeProgress, topics } from "@/lib/mockData";
+import { topics } from "@/lib/mockData";
 import { Challenge } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -19,7 +19,7 @@ import ChallengesTable from "../topics/[topic]/challengesTable";
 
 const ChallengeProgress = () => {
   const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
-  const user = useQuery(api.users.getUser);
+  const user = useQuery(api.users.current);
 
   if (!topicsMetadata) {
     return null;
@@ -150,7 +150,7 @@ const DashboardItem = ({ children, compress, title }: DashboardItemProps) => {
 
 export default function DashboardPage() {
   const { user } = useClerk();
-  const convexUser = useQuery(api.users.getUser);
+  const convexUser = useQuery(api.users.current);
 
   const challengesData = useQuery(api.challenges.getChallenges);
 

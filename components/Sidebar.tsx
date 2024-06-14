@@ -315,7 +315,7 @@ export default function Sidebar() {
                 </Hint>
               </Link>
               <Authenticated>
-                <UserButton afterSignOutUrl="/" />
+                <UserButton />
               </Authenticated>
               <AuthLoading>
                 <Skeleton className="h-8 w-8 rounded-full" />
@@ -341,7 +341,7 @@ export default function Sidebar() {
           <Authenticated>
             <div className="flex space-x-4">
               {!isSubscribed && <SubscribeButton text="Upgrade" size={"xs"} />}
-              <UserButton afterSignOutUrl="/" />
+              <UserButton />
             </div>
           </Authenticated>
           <Unauthenticated>

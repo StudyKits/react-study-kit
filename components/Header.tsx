@@ -20,12 +20,17 @@ import {
   ChartPieIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import { Authenticated, AuthLoading, Unauthenticated } from "convex/react";
+import {
+  AuthLoading,
+  Authenticated,
+  Unauthenticated,
+  useQuery,
+} from "convex/react";
 import Image from "next/image";
 
-import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
+import { api } from "@/convex/_generated/api";
+import { useCurrentUser } from "@/lib/hooks/useCurrentUser";
 
-import SubscribeButton from "./SubscribeButton";
 import SVGIcon from "./SVGIcon";
 import { Skeleton } from "./ui/skeleton";
 
@@ -91,9 +96,11 @@ const company = [
 ];
 
 export default function Header() {
-  const isSubscribed = useIsSubscribed();
+  // const isSubscribed = useIsSubscribed();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
+  const { isLoading, isAuthenticated } = useCurrentUser();
+  const user = useQuery(api.users.current);
+  console.log("user", user);
   return (
     <header>
       <nav
@@ -120,7 +127,6 @@ export default function Header() {
             <Bars3Icon className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
-
         <PopoverGroup className="hidden lg:flex lg:gap-x-12">
           <a
             href="/dashboard"
@@ -234,14 +240,15 @@ export default function Header() {
         </PopoverGroup>
         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
           <>
-            <Authenticated>
+            {isAuthenticated && (
               <div className="flex space-x-4">
-                {!isSubscribed && (
+                {/* {!isSubscribed && (
                   <SubscribeButton text="Upgrade" size={"xs"} />
-                )}
-                <UserButton afterSignOutUrl="/" />
+                )} */}
+                <UserButton />
               </div>
-            </Authenticated>
+            )}
+
             <Unauthenticated>
               <SignInButton mode="modal" />
             </Unauthenticated>
@@ -332,19 +339,19 @@ export default function Header() {
           </div>
           <div className="sticky bottom-0 grid grid-cols-2 divide-x divide-gray-900/5 bg-gray-50 text-center">
             <div className="w-full">
-              {!isSubscribed && (
+              {/* {!isSubscribed && (
                 <SubscribeButton
                   className="w-full p-3 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100"
                   text="Upgrade"
                 />
-              )}
+              )} */}
             </div>
             <div className="flex w-full justify-center align-middle text-black">
               <Unauthenticated>
                 <SignInButton mode="modal" />
               </Unauthenticated>
               <Authenticated>
-                <UserButton afterSignOutUrl="/" />
+                <UserButton />
               </Authenticated>
             </div>
           </div>
