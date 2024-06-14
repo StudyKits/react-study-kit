@@ -127,11 +127,6 @@ export async function getCurrentUserOrThrow(ctx: QueryCtx) {
 
 export async function getCurrentUser(ctx: QueryCtx) {
   const identity = await ctx.auth.getUserIdentity();
-  console.log(
-    "getCurrentUser identity",
-    { identity },
-    process.env.CLERK_JWT_ISSUER_DOMAIN,
-  );
   if (identity === null) {
     return null;
   }

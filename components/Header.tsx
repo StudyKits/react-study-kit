@@ -20,15 +20,9 @@ import {
   ChartPieIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import {
-  AuthLoading,
-  Authenticated,
-  Unauthenticated,
-  useQuery,
-} from "convex/react";
+import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
 import Image from "next/image";
 
-import { api } from "@/convex/_generated/api";
 import { useCurrentUser } from "@/lib/hooks/useCurrentUser";
 
 import SVGIcon from "./SVGIcon";
@@ -99,8 +93,7 @@ export default function Header() {
   // const isSubscribed = useIsSubscribed();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { isLoading, isAuthenticated } = useCurrentUser();
-  const user = useQuery(api.users.current);
-  console.log("user", user);
+
   return (
     <header>
       <nav
