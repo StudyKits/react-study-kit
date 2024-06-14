@@ -1,50 +1,13 @@
-import { ConvexError, v } from "convex/values";
+import { UserJSON } from "@clerk/backend";
+import { v, Validator } from "convex/values";
 
-import type { MutationCtx, QueryCtx } from "./_generated/server";
-import { internalMutation, mutation, query } from "./_generated/server";
-import { getConvexUser, getFullUser, getUserId } from "./util";
-
-export const getUser = query({
-  args: {},
-  handler: async (ctx, args) => {
-    const userId = await getUserId(ctx);
-
-    if (!userId) {
-      return undefined;
-    }
-
-    return getFullUser(ctx, userId);
-  },
-});
-
-export const isUserSubscribed = async (ctx: QueryCtx | MutationCtx) => {
-  const userId = await getUserId(ctx);
-
-  if (!userId) {
-    return false;
-  }
-
-  const userToCheck = await getFullUser(ctx, userId);
-
-  return (userToCheck?.subscriptionEnd ?? 0) > Date.now();
-};
-
-export const createUser = internalMutation({
-  args: {
-    firstName: v.string(),
-    lastName: v.string(),
-    email: v.string(),
-    userId: v.string(),
-  },
-  handler: async (ctx, args) => {
-    await ctx.db.insert("users", {
-      firstName: args.firstName,
-      lastName: args.lastName,
-      email: args.email,
-      userId: args.userId,
-    });
-  },
-});
+import {
+  internalMutation,
+  mutation,
+  query,
+  type QueryCtx,
+} from "./_generated/server";
+import { getConvexUser } from "./util";
 
 export const addCompletedChallenge = mutation({
   args: {
@@ -112,3 +75,67 @@ export const updateSubscriptionBySubId = internalMutation({
     });
   },
 });
+
+// Per Clerk Docs: https://docs.convex.dev/auth/database-auth
+
+export const current = query({
+  args: {},
+  handler: async (ctx) => {
+    return await getCurrentUser(ctx);
+  },
+});
+
+export const upsertFromClerk = internalMutation({
+  args: { data: v.any() as Validator<UserJSON> }, // no runtime validation, trust Clerk
+  async handler(ctx, { data }) {
+    const userAttributes = {
+      firstName: `${data.first_name}`,
+      lastName: `${data.last_name}`,
+      email: `${data.email_addresses[0].email_address}`,
+      externalId: data.id,
+    };
+
+    const user = await userByExternalId(ctx, data.id);
+    if (user === null) {
+      await ctx.db.insert("users", userAttributes);
+    } else {
+      await ctx.db.patch(user._id, userAttributes);
+    }
+  },
+});
+
+export const deleteFromClerk = internalMutation({
+  args: { clerkUserId: v.string() },
+  async handler(ctx, { clerkUserId }) {
+    const user = await userByExternalId(ctx, clerkUserId);
+
+    if (user !== null) {
+      await ctx.db.delete(user._id);
+    } else {
+      console.warn(
+        `Can't delete user, there is none for Clerk user ID: ${clerkUserId}`,
+      );
+    }
+  },
+});
+
+export async function getCurrentUserOrThrow(ctx: QueryCtx) {
+  const userRecord = await getCurrentUser(ctx);
+  if (!userRecord) throw new Error("Can't get current user");
+  return userRecord;
+}
+
+export async function getCurrentUser(ctx: QueryCtx) {
+  const identity = await ctx.auth.getUserIdentity();
+  if (identity === null) {
+    return null;
+  }
+  return await userByExternalId(ctx, identity.subject);
+}
+
+async function userByExternalId(ctx: QueryCtx, externalId: string) {
+  return await ctx.db
+    .query("users")
+    .withIndex("by_externalId", (q) => q.eq("externalId", externalId))
+    .unique();
+}

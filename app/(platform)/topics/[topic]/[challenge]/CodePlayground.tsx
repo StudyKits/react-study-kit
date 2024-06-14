@@ -86,7 +86,7 @@ function Actions({ mode, setMode }: ConsoleProps) {
   );
   const markAsCompleted = useMutation(api.users.addCompletedChallenge);
   const markAsIncomplete = useMutation(api.users.removeCompletedChallenge);
-  const user = useQuery(api.users.getUser);
+  const user = useQuery(api.users.current);
 
   const isCompleted =
     user?.completedChallenges?.[`${challengeTopic}/${challengeHandle}`];

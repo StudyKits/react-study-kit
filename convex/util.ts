@@ -6,7 +6,7 @@ import type { ActionCtx, MutationCtx, QueryCtx } from "./_generated/server";
 export const getFullUser = (ctx: QueryCtx | MutationCtx, userId: string) => {
   return ctx.db
     .query("users")
-    .withIndex("by_userId", (q) => q.eq("userId", userId))
+    .withIndex("by_externalId", (q) => q.eq("externalId", userId))
     .first();
 };
 
@@ -36,7 +36,7 @@ export const getConvexUser = async (
 
     return user;
   } else {
-    const user = (await ctx.runQuery(api.users.getUser)) as Awaited<
+    const user = (await ctx.runQuery(api.users.current)) as Awaited<
       ReturnType<typeof getFullUser>
     >;
 
