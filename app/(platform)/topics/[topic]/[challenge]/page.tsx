@@ -15,6 +15,7 @@ import {
   NewspaperIcon,
   PaperAirplaneIcon,
   PencilIcon,
+  PencilSquareIcon,
   PlusIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
@@ -39,6 +40,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { toast } from "@/components/ui/use-toast";
+import Whiteboard from "@/components/Whiteboard";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
 import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
@@ -54,6 +56,7 @@ import DynamicMDX from "./DynamicMDX";
 const tabs = [
   { key: "description", label: "Description", Icon: NewspaperIcon },
   { key: "notes", label: "Notes", Icon: PencilIcon },
+  { key: "whiteboard", label: "Whiteboard", Icon: PencilSquareIcon },
   { key: "solutions", label: "Solutions", Icon: LightBulbIcon },
   { key: "submissions", label: "Submissions", Icon: InboxStackIcon },
 ];
@@ -234,6 +237,12 @@ export default function ChallengesPage() {
             content={userNote}
             onChange={debouncedHandleCreateorUpdateNote}
           />
+        );
+      case "whiteboard":
+        return (
+          <div className="h-[calc(100vh-56px)] bg-red-500">
+            <Whiteboard />
+          </div>
         );
       case "submissions":
         return (
