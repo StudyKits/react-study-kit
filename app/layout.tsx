@@ -6,7 +6,7 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ConvexClientProvider } from "@/providers/convex-client-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
-import "github-markdown-css";
+import "github-markdown-css/github-markdown-dark.css";
 import "highlight.js/styles/github-dark.css";
 import "./globals.css";
 
