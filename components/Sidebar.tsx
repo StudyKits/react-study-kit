@@ -84,20 +84,24 @@ const navigation = [
 ];
 
 export default function Sidebar() {
-  const { user } = useUser();
   const isSubscribed = useIsSubscribed();
+  const pomodoroTimer = usePomodoroTimer();
+  const { user } = useUser();
+
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const pomodoroTimer = usePomodoroTimer();
+  const { isTimerStarted, pomodoroStep, timeDisplay, timerTab } = pomodoroTimer;
 
   const renderTimerIcon = () => {
-    if (pomodoroTimer.isTimerStarted) {
-      if (pomodoroTimer.pomodoroStep.includes("short-break")) {
-        return <FaCoffee size={22} />;
-      }
+    if (isTimerStarted) {
+      if (timerTab === "pomodoro") {
+        if (pomodoroStep.includes("short-break")) {
+          return <FaCoffee size={22} />;
+        }
 
-      if (pomodoroTimer.pomodoroStep === "long-break") {
-        return <FaTree size={22} />;
+        if (pomodoroStep === "long-break") {
+          return <FaTree size={22} />;
+        }
       }
 
       return <FaHourglass size={22} />;
@@ -259,7 +263,7 @@ export default function Sidebar() {
                   <Button
                     className={cn(
                       "text-gray-400 hover:text-indigo-600 hover:no-underline",
-                      pomodoroTimer.isTimerStarted && "text-indigo-600",
+                      isTimerStarted && "text-indigo-600",
                     )}
                     size="icon-sm"
                     variant="link"
@@ -267,9 +271,7 @@ export default function Sidebar() {
                     <Hint description="Timer" sideOffset={15}>
                       <div className="flex flex-col items-center">
                         {renderTimerIcon()}
-                        {pomodoroTimer.isTimerStarted && (
-                          <span>{pomodoroTimer.timeDisplay}</span>
-                        )}
+                        {isTimerStarted && <span>{timeDisplay}</span>}
                       </div>
                     </Hint>
                   </Button>

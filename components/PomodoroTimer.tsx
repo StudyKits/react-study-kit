@@ -94,6 +94,12 @@ export default function PomodoroTimer(
                 <Button onClick={handleResetClick} variant="ghost">
                   Reset
                 </Button>
+                <Button
+                  onClick={handleCountdownTimeDisplayClick}
+                  variant="ghost"
+                >
+                  Edit
+                </Button>
               </div>
             </div>
           </CardContent>
