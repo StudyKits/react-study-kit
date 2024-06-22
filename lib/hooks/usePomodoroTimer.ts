@@ -49,6 +49,10 @@ const pomodoroStepTransitions: Record<PomodoroStep, PomodoroStep> = {
 };
 
 const convertTimeStringToSeconds = (time: string) => {
+  if (!time || !/^\d{2}:\d{2}$/.test(time)) {
+    return 0;
+  }
+
   const [minutes, seconds] = time.split(":").map(Number);
   return minutes * 60 + seconds;
 };
@@ -106,6 +110,14 @@ export const usePomodoroTimer = () => {
   };
 
   const handleStartClick = () => {
+    if (!timerLength || timerLength <= 0) {
+      toast({
+        title:
+          "Error: Countdown timer must be set to a value greater than zero.",
+      });
+      return;
+    }
+
     if (!isTimerStarted) {
       setIsTimerStarted(true);
       startCountdown();
@@ -165,7 +177,7 @@ export const usePomodoroTimer = () => {
     if (count === 0) {
       audioRef.current?.play().catch(console.error);
 
-      if (timerTab === "countdown") {
+      if (isTimerStarted && timerTab === "countdown") {
         toast({
           title: "Countdown Complete!",
           description:
@@ -262,6 +274,7 @@ export const usePomodoroTimer = () => {
     isTimerStarted,
     pomodoroStep,
     timeDisplay,
+    timerLength,
     timerTab,
   } as const;
 };
