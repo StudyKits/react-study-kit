@@ -57,8 +57,6 @@ export type TopicMetadata = {
 export interface FileConfiguration {
   code: string;
   readOnly: boolean;
-  active: boolean;
-  hidden: boolean;
 }
 
 export interface ChallengeConfiguration {
@@ -66,10 +64,26 @@ export interface ChallengeConfiguration {
   customSetup: {
     dependencies: { [packageName: string]: string };
   };
+  options: {
+    visibleFiles: string[];
+    activeFile: string;
+    externalResources?: string[];
+  };
   template: template;
 }
 
 export interface ChallengeProgress {
   numCompleted: number;
   totalChallenges: number;
+}
+
+interface CodeBlock {
+  code: string;
+  readOnly?: boolean;
+  active?: boolean;
+  hidden?: boolean;
+}
+
+export interface SandpackBundlerFiles {
+  [fileName: string]: CodeBlock;
 }

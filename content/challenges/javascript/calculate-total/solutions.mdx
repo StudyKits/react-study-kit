@@ -1,0 +1,21 @@
+import { Button } from "@/components/ui/button";
+import Image from "next/image";
+
+# Solution: Calculate Total
+
+Here is the solution
+
+```javascript
+export default function calculateTotal(cart) {
+  return cart.reduce((total, item) => total + item.price, 0);
+}
+
+// Test the function
+const cart = [
+  { name: "Shirt", price: 20 },
+  { name: "Pants", price: 30 },
+  { name: "Shoes", price: 50 },
+];
+
+console.log(calculateTotal(cart)); // Output: 100
+```
