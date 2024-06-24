@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
-import { Toaster } from "@/components/ui/toaster";
+import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ConvexClientProvider } from "@/providers/convex-client-provider";
@@ -27,7 +27,19 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={cn(inter.className)}>
         <ConvexClientProvider>
-          <Toaster />
+          <Toaster
+            richColors
+            position="bottom-right"
+            toastOptions={{
+              unstyled: false,
+              classNames: {
+                description: "text-red-400",
+                actionButton: "bg-zinc-400",
+                cancelButton: "bg-orange-400",
+                closeButton: "bg-lime-400",
+              },
+            }}
+          />
           <ThemeProvider
             attribute="class"
             defaultTheme="dark"

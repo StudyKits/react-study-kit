@@ -15,12 +15,12 @@ import {
 import { ArrowPathIcon, BackspaceIcon } from "@heroicons/react/24/outline";
 import { useMutation, useQuery } from "convex/react";
 import { useParams } from "next/navigation";
+import { toast } from "sonner";
 import { useLocalStorage } from "usehooks-ts";
 
 import { Hint } from "@/components/Hint";
 import { SaveProgressDialog } from "@/components/SaveProgressDialog";
 import { Button } from "@/components/ui/button";
-import { toast } from "@/components/ui/use-toast";
 import { api } from "@/convex/_generated/api";
 import { FileConfiguration, TopicHandle, template } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -44,9 +44,7 @@ function TitleBar({
   const handleResetToDefault = () => {
     resetToDefaultConfig();
     resetAllFiles();
-    toast({
-      title: `Code playground reset to default`,
-    });
+    toast.success(`Code playground reset to default`);
   };
 
   return (

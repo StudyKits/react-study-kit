@@ -17,6 +17,7 @@ Dev: https://dev.reactstudykit.com/
 - [Clerk](https://clerk.com/) - authentication and user management as a service
 - [TanStack Table](https://tanstack.com/table/latest) - headless UI for building powerful tables & datagrids
 - [Tiptapr](https://tiptap.dev/) - rich text editor
+- [Sonner](https://sonner.emilkowal.ski/) - toast notifications
 
 ## Getting Started
 

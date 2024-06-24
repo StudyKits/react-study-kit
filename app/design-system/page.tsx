@@ -1,5 +1,7 @@
 "use client";
 
+import { toast } from "sonner";
+
 import Banner from "@/components/Banner";
 import PomodoroTimer from "@/components/PomodoroTimer";
 import { Button } from "@/components/ui/button";
@@ -56,19 +58,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
-import { ToastAction } from "@/components/ui/toast";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { useToast } from "@/components/ui/use-toast";
 import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 
 export default function DesignSystemPage() {
   const pomodoroTimer = usePomodoroTimer();
-  const { toast } = useToast();
 
   // Button
   const buttonVariants = (
@@ -95,32 +94,33 @@ export default function DesignSystemPage() {
         <Button
           variant="outline"
           onClick={() => {
-            toast({
-              description: "Your message has been sent.",
-            });
+            toast.success("Your message has been sent.");
           }}
         >
-          Show Simple
+          Show Success
         </Button>
         <Button
           variant="outline"
           onClick={() => {
-            toast({
-              title: "Uh oh! Something went wrong.",
+            toast.error("Uh oh! Something went wrong.", {
               description: "There was a problem with your request.",
             });
           }}
         >
-          Show with Title
+          Show Error
         </Button>
         <Button
           variant="outline"
           onClick={() => {
-            toast({
-              title: "Uh oh! Something went wrong.",
-              description: "There was a problem with your request.",
-              action: <ToastAction altText="Try again">Try again</ToastAction>,
-            });
+            toast(
+              "Uh oh! Something went wrong. There was a problem with your request.",
+              {
+                action: {
+                  label: "Try again",
+                  onClick: () => console.log("Trying again"),
+                },
+              },
+            );
           }}
         >
           Show with Action
@@ -128,12 +128,7 @@ export default function DesignSystemPage() {
         <Button
           variant="outline"
           onClick={() => {
-            toast({
-              variant: "destructive",
-              title: "Uh oh! Something went wrong.",
-              description: "There was a problem with your request.",
-              action: <ToastAction altText="Try again">Try again</ToastAction>,
-            });
+            toast.warning("Event start time cannot be earlier than 8am");
           }}
         >
           Show Destructive

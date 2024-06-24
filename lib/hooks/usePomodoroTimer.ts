@@ -1,8 +1,7 @@
 import { ChangeEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
 
+import { toast } from "sonner";
 import { useCountdown } from "usehooks-ts";
-
-import { useToast } from "@/components/ui/use-toast";
 
 import { ONE_MINUTE_IN_SEC, ONE_SECOND_IN_MS } from "../constants";
 
@@ -66,8 +65,6 @@ const formatTime = (seconds: number) => {
 };
 
 export const usePomodoroTimer = () => {
-  const { toast } = useToast();
-
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   const [timerTab, setTimerTab] = useState<TimerTab>("countdown");
@@ -111,10 +108,9 @@ export const usePomodoroTimer = () => {
 
   const handleStartClick = () => {
     if (!timerLength || timerLength <= 0) {
-      toast({
-        title:
-          "Error: Countdown timer must be set to a value greater than zero.",
-      });
+      toast.error(
+        "Error: Countdown timer must be set to a value greater than zero.",
+      );
       return;
     }
 
@@ -178,8 +174,7 @@ export const usePomodoroTimer = () => {
       audioRef.current?.play().catch(console.error);
 
       if (isTimerStarted && timerTab === "countdown") {
-        toast({
-          title: "Countdown Complete!",
+        toast.success("Countdown Complete!", {
           description:
             "Your countdown has finished! Take a moment to wrap up or prepare for what's next.",
         });
@@ -192,8 +187,7 @@ export const usePomodoroTimer = () => {
 
           switch (prevStep) {
             case "long-break":
-              toast({
-                title: "Long Break Finished!",
+              toast.success("Long Break Finished!", {
                 description:
                   "Feeling refreshed? Let's dive back into productivity. Click on the timer in the sidebar to begin your next Pomodoro!",
               });
@@ -204,14 +198,12 @@ export const usePomodoroTimer = () => {
             case "pomodoro-3":
             case "pomodoro-4":
               if (nextStep === "long-break") {
-                toast({
-                  title: "Pomodoro Complete!",
+                toast.success("Pomodoro Complete!", {
                   description:
                     "Great job! Time to take a 5-minute break and recharge.",
                 });
               } else {
-                toast({
-                  title: "Pomodoro Complete!",
+                toast.success("Pomodoro Complete!", {
                   description:
                     "Great job! Time to take a 30-minute break and recharge.",
                 });
@@ -220,8 +212,7 @@ export const usePomodoroTimer = () => {
             case "short-break-1":
             case "short-break-2":
             case "short-break-3":
-              toast({
-                title: "Break's Over!",
+              toast.warning("Break's Over!", {
                 description:
                   "Ready for another round of focused work? Click on the timer in the sidebar to begin your next Pomodoro!",
               });

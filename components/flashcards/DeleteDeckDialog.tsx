@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { useMutation } from "convex/react";
+import { toast } from "sonner";
 
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
@@ -16,7 +17,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../ui/dialog";
-import { toast } from "../ui/use-toast";
 
 interface DeleteDeckDialogProps {
   deck: Deck;
@@ -38,7 +38,7 @@ export const DeleteDeckDialog = ({
       await deleteDeck({ id: deck.id as Id<"decks"> });
 
       onOpenChange(false);
-      toast({ title: `Deck "${deck.title}" deleted!` });
+      toast(`Deck "${deck.title}" deleted!`);
     } catch (error) {
       console.error(error);
       setIsError(true);

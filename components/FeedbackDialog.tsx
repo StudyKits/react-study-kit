@@ -5,6 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "convex/react";
 import { usePathname } from "next/navigation";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
@@ -30,7 +31,6 @@ import {
   FormMessage,
 } from "./ui/form";
 import { Textarea } from "./ui/textarea";
-import { useToast } from "./ui/use-toast";
 
 const feedbackFormSchema = z.object({
   message: z
@@ -43,7 +43,6 @@ type FeedbackForm = z.infer<typeof feedbackFormSchema>;
 export const FeedbackDialog = ({ children }: PropsWithChildren) => {
   const pathname = usePathname();
   const sendFeedback = useMutation(api.feedback.sendFeedback);
-  const { toast } = useToast();
   const { user } = useClerk();
 
   const [isError, setIsError] = useState(false);
@@ -75,8 +74,7 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
 
       form.reset();
       setOpen(false);
-      toast({
-        title: "Feedback Submitted!",
+      toast.success("Feedback Submitted!", {
         description:
           "Thank you for your feedback. We appreciate you taking the time to share your thoughts with us.",
       });

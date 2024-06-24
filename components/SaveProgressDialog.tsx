@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "convex/react";
 import { ConvexError } from "convex/values";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
@@ -28,7 +29,6 @@ import {
   FormMessage,
 } from "./ui/form";
 import { Input } from "./ui/input";
-import { toast } from "./ui/use-toast";
 
 interface SaveProgressProps {
   code: string;
@@ -79,7 +79,7 @@ export const SaveProgressDialog = ({
 
       form.reset();
       onOpenChange(false);
-      toast({ title: `${values.title} saved!` });
+      toast.success(`${values.title} saved!`);
     } catch (error) {
       console.error(error);
       const errorMessage = validateData<Partial<ConvexError<string>>>(

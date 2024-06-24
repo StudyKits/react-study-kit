@@ -21,6 +21,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useParams } from "next/navigation";
+import { toast } from "sonner";
 
 import { Hint } from "@/components/Hint";
 import RichTextEditor from "@/components/RichTextEditor";
@@ -39,7 +40,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { toast } from "@/components/ui/use-toast";
 import Whiteboard from "@/components/Whiteboard";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
@@ -98,14 +98,12 @@ export default function ChallengesPage() {
 
   const handleDeleteSubmission = (submission: Doc<"submissions">) => {
     deleteSubmission({ id: submission._id });
-    toast({ title: `Submission: '${submission.title}' deleted` });
+    toast.success(`${submission.title} deleted`);
   };
 
   const handleCopyCode = (submission: Doc<"submissions">) => {
     copyCodeToClipboard(submission.code);
-    toast({
-      title: `Submission: '${submission.title}' code copied to clipboard`,
-    });
+    toast(`Submission: '${submission.title}' code copied to clipboard`);
   };
 
   const [activeTab, setActiveTab] = useState("description");
@@ -150,9 +148,7 @@ export default function ChallengesPage() {
               },
             },
           });
-          toast({
-            title: `Auto saved code loaded into Code Playground`,
-          });
+          toast(`Auto saved code loaded into Code Playground`);
         }
       } catch (error) {
         console.error("Failed to fetch challenge configuration:", error);
@@ -175,9 +171,7 @@ export default function ChallengesPage() {
         },
       });
     }
-    toast({
-      title: `Submission: '${submission.title}' loaded into Code Playground`,
-    });
+    toast(`Submission: '${submission.title}' loaded into Code Playground`);
   };
 
   const handleResetToDefaultConfig = () => {
