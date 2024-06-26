@@ -5,6 +5,7 @@ import { useState } from "react";
 import { CheckIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { MoreHorizontal } from "lucide-react";
+import { toast } from "sonner";
 import { useWindowSize } from "usehooks-ts";
 
 import { CopyFlashcardToDeckDialog } from "@/components/flashcards/CopyFlashcardToDeckDialog";
@@ -39,7 +40,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import { toast } from "@/components/ui/use-toast";
 import Whiteboard from "@/components/Whiteboard";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
@@ -229,11 +229,11 @@ export default function FlashcardsPage() {
       });
 
       if (duplicatedDeck) {
-        toast({ title: `Deck "${duplicatedDeck.title}" created!` });
+        toast.success(`Deck "${duplicatedDeck.title}" created!`);
       }
     } catch (error) {
       console.error(error);
-      toast({ title: `Error duplicating deck!`, variant: "destructive" });
+      toast.error(`Error duplicating deck!`);
     }
   };
 
@@ -249,11 +249,11 @@ export default function FlashcardsPage() {
       );
 
       if (duplicatedFlashcard) {
-        toast({ title: `Flashcard duplicated!` });
+        toast.success(`Flashcard duplicated!`);
       }
     } catch (error) {
       console.error(error);
-      toast({ title: `Error duplicating flashcard!`, variant: "destructive" });
+      toast.error(`Error duplicating flashcard!`);
     }
   };
 
@@ -268,11 +268,11 @@ export default function FlashcardsPage() {
       });
 
       if (duplicatedDeck) {
-        toast({ title: `Deck "${duplicatedDeck.title}" created!` });
+        toast.success(`Deck "${duplicatedDeck.title}" created!`);
       }
     } catch (error) {
       console.error(error);
-      toast({ title: `Error duplicating deck!`, variant: "destructive" });
+      toast.error(`Error duplicating deck!`);
     }
   };
 

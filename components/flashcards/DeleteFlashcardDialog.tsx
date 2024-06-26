@@ -1,6 +1,7 @@
 import { useState } from "react";
 
 import { useMutation } from "convex/react";
+import { toast } from "sonner";
 
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
@@ -16,7 +17,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../ui/dialog";
-import { toast } from "../ui/use-toast";
 
 interface DeleteFlashcardDialogProps {
   flashcard: Flashcard;
@@ -38,7 +38,7 @@ export const DeleteFlashcardDialog = ({
       await deleteFlashcard({ id: flashcard.id as Id<"flashcards"> });
 
       onOpenChange(false);
-      toast({ title: "Flashcard deleted!" });
+      toast("Flashcard deleted!");
     } catch (error) {
       console.error(error);
       setIsError(true);

@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "convex/react";
 import { ConvexError } from "convex/values";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
@@ -29,7 +30,6 @@ import {
   FormMessage,
 } from "../ui/form";
 import { Input } from "../ui/input";
-import { toast } from "../ui/use-toast";
 
 interface EditDeckDialogProps {
   deck: Deck;
@@ -74,9 +74,7 @@ export const EditDeckDialog = ({
 
       form.reset();
       onOpenChange(false);
-      toast({
-        title: `Deck "${values.title}" updated!`,
-      });
+      toast.success(`Deck "${values.title}" updated!`);
     } catch (error) {
       console.error(error);
       const errorMessage = validateData<Partial<ConvexError<string>>>(

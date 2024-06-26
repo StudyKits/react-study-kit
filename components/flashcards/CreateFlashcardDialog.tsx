@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "convex/react";
 import { ConvexError } from "convex/values";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
@@ -30,7 +31,6 @@ import {
 } from "../ui/form";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
-import { toast } from "../ui/use-toast";
 
 interface CreateFlashcardDialogProps {
   deck: Deck;
@@ -94,7 +94,7 @@ export const CreateFlashcardDialog = ({
 
       form.reset();
       onOpenChange(false);
-      toast({ title: `Flashcard created in "${deck.title}"!` });
+      toast.success(`Flashcard created in "${deck.title}"!`);
     } catch (error) {
       console.error(error);
       const errorMessage = validateData<Partial<ConvexError<string>>>(

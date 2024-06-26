@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "convex/react";
 import { ConvexError } from "convex/values";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
@@ -36,7 +37,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "../ui/select";
-import { toast } from "../ui/use-toast";
 
 interface CopyFlashcardToDeckDialogProps {
   decks: Deck[];
@@ -91,7 +91,7 @@ export const CopyFlashcardToDeckDialog = ({
 
       form.reset();
       onOpenChange(false);
-      toast({ title: `Flashcard copied to "${deck.title}"!` });
+      toast.success(`Flashcard copied to "${deck.title}"!`);
     } catch (error) {
       console.error(error);
       const errorMessage = validateData<Partial<ConvexError<string>>>(
