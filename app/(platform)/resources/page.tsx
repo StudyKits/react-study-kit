@@ -9,7 +9,14 @@ import DynamicMDX from "./DynamicMDX";
 export default function ResourcesPage() {
   const [selectedGuide, setSelectedGuide] = useState("Resume");
 
-  const guides = ["Resume", "LinkedIn", "Scheduling", "Git", "Git Cheat Sheet"];
+  const guides = [
+    "Resume",
+    "LinkedIn",
+    "Scheduling",
+    "Git",
+    "Git Cheat Sheet",
+    "1:1s",
+  ];
 
   return (
     <div className="flex h-full w-full">
