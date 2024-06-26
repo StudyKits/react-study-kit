@@ -2,17 +2,18 @@
 
 import * as React from "react";
 
+import { CheckBadgeIcon } from "@heroicons/react/24/outline";
 import {
-  type ColumnDef,
-  type ColumnFiltersState,
-  type SortingState,
-  type VisibilityState,
   flexRender,
   getCoreRowModel,
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
+  type ColumnDef,
+  type ColumnFiltersState,
+  type SortingState,
+  type VisibilityState,
 } from "@tanstack/react-table";
 import { ChevronDown, MoreHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -37,30 +38,20 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Challenge } from "@/lib/types";
+import { topicFormattedNameMap } from "@/lib/utils";
 
 export const columns: ColumnDef<Challenge>[] = [
-  // {
-  //   id: "select",
-  //   header: ({ table }) => (
-  //     <Checkbox
-  //       checked={
-  //         table.getIsAllPageRowsSelected() ||
-  //         (table.getIsSomePageRowsSelected() && "indeterminate")
-  //       }
-  //       onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-  //       aria-label="Select all"
-  //     />
-  //   ),
-  //   cell: ({ row }) => (
-  //     <Checkbox
-  //       checked={row.getIsSelected()}
-  //       onCheckedChange={(value) => row.toggleSelected(!!value)}
-  //       aria-label="Select row"
-  //     />
-  //   ),
-  //   enableSorting: false,
-  //   enableHiding: false,
-  // },
+  {
+    accessorKey: "isCompletedBadge",
+    header: "",
+    cell: ({ row }) => (
+      <div className="flex justify-center align-middle">
+        {row.getValue("isCompleted") ? (
+          <CheckBadgeIcon height={40} width={40} className="text-primary" />
+        ) : null}
+      </div>
+    ),
+  },
   {
     accessorKey: "isCompleted",
     header: "Status",
@@ -94,23 +85,10 @@ export const columns: ColumnDef<Challenge>[] = [
   {
     accessorKey: "topic",
     header: "Topic",
-    cell: ({ row }) => (
-      <div className="capitalize">{row.getValue("topic")}</div>
-    ),
-  },
-  {
-    accessorKey: "numberOfAttempts",
-    header: "Attempts",
-    cell: ({ row }) => (
-      <div className="capitalize">{row.getValue("numberOfAttempts")}</div>
-    ),
-  },
-  {
-    accessorKey: "lastViewed",
-    header: "Last Viewed",
-    cell: ({ row }) => (
-      <div className="capitalize">{row.getValue("lastViewed")}</div>
-    ),
+    cell: ({ row }) => {
+      const topic = row.getValue("topic") as string;
+      return <div>{topicFormattedNameMap[topic]}</div>;
+    },
   },
   {
     id: "actions",

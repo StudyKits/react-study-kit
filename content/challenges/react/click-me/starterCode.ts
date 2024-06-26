@@ -44,20 +44,14 @@ const clickMeConfiguration: ChallengeConfiguration = {
     "/App.js": {
       code: challengeCode,
       readOnly: false,
-      active: true,
-      hidden: false,
     },
     "/App.test.js": {
       code: testCode,
       readOnly: true,
-      active: false,
-      hidden: true,
     },
     "/tailwind-config.js": {
       code: tailwindCode,
       readOnly: true,
-      active: false,
-      hidden: true,
     },
   },
   customSetup: {
@@ -70,6 +64,11 @@ const clickMeConfiguration: ChallengeConfiguration = {
       "@testing-library/user-event": "^13.2.1",
       tailwindcss: "^3.3.0",
     },
+  },
+  options: {
+    visibleFiles: ["/App.js"],
+    activeFile: ".App.js",
+    externalResources: ["https://cdn.tailwindcss.com"],
   },
   template: "react",
 };

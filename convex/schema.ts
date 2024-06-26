@@ -68,7 +68,7 @@ export default defineSchema({
     .index("by_externalId", ["externalId"]),
   submissions: defineTable({
     title: v.string(),
-    code: v.string(),
+    files: v.any(),
     topic: v.string(),
     challengeName: v.string(),
     userId: v.id("users"),
