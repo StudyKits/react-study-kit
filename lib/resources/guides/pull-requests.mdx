@@ -1,0 +1,111 @@
+---
+title: Pull Request Guide
+---
+
+# Pull Request Guide
+
+Submitting a Pull Request (PR) is a crucial part of the development workflow. This guide will help you create effective and high-quality PRs, ensuring smooth code reviews and integrations.
+
+## Table of Contents
+
+1. [Before You Start](#before-you-start)
+2. [Creating a Pull Request](#creating-a-pull-request)
+3. [Writing a Good Pull Request Description](#writing-a-good-pull-request-description)
+4. [Code Review Process](#code-review-process)
+5. [Addressing Feedback](#addressing-feedback)
+6. [Merging Your Pull Request](#merging-your-pull-request)
+7. [Best Practices](#best-practices)
+
+## Before You Start
+
+1. **Understand the Requirements**: Make sure you understand the task or issue you are addressing.
+2. **Update Your Branch**: Ensure your branch is up-to-date with the latest changes from the main branch.
+3. **Run Tests**: Verify that all tests pass locally before creating a PR.
+
+## Creating a Pull Request
+
+1. **Branch Naming**: Use a descriptive branch name that reflects the task or issue (e.g., `feature/login-component` or `bugfix/navbar-alignment`).
+
+2. **Commit Messages**: Write clear and concise commit messages. Each commit message should describe the changes made in that commit.
+
+3. **Push Your Changes**: Push your branch to the remote repository.
+
+4. **Open a PR**: Navigate to your repository on GitHub (or your preferred platform) and click the "New Pull Request" button.
+
+## Writing a Good Pull Request Description
+
+1. **Title**: Use a descriptive title that summarizes the changes (e.g., "Add Login Component").
+
+2. **Description**: Provide a detailed description of the changes, including:
+
+   - **What**: A brief overview of what was done.
+   - **Why**: The reason for the changes.
+   - **How**: Any important implementation details or design choices.
+   - **Related Issues**: Link to any related issues or tasks (e.g., "Closes #123").
+
+3. **Screenshots**: Include screenshots or GIFs if the changes affect the UI.
+
+4. **Testing Instructions**: Provide steps for reviewers to test the changes.
+
+```md
+# Title
+
+Add Login Component
+
+# Description
+
+### What
+
+This PR adds a new Login component that includes a form for users to log in.
+
+### Why
+
+The login component is necessary for user authentication.
+
+### How
+
+- Created a new `Login` component.
+- Added form validation.
+- Styled the component using CSS modules.
+
+### Related Issues
+
+Closes #123
+
+### Screenshots
+
+![Login Component Screenshot](https://example.com/screenshot.png)
+
+### Testing Instructions
+
+1. Pull this branch.
+2. Run `npm install`.
+3. Run `npm start` and navigate to `/login`.
+4. Test the form validation and submit functionality.
+```
+
+## Code Review Process
+
+1. **Reviewers**: Assign appropriate reviewers who are familiar with the codebase or feature area.
+2. **Request Feedback**: Politely request feedback and mention any specific areas where you need input.
+3. **Be Available**: Be responsive to questions and feedback from reviewers.
+
+## Addressing Feedback
+
+1. **Acknowledge Feedback**: Thank reviewers for their input and acknowledge their feedback.
+2. **Make Necessary Changes**: Implement the requested changes and push the updates to your branch.
+3. **Comment on Changes**: Provide comments on how you addressed each piece of feedback.
+
+## Merging Your Pull Request
+
+1. **Approval**: Ensure your PR has been approved by the required number of reviewers.
+2. **Final Checks**: Verify that all checks and tests pass.
+3. **Merge**: Use the "Squash and Merge" or "Rebase and Merge" option to keep the commit history clean.
+4. **Delete Branch**: Delete your branch after merging to keep the repository clean.
+
+## Best Practices
+
+1. **Small PRs**: Keep your PRs small and focused on a single task or issue.
+2. **Descriptive Commits**: Write descriptive commit messages for each change.
+3. **Automated Checks**: Set up automated checks (e.g., linting, testing) to catch issues early.
+4. **Collaborate**: Communicate and collaborate with your team throughout the PR process.

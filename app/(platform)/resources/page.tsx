@@ -17,6 +17,14 @@ export default function ResourcesPage() {
     "Git Cheat Sheet",
     "Creating Effective Tickets",
     "Agile vs Waterfall",
+    "Hooks",
+    "Popular React Libraries",
+    "State Management",
+    "Functional vs Class Components",
+    "Markdown",
+    "Pull Requests",
+    "Code Reviews",
+    "1:1s",
   ];
 
   return (
