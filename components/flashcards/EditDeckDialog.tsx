@@ -74,7 +74,7 @@ export const EditDeckDialog = ({
 
       form.reset();
       onOpenChange(false);
-      toast(`Deck "${values.title}" updated!`);
+      toast.success(`Deck "${values.title}" updated!`);
     } catch (error) {
       console.error(error);
       const errorMessage = validateData<Partial<ConvexError<string>>>(

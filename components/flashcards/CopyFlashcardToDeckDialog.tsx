@@ -91,7 +91,7 @@ export const CopyFlashcardToDeckDialog = ({
 
       form.reset();
       onOpenChange(false);
-      toast(`Flashcard copied to "${deck.title}"!`);
+      toast.success(`Flashcard copied to "${deck.title}"!`);
     } catch (error) {
       console.error(error);
       const errorMessage = validateData<Partial<ConvexError<string>>>(

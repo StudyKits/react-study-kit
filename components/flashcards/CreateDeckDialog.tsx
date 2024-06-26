@@ -68,7 +68,7 @@ export const CreateDeckDialog = ({
 
       form.reset();
       onOpenChange(false);
-      toast(`Deck "${values.title}" created!`);
+      toast.success(`Deck "${values.title}" created!`);
     } catch (error) {
       console.error(error);
       const errorMessage = validateData<Partial<ConvexError<string>>>(

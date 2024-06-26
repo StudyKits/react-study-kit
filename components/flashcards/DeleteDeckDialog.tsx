@@ -38,7 +38,7 @@ export const DeleteDeckDialog = ({
       await deleteDeck({ id: deck.id as Id<"decks"> });
 
       onOpenChange(false);
-      toast(`Deck "${deck.title}" deleted!`);
+      toast.success(`Deck "${deck.title}" deleted!`);
     } catch (error) {
       console.error(error);
       setIsError(true);
