@@ -15,6 +15,8 @@ export default function ResourcesPage() {
     "Scheduling",
     "Git",
     "Git Cheat Sheet",
+    "Creating Effective Tickets",
+    "Agile vs Waterfall",
     "Hooks",
     "Popular React Libraries",
     "State Management",
