@@ -8,7 +8,6 @@ import {
   SandpackPreview,
   SandpackProvider,
   SandpackTests,
-  useActiveCode,
   useSandpack,
   useSandpackNavigation,
 } from "@codesandbox/sandpack-react";
@@ -21,8 +20,14 @@ import { useLocalStorage } from "usehooks-ts";
 import { Hint } from "@/components/Hint";
 import { SaveProgressDialog } from "@/components/SaveProgressDialog";
 import { Button } from "@/components/ui/button";
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { api } from "@/convex/_generated/api";
-import { FileConfiguration, TopicHandle, template } from "@/lib/types";
+import {
+  FileConfiguration,
+  SandpackBundlerFiles,
+  TopicHandle,
+  template,
+} from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 import MonacoEditor from "./MonacoEditor";
@@ -71,16 +76,16 @@ function Actions({ mode, setMode }: ConsoleProps) {
     useState(false);
   const [reloading, setReloading] = useState(false);
   const { sandpack, listen } = useSandpack();
+  const { files } = sandpack;
   const { refresh } = useSandpackNavigation();
   const activeClass = "text-white bb-1";
-  const { code } = useActiveCode();
   const { topic: challengeTopic, challenge: challengeHandle } = useParams<{
     topic: TopicHandle;
     challenge: string;
   }>();
-  const [, setValue] = useLocalStorage(
+  const [, setValue] = useLocalStorage<SandpackBundlerFiles>(
     `${challengeTopic}:${challengeHandle}`,
-    "",
+    {},
   );
   const markAsCompleted = useMutation(api.users.addCompletedChallenge);
   const markAsIncomplete = useMutation(api.users.removeCompletedChallenge);
@@ -105,10 +110,10 @@ function Actions({ mode, setMode }: ConsoleProps) {
     });
   };
 
-  // Update local storage with latest code
+  // Update local storage with latest files
   useEffect(() => {
-    setValue(code);
-  }, [code]);
+    setValue(files);
+  }, [files]);
 
   useEffect(() => {
     const stopListening = listen((msg: any) => {
@@ -181,7 +186,7 @@ function Actions({ mode, setMode }: ConsoleProps) {
       <SaveProgressDialog
         open={isSaveProgressDialogOpen}
         onOpenChange={setIsSaveProgressDialogOpen}
-        code={code}
+        files={files}
         topic={challengeTopic}
         challengeName={challengeHandle}
       />
@@ -231,7 +236,7 @@ function Preview({ mode }: PreviewProps) {
           )}
         >
           <SandpackTests
-            hideTestsAndSupressLogs
+            // hideTestsAndSupressLogs
             verbose={true}
             watchMode={false}
             id="SandpackTests"
@@ -247,33 +252,49 @@ interface CodePlaygroundProps {
   customSetup: {
     dependencies: { [libraryName: string]: string };
   };
+  options: {};
   template: template;
+  refresh: boolean;
   resetToDefaultConfig: () => void;
 }
 
 export default function CodePlayground({
   template,
   files,
+  options,
   customSetup,
+  refresh,
   resetToDefaultConfig,
 }: CodePlaygroundProps) {
   const [mode, setMode] = useState<mode>("result");
-
+  const [loading, setLoading] = useState(false);
   const previewProps = {
     mode,
     setMode,
   };
 
-  return (
+  // TODO - figure out how we can get rid of this and rely on when files are loaded to refresh
+  useEffect(() => {
+    if (refresh) {
+      setLoading(true);
+      setTimeout(() => {
+        setLoading(false);
+      }, 2000);
+    }
+  }, [refresh]);
+
+  return loading ? (
+    <div className="flex h-screen flex-col items-center justify-center">
+      <LoadingSpinner />
+    </div>
+  ) : (
     <SandpackProvider
       template={template}
       theme="auto"
       files={files}
       customSetup={customSetup}
+      options={options}
       id="SandpackProvider"
-      options={{
-        externalResources: ["https://cdn.tailwindcss.com"],
-      }}
     >
       <SandpackLayout
         id="SandpackLayout"

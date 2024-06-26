@@ -1,5 +1,3 @@
-[ClickUp Ticket Link](https://app.clickup.com/t/TICKET_NUMBER_HERE)
-
 ## Description
 
 -

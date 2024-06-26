@@ -9,7 +9,23 @@ import DynamicMDX from "./DynamicMDX";
 export default function ResourcesPage() {
   const [selectedGuide, setSelectedGuide] = useState("Resume");
 
-  const guides = ["Resume", "LinkedIn", "Scheduling", "Git", "Git Cheat Sheet"];
+  const guides = [
+    "Resume",
+    "LinkedIn",
+    "Scheduling",
+    "Git",
+    "Git Cheat Sheet",
+    "Creating Effective Tickets",
+    "Agile vs Waterfall",
+    "Hooks",
+    "Popular React Libraries",
+    "State Management",
+    "Functional vs Class Components",
+    "Markdown",
+    "Pull Requests",
+    "Code Reviews",
+    "1:1s",
+  ];
 
   return (
     <div className="flex h-full w-full">

@@ -3,13 +3,12 @@
 import { useCallback, useEffect, useState } from "react";
 
 import {
-  SandpackCodeEditor,
+  SandpackCodeViewer,
   SandpackLayout,
   SandpackProvider,
 } from "@codesandbox/sandpack-react";
 import {
   Bars3Icon,
-  ClipboardDocumentListIcon,
   InboxStackIcon,
   LightBulbIcon,
   NewspaperIcon,
@@ -19,7 +18,7 @@ import {
   PlusIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
-import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
+import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 
@@ -44,11 +43,7 @@ import Whiteboard from "@/components/Whiteboard";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
 import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
-import {
-  copyCodeToClipboard,
-  debounce,
-  formattedSubmissionDateTime,
-} from "@/lib/utils";
+import { debounce, formattedSubmissionDateTime } from "@/lib/utils";
 
 import CodePlayground from "./CodePlayground";
 import DynamicMDX from "./DynamicMDX";
@@ -86,8 +81,8 @@ const TabButton = ({
 );
 
 export default function ChallengesPage() {
+  const [refresh, setRefresh] = useState(false);
   const { isAuthenticated } = useConvexAuth();
-  const convex = useConvex();
 
   // Submissions
   const [selectedSubmission, setSelectedSubmission] =
@@ -99,11 +94,6 @@ export default function ChallengesPage() {
   const handleDeleteSubmission = (submission: Doc<"submissions">) => {
     deleteSubmission({ id: submission._id });
     toast.success(`${submission.title} deleted`);
-  };
-
-  const handleCopyCode = (submission: Doc<"submissions">) => {
-    copyCodeToClipboard(submission.code);
-    toast(`Submission: '${submission.title}' code copied to clipboard`);
   };
 
   const [activeTab, setActiveTab] = useState("description");
@@ -123,9 +113,11 @@ export default function ChallengesPage() {
         const autosavedCodeData =
           localStorage.getItem(`${topic}:${challenge}`) ?? "";
         ``;
+
         const autosavedCode = autosavedCodeData
           ? JSON.parse(autosavedCodeData)
           : undefined;
+
         const configModule = await import(
           `../../../../../content/challenges/${topic}/${challenge}/starterCode`
         );
@@ -133,20 +125,11 @@ export default function ChallengesPage() {
 
         setDefaultConfig(defaultConfig);
 
-        // check local storage for previously loaded code (if different than default)
-        if (
-          autosavedCode &&
-          autosavedCode !== defaultConfig.files["/App.js"].code
-        ) {
+        // check local storage for previously saved code
+        if (autosavedCode) {
           setSelectedSubmissionConfig({
             ...defaultConfig,
-            files: {
-              ...defaultConfig.files,
-              "/App.js": {
-                ...defaultConfig.files["/App.js"],
-                code: autosavedCode,
-              },
-            },
+            files: autosavedCode,
           });
           toast(`Auto saved code loaded into Code Playground`);
         }
@@ -162,20 +145,16 @@ export default function ChallengesPage() {
     if (defaultConfig) {
       setSelectedSubmissionConfig({
         ...defaultConfig,
-        files: {
-          ...defaultConfig.files,
-          "/App.js": {
-            ...defaultConfig.files["/App.js"],
-            code: submission.code,
-          },
-        },
+        files: submission.files,
       });
     }
+    setRefresh(true);
     toast(`Submission: '${submission.title}' loaded into Code Playground`);
   };
 
   const handleResetToDefaultConfig = () => {
-    setSelectedSubmissionConfig(null);
+    setSelectedSubmissionConfig(defaultConfig);
+    setRefresh(true);
   };
 
   // Notes
@@ -251,14 +230,18 @@ export default function ChallengesPage() {
                 theme="auto"
                 id="SubmissionCodeViewProvider"
                 template={defaultConfig.template}
-                files={{
-                  "/App.js": selectedSubmission
-                    ? selectedSubmission?.code
-                    : "Click submission to view code here",
-                }}
+                options={defaultConfig.options}
+                files={
+                  selectedSubmission
+                    ? selectedSubmission.files
+                    : {
+                        "/App.js":
+                          "Click submission to view your saved code here",
+                      }
+                }
               >
                 <SandpackLayout id="SubmissionCodeViewLayout" className="flex">
-                  <SandpackCodeEditor readOnly showReadOnly />
+                  <SandpackCodeViewer />
                 </SandpackLayout>
               </SandpackProvider>
             </div>
@@ -274,70 +257,68 @@ export default function ChallengesPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {userSubmissions?.map((submission) => {
-                    const date = formattedSubmissionDateTime(
-                      new Date(submission._creationTime),
-                    );
+                  {userSubmissions
+                    ?.filter(
+                      (submission) => submission.challengeName === challenge,
+                    )
+                    .map((submission) => {
+                      const date = formattedSubmissionDateTime(
+                        new Date(submission._creationTime),
+                      );
 
-                    return (
-                      <TableRow key={submission._id}>
-                        <TableCell
-                          className="cursor-pointer"
-                          onClick={() => setSelectedSubmission(submission)}
-                        >
-                          <div className="font-medium">{submission.title}</div>
-                          <div className="hidden text-sm text-muted-foreground md:inline">
-                            {date}
-                          </div>
-                        </TableCell>
-                        <TableCell className="flex justify-end">
-                          <Button
-                            variant={"ghost"}
-                            onClick={() =>
-                              defaultConfig &&
-                              handleSendToCodePlayground(submission)
-                            }
+                      return (
+                        <TableRow key={submission._id}>
+                          <TableCell
+                            className="cursor-pointer"
+                            onClick={() => setSelectedSubmission(submission)}
                           >
-                            <Hint
-                              description={"Send to Code Playground"}
-                              sideOffset={15}
+                            <div className="font-medium">
+                              {submission.title}
+                            </div>
+                            <div className="hidden text-sm text-muted-foreground md:inline">
+                              {date}
+                            </div>
+                          </TableCell>
+                          <TableCell className="flex justify-end">
+                            <Button
+                              variant={"ghost"}
+                              onClick={() =>
+                                defaultConfig &&
+                                handleSendToCodePlayground(submission)
+                              }
                             >
-                              <PaperAirplaneIcon className="" width={20} />
-                            </Hint>
-                          </Button>
-                          <Button
-                            variant={"ghost"}
-                            onClick={() => handleCopyCode(submission)}
-                          >
-                            <Hint description={"Copy Code"} sideOffset={15}>
-                              <ClipboardDocumentListIcon
-                                className=""
-                                width={20}
-                              />
-                            </Hint>
-                          </Button>
-                          <Button
-                            variant={"ghost"}
-                            onClick={() => handleDeleteSubmission(submission)}
-                          >
-                            <Hint
-                              description={"Delete Submission"}
-                              sideOffset={15}
+                              <Hint
+                                description={"Send to Code Playground"}
+                                sideOffset={15}
+                              >
+                                <PaperAirplaneIcon className="" width={20} />
+                              </Hint>
+                            </Button>
+                            <Button
+                              variant={"ghost"}
+                              onClick={() => handleDeleteSubmission(submission)}
                             >
-                              <TrashIcon className="text-red-500" width={20} />
-                            </Hint>
-                          </Button>
-                        </TableCell>
-                        {/* <TableCell>
+                              <Hint
+                                description={"Delete Submission"}
+                                sideOffset={15}
+                              >
+                                <TrashIcon
+                                  className="text-red-500"
+                                  width={20}
+                                />
+                              </Hint>
+                            </Button>
+                          </TableCell>
+                          {/* <TableCell>
                         {submission.testStatus ? (
                           <CheckIcon className="h-7 w-7 text-green-500" />
                         ) : (
                           <XMarkIcon className="h-7 w-7 text-red-500" />
                         )}
                       </TableCell> */}
-                      </TableRow>
-                    );
-                  })}
+                        </TableRow>
+                      );
+                    })}
                 </TableBody>
               </Table>
             </div>
@@ -387,8 +368,8 @@ export default function ChallengesPage() {
         </div>
       </ResizablePanel>
       <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={60} className="h-screen w-full">
-        <div className="m-4 w-full">
+      <ResizablePanel defaultSize={60} className="m-4 w-full">
+        <div className="h-full">
           <CodePlayground
             files={
               selectedSubmissionConfig
@@ -405,6 +386,12 @@ export default function ChallengesPage() {
                 ? selectedSubmissionConfig.template
                 : defaultConfig.template
             }
+            options={
+              selectedSubmissionConfig
+                ? selectedSubmissionConfig.options
+                : defaultConfig.options
+            }
+            refresh={refresh}
             resetToDefaultConfig={handleResetToDefaultConfig}
           />
         </div>
