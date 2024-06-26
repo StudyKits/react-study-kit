@@ -35,6 +35,15 @@ export const topicRoutingMap: { [key: string]: string } = {
   javascript: "javascript",
   typescript: "typescript",
 };
+
+export const topicFormattedNameMap: { [key: string]: string } = {
+  react: "React",
+  html: "HTML",
+  css: "CSS",
+  javascript: "JavaScript",
+  typescript: "TypeScript",
+};
+
 export const copyCodeToClipboard = (code: string) => {
   navigator.clipboard.writeText(code);
 };

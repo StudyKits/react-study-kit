@@ -16,6 +16,9 @@ export default function ResourcesPage() {
     "Git",
     "Git Cheat Sheet",
     "Markdown",
+    "Pull Requests",
+    "Code Reviews",
+    "1:1s",
   ];
 
   return (
