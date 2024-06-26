@@ -23,7 +23,7 @@ export default function MonacoEditor() {
             language="javascript"
             theme="vs-dark"
             key={sandpack.activeFile}
-            value={code}
+            defaultValue={code}
             onChange={(value) => updateCode(value || "")}
             options={{ minimap: { enabled: false } }}
           />

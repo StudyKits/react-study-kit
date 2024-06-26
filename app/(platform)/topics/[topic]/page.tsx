@@ -21,6 +21,7 @@ import ChallengesTable from "./challengesTable";
 
 export default function TopicsPage({ params }: { params: { topic: string } }) {
   const convexUser = useQuery(api.users.current);
+  const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
 
   const [selectedTopic, setSelectedTopic] = useState(
     topicRoutingMap[params.topic],
@@ -77,14 +78,18 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
                   variant="ghost"
                   className={cn(
                     "flex h-full w-full justify-start space-x-4 text-lg",
-                    selectedTopic === topic.name && "bg-blue-600",
+                    selectedTopic === topic.handle && "bg-primary",
                   )}
                   onClick={() => topicSelection(topic.handle)}
                 >
                   <SVGIcon name={topic.name} />
                   <div className="flex flex-col space-y-1 text-start">
                     <div className="text-sm">{topic.name}</div>
-                    <div className="text-xs">3 challenges</div>
+                    <div className="text-xs">
+                      {topicsMetadata &&
+                        `${topicsMetadata[topic.handle].challengesCount} 
+                        challenges`}
+                    </div>
                   </div>
                 </Button>
               ))}

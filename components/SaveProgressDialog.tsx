@@ -7,6 +7,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
+import { SandpackBundlerFiles } from "@/lib/types";
 import { validateData } from "@/lib/utils";
 
 import { Button } from "./ui/button";
@@ -31,7 +32,7 @@ import { Input } from "./ui/input";
 import { toast } from "./ui/use-toast";
 
 interface SaveProgressProps {
-  code: string;
+  files: SandpackBundlerFiles;
   topic: string;
   challengeName: string;
   open: boolean;
@@ -47,7 +48,7 @@ const saveProgressFormSchema = z.object({
 type SaveProgressForm = z.infer<typeof saveProgressFormSchema>;
 
 export const SaveProgressDialog = ({
-  code,
+  files,
   topic,
   challengeName,
   open,
@@ -72,7 +73,7 @@ export const SaveProgressDialog = ({
     try {
       await saveProgress({
         title: values.title.trim(),
-        code: code,
+        files: files,
         topic: topic,
         challengeName: challengeName,
       });

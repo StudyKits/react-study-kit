@@ -19,6 +19,10 @@ export default function ResourcesPage() {
     "Popular React Libraries",
     "State Management",
     "Functional vs Class Components",
+    "Markdown",
+    "Pull Requests",
+    "Code Reviews",
+    "1:1s",
   ];
 
   return (
