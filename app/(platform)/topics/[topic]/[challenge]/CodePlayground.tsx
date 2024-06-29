@@ -201,14 +201,15 @@ interface PreviewProps {
 function Preview({ mode }: PreviewProps) {
   return (
     <>
-      <div className="flex-auto rounded-b-lg bg-zinc-900">
+      <div className="flex h-1/2 w-full flex-col rounded-b-lg pb-9">
         <div
           className={cn(
             mode === "result" ? "block" : "hidden",
-            "h-full overflow-hidden rounded bg-white",
+            "h-full w-full overflow-hidden rounded",
           )}
         >
           <SandpackPreview
+            className="h-full w-full"
             showOpenInCodeSandbox={false}
             showRefreshButton={false}
             id="SandpackPreview"
@@ -222,6 +223,7 @@ function Preview({ mode }: PreviewProps) {
           )}
         >
           <SandpackConsole
+            className="h-full w-full"
             standalone
             resetOnPreviewRestart
             showHeader={false}
@@ -237,6 +239,7 @@ function Preview({ mode }: PreviewProps) {
         >
           <SandpackTests
             // hideTestsAndSupressLogs
+            className="h-full w-full"
             verbose={true}
             watchMode={false}
             id="SandpackTests"
@@ -298,7 +301,7 @@ export default function CodePlayground({
     >
       <SandpackLayout
         id="SandpackLayout"
-        className="flex h-screen flex-col bg-primary-foreground"
+        className="flex h-screen flex-col bg-zinc-900"
       >
         <TitleBar resetToDefaultConfig={resetToDefaultConfig} />
         <MonacoEditor />
