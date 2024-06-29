@@ -42,6 +42,19 @@ npm run dev
 
 3.  Open [http://localhost:4000](http://localhost:4000) with your browser to see the result.
 
+### Release to Production
+
+Note: If db changes to schema, ensure ability to push changes without modifying all records (TBD - more in depth instructions on this as we develop seed file etc).
+
+1. Navigate to [releases](https://github.com/StudyKits/react-study-kit/releases)
+2. Click 'Draft a new release
+3. Click 'Choose a tag' dropdown and create a new tag in sequence starting with 'v' (Ex. v0.0.15 - you should see the option to 'Create new tag: v0.0.15 on publish')
+4. Target: main - this should be autopopulated
+5. Click 'Generate release notes'
+6. Ensure everything looks good (excpected changes are going to production)
+7. Click 'Publish release'
+8. Navigate to [Actions](https://github.com/StudyKits/react-study-kit/actions) and monitor release
+
 ### Conventions
 
 - Naming components: PascalCase
