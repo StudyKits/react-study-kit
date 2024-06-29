@@ -3,6 +3,7 @@
 import { Dispatch, SetStateAction, useEffect, useState } from "react";
 
 import {
+  SandpackCodeEditor,
   SandpackConsole,
   SandpackLayout,
   SandpackPreview,
@@ -29,8 +30,6 @@ import {
   template,
 } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-import MonacoEditor from "./MonacoEditor";
 
 export type mode = "result" | "console" | "tests" | "save";
 
@@ -304,7 +303,11 @@ export default function CodePlayground({
         className="flex h-screen flex-col bg-zinc-900"
       >
         <TitleBar resetToDefaultConfig={resetToDefaultConfig} />
-        <MonacoEditor />
+        <SandpackCodeEditor
+          showLineNumbers={true}
+          showInlineErrors
+          wrapContent
+        />
         <Actions {...previewProps} />
         <Preview {...previewProps} />
       </SandpackLayout>
