@@ -43,7 +43,7 @@ export const createChallenge = mutation({
     const challenge = await getChallengeByHandleAndTopic(ctx, {
       handle: args.handle,
       topic: args.topic,
-    });
+    }).catch(() => undefined);
 
     if (challenge) {
       throw new ConvexError("Challenge already exists.`");

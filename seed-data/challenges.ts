@@ -1,0 +1,107 @@
+import schema from "@/convex/schema";
+import type { ExtractDocument } from "@/convex/util";
+
+export default [
+  {
+    description: "Explain and demonstrate the use of generics in TypeScript",
+    difficulty: "hard",
+    handle: "generics",
+    title: "Generics",
+    topic: "typescript",
+  },
+  {
+    description: "Demonstrate how to define and use interfaces in TypeScript",
+    difficulty: "medium",
+    handle: "interfaces",
+    title: "Interfaces",
+    topic: "typescript",
+  },
+  {
+    description: "Explain the basic types in TypeScript",
+    difficulty: "easy",
+    handle: "basic-types",
+    title: "Basic Types",
+    topic: "typescript",
+  },
+  {
+    description: "Find the max for a set of numbers",
+    difficulty: "easy",
+    handle: "find-max",
+    title: "Find Max",
+    topic: "javascript",
+  },
+  {
+    description: "Reverse a string in JavaScript",
+    difficulty: "medium",
+    handle: "reverse-string",
+    title: "Reverse String",
+    topic: "javascript",
+  },
+  {
+    description: "A function that calculate the total of a cart",
+    difficulty: "easy",
+    handle: "calculate-total",
+    title: "Calculate Total",
+    topic: "javascript",
+  },
+  {
+    description: "Create a layout using CSS grid",
+    difficulty: "hard",
+    handle: "grid",
+    title: "Grid",
+    topic: "css",
+  },
+  {
+    description: "Create a layout using CSS flexbox",
+    difficulty: "medium",
+    handle: "flexbox",
+    title: "Flexbox",
+    topic: "css",
+  },
+  {
+    description: "Explain and demonstrate the CSS box model",
+    difficulty: "easy",
+    handle: "box-model",
+    title: "Box Model",
+    topic: "css",
+  },
+  {
+    description: "Create a form with input validation",
+    difficulty: "medium",
+    handle: "forms",
+    title: "Forms",
+    topic: "html",
+  },
+  {
+    description: "Create a basic HTML page structure",
+    difficulty: "easy",
+    handle: "basic-page-structure",
+    title: "Basic Page Structure",
+    topic: "html",
+  },
+  {
+    description: "A component that renders a todo list",
+    difficulty: "hard",
+    handle: "todo-list",
+    title: "Todo List",
+    topic: "react",
+  },
+  {
+    description: "A component that implements a simple counter",
+    difficulty: "medium",
+    handle: "counter",
+    title: "Counter",
+    topic: "react",
+  },
+  {
+    description:
+      "A component containing a button called click me that logs 'clicked' to the console",
+    difficulty: "easy",
+    handle: "click-me",
+    title: "Click me",
+    topic: "react",
+  },
+] satisfies Omit<
+  ExtractDocument<typeof schema.tables.challenges>,
+  "_creationTime"
+>[];
