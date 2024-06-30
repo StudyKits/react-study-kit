@@ -174,7 +174,11 @@ export default function ResourcesPage() {
               <SelectGroup key={section.sectionTitle}>
                 <SelectLabel>{section.sectionTitle}</SelectLabel>
                 {section.pages.map((page) => (
-                  <SelectItem key={page.path} value={page.path}>
+                  <SelectItem
+                    className="text-xs"
+                    key={page.path}
+                    value={page.path}
+                  >
                     {page.pageTitle}
                   </SelectItem>
                 ))}
