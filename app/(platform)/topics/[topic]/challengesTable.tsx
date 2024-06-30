@@ -51,7 +51,7 @@ export const columns: ColumnDef<Challenge>[] = [
     header: "",
     cell: ({ row }) => (
       <div className="flex justify-center align-middle">
-        {row.getValue("isCompleted") ? (
+        {row.original.isCompleted ? (
           <CheckBadgeIcon height={40} width={40} className="text-primary" />
         ) : null}
       </div>
@@ -60,6 +60,7 @@ export const columns: ColumnDef<Challenge>[] = [
   {
     accessorKey: "isCompleted",
     header: "Status",
+    id: "status",
     cell: ({ row }) => (
       <div className="capitalize">
         {row.original.isCompleted ? "Completed" : "Incomplete"}
