@@ -37,12 +37,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Challenge } from "@/lib/types";
-import { topicFormattedNameMap } from "@/lib/utils";
+import { Challenge as OriginalChallenge } from "@/lib/types";
+
+// Extend the existing Challenge type locally
+type Challenge = OriginalChallenge & {
+  isCompleted?: boolean;
+};
 
 export const columns: ColumnDef<Challenge>[] = [
   {
     accessorKey: "isCompletedBadge",
+    enableHiding: false,
     header: "",
     cell: ({ row }) => (
       <div className="flex justify-center align-middle">
@@ -57,7 +62,7 @@ export const columns: ColumnDef<Challenge>[] = [
     header: "Status",
     cell: ({ row }) => (
       <div className="capitalize">
-        {row.getValue("isCompleted") ? "Completed" : "Incomplete"}
+        {row.original.isCompleted ? "Completed" : "Incomplete"}
       </div>
     ),
   },
@@ -83,40 +88,31 @@ export const columns: ColumnDef<Challenge>[] = [
     ),
   },
   {
-    accessorKey: "topic",
-    header: "Topic",
-    cell: ({ row }) => {
-      const topic = row.getValue("topic") as string;
-      return <div>{topicFormattedNameMap[topic]}</div>;
-    },
-  },
-  {
     id: "actions",
     enableHiding: false,
     cell: ({ row }) => {
       const challenge = row.original;
-
+      const challengeLink = `/topics/${challenge.topic}/${challenge.handle}`;
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="h-8 w-8 p-0">
+              <span className="sr-only">Open menu</span>
               <MoreHorizontal className="h-4 w-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
-            <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+            <DropdownMenuLabel>Actions</DropdownMenuLabel>
             <DropdownMenuItem
-              onClick={() =>
-                navigator.clipboard.writeText(
-                  `/topics/${challenge.topic}/${challenge.handle}`,
-                )
-              }
+              className="cursor-pointer"
+              onClick={(e) => {
+                e.stopPropagation(); // Prevent row click event
+                navigator.clipboard.writeText(challengeLink);
+              }}
             >
               Copy challenge link
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Add to playlist</DropdownMenuItem>
-            <DropdownMenuItem>View submissions</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       );
@@ -133,6 +129,8 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = React.useState({});
+
+  console.log(data);
 
   const table = useReactTable({
     data,
@@ -248,10 +246,6 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
         </Table>
       </div>
       <div className="flex items-center justify-end space-x-2 py-4">
-        {/* <div className="flex-1 text-sm text-muted-foreground">
-          {table.getFilteredSelectedRowModel().rows.length} of{" "}
-          {table.getFilteredRowModel().rows.length} row(s) selected.
-        </div> */}
         <div className="space-x-2">
           <Button
             variant="outline"
