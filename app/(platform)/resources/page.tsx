@@ -229,11 +229,11 @@ export default function ResourcesPage() {
 
       {/* Content Area */}
       <div className="flex w-full flex-col p-4 md:w-3/4">
-        <div className="flex-1 overflow-auto rounded-b-lg bg-primary-foreground">
+        <div className="flex-1 overflow-auto rounded-b-lg bg-black">
           {selectedPage ? (
             <DynamicMDX guide={selectedPage} />
           ) : (
-            <div className="bg-primary-foreground p-4">
+            <div className="bg-black p-4">
               Select a page to view its content
             </div>
           )}
