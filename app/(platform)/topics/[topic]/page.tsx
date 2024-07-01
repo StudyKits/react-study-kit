@@ -18,8 +18,11 @@ import { Challenge } from "@/lib/types";
 import { cn, topicRoutingMap } from "@/lib/utils";
 
 import ChallengesTable from "./challengesTable";
+import { useRouter } from "next/navigation";
 
 export default function TopicsPage({ params }: { params: { topic: string } }) {
+  const router = useRouter();
+
   const convexUser = useQuery(api.users.current);
   const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
 
@@ -55,7 +58,7 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
   function topicSelection(topic: string) {
     // Update url without refresh and convert url to lowercase lettering
     const newPath = `/topics/${topic.toLowerCase()}`;
-    window.history.replaceState(null, "", newPath);
+    router.replace(newPath);
 
     if (topic) {
       setSelectedTopic(topic);
@@ -87,7 +90,7 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
                     <div className="text-sm">{topic.name}</div>
                     <div className="text-xs">
                       {topicsMetadata &&
-                        `${topicsMetadata[topic.handle].challengesCount} 
+                        `${topicsMetadata[topic.handle].challengesCount}
                         challenges`}
                     </div>
                   </div>
