@@ -22,6 +22,7 @@ import type * as feedback from "../feedback.js";
 import type * as flashcards from "../flashcards.js";
 import type * as http from "../http.js";
 import type * as notes from "../notes.js";
+import type * as seed_challenges from "../seed_challenges.js";
 import type * as stripe from "../stripe.js";
 import type * as submissions from "../submissions.js";
 import type * as users from "../users.js";
@@ -44,6 +45,7 @@ declare const fullApi: ApiFromModules<{
   flashcards: typeof flashcards;
   http: typeof http;
   notes: typeof notes;
+  seed_challenges: typeof seed_challenges;
   stripe: typeof stripe;
   submissions: typeof submissions;
   users: typeof users;
