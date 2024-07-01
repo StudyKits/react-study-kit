@@ -87,3 +87,18 @@ interface CodeBlock {
 export interface SandpackBundlerFiles {
   [fileName: string]: CodeBlock;
 }
+
+export interface Page {
+  pageTitle: string;
+  path: string;
+}
+
+export interface Section {
+  sectionTitle: string;
+  pages: Page[];
+}
+
+export interface Guide {
+  category: string;
+  sections: Section[];
+}
