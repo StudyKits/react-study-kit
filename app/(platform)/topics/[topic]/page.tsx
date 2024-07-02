@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { useQuery } from "convex/react";
+import { useRouter } from "next/navigation";
 
 import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,6 @@ import { Challenge } from "@/lib/types";
 import { cn, topicRoutingMap } from "@/lib/utils";
 
 import ChallengesTable from "./challengesTable";
-import { useRouter } from "next/navigation";
 
 export default function TopicsPage({ params }: { params: { topic: string } }) {
   const router = useRouter();
