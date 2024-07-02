@@ -222,7 +222,7 @@ export const usePomodoroTimer = () => {
         });
       }
     }
-  }, [count, resetCountdown, timerTab, toast]);
+  }, [count, resetCountdown, timerTab, isTimerStarted]);
 
   useEffect(() => {
     // Timer should start immediately once the Pomodoro timer transitions from "pomodoro" to

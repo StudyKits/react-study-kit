@@ -112,7 +112,7 @@ function Actions({ mode, setMode }: ConsoleProps) {
   // Update local storage with latest files
   useEffect(() => {
     setValue(files);
-  }, [files]);
+  });
 
   useEffect(() => {
     const stopListening = listen((msg: any) => {
