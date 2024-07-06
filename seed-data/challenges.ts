@@ -87,8 +87,9 @@ export default [
     topic: "react",
   },
   {
-    description: "A component that implements a simple counter",
-    difficulty: "medium",
+    description:
+      "Build a simple counter component with increment and decrement buttons.",
+    difficulty: "easy",
     handle: "counter",
     title: "Counter",
     topic: "react",
