@@ -87,8 +87,9 @@ export default [
     topic: "react",
   },
   {
-    description: "A component that implements a simple counter",
-    difficulty: "medium",
+    description:
+      "Build a simple counter component with increment and decrement buttons.",
+    difficulty: "easy",
     handle: "counter",
     title: "Counter",
     topic: "react",
@@ -99,6 +100,14 @@ export default [
     difficulty: "easy",
     handle: "click-me",
     title: "Click me",
+    topic: "react",
+  },
+  {
+    description:
+      "Create a button that toggles between two states (e.g., on/off).",
+    difficulty: "easy",
+    handle: "toggle-two-states",
+    title: "Toggle two states",
     topic: "react",
   },
   {

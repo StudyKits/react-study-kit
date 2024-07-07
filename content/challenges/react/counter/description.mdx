@@ -1,45 +1,20 @@
-import { Button } from "@/components/ui/button";
-import Image from "next/image";
+## Build a Simple Counter Component
 
-# React Component Challenge: ClickMe Button
+### Description
 
-Welcome to your next challenge! Today, we are diving into a simple yet fundamental React component. Your mission, should you choose to accept it, is to understand, interact with, and ultimately enhance the `ClickMe` button component. Are you ready to embark on this journey and add another skill to your React arsenal? Let's get started!
+In this challenge, you will create a fun and interactive counter component with increment and decrement buttons. The counter should start at 0 and allow users to increase or decrease the count by clicking the respective buttons.
 
-## Understanding the Basics
+### Requirements
 
-Before we leap into coding, it's crucial to grasp what we're dealing with. The `ClickMe` component is a fundamental React button that logs a message to the console when clicked. Simple, right? But even in simplicity, there's plenty to learn and master.
+1. The counter should start at 0.
+2. Implement the "Increment" function to increase the count by 1.
+3. Implement the "Decrement" function to decrease the count by 1.
+4. The counter value should update and display correctly.
 
-```jsx
-import React from "react";
+### Implementation
 
-const ClickMe = () => {
-  return (
-    <button data-testid="button" onClick={() => console.log("Clicked!")}>
-      Click me!
-    </button>
-  );
-};
+You will be provided with a starter code file containing a basic React component. Your task is to complete the component to meet the above requirements.
 
-export default ClickMe;
-```
+### Tips
 
-Your Challenge: Enhance the ClickMe Component
-Now, here's where you come in. We want you to take this basic component and elevate it. Think about user experience, think about functionality. Can you make the ClickMe button more interactive? Can you implement a feature that visually confirms the button has been clicked?
-
-Interactive Example
-To understand what you're working with, interact with the current version of the ClickMe component:
-
-<Button variant="outline">
-  <span>Click Me!</span>
-</Button>
-
-Ideas to Consider Add a counter that increments with each click. Change the button's
-color on each click. Display a message confirming the click without using the console.
-Share Your Solution Once you've upgraded the ClickMe component, don't keep it to
-yourself! Share your solution with peers or mentors. Engage with the community to
-see how others have approached the challenge and where your solution stands.
-
-Conclusion
-Every challenge you overcome propels you forward in your journey as a software engineer. The ClickMe component might seem straightforward, but mastering the basics is key to building more complex applications.
-
-Remember, there's no single "correct" way to enhance a component. Creativity and functionality go hand in hand. Happy coding!
+- Use the `useState` hook to manage the counter's state.
