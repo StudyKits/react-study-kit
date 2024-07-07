@@ -1,0 +1,32 @@
+## Solution: Toggle Button Challenge
+
+### Implementation
+
+Here is a possible solution for the challenge:
+
+```javascript
+import React, { useState } from "react";
+import "./tailwind-config.js";
+
+const Toggle = () => {
+  const [isOn, setIsOn] = useState(false);
+
+  const handleClick = () => {
+    setIsOn(!isOn);
+  };
+
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-gray-100">
+      <button
+        data-testid="button"
+        onClick={handleClick}
+        className="rounded-lg bg-blue-500 px-4 py-2 font-semibold text-white shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-opacity-75"
+      >
+        {isOn ? "On" : "Off"}
+      </button>
+    </div>
+  );
+};
+
+export default Toggle;
+```
