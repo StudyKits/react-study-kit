@@ -101,14 +101,6 @@ export default [
     title: "Click me",
     topic: "react",
   },
-  {
-    description:
-      "Create a list of items from an array and display them using the map function",
-    difficulty: "easy",
-    handle: "list-of-items",
-    title: "List of items",
-    topic: "react",
-  },
 ] satisfies Omit<
   ExtractDocument<typeof schema.tables.challenges>,
   "_creationTime"
