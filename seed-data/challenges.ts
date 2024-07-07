@@ -102,6 +102,14 @@ export default [
     title: "Click me",
     topic: "react",
   },
+  {
+    description:
+      "Create a button that toggles between two states (e.g., on/off).",
+    difficulty: "easy",
+    handle: "toggle-two-states",
+    title: "Toggle two states",
+    topic: "react",
+  },
 ] satisfies Omit<
   ExtractDocument<typeof schema.tables.challenges>,
   "_creationTime"
