@@ -68,16 +68,16 @@ function TitleBar({
 interface ConsoleProps {
   mode: mode;
   setMode: Dispatch<SetStateAction<mode>>;
+  template: template;
 }
 
-function Actions({ mode, setMode }: ConsoleProps) {
+function Actions({ mode, setMode, template }: ConsoleProps) {
   const [isSaveProgressDialogOpen, setIsSaveProgressDialogOpen] =
     useState(false);
   const [reloading, setReloading] = useState(false);
   const { sandpack, listen } = useSandpack();
   const { files } = sandpack;
   const { refresh } = useSandpackNavigation();
-  const activeClass = "text-white bb-1";
   const { topic: challengeTopic, challenge: challengeHandle } = useParams<{
     topic: TopicHandle;
     challenge: string;
@@ -130,26 +130,39 @@ function Actions({ mode, setMode }: ConsoleProps) {
     <div className="flex items-center justify-between border border-zinc-700 bg-zinc-900 px-3 text-white">
       <div>
         <Button
-          className={cn("mr-6 py-3", mode === "result" ? activeClass : null)}
+          className={cn(
+            "mr-6 py-3",
+            mode === "result" ? "bb-1 text-white" : null,
+          )}
           onClick={() => setMode("result")}
           variant={"link"}
         >
           Preview
         </Button>
-        <Button
-          className={cn("mr-6 py-3", mode === "console" ? activeClass : null)}
-          onClick={() => setMode("console")}
-          variant={"link"}
-        >
-          Console
-        </Button>
-        <Button
-          className={cn("mr-6 py-3", mode === "tests" ? activeClass : null)}
-          onClick={() => setMode("tests")}
-          variant={"link"}
-        >
-          Tests
-        </Button>
+        {template !== "static" && (
+          <Button
+            className={cn(
+              "mr-6 py-3",
+              mode === "console" ? "bb-1 text-white" : null,
+            )}
+            onClick={() => setMode("console")}
+            variant={"link"}
+          >
+            Console
+          </Button>
+        )}
+        {template !== "static" && (
+          <Button
+            className={cn(
+              "mr-6 py-3",
+              mode === "tests" ? "bb-1 text-white" : null,
+            )}
+            onClick={() => setMode("tests")}
+            variant={"link"}
+          >
+            Tests
+          </Button>
+        )}
       </div>
       <div className="flex items-center px-3">
         <Button
@@ -270,9 +283,12 @@ export default function CodePlayground({
 }: CodePlaygroundProps) {
   const [mode, setMode] = useState<mode>("result");
   const [loading, setLoading] = useState(false);
+
   const previewProps = {
     mode,
     setMode,
+    options,
+    template,
   };
 
   // TODO - figure out how we can get rid of this and rely on when files are loaded to refresh
