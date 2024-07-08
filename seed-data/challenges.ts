@@ -80,6 +80,13 @@ export default [
     topic: "html",
   },
   {
+    description: "Create a table with rows and columns displaying sample data",
+    difficulty: "easy",
+    handle: "table",
+    title: "Table with rows and columns",
+    topic: "html",
+  },
+  {
     description: "A component that renders a todo list",
     difficulty: "hard",
     handle: "todo-list",
