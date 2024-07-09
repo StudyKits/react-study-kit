@@ -125,6 +125,13 @@ export default [
     title: "List of items",
     topic: "react",
   },
+  {
+    description: "Build a basic to-do list with add and remove functionality.",
+    difficulty: "medium",
+    handle: "todo-list-add-remove",
+    title: "To-Do List with Add and Remove",
+    topic: "react",
+  },
 ] satisfies Omit<
   ExtractDocument<typeof schema.tables.challenges>,
   "_creationTime"
