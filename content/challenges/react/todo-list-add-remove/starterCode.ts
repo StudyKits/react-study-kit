@@ -5,35 +5,27 @@ import './tailwind-config.js';
 
 const TodoList = () => {
   const [todos, setTodos] = useState([]);
-  const [newTodo, setNewTodo] = useState('');
+  const [newTodo, setNewTodo] = useState("");
 
   // Update your code here
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-      <div className="mb-4">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gray-100 p-4">
+      <div className="mb-4 flex w-full max-w-md">
         <input
           type="text"
-          value={newTodo}
-          onChange={(e) => setNewTodo(e.target.value)}
-          className="px-4 py-2 mr-2 border rounded-md"
+          className="flex-1 rounded-md border px-4 py-2"
           placeholder="Add a new to-do"
         />
-        <button
-          onClick={() => {}}
-          className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-700"
-        >
+        <button className="ml-2 w-24 rounded-md bg-blue-500 text-center text-white hover:bg-blue-700">
           Add
         </button>
       </div>
-      <ul className="list-disc">
+      <ul className="w-full max-w-md">
         {todos.map((todo, index) => (
-          <li key={index} className="mb-2 flex justify-between">
-            {todo}
-            <button
-              onClick={() => {}}
-              className="ml-4 px-2 py-1 bg-red-500 text-white rounded-md hover:bg-red-700"
-            >
+          <li key={index} className="mb-2 flex items-center justify-between">
+            <span className="flex-1">{todo}</span>
+            <button className="w-24 rounded-md bg-red-500 py-2 text-center text-white hover:bg-red-700">
               Remove
             </button>
           </li>
