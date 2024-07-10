@@ -3,40 +3,54 @@ import { ChallengeConfiguration } from "@/lib/types";
 const htmlStarterCode = `<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Basic Page Structure</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple HTML Page</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+    <div id="app">
+        <!-- Header section -->
+        <!-- Your code here -->
+
+        <!-- Paragraph section -->
+        <!-- Your code here -->
+
+        <!-- Footer section -->
+        <!-- Your code here -->
+    </div>
 </body>
 </html>
 `;
 
-const stylesStarterCode = `/* Add some basic styles for your HTML elements */
-body {
+const cssCode = `body {
   font-family: Arial, sans-serif;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 header, footer {
-  background-color: #f8f8f8;
-  padding: 20px;
+  background-color: #f8f9fa;
+  padding: 1em;
   text-align: center;
 }
 
-nav {
-  background-color: #333;
-  color: white;
-  padding: 15px;
-  text-align: center;
+header {
+  border-bottom: 1px solid #e0e0e0;
 }
 
-main {
-  padding: 20px;
+footer {
+  border-top: 1px solid #e0e0e0;
+  margin-top: auto;
 }
-`;
+
+p {
+  margin: 2em;
+  text-align: center;
+}`;
 
 const testCode = ``;
 
@@ -47,7 +61,7 @@ const basicPageStructureConfiguration: ChallengeConfiguration = {
       readOnly: false,
     },
     "/styles.css": {
-      code: stylesStarterCode,
+      code: cssCode,
       readOnly: false,
     },
     "/test.js": {
