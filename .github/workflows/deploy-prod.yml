@@ -37,4 +37,4 @@ jobs:
           CONVEX_URL: ${{ secrets.CONVEX_DEPLOYMENT_URL }}
         run:
           npx convex import --table challenges --replace --format jsonLines /dev/null -y && \
-          npx convex dev --run seed_challenges --until-success
+          npx convex --run seed_challenges --until-success
