@@ -164,8 +164,8 @@ export default function Sidebar() {
                       <Image
                         src="/logo.png"
                         alt="ReactStudyKit logo"
-                        width={48}
-                        height={48}
+                        width={75}
+                        height={75}
                       />
                     </a>
                     <span className="text-white">ReactStudyKit</span>
@@ -207,19 +207,17 @@ export default function Sidebar() {
           aria-label="Sidebar"
         >
           {/* React Study Kit Panel */}
-          <a
-            href="/"
-            className={cn(
-              "flex h-14 flex-col items-center space-x-2 border-b border-gray-800 pb-4",
-            )}
-          >
-            <Image
-              src="/logo.png"
-              alt="ReactStudyKit logo"
-              width={48}
-              height={48}
-            />
-          </a>
+          <div className="flex h-full w-full flex-1 p-3">
+            <a href="/">
+              <Image
+                src="/logo.png"
+                alt="ReactStudyKit logo"
+                width={200}
+                height={200}
+              />
+            </a>
+          </div>
+
           {/* Navigation Panel */}
           <div className="flex h-full w-full flex-col justify-between pt-4">
             {/* top */}

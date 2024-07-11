@@ -101,15 +101,15 @@ export default function Header() {
         aria-label="Global"
       >
         <div className="flex items-center align-middle lg:flex-1">
-          <a href="/" className="-m-8">
+          <a href="/" className="">
             <Image
               alt="ReactStudyKit logo"
               src="/logo.png"
-              width={125}
-              height={150}
+              width={50}
+              height={50}
             />
           </a>
-          <span className="text-primary">ReactStudyKit</span>
+          <span className="ml-2 font-bold text-primary">ReactStudyKit</span>
         </div>
         <div className="flex lg:hidden">
           <button
