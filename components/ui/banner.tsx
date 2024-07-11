@@ -10,7 +10,7 @@ export type BannerVariant =
   | "banner-site-status";
 
 const bannerVariants = cva(
-  "relative w-full px-4 py-2.5 bg-indigo-500 [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
+  "relative w-full px-4 py-2.5 bg-primary [&>svg~*]:pl-7 [&>svg+div]:translate-y-[-3px] [&>svg]:absolute [&>svg]:left-4 [&>svg]:top-4 [&>svg]:text-foreground",
   {
     variants: {
       variant: {
@@ -96,4 +96,4 @@ const BannerDescription = React.forwardRef<
 ));
 BannerDescription.displayName = "BannerDescription";
 
-export { Banner, BannerTitle, BannerDescription };
+export { Banner, BannerDescription, BannerTitle };
