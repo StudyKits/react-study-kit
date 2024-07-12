@@ -1,0 +1,39 @@
+## Solution: Styled Button with Hover Effects
+
+### Implementation
+
+Here is a possible solution for the challenge:
+
+```css
+.styled-button {
+  background-color: #4CAF50;
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.styled-button:hover {
+  background-color: #45a049;
+  color: #fff;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+```
+
+## Explanation
+
+### Button Styling
+
+- The `.styled-button` class defines the initial style of the button, including background color, text color, padding, and font size.
+- The `transition` property is used to create smooth animations for the background color, text color, and box-shadow on hover.
+
+### Hover Effects
+
+- The `:hover` pseudo-class is used to change the button's background color, text color, and add a box-shadow when the user hovers over the button.
+- The hover effects are animated smoothly due to the `transition` property defined in the `.styled-button` class.

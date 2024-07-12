@@ -66,6 +66,13 @@ export default [
     topic: "css",
   },
   {
+    description: "Create a styled button with hover effects",
+    difficulty: "easy",
+    handle: "hover-button",
+    title: "Hover Button",
+    topic: "css",
+  },
+  {
     description: "Create a form with input validation",
     difficulty: "medium",
     handle: "forms",
