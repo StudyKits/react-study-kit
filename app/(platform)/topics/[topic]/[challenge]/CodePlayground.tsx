@@ -139,7 +139,7 @@ function Actions({ mode, setMode, template }: ConsoleProps) {
         >
           Preview
         </Button>
-        {template !== "static" && (
+        {template !== "static" && challengeTopic !== "css" && (
           <Button
             className={cn(
               "mr-6 py-3",
