@@ -1,15 +1,16 @@
 import { ChallengeConfiguration } from "@/lib/types";
 
-const appStarterCode = `import React from 'react';
-import './styles.css';
+const appStarterCode = `import React from "react";
+import "./styles.css";
+import "./tailwind-config.js";
 
 export default function App() {
   return (
-    <div className="container">
+    <div className="flex min-h-screen items-center justify-center bg-gray-100">
       <button className="styled-button">Hover me</button>
     </div>
   );
-};
+}
 `;
 
 const stylesStarterCode = `/* Add your CSS styles for the button here */
@@ -28,9 +29,9 @@ const stylesStarterCode = `/* Add your CSS styles for the button here */
 }
 `;
 
-const testCode = `import React from 'react';
-import { render } from '@testing-library/react';
-import App from './App';
+const testCode = `import React from "react";
+import { render } from "@testing-library/react";
+import App from "./App";
 
 const getHoverStyle = (selector) => {
   const stylesheets = Array.from(document.styleSheets);
@@ -46,15 +47,15 @@ const getHoverStyle = (selector) => {
   return null;
 }
 
-test('button has hover styles defined', () => {
+test("button has hover styles defined", () => {
   const { getByText } = render(<App />);
   const button = getByText(/Hover me/i);
 
   const {
-    'background-color': hoverBackgroundColor,
-    'box-shadow': hoverBoxShadow,
+    "background-color": hoverBackgroundColor,
+    "box-shadow": hoverBoxShadow,
     color: hoverTextColor
-  } = getHoverStyle('.styled-button');
+  } = getHoverStyle(".styled-button");
 
   expect(hoverBackgroundColor).toBeDefined();
   expect(hoverTextColor).toBeDefined();
@@ -62,11 +63,15 @@ test('button has hover styles defined', () => {
 });
 `;
 
+const tailwindCode = `tailwind.config = {
+  important: true,
+};`;
+
 const buttonHoverConfiguration: ChallengeConfiguration = {
   files: {
     "/App.js": {
       code: appStarterCode,
-      readOnly: false,
+      readOnly: true,
     },
     "/styles.css": {
       code: stylesStarterCode,
@@ -74,6 +79,10 @@ const buttonHoverConfiguration: ChallengeConfiguration = {
     },
     "/App.test.js": {
       code: testCode,
+      readOnly: true,
+    },
+    "/tailwind-config.js": {
+      code: tailwindCode,
       readOnly: true,
     },
   },
@@ -85,11 +94,13 @@ const buttonHoverConfiguration: ChallengeConfiguration = {
       "@testing-library/react": "^12.1.2",
       "@testing-library/jest-dom": "^5.14.1",
       jest: "^27.0.0",
+      tailwindcss: "^3.3.0",
     },
   },
   options: {
-    visibleFiles: ["/App.js", "/styles.css"],
-    activeFile: "/App.js",
+    visibleFiles: ["/styles.css"],
+    activeFile: "/styles.css",
+    externalResources: ["https://cdn.tailwindcss.com"],
   },
   template: "react",
 };
