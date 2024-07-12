@@ -74,9 +74,17 @@ export default [
   },
   {
     description: "Create a form with input validation",
-    difficulty: "medium",
-    handle: "forms",
-    title: "Forms",
+    difficulty: "easy",
+    handle: "form-input-validation",
+    title: "Form with Input Validation",
+    topic: "html",
+  },
+  {
+    description:
+      "Build a contact form with input fields for name, email, and message",
+    difficulty: "easy",
+    handle: "contact-form",
+    title: "Contact Form",
     topic: "html",
   },
   {
