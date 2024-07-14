@@ -1,0 +1,44 @@
+## Solution - Create a button that, when clicked, shows a modal with a custom message
+
+### Explanation:
+Event Handling and State Management: We use the `useState` hook to manage the visibility of the modal. A click event handler is added to the button to show the modal with a custom message when the button is clicked.
+
+
+### Implementation
+
+Here is a possible solution for the challenge:
+
+```jsx
+import React, { useState } from 'react';
+import './styles.css';
+
+const AlertButton = () => {
+  const [showModal, setShowModal] = useState(false);
+
+  const handleButtonClick = () => {
+    setShowModal(true);
+  };
+
+  const closeModal = () => {
+    setShowModal(false);
+  };
+
+  return (
+    <div className="alert-button-container">
+      <button className="alert-button" onClick={handleButtonClick}>
+        Click me!
+      </button>
+      {showModal && (
+        <div className="modal">
+          <div className="modal-content">
+            <span className="close-button" onClick={closeModal}>&times;</span>
+            <p>This is a custom message!</p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export default AlertButton;
+```
