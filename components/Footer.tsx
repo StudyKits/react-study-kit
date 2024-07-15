@@ -19,7 +19,7 @@ const navigation = {
   ],
   legal: [
     { name: "Privacy", href: "/legal/privacy" },
-    { name: "Terms", href: "legal/terms" },
+    { name: "Terms", href: "/legal/terms" },
   ],
   social: [
     {
