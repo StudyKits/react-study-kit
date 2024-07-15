@@ -23,7 +23,7 @@ export default function DynamicMDX({
 
   return (
     <MDXProvider>
-      <div className="markdown-body h-screen overflow-auto p-4 ">
+      <div className="markdown-body overflow-auto p-4">
         <MDXComponent />
       </div>
     </MDXProvider>

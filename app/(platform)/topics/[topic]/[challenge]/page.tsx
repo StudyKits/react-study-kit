@@ -332,7 +332,7 @@ export default function ChallengesPage() {
   return (
     <ResizablePanelGroup direction="horizontal" className="w-full">
       <ResizablePanel defaultSize={40} className="m-4 w-full">
-        <div className="h-full">
+        <div className="flex h-full flex-col">
           <div className="flex h-10 items-center justify-between bg-zinc-900 sm:rounded-t-lg">
             <div className="flex">
               {/* Left menu */}
@@ -362,7 +362,7 @@ export default function ChallengesPage() {
             </div>
           </div>
 
-          <div className="rounded-b-lg bg-primary-foreground">
+          <div className="overflow-auto rounded-b-lg bg-primary-foreground">
             {getContentForTab(activeTab)}
           </div>
         </div>
