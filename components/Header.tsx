@@ -67,25 +67,30 @@ const callsToAction = [
 const company = [
   {
     name: "About us",
-    href: "/about",
+    href: "/company/about",
     description:
       "Learn more about our company values and mission to empower others",
   },
   {
     name: "Sponsors",
-    href: "/sponsors",
+    href: "/company/sponsors",
     description: "Looking for sponsorships",
   },
+  // {
+  //   name: "Support",
+  //   href: "/support",
+  //   description:
+  //     "Get in touch with our dedicated support team or reach out on our community forums",
+  // },
   {
-    name: "Support",
-    href: "/support",
-    description:
-      "Get in touch with our dedicated support team or reach out on our community forums",
+    name: "Terms",
+    href: "/legal/terms",
+    description: "Terms",
   },
   {
-    name: "Legal",
-    href: "/legal/terms",
-    description: "Legal terms and privacy",
+    name: "Privacy",
+    href: "/legal/privacy",
+    description: "Privacy policy",
   },
 ];
 

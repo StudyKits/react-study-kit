@@ -1,5 +1,7 @@
 import { JSX, SVGProps } from "react";
 
+import Image from "next/image";
+
 import { joinDiscord } from "@/lib/constants";
 
 const navigation = {
@@ -10,19 +12,14 @@ const navigation = {
     { name: "HTML", href: "/topics/html" },
     { name: "CSS", href: "/topics/css" },
   ],
-  resources: [
-    { name: "Resume Guides", href: "/resources/resume-guides" },
-    { name: "Interview Guides", href: "/resources/interview-guides" },
-    { name: "System Design Guides", href: "/resources/system-design-guides" },
-    { name: "Local Events", href: "/resources/local-events" },
-  ],
+  resources: [{ name: "Guides", href: "/resources" }],
   company: [
-    { name: "About", href: "/about" },
-    { name: "Sponsors", href: "/sponsors" },
+    { name: "About", href: "/company/about" },
+    { name: "Sponsors", href: "/company/sponsors" },
   ],
   legal: [
     { name: "Privacy", href: "/legal/privacy" },
-    { name: "Terms", href: "legal/terms" },
+    { name: "Terms", href: "/legal/terms" },
   ],
   social: [
     {
@@ -30,7 +27,7 @@ const navigation = {
       href: "https://twitter.com/reactstudykit",
       icon: (props: JSX.IntrinsicAttributes & SVGProps<SVGSVGElement>) => (
         <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
-          <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
+          <path d="M18.2048 2.25H21.5128L14.2858 10.51L22.7878 21.75H16.1308L10.9168 14.933L4.95084 21.75H1.64084L9.37084 12.915L1.21484 2.25H8.04084L12.7538 8.481L18.2048 2.25ZM17.0438 19.77H18.8768L7.04484 4.126H5.07784L17.0438 19.77Z"></path>
         </svg>
       ),
     },
@@ -59,26 +56,67 @@ const navigation = {
         </svg>
       ),
     },
+    {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/company/reactstudykit",
+      icon: (props: JSX.IntrinsicAttributes & SVGProps<SVGSVGElement>) => (
+        <svg fill="currentColor" viewBox="0 0 24 24" {...props}>
+          <path d="M18.3362 18.339H15.6707V14.1622C15.6707 13.1662 15.6505 11.8845 14.2817 11.8845C12.892 11.8845 12.6797 12.9683 12.6797 14.0887V18.339H10.0142V9.75H12.5747V10.9207H12.6092C12.967 10.2457 13.837 9.53325 15.1367 9.53325C17.8375 9.53325 18.337 11.3108 18.337 13.6245V18.339H18.3362ZM7.00373 8.57475C6.14573 8.57475 5.45648 7.88025 5.45648 7.026C5.45648 6.1725 6.14648 5.47875 7.00373 5.47875C7.85873 5.47875 8.55173 6.1725 8.55173 7.026C8.55173 7.88025 7.85798 8.57475 7.00373 8.57475ZM8.34023 18.339H5.66723V9.75H8.34023V18.339ZM19.6697 3H4.32923C3.59498 3 3.00098 3.5805 3.00098 4.29675V19.7033C3.00098 20.4202 3.59498 21 4.32923 21H19.6675C20.401 21 21.001 20.4202 21.001 19.7033V4.29675C21.001 3.5805 20.401 3 19.6675 3H19.6697Z"></path>
+        </svg>
+      ),
+    },
   ],
 };
 
 export default function Footer() {
   return (
-    <footer className="border-t" aria-labelledby="footer-heading">
-      <div className="mx-auto max-w-7xl px-6 pb-8 pt-20 sm:pt-24 lg:px-8 lg:pt-32">
+    <footer aria-labelledby="footer-heading" className="">
+      <h2 id="footer-heading" className="sr-only">
+        Footer
+      </h2>
+      <div className="mx-auto max-w-7xl px-6 pb-8 pt-16 sm:pt-24 lg:px-8 lg:pt-32">
         <div className="xl:grid xl:grid-cols-3 xl:gap-8">
-          <div className="grid grid-cols-2 gap-8 xl:col-span-2">
+          <div className="space-y-8">
+            <div className="flex items-center align-middle lg:flex-1">
+              <a href="/" className="">
+                <Image
+                  alt="ReactStudyKit logo"
+                  src="/logo.png"
+                  width={50}
+                  height={50}
+                />
+              </a>
+              <span className="ml-2 font-bold text-white">ReactStudyKit</span>
+            </div>
+            <p className="text-sm leading-6 text-gray-300">
+              A collection of flashcards, challenges, and resources to stay
+              sharp with React.
+            </p>
+            <div className="flex space-x-6">
+              {navigation.social.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-gray-500 hover:text-primary"
+                >
+                  <span className="sr-only">{item.name}</span>
+                  <item.icon aria-hidden="true" className="h-6 w-6" />
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="mt-16 grid grid-cols-2 gap-8 xl:col-span-2 xl:mt-0">
             <div className="md:grid md:grid-cols-2 md:gap-8">
               <div>
-                <h3 className="text-sm font-semibold leading-6 dark:text-white">
-                  Topics
+                <h3 className="text-sm font-semibold leading-6 text-white">
+                  Solutions
                 </h3>
                 <ul role="list" className="mt-6 space-y-4">
                   {navigation.topics.map((item) => (
                     <li key={item.name}>
                       <a
                         href={item.href}
-                        className="text-sm leading-6 dark:text-gray-300 dark:hover:text-white"
+                        className="text-sm leading-6 text-gray-300 hover:text-primary"
                       >
                         {item.name}
                       </a>
@@ -87,15 +125,15 @@ export default function Footer() {
                 </ul>
               </div>
               <div className="mt-10 md:mt-0">
-                <h3 className="text-sm font-semibold leading-6 dark:text-white">
-                  Resources
+                <h3 className="text-sm font-semibold leading-6 text-white">
+                  Support
                 </h3>
                 <ul role="list" className="mt-6 space-y-4">
                   {navigation.resources.map((item) => (
                     <li key={item.name}>
                       <a
                         href={item.href}
-                        className="text-sm leading-6 dark:text-gray-300 dark:hover:text-white"
+                        className="text-sm leading-6 text-gray-300 hover:text-primary"
                       >
                         {item.name}
                       </a>
@@ -106,7 +144,7 @@ export default function Footer() {
             </div>
             <div className="md:grid md:grid-cols-2 md:gap-8">
               <div>
-                <h3 className="text-sm font-semibold leading-6 dark:text-white">
+                <h3 className="text-sm font-semibold leading-6 text-white">
                   Company
                 </h3>
                 <ul role="list" className="mt-6 space-y-4">
@@ -114,7 +152,7 @@ export default function Footer() {
                     <li key={item.name}>
                       <a
                         href={item.href}
-                        className="text-sm leading-6 hover:text-white dark:text-gray-300"
+                        className="text-sm leading-6 text-gray-300 hover:text-primary"
                       >
                         {item.name}
                       </a>
@@ -123,7 +161,7 @@ export default function Footer() {
                 </ul>
               </div>
               <div className="mt-10 md:mt-0">
-                <h3 className="text-sm font-semibold leading-6 dark:text-white">
+                <h3 className="text-sm font-semibold leading-6 text-white">
                   Legal
                 </h3>
                 <ul role="list" className="mt-6 space-y-4">
@@ -131,7 +169,7 @@ export default function Footer() {
                     <li key={item.name}>
                       <a
                         href={item.href}
-                        className="text-sm leading-6 dark:text-gray-300 dark:hover:text-white"
+                        className="text-sm leading-6 text-gray-300 hover:text-primary"
                       >
                         {item.name}
                       </a>
@@ -141,49 +179,9 @@ export default function Footer() {
               </div>
             </div>
           </div>
-          {/* <div className="mt-10 xl:mt-0">
-            <h3 className="text-sm font-semibold leading-6 dark:text-white">
-              Subscribe to our newsletter
-            </h3>
-            <p className="mt-2 text-sm leading-6 dark:text-gray-300">
-              The latest news, articles, and resources, sent to your inbox
-              weekly.
-            </p>
-            <form className="mt-6 sm:flex sm:max-w-md">
-              <input
-                type="email"
-                name="email-address"
-                id="email-address"
-                autoComplete="email"
-                required
-                className="w-full min-w-0 appearance-none rounded-md border-0 bg-white/5 px-3 py-1.5 text-base text-white shadow-sm ring-1 ring-inset ring-white/10 placeholder:text-gray-500 focus:ring-2 focus:ring-inset focus:ring-indigo-500 sm:w-64 sm:text-sm sm:leading-6 xl:w-full"
-                placeholder="Enter your email"
-              />
-              <div className="mt-4 sm:ml-4 sm:mt-0 sm:flex-shrink-0">
-                <button
-                  type="submit"
-                  className="flex w-full items-center justify-center rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
-                >
-                  Subscribe
-                </button>
-              </div>
-            </form>
-          </div> */}
         </div>
-        <div className="mt-16 border-t border-white/10 pt-8 sm:mt-20 md:flex md:items-center md:justify-between lg:mt-24">
-          <div className="flex space-x-6 md:order-2">
-            {navigation.social.map((item) => (
-              <a
-                className="dark:text-gray-500 dark:hover:text-gray-400"
-                href={item.href}
-                key={item.name}
-                target="_blank"
-              >
-                <item.icon className="h-6 w-6" aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-          <p className="mt-8 text-xs leading-5 dark:text-gray-400 md:order-1 md:mt-0">
+        <div className="mt-16 border-t border-white/10 pt-8 sm:mt-20 lg:mt-24">
+          <p className="text-xs leading-5 text-gray-400">
             &copy; 2024 Study Kits LLC. All rights reserved.
           </p>
         </div>
