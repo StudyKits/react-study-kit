@@ -12,7 +12,6 @@ import {
 import { DocumentDuplicateIcon, HomeIcon } from "@heroicons/react/20/solid";
 import {
   Bars3Icon,
-  Cog6ToothIcon,
   CommandLineIcon,
   RectangleStackIcon,
   XMarkIcon,
@@ -229,8 +228,8 @@ export default function Sidebar() {
                     className={cn(
                       "justify-center",
                       item.current
-                        ? "bg-gray-50 text-indigo-600"
-                        : "text-white hover:text-indigo-600",
+                        ? "bg-gray-50 text-primary"
+                        : "text-white hover:text-primary",
                       "group flex items-center gap-x-3 rounded-md text-sm font-semibold",
                     )}
                   >
@@ -238,8 +237,8 @@ export default function Sidebar() {
                       <item.icon
                         className={cn(
                           item.current
-                            ? "text-indigo-600"
-                            : "h-6 w-6 text-gray-400 group-hover:text-indigo-600",
+                            ? "text-primary"
+                            : "h-6 w-6 text-gray-400 group-hover:text-primary",
                           "",
                         )}
                         aria-hidden="true"
@@ -260,8 +259,8 @@ export default function Sidebar() {
                 <PopoverTrigger asChild>
                   <Button
                     className={cn(
-                      "text-gray-400 hover:text-indigo-600 hover:no-underline",
-                      isTimerStarted && "text-indigo-600",
+                      "text-gray-400 hover:text-primary hover:no-underline",
+                      isTimerStarted && "text-primary",
                     )}
                     size="icon-sm"
                     variant="link"
@@ -279,11 +278,11 @@ export default function Sidebar() {
                 </PopoverContent>
               </Popover>
               <FeedbackDialog>
-                <div className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600">
+                <div className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-primary">
                   <Hint description="Feedback" sideOffset={15}>
                     <div>
                       <MdOutlineFeedback
-                        className="h-6 w-6 text-gray-400 hover:text-indigo-600"
+                        className="h-6 w-6 text-gray-400 hover:text-primary"
                         aria-hidden="true"
                       />
                     </div>
@@ -292,28 +291,28 @@ export default function Sidebar() {
               </FeedbackDialog>
               <Link
                 href={joinDiscord}
-                className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
+                className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-primary"
               >
                 <Hint description={"Join Discord"} sideOffset={15}>
                   <div>
                     <SiDiscord
-                      className="h-6 w-6 text-gray-400 hover:text-indigo-600"
+                      className="h-6 w-6 text-gray-400 hover:text-primary"
                       aria-hidden="true"
                     />
                   </div>
                 </Hint>
               </Link>
-              <Link
+              {/* <Link
                 href={"/settings"}
-                className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-indigo-600"
+                className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-primary"
               >
                 <Hint description={"Settings"} sideOffset={15}>
                   <Cog6ToothIcon
-                    className="h-6 w-6 text-gray-400 hover:text-indigo-600"
+                    className="h-6 w-6 text-gray-400 hover:text-primary"
                     aria-hidden="true"
                   />
                 </Hint>
-              </Link>
+              </Link> */}
               <Authenticated>
                 <UserButton />
               </Authenticated>
