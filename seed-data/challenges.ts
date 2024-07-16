@@ -147,6 +147,30 @@ export default [
     title: "To-Do List with Add and Remove",
     topic: "react",
   },
+  {
+    description:
+      "Implement a form with controlled components and display the input values on submit.",
+    difficulty: "easy",
+    handle: "form-with-controlled-components",
+    title: "Form with controlled components",
+    topic: "react",
+  },
+  {
+    description:
+      "Create a component that displays the current date and time, updating every second.",
+    difficulty: "easy",
+    handle: "current-date-and-time",
+    title: "Current date and time component",
+    topic: "react",
+  },
+  {
+    description:
+      "Create a button that, when clicked, shows an alert with a custom message.",
+    difficulty: "easy",
+    handle: "alert-button",
+    title: "Alert button",
+    topic: "react",
+  },
 ] satisfies Omit<
   ExtractDocument<typeof schema.tables.challenges>,
   "_creationTime"
