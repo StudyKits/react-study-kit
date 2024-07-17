@@ -1,0 +1,72 @@
+## Solution: Style a Form with Input Fields, Labels, and Buttons
+
+### Implementation
+
+Here is a possible solution for the challenge:
+
+```css
+.form-container {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button[type="submit"]:hover {
+  background-color: #45a049;
+}
+```
+
+## Explanation
+
+### Form Container
+
+- The `.form-container` class styles the main container of the form, setting a maximum width and centering it on the page. It also adds padding, border, border-radius, and background color.
+
+### Form Groups
+
+- The `.form-group` class adds space between each form element for better visual separation.
+
+### Labels
+
+- The `label` selector ensures labels are displayed as block elements with a bottom margin and bold font for clear association with their respective input fields.
+
+### Input Fields
+
+- The `input[type="text"], input[type="email"], input[type="password"]` <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors" rel="nofollow" target="_blank">attribute selectors</a> style text, email, and password input fields to have full width, padding, border, and border-radius for a consistent look and feel.
+
+### Submit Button
+
+- The `button[type="submit"]` attribute selector styles the submit button with full width, padding, background color, text color, border-radius, and a cursor change on hover. The `:hover` pseudo-class adds a transition effect for a smooth background color change on hover.

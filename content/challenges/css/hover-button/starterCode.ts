@@ -33,33 +33,25 @@ const testCode = `import React from "react";
 import { render } from "@testing-library/react";
 import App from "./App";
 
-const getHoverStyle = (selector) => {
+const getStyle = (selector) => {
   const stylesheets = Array.from(document.styleSheets);
   for (const sheet of stylesheets) {
     const rules = sheet.cssRules || sheet.rules;
     for (const rule of rules) {
-      if (rule.selectorText === \`\${selector}:hover\`) {
+      if (rule.selectorText === \`\${selector}\`) {
         return rule.style;
       }
     }
   }
 
   return null;
-}
+};
 
 test("button has hover styles defined", () => {
-  const { getByText } = render(<App />);
-  const button = getByText(/Hover me/i);
-
-  const {
-    "background-color": hoverBackgroundColor,
-    "box-shadow": hoverBoxShadow,
-    color: hoverTextColor
-  } = getHoverStyle(".styled-button");
-
-  expect(hoverBackgroundColor).toBeDefined();
-  expect(hoverTextColor).toBeDefined();
-  expect(hoverBoxShadow).toBeDefined();
+  const buttonHoverStyle = getStyle(".styled-button:hover");
+  expect(buttonHoverStyle["background-color"]).toBeDefined();
+  expect(buttonHoverStyle["box-shadow"]).toBeDefined();
+  expect(buttonHoverStyle.color).toBeDefined();
 });
 `;
 

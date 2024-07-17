@@ -1,0 +1,57 @@
+## Solution: CSS-only Dropdown Menu
+
+### Implementation
+
+Here is a possible solution for the challenge:
+
+```css
+/* Dropdown Button */
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dropdown Content */
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f9f9f9;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+/* Dropdown Content Links */
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Show the Dropdown Menu on Hover */
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+/* Change color of dropdown links on hover */
+.dropdown-content a:hover {
+  background-color: #f1f1f1;
+}
+```
+
+## Explanation
+
+### Dropdown Button
+
+- The `.dropdown` class positions the dropdown relative to its container and makes it inline-block.
+
+### Dropdown Content
+
+- The `.dropdown-content` class hides the dropdown menu by default using `display: none`.
+- The menu is absolutely positioned to be placed correctly in relation to the dropdown button.
+
+### Show Dropdown on Hover
+
+- The `:hover` pseudo-class is used to display the dropdown menu when the user hovers over the button.
+- The dropdown content links are styled and change color on hover to enhance user interaction.
