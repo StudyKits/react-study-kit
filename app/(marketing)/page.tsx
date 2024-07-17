@@ -19,6 +19,7 @@ import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import SVGIcon from "@/components/SVGIcon";
+import { Button } from "@/components/ui/button";
 import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 
 const primaryFeatures = [
@@ -37,7 +38,7 @@ const primaryFeatures = [
     icon: ArrowDownOnSquareIcon,
   },
   {
-    name: "Community Collaboration",
+    name: "Community Collaboration (Coming Soon...)",
     description:
       "Join a community of learners, share your flashcard decks, get insights from others, and collaborate to conquer interview challenges together.",
     href: "#",
@@ -164,24 +165,20 @@ export default function MarketingPage() {
               </p>
 
               <div className="mt-10 flex items-center gap-x-6">
-                <a
-                  href="/pricing"
-                  className="rounded-md bg-primary px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                >
-                  {isSubscribed ? "Subscribed" : "Get full access"}
-                </a>
-                <a
-                  href="#"
-                  className="text-sm font-semibold leading-6 dark:text-white"
-                >
-                  Try a question <span aria-hidden="true">→</span>
-                </a>
+                <Button variant="default">
+                  <a href="/topics/react">Find a challenge</a>
+                </Button>
+                <Button variant="ghost">
+                  <a href="/flashcards">
+                    Try flashcards <span aria-hidden="true">→</span>
+                  </a>
+                </Button>
               </div>
             </div>
             <div className="mx-auto mt-16 flex max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:max-w-none lg:flex-none xl:ml-32">
               <div className="max-w-3xl flex-none sm:max-w-5xl lg:max-w-none">
                 <Image
-                  src="https://tailwindui.com/img/component-images/dark-project-app-screenshot.png"
+                  src="/flashcardsScreenshot2.png"
                   alt="App screenshot"
                   width={2432}
                   height={1442}
@@ -197,7 +194,7 @@ export default function MarketingPage() {
           <h2 className="text-center text-lg font-semibold leading-8 dark:text-white">
             Elevate Your Code: Tackle Web Dev with Engaging Challenges!
           </h2>
-          <div className="mx-auto mt-10 grid max-w-lg grid-cols-2 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-3 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-6">
+          <div className="mx-auto mt-10 grid max-w-lg grid-cols-1 items-center justify-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-3 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-5">
             <div className="flex flex-col items-center">
               <SVGIcon name="react" />
               <span className="mt-2 text-sm text-muted-foreground">React</span>
@@ -261,14 +258,14 @@ export default function MarketingPage() {
                   </dt>
                   <dd className="mt-1 flex flex-auto flex-col text-base leading-7 text-muted-foreground">
                     <p className="flex-auto">{feature.description}</p>
-                    <p className="mt-6">
+                    {/* <p className="mt-6">
                       <a
                         href={feature.href}
                         className="text-sm font-semibold leading-6 text-primary"
                       >
                         Learn more <span aria-hidden="true">→</span>
                       </a>
-                    </p>
+                    </p> */}
                   </dd>
                 </div>
               ))}
@@ -296,8 +293,8 @@ export default function MarketingPage() {
           <div className="relative overflow-hidden pt-16">
             <div className="mx-auto max-w-7xl px-6 lg:px-8">
               <Image
-                src="https://tailwindui.com/img/component-images/dark-project-app-screenshot.png"
-                alt="App screenshot"
+                src="/codePlaygroundScreenshot.png"
+                alt="Code Playground screenshot"
                 className="mb-[-12%] rounded-xl shadow-2xl ring-1 ring-white/10"
                 width={2432}
                 height={1442}
@@ -326,7 +323,7 @@ export default function MarketingPage() {
         </div>
 
         {/* Stats */}
-        <div
+        {/* <div
           className="mx-auto mt-32 max-w-7xl px-6 sm:mt-56 lg:px-8"
           id="stats"
         >
@@ -356,7 +353,7 @@ export default function MarketingPage() {
               </div>
             ))}
           </dl>
-        </div>
+        </div> */}
 
         {/* Pricing */}
         {/* <Pricing /> */}
