@@ -10,8 +10,8 @@ import { ActivityCalendar } from "@/components/ActivityCalendar";
 import { ActivityList } from "@/components/ActivityList";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { topics } from "@/content/topics/topics";
 import { api } from "@/convex/_generated/api";
-import { topics } from "@/lib/mockData";
 import { Challenge } from "@/lib/types";
 import { cn } from "@/lib/utils";
 

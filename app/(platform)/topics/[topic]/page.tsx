@@ -13,8 +13,8 @@ import {
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
+import { topics } from "@/content/topics/topics";
 import { api } from "@/convex/_generated/api";
-import { topics } from "@/lib/mockData";
 import { Challenge } from "@/lib/types";
 import { cn, topicRoutingMap } from "@/lib/utils";
 
