@@ -15,7 +15,7 @@ import { api } from "@/convex/_generated/api";
 import { Challenge } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-import ChallengesTable from "../topics/[topic]/challengesTable";
+import DashboardChallengesTable from "@/components/dashboardChallengesTable";
 
 const ChallengeProgress = () => {
   const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
@@ -204,7 +204,7 @@ export default function DashboardPage() {
           </DashboardColumn>
         </DashboardRow>
         <DashboardItem>
-          {challenges && <ChallengesTable data={challenges} />}
+          {challenges && <DashboardChallengesTable data={challenges} />}
         </DashboardItem>
       </div>
     </div>

@@ -5,6 +5,7 @@ import { api } from "@/convex/_generated/api";
 
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
+import { cn } from "@/lib/utils";
 
 export const ActivityList = () => {
   const {
@@ -14,7 +15,7 @@ export const ActivityList = () => {
   } = usePaginatedQuery(
     api.activities.getActivities,
     {},
-    { initialNumItems: 10 },
+    { initialNumItems: 3 },
   );
 
   const handleLoadMoreClick = () => {
@@ -22,7 +23,7 @@ export const ActivityList = () => {
   };
 
   return (
-    <div>
+    <div className={cn(activities.length > 3 && "max-h-[320px] overflow-auto")}>
       {activities?.map((activity) => {
         const date = new Date(activity._creationTime);
 
