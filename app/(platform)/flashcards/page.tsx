@@ -41,9 +41,9 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import Whiteboard from "@/components/Whiteboard";
+import { standardDecks } from "@/content/flashcards/decks";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
-import { standardDecks } from "@/lib/mockData";
 import { Deck, Flashcard } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -71,7 +71,6 @@ export default function FlashcardsPage() {
         }) satisfies Deck,
     ) ?? [];
   const decks = [...standardDecks, ...normalizedCustomDecks];
-
   const [selectedDeckId, setSelectedDeckId] = useState(standardDecks[0].id);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
