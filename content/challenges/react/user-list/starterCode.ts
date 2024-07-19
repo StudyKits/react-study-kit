@@ -88,11 +88,11 @@ const staticListUsersConfiguration: ChallengeConfiguration = {
     },
     "/App.test.js": {
       code: testCode,
-      readOnly: false,
+      readOnly: true,
     },
     "/styles.css": {
       code: cssCode,
-      readOnly: false,
+      readOnly: true,
     },
     "/users.js": {
       code: usersCode,
@@ -109,7 +109,7 @@ const staticListUsersConfiguration: ChallengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/App.js", "styles.css", "/App.test.js"],
+    visibleFiles: ["/App.js"],
     activeFile: "/App.js",
     externalResources: [],
   },
