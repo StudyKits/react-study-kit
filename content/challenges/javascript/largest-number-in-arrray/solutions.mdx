@@ -1,0 +1,22 @@
+## Solution - Create a function that finds the largest number in an array
+
+### Finding the Largest Number:
+We define a function named `findLargestNumber` that accepts an array of numbers and returns the largest number. We use a loop to iterate through the array and keep track of the largest number found.
+
+```javascript
+export default function findLargestNumber(arr) {
+  if (arr.length === 0) return undefined;
+
+  let largest = arr[0];
+  for (let i = 1; i < arr.length; i++) {
+    if (arr[i] > largest) {
+      largest = arr[i];
+    }
+  }
+  return largest;
+}
+
+// A helpful console log to test your function
+console.log(findLargestNumber([1, 2, 3, 4, 5])); // Expected output: 5
+console.log(findLargestNumber([-10, -20, -30, -5])); // Expected output: -5
+```

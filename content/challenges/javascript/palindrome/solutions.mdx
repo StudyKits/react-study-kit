@@ -1,0 +1,18 @@
+## Solution - Build a function that checks if a string is a palindrome
+
+### Checking for Palindrome:
+We define a function named `isPalindrome` that accepts a string and returns `true` if the string is a palindrome and `false` if it is not. The function ignores spaces, punctuation, and capitalization.
+
+```javascript
+export default function isPalindrome(str) {
+  // Remove non-alphanumeric characters and convert to lowercase
+  const cleanedStr = str.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+  // Check if the cleaned string is equal to its reversed version
+  return cleanedStr === cleanedStr.split('').reverse().join('');
+}
+
+// A helpful console log to test your function
+console.log(isPalindrome("racecar")); // Expected output: true
+console.log(isPalindrome("hello")); // Expected output: false
+console.log(isPalindrome("A man, a plan, a canal, Panama")); // Expected output: true
+```

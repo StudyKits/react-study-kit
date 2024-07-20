@@ -31,7 +31,7 @@ import {
 } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-export type mode = "result" | "console" | "tests" | "save";
+export type mode = "preview" | "console" | "tests" | "save";
 
 interface TitleBarProps {
   title?: string;
@@ -129,16 +129,18 @@ function Actions({ mode, setMode, template }: ConsoleProps) {
   return (
     <div className="flex items-center justify-between border border-zinc-700 bg-zinc-900 px-3 text-white">
       <div>
-        <Button
-          className={cn(
-            "mr-6 py-3",
-            mode === "result" ? "bb-1 text-white" : null,
-          )}
-          onClick={() => setMode("result")}
-          variant={"link"}
-        >
-          Preview
-        </Button>
+        {template !== "vanilla" && (
+          <Button
+            className={cn(
+              "mr-6 py-3",
+              mode === "preview" ? "bb-1 text-white" : null,
+            )}
+            onClick={() => setMode("preview")}
+            variant={"link"}
+          >
+            Preview
+          </Button>
+        )}
         {template !== "static" && challengeTopic !== "css" && (
           <Button
             className={cn(
@@ -216,7 +218,7 @@ function Preview({ mode }: PreviewProps) {
       <div className="flex h-1/2 w-full flex-col rounded-b-lg pb-9">
         <div
           className={cn(
-            mode === "result" ? "block" : "hidden",
+            mode === "preview" ? "block" : "hidden",
             "h-full w-full overflow-hidden rounded",
           )}
         >
@@ -281,7 +283,9 @@ export default function CodePlayground({
   refresh,
   resetToDefaultConfig,
 }: CodePlaygroundProps) {
-  const [mode, setMode] = useState<mode>("result");
+  const defaultView =
+    template === "react" || template === "static" ? "preview" : "console";
+  const [mode, setMode] = useState<mode>(defaultView);
   const [loading, setLoading] = useState(false);
 
   const previewProps = {
