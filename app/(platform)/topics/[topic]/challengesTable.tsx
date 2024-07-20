@@ -163,7 +163,7 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
         />
         <div className="hidden text-xs sm:flex sm:items-center">
           {topicsMetadata &&
-            `${topicsMetadata[data[0].topic].challengesCount} challenges`}
+            `${topicsMetadata[data[0].topic].challengesCount} ${data[0].topic} challenges`}
         </div>
       </div>
 
