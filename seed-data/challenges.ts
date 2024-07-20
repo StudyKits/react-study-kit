@@ -199,6 +199,36 @@ export default [
     title: "Alert button",
     topic: "react",
   },
+  {
+    description: "Create a component that stores user input to local storage.",
+    difficulty: "easy",
+    handle: "local-storage-input",
+    title: "Local storage - User input",
+    topic: "react",
+  },
+  {
+    description:
+      "Create a component that counts the number of hovers over a button.",
+    difficulty: "easy",
+    handle: "count-button-hovers",
+    title: "Button hover count",
+    topic: "react",
+  },
+  {
+    description: "Create a component that converts temperature.",
+    difficulty: "easy",
+    handle: "convert-temperature",
+    title: "Temperature conversion",
+    topic: "react",
+  },
+  {
+    description:
+      "Create a static list of users and display their names and email addresses.",
+    difficulty: "easy",
+    handle: "user-list",
+    title: "User list",
+    topic: "react",
+  },
 ] satisfies Omit<
   ExtractDocument<typeof schema.tables.challenges>,
   "_creationTime"
