@@ -1,9 +1,15 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
+import { useRouter } from "next/navigation";
+import { useFeatureFlagEnabled } from "posthog-js/react";
+
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Pricing from "@/components/Pricing";
 import { Button } from "@/components/ui/button";
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 
 const faqs = [
   {
@@ -45,6 +51,28 @@ const faqs = [
 ];
 
 export default function PricingPage() {
+  const router = useRouter();
+  const [loading, setLoading] = useState(true);
+  const flagPricingPage = useFeatureFlagEnabled("pricing-page");
+
+  useEffect(() => {
+    if (flagPricingPage === undefined) return; // Still loading
+
+    if (!flagPricingPage) {
+      router.push("/");
+    } else {
+      setLoading(false);
+    }
+  }, [flagPricingPage, router]);
+
+  if (loading) {
+    return (
+      <div className="flex h-screen flex-col items-center justify-center gap-y-2">
+        <LoadingSpinner size={50} /> <div>Loading</div>
+      </div>
+    );
+  }
+
   return (
     <div>
       <Header />
