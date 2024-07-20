@@ -8,14 +8,12 @@ import {
   SandpackProvider,
 } from "@codesandbox/sandpack-react";
 import {
-  Bars3Icon,
   InboxStackIcon,
   LightBulbIcon,
   NewspaperIcon,
   PaperAirplaneIcon,
   PencilIcon,
   PencilSquareIcon,
-  PlusIcon,
   TrashIcon,
 } from "@heroicons/react/24/outline";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
@@ -71,7 +69,9 @@ const TabButton = ({
   onClick,
 }: TabButtonProps) => (
   <Button
-    className={isActive ? "font-bold text-white" : "text-zinc-300"}
+    className={
+      isActive ? "text-xs font-bold text-white" : "text-xs text-zinc-300"
+    }
     variant="ghost"
     onClick={onClick}
   >
@@ -334,16 +334,14 @@ export default function ChallengesPage() {
     <ResizablePanelGroup direction="horizontal" className="w-full">
       <ResizablePanel defaultSize={40} className="m-4 w-full">
         <div className="flex h-full flex-col">
-          <div className="flex h-10 items-center justify-between bg-zinc-900 sm:rounded-t-lg">
-            <div className="flex">
-              {/* Left menu */}
+          <div className="flex w-full items-center justify-between bg-zinc-900 sm:rounded-t-lg">
+            {/* <div className="flex">
               <Button variant={"ghost"}>
                 <PlusIcon className="h-5 w-5 text-zinc-300" />
               </Button>
-            </div>
+            </div> */}
 
-            <div className="flex overflow-auto">
-              {/* Center menu */}
+            <div className="flex flex-wrap">
               {tabs.map(({ key, label, Icon }) => (
                 <TabButton
                   key={key}
@@ -355,12 +353,11 @@ export default function ChallengesPage() {
               ))}
             </div>
 
-            <div className="flex">
-              {/* Right menu */}
+            {/* <div className="flex">
               <Button variant={"ghost"}>
                 <Bars3Icon className="h-5 w-5 text-zinc-300" />
               </Button>
-            </div>
+            </div> */}
           </div>
 
           <div className="overflow-auto rounded-b-lg bg-primary-foreground">
