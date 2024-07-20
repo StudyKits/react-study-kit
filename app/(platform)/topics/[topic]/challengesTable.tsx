@@ -7,7 +7,6 @@ import {
   flexRender,
   getCoreRowModel,
   getFilteredRowModel,
-  getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
   type ColumnDef,
@@ -15,13 +14,13 @@ import {
   type SortingState,
   type VisibilityState,
 } from "@tanstack/react-table";
-import { ChevronDown, MoreHorizontal } from "lucide-react";
+import { useQuery } from "convex/react";
+import { MoreHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
-  DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuLabel,
@@ -37,6 +36,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { api } from "@/convex/_generated/api";
 import { Challenge as OriginalChallenge } from "@/lib/types";
 
 // Extend the existing Challenge type locally
@@ -52,7 +52,7 @@ export const columns: ColumnDef<Challenge>[] = [
     cell: ({ row }) => (
       <div className="flex justify-center align-middle">
         {row.original.isCompleted ? (
-          <CheckBadgeIcon height={40} width={40} className="text-primary" />
+          <CheckBadgeIcon height={24} width={24} className="text-primary" />
         ) : null}
       </div>
     ),
@@ -130,6 +130,7 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
   const [rowSelection, setRowSelection] = React.useState({});
+  const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
 
   const table = useReactTable({
     data,
@@ -137,10 +138,9 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
+    // getPaginationRowModel: getPaginationRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
-    onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
     state: {
       sorting,
@@ -152,7 +152,7 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
 
   return (
     <div className="h-full w-full">
-      <div className="flex items-center py-4">
+      <div className="flex w-full justify-center px-2 py-4 sm:justify-between sm:px-0">
         <Input
           placeholder="Search by challenge title..."
           value={(table.getColumn("title")?.getFilterValue() as string) ?? ""}
@@ -161,34 +161,13 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
           }
           className="max-w-sm"
         />
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="ml-auto">
-              Columns <ChevronDown className="ml-2 h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            {table
-              .getAllColumns()
-              .filter((column) => column.getCanHide())
-              .map((column) => {
-                return (
-                  <DropdownMenuCheckboxItem
-                    key={column.id}
-                    className="capitalize"
-                    checked={column.getIsVisible()}
-                    onCheckedChange={(value) =>
-                      column.toggleVisibility(!!value)
-                    }
-                  >
-                    {column.id}
-                  </DropdownMenuCheckboxItem>
-                );
-              })}
-          </DropdownMenuContent>
-        </DropdownMenu>
+        <div className="hidden text-xs sm:flex sm:items-center">
+          {topicsMetadata &&
+            `${topicsMetadata[data[0].topic].challengesCount} challenges`}
+        </div>
       </div>
-      <div className="rounded-md border">
+
+      <div className="overflow-x-auto rounded-md border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -243,26 +222,6 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
             )}
           </TableBody>
         </Table>
-      </div>
-      <div className="flex items-center justify-end space-x-2 py-4">
-        <div className="space-x-2">
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.previousPage()}
-            disabled={!table.getCanPreviousPage()}
-          >
-            Previous
-          </Button>
-          <Button
-            variant="outline"
-            size="sm"
-            onClick={() => table.nextPage()}
-            disabled={!table.getCanNextPage()}
-          >
-            Next
-          </Button>
-        </div>
       </div>
     </div>
   );
