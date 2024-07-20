@@ -1,0 +1,47 @@
+## Solution - Create a component that converts temperature.
+
+### State Management:
+We use the `useState` hook to manage the temperatures for Celsius and Fahrenheit. The `celsius` and `fahrenheit` state variables store the current temperatures.
+
+### Event Handling:
+The `handleCelsiusChange` function converts the Celsius temperature to Fahrenheit and updates the state. The `handleFahrenheitChange` function converts the Fahrenheit temperature to Celsius and updates the state.
+
+```javascript
+import React, { useState } from 'react';
+import './styles.css';
+
+const App = () => {
+  const [celsius, setCelsius] = useState('');
+  const [fahrenheit, setFahrenheit] = useState('');
+
+  const handleCelsiusChange = (e) => {
+    const c = e.target.value;
+    setCelsius(c);
+    setFahrenheit(((c * 9) / 5 + 32).toFixed(2));
+  };
+
+  const handleFahrenheitChange = (e) => {
+    const f = e.target.value;
+    setFahrenheit(f);
+    setCelsius(((f - 32) * 5 / 9).toFixed(2));
+  };
+
+  return (
+    <div className="app">
+      <h1>Temperature Converter</h1>
+      <div className="converter">
+        <div className="input-group">
+          <label htmlFor="celsius">Celsius:</label>
+          <input id="celsius" type="number" value={celsius} onChange={handleCelsiusChange} />
+        </div>
+        <div className="input-group">
+          <label htmlFor="fahrenheit">Fahrenheit:</label>
+          <input id="fahrenheit" type="number" value={fahrenheit} onChange={handleFahrenheitChange} />
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default App;
+```

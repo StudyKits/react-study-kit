@@ -17,8 +17,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { topics } from "@/content/topics/topics";
 import { api } from "@/convex/_generated/api";
-import { topics } from "@/lib/mockData";
 import { Challenge } from "@/lib/types";
 import { cn, topicRoutingMap } from "@/lib/utils";
 
@@ -28,7 +28,6 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
   const router = useRouter();
 
   const convexUser = useQuery(api.users.current);
-  const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
 
   const [selectedTopic, setSelectedTopic] = useState(
     topicRoutingMap[params.topic],

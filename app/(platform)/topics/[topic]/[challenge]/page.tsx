@@ -153,6 +153,7 @@ export default function ChallengesPage() {
   };
 
   const handleResetToDefaultConfig = () => {
+    localStorage.removeItem(`${topic}:${challenge}`);
     setSelectedSubmissionConfig(defaultConfig);
     setRefresh(true);
   };

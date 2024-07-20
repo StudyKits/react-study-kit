@@ -1,0 +1,29 @@
+## Solution - Create a component that counts the number of hovers over a button.
+
+### State Management:
+We use the `useState` hook to manage the hover count state. The `hoverCount` state variable tracks the number of times the button is hovered over.
+
+### Event Handling:
+The `handleMouseEnter` function increments the `hoverCount` state each time the button is hovered over.
+
+```javascript
+import React, { useState } from 'react';
+import './styles.css';
+
+const App = () => {
+  const [hoverCount, setHoverCount] = useState(0);
+
+  const handleMouseEnter = () => {
+    setHoverCount(prevCount => prevCount + 1);
+  };
+
+  return (
+    <div className="app">
+      <button onMouseEnter={handleMouseEnter}>Hover over me</button>
+      <p>Hover count: {hoverCount}</p>
+    </div>
+  );
+};
+
+export default App;
+```

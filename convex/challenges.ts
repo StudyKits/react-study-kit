@@ -1,6 +1,6 @@
 import { ConvexError, v } from "convex/values";
 
-import { topics } from "@/lib/mockData";
+import { topics } from "@/content/topics/topics";
 import { TopicMetadata } from "@/lib/types";
 
 import { mutation, query } from "./_generated/server";

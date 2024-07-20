@@ -1,0 +1,30 @@
+## Solution - Create a static list of users and display their names and email addresses
+
+### Static List of Users:
+We define a static list of users as an array of objects where each object has `name` and `email` properties.
+
+### Rendering the User List:
+We use the `map` function to iterate over the user list and render each user's information inside an `<li>` element.
+
+```javascript
+import React from 'react';
+import './styles.css';
+import {users} from './users.js';
+
+const UserList = () => {
+  return (
+    <div className="user-list">
+      <h1>User List</h1>
+      <ul>
+        {users.map(user => (
+          <li key={user.id}>
+            <strong>{user.name}</strong>: {user.email}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+};
+
+export default UserList;
+```
