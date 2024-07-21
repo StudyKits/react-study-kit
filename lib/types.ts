@@ -100,5 +100,6 @@ export interface Section {
 
 export interface Guide {
   category: string;
+  path: string;
   sections: Section[];
 }
