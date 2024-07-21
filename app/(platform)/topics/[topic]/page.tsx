@@ -3,7 +3,6 @@
 import { useState } from "react";
 
 import { useQuery } from "convex/react";
-import { useRouter } from "next/navigation";
 
 import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
@@ -25,8 +24,6 @@ import { cn, topicRoutingMap } from "@/lib/utils";
 import ChallengesTable from "./challengesTable";
 
 export default function TopicsPage({ params }: { params: { topic: string } }) {
-  const router = useRouter();
-
   const convexUser = useQuery(api.users.current);
 
   const [selectedTopic, setSelectedTopic] = useState(
@@ -61,7 +58,7 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
   function topicSelection(topic: string) {
     // Update url without refresh and convert url to lowercase lettering
     const newPath = `/topics/${topic.toLowerCase()}`;
-    router.replace(newPath);
+    window.history.replaceState(null, "null", newPath);
 
     if (topic) {
       setSelectedTopic(topic);
