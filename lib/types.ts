@@ -50,6 +50,13 @@ export type Topic = {
   icon: ElementType;
 };
 
+export type topicsHeader = {
+  title: string;
+  href: string;
+  description: string;
+  iconName: string;
+};
+
 export type TopicMetadata = {
   challengesCount: number;
 };
