@@ -152,7 +152,7 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
 
   return (
     <div className="h-full w-full">
-      <div className="flex w-full justify-center px-2 py-4 sm:justify-between sm:px-0">
+      <div className="mb-2 flex w-full justify-center sm:mx-0 sm:justify-between">
         <Input
           placeholder="Search by challenge title..."
           value={(table.getColumn("title")?.getFilterValue() as string) ?? ""}
@@ -167,7 +167,7 @@ export default function ChallengesTable({ data }: { data: Challenge[] }) {
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-md border">
+      <div className="mx-6 overflow-x-auto rounded-md border sm:mx-0">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

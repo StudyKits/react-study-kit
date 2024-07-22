@@ -91,7 +91,7 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
         </div>
 
         {/* Mobile view */}
-        <div className="w-full px-6 py-6 lg:hidden">
+        <div className="w-full px-6 pt-2 lg:hidden">
           <div className="mb-3 text-xl font-semibold">Select Topic</div>
           <Select value={selectedTopic} onValueChange={topicSelection}>
             <SelectTrigger className="w-full">
@@ -111,7 +111,7 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
         </div>
       </div>
 
-      <div className="h-[calc(100vh-128)] lg:flex lg:p-6">
+      <div className="h-[calc(100vh-128)] pt-2 lg:flex lg:p-6">
         {challenges ? (
           <ChallengesTable data={challenges} />
         ) : (
