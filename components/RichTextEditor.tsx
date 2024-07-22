@@ -24,7 +24,7 @@ const MenuBar = ({ content }: { content: Content }) => {
   }
 
   return (
-    <div className="flex flex-col gap-2 p-4">
+    <div className="flex flex-col gap-2 bg-black p-4">
       <div className="flex flex-row flex-wrap gap-2">
         <Button
           onClick={() => editor.chain().focus().toggleBold().run()}
@@ -139,7 +139,7 @@ const CharacterCountBar = () => {
   }
 
   return (
-    <div className="flex justify-end p-4 text-sm">
+    <div className="flex justify-end bg-black p-4 text-sm">
       {editor.storage.characterCount.characters()}/{limit} characters
     </div>
   );
@@ -179,7 +179,7 @@ const extensions = [
 const editorProps = {
   attributes: {
     class:
-      "h-[calc(100vh-190px)] w-full rounded-md rounded-br-none rounded-bl-none bg-transparent px-3 py-2 ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 overflow-auto p-4",
+      "h-[calc(100vh-190px)] w-full rounded-md rounded-br-none rounded-bl-none px-3 py-2 ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 overflow-auto p-4 bg-black",
   },
 };
 
