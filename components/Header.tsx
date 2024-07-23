@@ -151,13 +151,22 @@ export default function Header() {
                       </a>
                     </NavigationMenuLink>
                   </li>
-                  <ListItem href="/resources" title="Git Basics">
+                  <ListItem
+                    href="/resources/version-control/git"
+                    title="Git Basics"
+                  >
                     Essential Git commands and workflows for managing your code.
                   </ListItem>
-                  <ListItem href="/resources" title="Building a Resume">
+                  <ListItem
+                    href="/resources/career-development/resume"
+                    title="Building a Resume"
+                  >
                     Tips and best practices for crafting a standout resume.
                   </ListItem>
-                  <ListItem href="/resources" title="What is React">
+                  <ListItem
+                    href="/resources/react-development/react"
+                    title="What is React"
+                  >
                     An introduction to React and its core concepts for building
                     modern web applications.
                   </ListItem>

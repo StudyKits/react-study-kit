@@ -1,13 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:mobile="http://www.google.com/schemas/sitemap-mobile/1.0" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-<url><loc>&quot;https://reactstudykit.com/mdx-sample</loc><lastmod>2024-07-12T15:55:26.143Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>&quot;https://reactstudykit.com/resources</loc><lastmod>2024-07-12T15:55:26.144Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>&quot;https://reactstudykit.com/dashboard</loc><lastmod>2024-07-12T15:55:26.144Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>&quot;https://reactstudykit.com/flashcards</loc><lastmod>2024-07-12T15:55:26.144Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>&quot;https://reactstudykit.com/design-system</loc><lastmod>2024-07-12T15:55:26.144Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>&quot;https://reactstudykit.com/pricing</loc><lastmod>2024-07-12T15:55:26.144Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>&quot;https://reactstudykit.com/settings</loc><lastmod>2024-07-12T15:55:26.144Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>"https://reactstudykit.com</loc><lastmod>2024-07-12T15:55:26.144Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>&quot;https://reactstudykit.com/topics</loc><lastmod>2024-07-12T15:55:26.144Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
-<url><loc>&quot;https://reactstudykit.com/resend</loc><lastmod>2024-07-12T15:55:26.144Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>"https://reactstudykit.com</loc><lastmod>2024-07-23T15:12:24.817Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/company/sponsors</loc><lastmod>2024-07-23T15:12:24.817Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/resources</loc><lastmod>2024-07-23T15:12:24.817Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/settings</loc><lastmod>2024-07-23T15:12:24.817Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/company/about</loc><lastmod>2024-07-23T15:12:24.817Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/topics</loc><lastmod>2024-07-23T15:12:24.817Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/legal/terms</loc><lastmod>2024-07-23T15:12:24.817Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/pricing</loc><lastmod>2024-07-23T15:12:24.817Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/design-system</loc><lastmod>2024-07-23T15:12:24.817Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/dashboard</loc><lastmod>2024-07-23T15:12:24.817Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/legal/privacy</loc><lastmod>2024-07-23T15:12:24.818Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/mdx-sample</loc><lastmod>2024-07-23T15:12:24.818Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/flashcards</loc><lastmod>2024-07-23T15:12:24.818Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+<url><loc>&quot;https://reactstudykit.com/resend</loc><lastmod>2024-07-23T15:12:24.818Z</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
 </urlset>
