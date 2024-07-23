@@ -3,16 +3,19 @@
 import { useState } from "react";
 
 import { useQuery } from "convex/react";
-import { useRouter } from "next/navigation";
 
 import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
-  ResizableHandle,
-  ResizablePanel,
-  ResizablePanelGroup,
-} from "@/components/ui/resizable";
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { topics } from "@/content/topics/topics";
 import { api } from "@/convex/_generated/api";
 import { Challenge } from "@/lib/types";
@@ -21,10 +24,7 @@ import { cn, topicRoutingMap } from "@/lib/utils";
 import ChallengesTable from "./challengesTable";
 
 export default function TopicsPage({ params }: { params: { topic: string } }) {
-  const router = useRouter();
-
   const convexUser = useQuery(api.users.current);
-  const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
 
   const [selectedTopic, setSelectedTopic] = useState(
     topicRoutingMap[params.topic],
@@ -58,7 +58,7 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
   function topicSelection(topic: string) {
     // Update url without refresh and convert url to lowercase lettering
     const newPath = `/topics/${topic.toLowerCase()}`;
-    router.replace(newPath);
+    window.history.replaceState(null, "null", newPath);
 
     if (topic) {
       setSelectedTopic(topic);
@@ -66,52 +66,61 @@ export default function TopicsPage({ params }: { params: { topic: string } }) {
   }
 
   return (
-    <ResizablePanelGroup
-      direction="horizontal"
-      className="min-h-[200px] rounded-lg border"
-    >
-      <ResizablePanel defaultSize={25} minSize={25} maxSize={50}>
-        <div className="flex h-full flex-col items-start gap-10 p-6">
-          <div className="w-full space-y-5">
-            <div className="text-xl font-semibold">Topics</div>
-            <div className="w-full space-y-4">
-              {topics.map((topic) => (
-                <Button
-                  key={topic.name}
-                  variant="ghost"
-                  className={cn(
-                    "flex h-full w-full justify-start space-x-4 text-lg",
-                    selectedTopic === topic.handle && "bg-primary",
-                  )}
-                  onClick={() => topicSelection(topic.handle)}
-                >
-                  <SVGIcon name={topic.name} />
-                  <div className="flex flex-col space-y-1 text-start">
-                    <div className="text-sm">{topic.name}</div>
-                    <div className="text-xs">
-                      {topicsMetadata &&
-                        `${topicsMetadata[topic.handle].challengesCount}
-                        challenges`}
-                    </div>
-                  </div>
-                </Button>
-              ))}
-            </div>
+    <div className="flex h-full flex-col">
+      <div className="lg:flex lg:w-full lg:items-start lg:gap-4 lg:px-6 lg:pt-6">
+        {/* Desktop view */}
+        <div className="hidden w-full lg:block">
+          <div className="mb-3 text-xl font-semibold">Topics</div>
+          <div className="flex flex-wrap gap-2">
+            {topics.map((topic) => (
+              <Button
+                key={topic.name}
+                variant="ghost"
+                className={cn(
+                  "flex items-center gap-1 rounded-md px-4 py-2 transition-colors duration-300",
+                  selectedTopic === topic.handle && "bg-primary text-white",
+                )}
+                onClick={() => topicSelection(topic.handle)}
+                aria-label={`Select ${topic.name}`}
+              >
+                <SVGIcon name={topic.name} size={30} />
+                <div className="ml-2 text-xs">{topic.name}</div>
+              </Button>
+            ))}
           </div>
         </div>
-      </ResizablePanel>
-      <ResizableHandle withHandle />
-      <ResizablePanel defaultSize={75}>
+
+        {/* Mobile view */}
+        <div className="w-full px-6 pt-2 lg:hidden">
+          <div className="mb-3 text-xl font-semibold">Select Topic</div>
+          <Select value={selectedTopic} onValueChange={topicSelection}>
+            <SelectTrigger className="w-full">
+              <SelectValue placeholder="Select a topic" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectLabel>Topics</SelectLabel>
+                {topics.map((topic) => (
+                  <SelectItem key={topic.handle} value={topic.handle}>
+                    {topic.name}
+                  </SelectItem>
+                ))}
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      <div className="h-[calc(100vh-128)] pt-2 lg:flex lg:p-6">
         {challenges ? (
-          <div className="flex h-full flex-col gap-10 p-6">
-            <ChallengesTable data={challenges} />
-          </div>
+          <ChallengesTable data={challenges} />
         ) : (
-          <div className="flex h-screen flex-col items-center justify-center">
+          <div className="flex flex-col items-center justify-center p-6">
             <LoadingSpinner />
+            <div className="mt-4 text-gray-600">Loading challenges...</div>
           </div>
         )}
-      </ResizablePanel>
-    </ResizablePanelGroup>
+      </div>
+    </div>
   );
 }

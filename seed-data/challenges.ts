@@ -31,8 +31,8 @@ export default [
     topic: "javascript",
   },
   {
-    description: "Reverse a string in JavaScript",
-    difficulty: "medium",
+    description: "Implement a function that reverses a string.",
+    difficulty: "easy",
     handle: "reverse-string",
     title: "Reverse String",
     topic: "javascript",
@@ -271,6 +271,72 @@ export default [
     handle: "iframe",
     title: "iframe",
     topic: "html",
+  },
+    description: "Create a function that adds two numbers.",
+    difficulty: "easy",
+    handle: "add-two-numbers",
+    title: "Add two numbers",
+    topic: "javascript",
+  },
+  {
+    description:
+      "Build a simple calculator with basic operations (add, subtract, multiply, divide).",
+    difficulty: "easy",
+    handle: "simple-calculator",
+    title: "Simple calculator",
+    topic: "javascript",
+  },
+  {
+    description:
+      "Create a script that changes the background color of a webpage on button click.",
+    difficulty: "easy",
+    handle: "change-background-color",
+    title: "Change background color",
+    topic: "javascript",
+  },
+  {
+    description: "Write a function that checks if a number is even or odd.",
+    difficulty: "easy",
+    handle: "even-or-odd",
+    title: "Even or odd",
+    topic: "javascript",
+  },
+  {
+    description: "Create a function that finds the largest number in an array.",
+    difficulty: "easy",
+    handle: "largest-number-in-array",
+    title: "Largest number in array",
+    topic: "javascript",
+  },
+  {
+    description: "Build a function that checks if a string is a palindrome.",
+    difficulty: "easy",
+    handle: "palindrome",
+    title: "Palindrome",
+    topic: "javascript",
+  },
+  {
+    description: "Write a function to count the number of vowels in a string.",
+    difficulty: "easy",
+    handle: "number-of-vowels",
+    title: "Number of vowels",
+    topic: "javascript",
+  },
+  {
+    description:
+      "Create a simple JavaScript clock that displays the current time.",
+    difficulty: "easy",
+    handle: "current-time",
+    title: "Current time",
+    topic: "javascript",
+  },
+  {
+    description:
+      "Implement a function that sorts an array of numbers in ascending order.",
+    difficulty: "easy",
+    handle: "sort-array-of-numbers-ascending-order",
+    title: "Sort array of numbers in ascending order",
+    topic: "javascript",
   },
 ] satisfies Omit<
   ExtractDocument<typeof schema.tables.challenges>,

@@ -1,104 +1,67 @@
-import { useState } from "react";
+"use client";
+
+import React, { useState } from "react";
 
 import { SignInButton, UserButton } from "@clerk/nextjs";
-import {
-  Dialog,
-  DialogPanel,
-  Popover,
-  PopoverButton,
-  PopoverGroup,
-  PopoverPanel,
-  Transition,
-} from "@headlessui/react";
-import {
-  ChevronDownIcon,
-  PhoneIcon,
-  PlayCircleIcon,
-} from "@heroicons/react/20/solid";
-import {
-  Bars3Icon,
-  ChartPieIcon,
-  XMarkIcon,
-} from "@heroicons/react/24/outline";
+import { Dialog, DialogPanel } from "@headlessui/react";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
 import Image from "next/image";
+import Link from "next/link";
 
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  navigationMenuTriggerStyle,
+} from "@/components/ui/navigation-menu";
 import { useCurrentUser } from "@/lib/hooks/useCurrentUser";
+import { topicsHeader } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 import SVGIcon from "./SVGIcon";
 import { Button } from "./ui/button";
 import { Skeleton } from "./ui/skeleton";
 
-const topics = [
+const topics: topicsHeader[] = [
   {
-    name: "React",
+    title: "React",
     description: "Component-based UI & hooks",
     href: "/topics/react",
-    icon: ChartPieIcon,
+    iconName: "react",
   },
   {
-    name: "JavaScript",
+    title: "JavaScript",
     description: "Cover ES6+ features, closures, and event loop intricacies.",
     href: "/topics/javascript",
-    icon: ChartPieIcon,
+    iconName: "javascript",
   },
   {
-    name: "TypeScript",
+    title: "TypeScript",
     description: "JavaScript with types",
     href: "/topics/typescript",
-    icon: ChartPieIcon,
+    iconName: "typescript",
   },
   {
-    name: "HTML",
+    title: "HTML",
     description: "Webpage structure essentials",
     href: "/topics/html",
-    icon: ChartPieIcon,
+    iconName: "html",
   },
   {
-    name: "CSS",
+    title: "CSS",
     description: "Styling & layout basics",
     href: "/topics/css",
-    icon: ChartPieIcon,
-  },
-];
-const callsToAction = [
-  { name: "Sign up", href: "#", icon: PlayCircleIcon },
-  { name: "Log in", href: "#", icon: PhoneIcon },
-];
-const company = [
-  {
-    name: "About us",
-    href: "/company/about",
-    description:
-      "Learn more about our company values and mission to empower others",
-  },
-  {
-    name: "Sponsors",
-    href: "/company/sponsors",
-    description: "Looking for sponsorships",
-  },
-  // {
-  //   name: "Support",
-  //   href: "/support",
-  //   description:
-  //     "Get in touch with our dedicated support team or reach out on our community forums",
-  // },
-  {
-    name: "Terms",
-    href: "/legal/terms",
-    description: "Terms",
-  },
-  {
-    name: "Privacy",
-    href: "/legal/privacy",
-    description: "Privacy policy",
+    iconName: "css",
   },
 ];
 
 export default function Header() {
-  // const isSubscribed = useIsSubscribed();
+  const { isAuthenticated } = useCurrentUser();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { isLoading, isAuthenticated } = useCurrentUser();
 
   return (
     <header>
@@ -126,117 +89,83 @@ export default function Header() {
             <Bars3Icon className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
-        <PopoverGroup className="hidden lg:flex lg:gap-x-12">
-          <a
-            href="/dashboard"
-            className="text-sm font-semibold leading-6 text-white"
-          >
-            Dashboard
-          </a>
-          <Popover className="relative">
-            <PopoverButton className="flex items-center gap-x-1 text-sm font-semibold leading-6 text-white">
-              Topics
-              <ChevronDownIcon
-                className="h-5 w-5 flex-none text-gray-400"
-                aria-hidden="true"
-              />
-            </PopoverButton>
+        <NavigationMenu className="hidden lg:block">
+          <NavigationMenuList>
+            {isAuthenticated && (
+              <NavigationMenuItem>
+                <Link href="/dashboard" legacyBehavior passHref>
+                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                    Dashboard
+                  </NavigationMenuLink>
+                </Link>
+              </NavigationMenuItem>
+            )}
 
-            <Transition
-              enter="transition ease-out duration-200"
-              enterFrom="opacity-0 translate-y-1"
-              enterTo="opacity-100 translate-y-0"
-              leave="transition ease-in duration-150"
-              leaveFrom="opacity-100 translate-y-0"
-              leaveTo="opacity-0 translate-y-1"
-            >
-              <PopoverPanel className="absolute -left-8 top-full z-10 mt-3 w-screen max-w-md overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5">
-                <div className="p-4">
-                  {topics.map((item) => (
-                    <div
-                      key={item.name}
-                      className="group relative flex gap-x-6 rounded-lg p-4 text-sm leading-6 hover:bg-gray-50"
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Topics</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                  {topics.map((topic) => (
+                    <ListItem
+                      key={topic.title}
+                      title={topic.title}
+                      iconName={topic.iconName}
+                      href={topic.href}
                     >
-                      <div className="mt-1 flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
-                        <SVGIcon name={item.name} />
-                      </div>
-                      <div className="flex-auto">
-                        <a
-                          href={item.href}
-                          className="block font-semibold text-gray-900"
-                        >
-                          {item.name}
-                          <span className="absolute inset-0" />
-                        </a>
-                        <p className="mt-1 text-gray-600">{item.description}</p>
-                      </div>
-                    </div>
+                      {topic.description}
+                    </ListItem>
                   ))}
-                </div>
-                <div className="items-centerdivide-x flex justify-center divide-gray-900/5 bg-gray-50">
-                  <a
-                    href={"/topics"}
-                    className="flex items-center justify-center gap-x-2.5 p-3 text-sm font-semibold leading-6 text-gray-900 hover:bg-gray-100"
-                  >
-                    Go to all Topics -&gt;
-                  </a>
-                </div>
-              </PopoverPanel>
-            </Transition>
-          </Popover>
-
-          <a
-            href="/flashcards"
-            className="text-sm font-semibold leading-6 text-white"
-          >
-            Flashcards
-          </a>
-          <a
-            href="/resources"
-            className="text-sm font-semibold leading-6 text-white"
-          >
-            Resources
-          </a>
-          {/* 
-          <Popover className="relative">
-            <PopoverButton className="flex items-center gap-x-1 text-sm font-semibold leading-6 text-white">
-              Company
-              <ChevronDownIcon
-                className="h-5 w-5 flex-none text-gray-400"
-                aria-hidden="true"
-              />
-            </PopoverButton>
-
-            <Transition
-              enter="transition ease-out duration-200"
-              enterFrom="opacity-0 translate-y-1"
-              enterTo="opacity-100 translate-y-0"
-              leave="transition ease-in duration-150"
-              leaveFrom="opacity-100 translate-y-0"
-              leaveTo="opacity-0 translate-y-1"
-            >
-              <PopoverPanel className="absolute -left-8 top-full z-10 mt-3 w-96 rounded-3xl bg-white p-4 shadow-lg ring-1 ring-gray-900/5">
-                {company.map((item) => (
-                  <div
-                    key={item.name}
-                    className="relative rounded-lg p-4 hover:bg-gray-50"
-                  >
-                    <a
-                      href={item.href}
-                      className="block text-sm font-semibold leading-6 text-gray-900"
-                    >
-                      {item.name}
-                      <span className="absolute inset-0" />
-                    </a>
-                    <p className="mt-1 text-sm leading-6 text-gray-600">
-                      {item.description}
-                    </p>
-                  </div>
-                ))}
-              </PopoverPanel>
-            </Transition>
-          </Popover> */}
-        </PopoverGroup>
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <Link href="/flashcards" legacyBehavior passHref>
+                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  Flashcards
+                </NavigationMenuLink>
+              </Link>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
+                  <li className="row-span-3">
+                    <NavigationMenuLink asChild>
+                      <a
+                        className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
+                        href="/"
+                      >
+                        <Image
+                          alt="ReactStudyKit logo"
+                          src="/logo.png"
+                          width={50}
+                          height={50}
+                        />
+                        <div className="mb-2 mt-4 text-lg font-medium">
+                          Explore Our Guides
+                        </div>
+                        <p className="text-sm leading-tight text-muted-foreground">
+                          Discover a wide range of guides covering essential
+                          topics like React, 1:1s, Git, and more!
+                        </p>
+                      </a>
+                    </NavigationMenuLink>
+                  </li>
+                  <ListItem href="/resources" title="Git Basics">
+                    Essential Git commands and workflows for managing your code.
+                  </ListItem>
+                  <ListItem href="/resources" title="Building a Resume">
+                    Tips and best practices for crafting a standout resume.
+                  </ListItem>
+                  <ListItem href="/resources" title="What is React">
+                    An introduction to React and its core concepts for building
+                    modern web applications.
+                  </ListItem>
+                </ul>
+              </NavigationMenuContent>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
           <>
             {isAuthenticated && (
@@ -301,14 +230,14 @@ export default function Header() {
                   </span>
                   {topics.map((item) => (
                     <a
-                      key={item.name}
+                      key={item.iconName}
                       href={item.href}
                       className="group -mx-3 ml-2 flex items-center gap-x-6 rounded-lg p-3 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                     >
                       <div className="flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
-                        <SVGIcon name={item.name} />
+                        <SVGIcon name={item.iconName} />
                       </div>
-                      {item.name}
+                      {item.iconName}
                     </a>
                   ))}
                 </div>
@@ -365,3 +294,40 @@ export default function Header() {
     </header>
   );
 }
+
+const ListItem = React.forwardRef<
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a"> & { iconName?: string }
+>(({ className, title, iconName, children, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "flex items-start space-x-3 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            className,
+          )}
+          {...props}
+        >
+          {iconName && (
+            <div className="flex-shrink-0">
+              <SVGIcon
+                name={iconName}
+                size={24}
+                className="text-accent-foreground"
+              />
+            </div>
+          )}
+          <div className="flex-1">
+            <div className="mb-1 text-sm font-medium leading-none">{title}</div>
+            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+              {children}
+            </p>
+          </div>
+        </a>
+      </NavigationMenuLink>
+    </li>
+  );
+});
+ListItem.displayName = "ListItem";

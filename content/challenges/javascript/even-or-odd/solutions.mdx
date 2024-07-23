@@ -1,0 +1,14 @@
+## Solution - Write a function that checks if a number is even or odd
+
+### Checking Even or Odd:
+We define a function named `isEvenOrOdd` that accepts a number parameter and returns "even" if the number is even and "odd" if the number is odd. We use the modulus operator `%` to determine if a number is even or odd.
+
+```javascript
+export default function isEvenOrOdd(number) {
+  return number % 2 === 0 ? 'even' : 'odd';
+}
+
+// A helpful console log to test your function
+console.log(isEvenOrOdd(2)); // Expected output: "even"
+console.log(isEvenOrOdd(3)); // Expected output: "odd"
+```

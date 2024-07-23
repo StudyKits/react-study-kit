@@ -1,16 +1,13 @@
-import { Button } from "@/components/ui/button";
-import Image from "next/image";
+## Solution - Implement a function that reverses a string
 
-# Solution: Reverse String
-
-Here is the solution
+### Reversing the String:
+We define a function named `reverseString` that accepts a string parameter and returns the reversed string. We can use built-in JavaScript methods to simplify this task.
 
 ```javascript
 export default function reverseString(str) {
-  return str.split("").reverse().join("");
+  return str.split('').reverse().join('');
 }
 
-// Test the function
-const text = "Hello, world!";
-console.log(reverseString(text)); // Output: "!dlrow ,olleH"
+// A helpful console log to test your function
+console.log(reverseString("hello")); // Expected output: "olleh"
 ```
