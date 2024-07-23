@@ -1,0 +1,24 @@
+## Solution - Write a function to count the number of vowels in a string
+
+### Counting Vowels:
+We define a function named `countVowels` that accepts a string and returns the number of vowels in the string. The function is case insensitive and counts both uppercase and lowercase vowels.
+
+```javascript
+export default function countVowels(str) {
+  const vowels = 'aeiou';
+  let count = 0;
+
+  for (let char of str.toLowerCase()) {
+    if (vowels.includes(char)) {
+      count++;
+    }
+  }
+
+  return count;
+}
+
+// A helpful console log to test your function
+console.log(countVowels("hello")); // Expected output: 2
+console.log(countVowels("world")); // Expected output: 1
+console.log(countVowels("A quick brown fox jumps over the lazy dog")); // Expected output: 11
+```

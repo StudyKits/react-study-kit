@@ -1,22 +1,34 @@
 import { ChallengeConfiguration } from "@/lib/types";
 
 const starterCode = `export default function reverseString(str) {
-  // your code here
+  // Your code here
 }
 
-const text = "Hello, world!";
-
 // A helpful console log to test your function
-console.log(reverseString(text));
+console.log(reverseString("hello")); // Expected output: "olleh"
 `;
 
 const testCode = `import reverseString from './index';
 
 describe('reverseString', () => {
-  test('calculates total cost of items in cart', () => {
-    const text = "Hello, world!";
+  test('reverses a regular string correctly', () => {
+    expect(reverseString('hello')).toBe('olleh');
+  });
 
-    expect(reverseString(text)).toBe("!dlrow ,olleH");
+  test('reverses an empty string correctly', () => {
+    expect(reverseString('')).toBe('');
+  });
+
+  test('reverses a string with spaces correctly', () => {
+    expect(reverseString('hello world')).toBe('dlrow olleh');
+  });
+
+  test('reverses a string with special characters correctly', () => {
+    expect(reverseString('hello!')).toBe('!olleh');
+  });
+
+  test('reverses a string with numbers correctly', () => {
+    expect(reverseString('12345')).toBe('54321');
   });
 });
 `;

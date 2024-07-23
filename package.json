@@ -19,7 +19,7 @@
     "@clerk/clerk-react": "^5.2.4",
     "@clerk/clerk-sdk-node": "^5.0.9",
     "@clerk/nextjs": "^5.1.0",
-    "@codesandbox/sandpack-react": "^2.13.10",
+    "@codesandbox/sandpack-react": "^2.18.0",
     "@codesandbox/sandpack-themes": "^2.0.21",
     "@excalidraw/excalidraw": "^0.17.3",
     "@headlessui/react": "^2.0.4",
