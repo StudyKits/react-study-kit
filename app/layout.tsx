@@ -57,6 +57,7 @@ export default function RootLayout({
         <body className={cn(inter.className)}>
           <ConvexClientProvider>
             <Toaster
+              closeButton
               richColors
               position="bottom-right"
               toastOptions={{
@@ -65,7 +66,6 @@ export default function RootLayout({
                   description: "text-red-400",
                   actionButton: "bg-zinc-400",
                   cancelButton: "bg-orange-400",
-                  closeButton: "bg-lime-400",
                 },
               }}
             />
