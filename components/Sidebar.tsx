@@ -66,18 +66,30 @@ const navigation = [
   },
   {
     name: "Resources",
-    href: "/resources",
+    href: "/resources/version-control/git",
     icon: DocumentDuplicateIcon,
     current: false,
     children: [
-      { name: "Resume Guides", href: "/resume-guides", current: false },
-      { name: "Interview Guides", href: "/interview-guides", current: false },
       {
-        name: "System Design Guides",
-        href: "/system-design-guides",
+        name: "Version Control",
+        href: "/resources/version-control/git",
         current: false,
       },
-      { name: "Events", href: "/events", current: false },
+      {
+        name: "Career Development",
+        href: "/resources/career-developmentl/resume",
+        current: false,
+      },
+      {
+        name: "Project Management",
+        href: "/resources/project-management/agile-vs-waterfall",
+        current: false,
+      },
+      {
+        name: "React Development",
+        href: "/resources/react-development/react",
+        current: false,
+      },
     ],
   },
 ];
