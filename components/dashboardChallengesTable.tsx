@@ -172,7 +172,7 @@ export default function DashboardChallengesTable({
           onChange={(event) =>
             table.getColumn("title")?.setFilterValue(event.target.value)
           }
-          className="max-w-sm"
+          className="mr-4 max-w-sm"
         />
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -201,7 +201,7 @@ export default function DashboardChallengesTable({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="rounded-md border">
+      <div className="w-full overflow-auto rounded-md border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
