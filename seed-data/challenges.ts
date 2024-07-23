@@ -272,6 +272,7 @@ export default [
     title: "iframe",
     topic: "html",
   },
+  {
     description: "Create a function that adds two numbers.",
     difficulty: "easy",
     handle: "add-two-numbers",

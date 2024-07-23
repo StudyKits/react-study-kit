@@ -6,7 +6,7 @@ import { useClerk } from "@clerk/nextjs";
 import { useQuery } from "convex/react";
 import Link from "next/link";
 
-import { ActivityCalendar } from "@/components/ActivityCalendar";
+// import { ActivityCalendar } from "@/components/ActivityCalendar";
 import { ActivityList } from "@/components/ActivityList";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -193,7 +193,7 @@ export default function DashboardPage() {
           <DashboardColumn>
             {convexUser && (
               <DashboardItem compress>
-                <ActivityCalendar />
+                {/* <ActivityCalendar /> */}
               </DashboardItem>
             )}
             {convexUser && (
