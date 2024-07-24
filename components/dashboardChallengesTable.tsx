@@ -150,7 +150,7 @@ export default function DashboardChallengesTable({
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
+    // getPaginationRowModel: getPaginationRowModel(),
     getSortedRowModel: getSortedRowModel(),
     getFilteredRowModel: getFilteredRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
@@ -201,7 +201,7 @@ export default function DashboardChallengesTable({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="w-full overflow-auto rounded-md border">
+      <div className="max-h-[100vh] w-full overflow-auto rounded-md border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -257,7 +257,7 @@ export default function DashboardChallengesTable({
           </TableBody>
         </Table>
       </div>
-      <div className="flex items-center justify-end space-x-2 py-4">
+      {/* <div className="flex items-center justify-end space-x-2 py-4">
         <div className="space-x-2">
           <Button
             variant="outline"
@@ -276,7 +276,7 @@ export default function DashboardChallengesTable({
             Next
           </Button>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }
