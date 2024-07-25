@@ -38,10 +38,13 @@ export default defineSchema({
     .index("by_userId", ["userId"])
     .searchIndex("title_search", { searchField: "title" }),
   feedback: defineTable({
+    challengeHandle: v.optional(v.string()),
     message: v.string(),
     pathname: v.string(),
-    userId: v.optional(v.id("users")),
+    resourceHandle: v.optional(v.string()),
+    topicHandle: v.optional(v.string()),
     userAgent: v.string(),
+    userId: v.optional(v.id("users")),
     windowDimensions: v.object({ height: v.number(), width: v.number() }),
   }),
   flashcards: defineTable({

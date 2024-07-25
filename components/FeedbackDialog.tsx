@@ -40,10 +40,22 @@ const feedbackFormSchema = z.object({
 });
 type FeedbackForm = z.infer<typeof feedbackFormSchema>;
 
+const parseHandleFromPathname = (pathname: string) => {
+  const parts = pathname.split("/").filter((part) => part !== "");
+
+  const challengeHandle =
+    parts.length > 2 && parts[0] === "topics" ? parts[2] : undefined;
+  const resourceHandle =
+    parts.length > 2 && parts[0] === "resources" ? parts[2] : undefined;
+  const topicHandle =
+    parts.length > 1 && parts[0] === "topics" ? parts[1] : undefined;
+
+  return { challengeHandle, resourceHandle, topicHandle };
+};
+
 export const FeedbackDialog = ({ children }: PropsWithChildren) => {
   const pathname = usePathname();
   const sendFeedback = useMutation(api.feedback.sendFeedback);
-  const { user } = useClerk();
 
   const [isError, setIsError] = useState(false);
   const [open, setOpen] = useState(false);
@@ -52,6 +64,9 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
     resolver: zodResolver(feedbackFormSchema),
     defaultValues: { message: "" },
   });
+
+  const { challengeHandle, resourceHandle, topicHandle } =
+    parseHandleFromPathname(pathname);
 
   const handleChange = () => {
     if (isError) {
@@ -62,9 +77,11 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
   const handleFeedbackSubmit = async (values: FeedbackForm) => {
     try {
       await sendFeedback({
+        challengeHandle,
         message: values.message,
         pathname,
-        userId: user?.id as Id<"users"> | undefined,
+        resourceHandle,
+        topicHandle,
         userAgent: navigator.userAgent,
         windowDimensions: {
           height: window.innerHeight,
