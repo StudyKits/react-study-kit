@@ -1,9 +1,22 @@
 "use client";
 
+import React from "react";
+
+import Link from "next/link";
 import { toast } from "sonner";
+import { useMediaQuery } from "usehooks-ts";
 
 import Banner from "@/components/Banner";
 import PomodoroTimer from "@/components/PomodoroTimer";
+import {
+  Breadcrumb,
+  BreadcrumbEllipsis,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -31,6 +44,22 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Label } from "@/components/ui/label";
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import {
@@ -414,6 +443,137 @@ export default function DesignSystemPage() {
     </div>
   );
 
+  // Breadcrumbs
+  const items = [
+    { href: "#", label: "Home" },
+    { href: "#", label: "Documentation" },
+    { href: "#", label: "Building Your Application" },
+    { href: "#", label: "Data Fetching" },
+    { label: "Caching and Revalidating" },
+  ];
+
+  const ITEMS_TO_DISPLAY = 3;
+  const [open, setOpen] = React.useState(false);
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const breadcrumbs = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Breadcrumbs</div>
+      <div className="flex-1 space-x-4">
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href={items[0].href}>
+                {items[0].label}
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            {items.length > ITEMS_TO_DISPLAY ? (
+              <>
+                <BreadcrumbItem>
+                  {isDesktop ? (
+                    <DropdownMenu open={open} onOpenChange={setOpen}>
+                      <DropdownMenuTrigger
+                        className="flex items-center gap-1"
+                        aria-label="Toggle menu"
+                      >
+                        <BreadcrumbEllipsis className="h-4 w-4" />
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="start">
+                        {items.slice(1, -2).map((item, index) => (
+                          <DropdownMenuItem key={index}>
+                            <Link href={item.href ? item.href : "#"}>
+                              {item.label}
+                            </Link>
+                          </DropdownMenuItem>
+                        ))}
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  ) : (
+                    <Drawer open={open} onOpenChange={setOpen}>
+                      <DrawerTrigger aria-label="Toggle Menu">
+                        <BreadcrumbEllipsis className="h-4 w-4" />
+                      </DrawerTrigger>
+                      <DrawerContent>
+                        <DrawerHeader className="text-left">
+                          <DrawerTitle>Navigate to</DrawerTitle>
+                          <DrawerDescription>
+                            Select a page to navigate to.
+                          </DrawerDescription>
+                        </DrawerHeader>
+                        <div className="grid gap-1 px-4">
+                          {items.slice(1, -2).map((item, index) => (
+                            <Link
+                              key={index}
+                              href={item.href ? item.href : "#"}
+                              className="py-1 text-sm"
+                            >
+                              {item.label}
+                            </Link>
+                          ))}
+                        </div>
+                        <DrawerFooter className="pt-4">
+                          <DrawerClose asChild>
+                            <Button variant="outline">Close</Button>
+                          </DrawerClose>
+                        </DrawerFooter>
+                      </DrawerContent>
+                    </Drawer>
+                  )}
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+              </>
+            ) : null}
+            {items.slice(-ITEMS_TO_DISPLAY + 1).map((item, index) => (
+              <BreadcrumbItem key={index}>
+                {item.href ? (
+                  <>
+                    <BreadcrumbLink
+                      asChild
+                      className="max-w-20 truncate md:max-w-none"
+                    >
+                      <Link href={item.href}>{item.label}</Link>
+                    </BreadcrumbLink>
+                    <BreadcrumbSeparator />
+                  </>
+                ) : (
+                  <BreadcrumbPage className="max-w-20 truncate md:max-w-none">
+                    {item.label}
+                  </BreadcrumbPage>
+                )}
+              </BreadcrumbItem>
+            ))}
+          </BreadcrumbList>
+        </Breadcrumb>
+      </div>
+    </div>
+  );
+
+  // Drawer
+  const drawer = (
+    <div className="flex p-2">
+      <div className="flex-1 justify-center text-center">Drawer</div>
+      <div className="flex-1 space-x-4">
+        <Drawer>
+          <DrawerTrigger>Open</DrawerTrigger>
+          <DrawerContent>
+            <DrawerHeader>
+              <DrawerTitle>Are you absolutely sure?</DrawerTitle>
+              <DrawerDescription>
+                This action cannot be undone.
+              </DrawerDescription>
+            </DrawerHeader>
+            <DrawerFooter>
+              <Button>Submit</Button>
+              <DrawerClose>
+                <Button variant="outline">Cancel</Button>
+              </DrawerClose>
+            </DrawerFooter>
+          </DrawerContent>
+        </Drawer>
+      </div>
+    </div>
+  );
+
   return (
     <div>
       <h1 className="mb-10 text-center text-xl font-bold">Design System</h1>
@@ -450,6 +610,8 @@ export default function DesignSystemPage() {
         {loadingSpinner}
         {textArea}
         {radioGroup}
+        {breadcrumbs}
+        {drawer}
       </div>
     </div>
   );

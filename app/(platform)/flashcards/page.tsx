@@ -637,7 +637,7 @@ export default function FlashcardsPage() {
           >
             {renderFlashcardViewer()}
           </ResizablePanel>
-          <ResizableHandle withHandle />
+          <ResizableHandle />
           <ResizablePanel
             defaultSize={75}
             minSize={50}
@@ -671,7 +671,7 @@ export default function FlashcardsPage() {
         >
           {renderFlashcardsList()}
         </ResizablePanel>
-        <ResizableHandle withHandle />
+        <ResizableHandle />
         <ResizablePanel
           defaultSize={75}
           minSize={50}
@@ -688,7 +688,7 @@ export default function FlashcardsPage() {
             >
               {renderFlashcardViewer()}
             </ResizablePanel>
-            <ResizableHandle withHandle />
+            <ResizableHandle />
             <ResizablePanel
               defaultSize={50}
               minSize={40}

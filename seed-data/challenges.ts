@@ -1,7 +1,4 @@
-import schema from "@/convex/schema";
-import type { ExtractDocument } from "@/convex/util";
-
-export default [
+export const challengesSeedData = [
   {
     description: "Explain and demonstrate the use of generics in TypeScript",
     difficulty: "hard",
@@ -339,7 +336,4 @@ export default [
     title: "Sort array of numbers in ascending order",
     topic: "javascript",
   },
-] satisfies Omit<
-  ExtractDocument<typeof schema.tables.challenges>,
-  "_creationTime"
->[];
+];

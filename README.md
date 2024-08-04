@@ -18,6 +18,7 @@ Dev: https://dev.reactstudykit.com/
 - [TanStack Table](https://tanstack.com/table/latest) - headless UI for building powerful tables & datagrids
 - [Tiptapr](https://tiptap.dev/) - rich text editor
 - [Sonner](https://sonner.emilkowal.ski/) - toast notifications
+- [console-feed](npm i console-feed) - console feed for code playground
 
 ## Getting Started
 
@@ -25,6 +26,12 @@ Dev: https://dev.reactstudykit.com/
 
 - [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=Prisma.prisma)
 - [Markdown Preview Github Styling](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles)
+
+### Prerequisites
+
+1. Clone [react-study-kit repo](https://github.com/StudyKits/react-study-kit)
+2. Create a .env.local file in root
+3. Ask Hemesh for env file details
 
 ### Run local dev environment
 

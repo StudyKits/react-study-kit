@@ -1,4 +1,4 @@
-import { usePaginatedQuery, useQuery } from "convex/react";
+import { usePaginatedQuery } from "convex/react";
 import { format } from "date-fns";
 
 import { api } from "@/convex/_generated/api";

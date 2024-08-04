@@ -3,12 +3,13 @@ import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "convex/react";
 import { ConvexError } from "convex/values";
+import { useParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
-import { SandpackBundlerFiles } from "@/lib/types";
+import { SandpackBundlerFiles, TopicHandle } from "@/lib/types";
 import { validateData } from "@/lib/utils";
 
 import { Button } from "./ui/button";
@@ -54,6 +55,10 @@ export const SaveProgressDialog = ({
   open,
   onOpenChange,
 }: SaveProgressProps) => {
+  const { topic: challengeTopic, challenge: challengeHandle } = useParams<{
+    topic: TopicHandle;
+    challenge: string;
+  }>();
   const saveProgress = useMutation(api.submissions.createSubmission);
 
   const [isError, setIsError] = useState(false);

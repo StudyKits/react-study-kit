@@ -13,6 +13,7 @@ import { DocumentDuplicateIcon, HomeIcon } from "@heroicons/react/20/solid";
 import {
   Bars3Icon,
   CommandLineIcon,
+  NewspaperIcon,
   RectangleStackIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
@@ -49,6 +50,19 @@ const navigation = [
       { name: "TypeScript", href: "/topics/typescript", current: false },
       { name: "HTML", href: "/topics/html", current: false },
       { name: "CSS", href: "/topics/css", current: false },
+    ],
+  },
+  {
+    name: "Topicsv2",
+    href: "/topicsv2",
+    icon: NewspaperIcon,
+    current: false,
+    children: [
+      { name: "React", href: "/topicsv2/react", current: false },
+      { name: "JavaScript", href: "/topicsv2/javascript", current: false },
+      { name: "TypeScript", href: "/topicsv2/typescript", current: false },
+      { name: "HTML", href: "/topicsv2/html", current: false },
+      { name: "CSS", href: "/topicsv2/css", current: false },
     ],
   },
   {
@@ -294,7 +308,7 @@ export default function Sidebar() {
                   <Hint description="Feedback" sideOffset={15}>
                     <div>
                       <MdOutlineFeedback
-                        className="h-6 w-6 text-gray-400 hover:text-primary"
+                        className="h-6 w-6 cursor-pointer text-gray-400 hover:text-primary"
                         aria-hidden="true"
                       />
                     </div>

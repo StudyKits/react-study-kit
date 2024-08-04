@@ -1,0 +1,78 @@
+import { ChevronDown, Slash } from "lucide-react";
+import { useParams } from "next/navigation";
+
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "@/components/ui/breadcrumb";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { TopicHandle } from "@/lib/types";
+import { topicFormattedNameMap } from "@/lib/utils";
+
+interface BreadcrumbsProps {}
+
+export function Breadcrumbs({}: BreadcrumbsProps) {
+  const { topic, challenge } = useParams<{
+    topic: TopicHandle;
+    challenge: string;
+  }>();
+
+  return (
+    <Breadcrumb>
+      <BreadcrumbList className="text-xs">
+        <BreadcrumbItem>
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center gap-1">
+              Topics
+              <ChevronDown className="h-4 w-4" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              <DropdownMenuItem>
+                <BreadcrumbLink href="/topics/react">React</BreadcrumbLink>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <BreadcrumbLink href="/topics/javascript">
+                  JavaScript
+                </BreadcrumbLink>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <BreadcrumbLink href="/topics/typescript">
+                  TypeScript
+                </BreadcrumbLink>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <BreadcrumbLink href="/topics/css">CSS</BreadcrumbLink>
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                <BreadcrumbLink href="/topics/html">HTML</BreadcrumbLink>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>
+          <Slash />
+        </BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbLink href={`/topics/${topic}`}>
+            {topicFormattedNameMap[topic] || "Selected Topic"}
+          </BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator>
+          <Slash />
+        </BreadcrumbSeparator>
+        <BreadcrumbItem>
+          <BreadcrumbPage>{challenge || "Challenge Title"}</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}

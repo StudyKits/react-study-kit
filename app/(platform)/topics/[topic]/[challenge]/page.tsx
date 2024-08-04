@@ -365,7 +365,7 @@ export default function ChallengesPage() {
           </div>
         </div>
       </ResizablePanel>
-      <ResizableHandle withHandle />
+      <ResizableHandle />
       <ResizablePanel defaultSize={60} className="m-4 w-full">
         <div className="h-full">
           <CodePlayground

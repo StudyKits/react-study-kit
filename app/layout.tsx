@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import { Inter } from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ConvexClientProvider } from "@/providers/convex-client-provider";
@@ -76,7 +77,7 @@ export default function RootLayout({
               disableTransitionOnChange
             >
               <PostHogPageView />
-              {children}
+              <TooltipProvider>{children}</TooltipProvider>
             </ThemeProvider>
           </ConvexClientProvider>
         </body>
