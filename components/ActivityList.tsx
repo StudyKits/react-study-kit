@@ -2,6 +2,7 @@ import { usePaginatedQuery } from "convex/react";
 import { format } from "date-fns";
 
 import { api } from "@/convex/_generated/api";
+import { cn } from "@/lib/utils";
 
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
@@ -22,12 +23,14 @@ export const ActivityList = () => {
   };
 
   return (
-    <div>
+    <div
+      className={cn(activities.length > 3 && "max-h-[1000px] overflow-auto")}
+    >
       {activities?.map((activity) => {
         const date = new Date(activity._creationTime);
 
         return (
-          <Card className="my-4 p-4 pt-3" key={activity._id}>
+          <Card className="my-4 w-[310px] p-4 pt-3" key={activity._id}>
             <div>
               <span className="text-xs text-muted-foreground">
                 {format(date, "MMM d, h:mm a")}

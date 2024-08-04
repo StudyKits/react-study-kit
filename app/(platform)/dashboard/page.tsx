@@ -6,16 +6,14 @@ import { useClerk } from "@clerk/nextjs";
 import { useQuery } from "convex/react";
 import Link from "next/link";
 
-// import { ActivityCalendar } from "@/components/ActivityCalendar";
 import { ActivityList } from "@/components/ActivityList";
+import DashboardChallengesTable from "@/components/dashboardChallengesTable";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { topics } from "@/content/topics/topics";
 import { api } from "@/convex/_generated/api";
 import { Challenge } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-import ChallengesTable from "../topics/[topic]/challengesTable";
 
 const ChallengeProgress = () => {
   const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
@@ -117,7 +115,7 @@ const DashboardColumn = ({ children, flex }: DashboardColumnProps) => {
 
 const DashboardRow = ({ children }: PropsWithChildren) => {
   return (
-    <div className="flex flex-col space-x-0 space-y-6 md:flex-row md:space-x-6 md:space-y-0">
+    <div className="flex flex-col space-x-0 space-y-6 xl:flex-row xl:space-x-6 xl:space-y-0">
       {children}
     </div>
   );
@@ -171,8 +169,8 @@ export default function DashboardPage() {
   });
 
   return (
-    <div className="flex h-full w-screen justify-center overflow-auto md:w-full">
-      <div className="flex max-w-screen-2xl flex-col space-y-6 px-10 py-20 md:px-20 xl:px-40">
+    <div className="flex h-full w-screen justify-center lg:w-full">
+      <div className="flex max-w-[100vw] flex-col space-y-6 overflow-auto px-10 py-10 md:px-20 lg:px-24 lg:py-20 xl:px-40">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">
             {user?.firstName ? `Welcome back, ${user.firstName}!` : "Welcome!"}
@@ -189,13 +187,16 @@ export default function DashboardPage() {
             <DashboardItem title="Quick Links">
               <QuickLinks />
             </DashboardItem>
+            <DashboardItem>
+              {challenges && <DashboardChallengesTable data={challenges} />}
+            </DashboardItem>
           </DashboardColumn>
           <DashboardColumn>
-            {convexUser && (
+            {/* {convexUser && (
               <DashboardItem compress>
-                {/* <ActivityCalendar /> */}
+                <ActivityCalendar />
               </DashboardItem>
-            )}
+            )} */}
             {convexUser && (
               <DashboardItem compress title="Activity List">
                 <ActivityList />
@@ -203,9 +204,6 @@ export default function DashboardPage() {
             )}
           </DashboardColumn>
         </DashboardRow>
-        <DashboardItem>
-          {challenges && <ChallengesTable data={challenges} />}
-        </DashboardItem>
       </div>
     </div>
   );
