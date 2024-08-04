@@ -1,5 +1,7 @@
 "use client";
 
+import { useUser } from "@clerk/nextjs";
+import { redirect } from "next/navigation";
 import { toast } from "sonner";
 
 import Banner from "@/components/Banner";
@@ -68,6 +70,11 @@ import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 
 export default function DesignSystemPage() {
   const pomodoroTimer = usePomodoroTimer();
+
+  const { user } = useUser();
+  if (user?.publicMetadata.rolePublic !== "admin") {
+    redirect("/");
+  }
 
   // Button
   const buttonVariants = (
