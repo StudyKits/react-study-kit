@@ -1,11 +1,11 @@
-import { usePaginatedQuery, useQuery } from "convex/react";
+import { usePaginatedQuery } from "convex/react";
 import { format } from "date-fns";
 
 import { api } from "@/convex/_generated/api";
+import { cn } from "@/lib/utils";
 
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
-import { cn } from "@/lib/utils";
 
 export const ActivityList = () => {
   const {
