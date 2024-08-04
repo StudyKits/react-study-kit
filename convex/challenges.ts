@@ -22,6 +22,8 @@ export const createChallenge = mutation({
       v.literal("react"),
       v.literal("typescript"),
     ),
+    tags: v.array(v.string()),
+    lastUpdated: v.string(),
   },
   handler: async (ctx, args) => {
     if (args.description.length < 2 || args.description.length > 1000) {

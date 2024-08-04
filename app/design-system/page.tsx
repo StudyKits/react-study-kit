@@ -2,7 +2,9 @@
 
 import React from "react";
 
+import { useUser } from "@clerk/nextjs";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { toast } from "sonner";
 import { useMediaQuery } from "usehooks-ts";
 
@@ -97,6 +99,11 @@ import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 
 export default function DesignSystemPage() {
   const pomodoroTimer = usePomodoroTimer();
+
+  const { user } = useUser();
+  if (user?.publicMetadata.rolePublic !== "admin") {
+    redirect("/");
+  }
 
   // Button
   const buttonVariants = (

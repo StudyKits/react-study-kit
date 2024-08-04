@@ -1,6 +1,8 @@
 "use client";
 import { useEffect } from "react";
 
+import { useUser } from "@clerk/nextjs";
+import { redirect } from "next/navigation";
 import { useFormState } from "react-dom";
 
 import { Button } from "@/components/ui/button";
@@ -20,6 +22,12 @@ export default function ResendPage() {
       alert("Error sending email!");
     }
   }, [sendEmailState]);
+
+  const { user } = useUser();
+  if (user?.publicMetadata.rolePublic !== "admin") {
+    redirect("/");
+  }
+
   return (
     <form action={sendEmailAction} className="flex max-w-lg flex-col">
       <label htmlFor="name">Name</label>

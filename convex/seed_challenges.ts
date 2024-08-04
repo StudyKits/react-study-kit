@@ -14,6 +14,8 @@ export default internalMutation({
           handle: string;
           title: string;
           topic: "css" | "html" | "javascript" | "react" | "typescript";
+          tags: [];
+          lastUpdated: string;
         },
       );
     }
