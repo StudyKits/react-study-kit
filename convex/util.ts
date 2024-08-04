@@ -2,12 +2,11 @@ import { ConvexError } from "convex/values";
 
 import { api } from "./_generated/api";
 import type { ActionCtx, MutationCtx, QueryCtx } from "./_generated/server";
-import { TableDefinition } from "convex/server";
 
-export type ExtractDocument<T> =
-  T extends TableDefinition<infer Document, any, any, any, any>
-    ? Document
-    : never;
+// export type ExtractDocument<T> =
+//   T extends TableDefinition<infer Document, any, any, any, any>
+//     ? Document
+//     : never;
 
 export const getFullUser = (ctx: QueryCtx | MutationCtx, userId: string) => {
   return ctx.db

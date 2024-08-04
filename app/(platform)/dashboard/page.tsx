@@ -6,16 +6,14 @@ import { useClerk } from "@clerk/nextjs";
 import { useQuery } from "convex/react";
 import Link from "next/link";
 
-import { ActivityCalendar } from "@/components/ActivityCalendar";
 import { ActivityList } from "@/components/ActivityList";
+import DashboardChallengesTable from "@/components/dashboardChallengesTable";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { topics } from "@/content/topics/topics";
 import { api } from "@/convex/_generated/api";
 import { Challenge } from "@/lib/types";
 import { cn } from "@/lib/utils";
-
-import DashboardChallengesTable from "@/components/dashboardChallengesTable";
 
 const ChallengeProgress = () => {
   const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
@@ -194,11 +192,11 @@ export default function DashboardPage() {
             </DashboardItem>
           </DashboardColumn>
           <DashboardColumn>
-            {convexUser && (
+            {/* {convexUser && (
               <DashboardItem compress>
                 <ActivityCalendar />
               </DashboardItem>
-            )}
+            )} */}
             {convexUser && (
               <DashboardItem compress title="Activity List">
                 <ActivityList />
