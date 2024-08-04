@@ -1,8 +1,8 @@
 # Welcome to ReactStudyKit
 
-Prod: https://reactstudykit.com/
+Local: http://localhost:4000
 
-Dev: https://dev.reactstudykit.com/
+Prod: https://reactstudykit.com/
 
 ## Tech Stack
 
@@ -10,7 +10,7 @@ Dev: https://dev.reactstudykit.com/
 - [Tailwind CSS](https://tailwindcss.com/) - utility-first CSS framework
 - [Tailwind UI](https://tailwindui.com/) - components and templates designed by Tailwind CSS team (paid version - Hemesh)
 - [shadcn/ui](https://app.clickup.com/t/86az6140a) - open source component library
-- [useHooks](https://usehooks.com/) - collection of modern, server-safe React hooks
+- [usehooks-ts](https://usehooks-ts.com/) - react hooks library, ready to use, written in Typescript
 - [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) - resizable panel groups/layouts
 - [React Icons](https://react-icons.github.io/react-icons/) - popular icons
 - [heroicons](https://heroicons.com/) - icons from makers of Tailwind CSS
@@ -18,6 +18,7 @@ Dev: https://dev.reactstudykit.com/
 - [TanStack Table](https://tanstack.com/table/latest) - headless UI for building powerful tables & datagrids
 - [Tiptapr](https://tiptap.dev/) - rich text editor
 - [Sonner](https://sonner.emilkowal.ski/) - toast notifications
+- [Posthog](https://posthog.com/) - platform to analyze, test, observe, and deploy new features
 
 ## Getting Started
 
@@ -26,7 +27,11 @@ Dev: https://dev.reactstudykit.com/
 - [Tailwind CSS IntelliSense](https://marketplace.visualstudio.com/items?itemName=Prisma.prisma)
 - [Markdown Preview Github Styling](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-preview-github-styles)
 
+---
+
 ### Run local dev environment
+
+_Note: Ensure you have your .env.local file set up (Ask Hemesh for details)_
 
 1. Install dependencies
 
@@ -42,9 +47,24 @@ npm run dev
 
 3.  Open [http://localhost:4000](http://localhost:4000) with your browser to see the result.
 
+---
+
+### Add a new challenge
+
+1. Create a new folder in '/content/challenges/[topic]/[challenge-handle]'
+2. Copy contents from another challenge folder (this is easiest to ensure files and format are consistent)
+3. Add new challenge data in '/seed-data/challenges.ts' file
+4. Run seed command to update db
+
+```
+npm run convex:seed-challenges
+```
+
+---
+
 ### Release to Production
 
-Note: If db changes to schema, ensure ability to push changes without modifying all records (TBD - more in depth instructions on this as we develop seed file etc).
+_Note: If db changes to schema, ensure ability to push changes without modifying all records (TBD - more in depth instructions on this as we develop seed file etc)._
 
 1. Navigate to [releases](https://github.com/StudyKits/react-study-kit/releases)
 2. Click 'Draft a new release
@@ -55,9 +75,13 @@ Note: If db changes to schema, ensure ability to push changes without modifying 
 7. Click 'Publish release'
 8. Navigate to [Actions](https://github.com/StudyKits/react-study-kit/actions) and monitor release
 
+---
+
 ### Conventions
 
 - Naming components: PascalCase
+
+---
 
 ### Resources
 
