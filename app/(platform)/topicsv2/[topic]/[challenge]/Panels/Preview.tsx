@@ -1,0 +1,35 @@
+import { SandpackPreview } from "@codesandbox/sandpack-react";
+import { Bug } from "lucide-react";
+
+import { FeedbackDialog } from "@/components/FeedbackDialog";
+import { Hint } from "@/components/Hint";
+import { Card } from "@/components/ui/card";
+
+interface PreviewProps {}
+
+const Preview = ({}: PreviewProps) => {
+  return (
+    <Card className="flex h-full items-center justify-center rounded-lg">
+      <SandpackPreview
+        actionsChildren={
+          <FeedbackDialog>
+            <div className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-primary">
+              <Hint description="Feedback" sideOffset={15}>
+                <div>
+                  <Bug className="text-red-500" />
+                </div>
+              </Hint>
+            </div>
+          </FeedbackDialog>
+        }
+        className="h-full w-full"
+        showOpenNewtab={true}
+        showNavigator={true}
+        showOpenInCodeSandbox={false}
+        showRefreshButton={false}
+      />
+    </Card>
+  );
+};
+
+export default Preview;

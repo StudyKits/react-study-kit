@@ -11,7 +11,6 @@ import {
   LifebuoyIcon,
 } from "@heroicons/react/20/solid";
 import { UsersIcon } from "@heroicons/react/24/outline";
-import { useTheme } from "next-themes";
 // eslint-disable-next-line import/order
 import Image from "next/image";
 
@@ -24,7 +23,6 @@ import Pricing from "@/components/Pricing";
 import Stats from "@/components/Stats";
 import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
-import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 
 const primaryFeatures = [
   {
@@ -90,8 +88,6 @@ const secondaryFeatures = [
 ];
 
 export default function MarketingPage() {
-  const { theme } = useTheme();
-  const isSubscribed = useIsSubscribed();
   const flagMarketingPagePricingSection = useFeatureFlagEnabled(
     "marketing-page-pricing-section",
   );

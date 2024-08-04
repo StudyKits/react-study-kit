@@ -1,13 +1,15 @@
 import nextMdx from "@next/mdx";
 import rehypeExternalLinks from "rehype-external-links";
 import rehypeHighlight from "rehype-highlight";
+import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 
 const withMDX = nextMdx({
   extension: /\.mdx?$/,
   options: {
-    remarkPlugins: [remarkGfm],
+    remarkPlugins: [remarkGfm, remarkFrontmatter],
     rehypePlugins: [rehypeExternalLinks, rehypeHighlight],
+    providerImportSource: "@mdx-js/react",
   },
 });
 

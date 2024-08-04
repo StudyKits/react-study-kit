@@ -2,9 +2,8 @@ import { ChallengeConfiguration } from "@/lib/types";
 
 const challengeCode = `import React from 'react';
 
-import './tailwind-config.js';
-
 const ClickMe = () => {
+    console.log("Hi, it's me, a console log statement");
     return (
       <button data-testid="button" onClick={() => console.log('Clicked!')}>
         Click me!
@@ -49,10 +48,6 @@ const clickMeConfiguration: ChallengeConfiguration = {
       code: testCode,
       readOnly: true,
     },
-    "/tailwind-config.js": {
-      code: tailwindCode,
-      readOnly: true,
-    },
   },
   customSetup: {
     dependencies: {
@@ -66,9 +61,8 @@ const clickMeConfiguration: ChallengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/App.js"],
+    visibleFiles: ["/App.js", "App.test.js"],
     activeFile: ".App.js",
-    externalResources: ["https://cdn.tailwindcss.com"],
   },
   template: "react",
 };

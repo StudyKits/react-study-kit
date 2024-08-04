@@ -237,7 +237,7 @@ function Preview({ mode }: PreviewProps) {
           )}
         >
           <SandpackConsole
-            className="h-full w-full"
+            className="h-full w-full text-primary"
             standalone
             resetOnPreviewRestart
             showHeader={false}

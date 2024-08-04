@@ -1,0 +1,76 @@
+import { useCallback, useEffect, useState } from "react";
+
+import { useConvexAuth, useMutation, useQuery } from "convex/react";
+import { Lock } from "lucide-react";
+import { useParams } from "next/navigation";
+
+import { Card } from "@/components/ui/card";
+import { api } from "@/convex/_generated/api";
+import { TopicHandle } from "@/lib/types";
+import { debounce } from "@/lib/utils";
+
+import Loading from "../Loading";
+import TextEditor from "../TextEditor";
+
+interface NotesProps {}
+
+export default function Notes({}: NotesProps) {
+  const { topic, challenge } = useParams<{
+    topic: TopicHandle;
+    challenge: string;
+  }>();
+  const { isAuthenticated } = useConvexAuth();
+  const [loading, setLoading] = useState(true);
+
+  const createNote = useMutation(api.notes.createNote);
+  const getNotes = useQuery(
+    api.notes.get,
+    isAuthenticated ? undefined : "skip",
+  );
+  const updateNote = useMutation(api.notes.updateNote);
+  const [userNote, setUserNote] = useState("");
+
+  useEffect(() => {
+    if (getNotes && getNotes.length > 0) {
+      setUserNote(getNotes[0].text);
+    }
+  }, [getNotes, createNote]);
+
+  const handleCreateorUpdateNote = (value: string) => {
+    if (getNotes && getNotes.length > 0) {
+      updateNote({ id: getNotes[0]._id, text: value });
+    } else {
+      createNote({ text: value, challengeName: challenge });
+    }
+  };
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const debouncedHandleCreateorUpdateNote = useCallback(
+    debounce(handleCreateorUpdateNote, 3000),
+    [handleCreateorUpdateNote],
+  );
+
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    }, 500);
+  }, []);
+
+  return (
+    <Card className="flex size-full items-center justify-center rounded-lg">
+      {loading ? (
+        <Loading title="notes" />
+      ) : isAuthenticated ? (
+        <TextEditor
+          content={userNote}
+          onChange={debouncedHandleCreateorUpdateNote}
+        />
+      ) : (
+        <div className="flex items-center gap-2">
+          <Lock />
+          Please log in to view your saved code
+        </div>
+      )}
+    </Card>
+  );
+}
