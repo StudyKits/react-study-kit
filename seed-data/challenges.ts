@@ -1,10 +1,12 @@
 export const challengesSeedData = [
   {
     description: "Explain and demonstrate the use of generics in TypeScript",
-    difficulty: "hard",
+    difficulty: "easy",
     handle: "generics",
     title: "Generics",
     topic: "typescript",
+    lastUpdated: "8/1/2024",
+    tags: ["typescript", "generics"],
   },
   {
     description: "Demonstrate how to define and use interfaces in TypeScript",
@@ -12,6 +14,8 @@ export const challengesSeedData = [
     handle: "interfaces",
     title: "Interfaces",
     topic: "typescript",
+    lastUpdated: "8/1/2024",
+    tags: ["typescript", "interfaces"],
   },
   {
     description: "Explain the basic types in TypeScript",
@@ -19,6 +23,8 @@ export const challengesSeedData = [
     handle: "basic-types",
     title: "Basic Types",
     topic: "typescript",
+    lastUpdated: "8/1/2024",
+    tags: ["typescript", "basic-types"],
   },
   {
     description: "Find the max for a set of numbers",
@@ -26,6 +32,8 @@ export const challengesSeedData = [
     handle: "find-max",
     title: "Find Max",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "max"],
   },
   {
     description: "Implement a function that reverses a string.",
@@ -33,6 +41,8 @@ export const challengesSeedData = [
     handle: "reverse-string",
     title: "Reverse String",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "string", "reverse"],
   },
   {
     description: "A function that calculate the total of a cart",
@@ -40,13 +50,17 @@ export const challengesSeedData = [
     handle: "calculate-total",
     title: "Calculate Total",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "cart", "total"],
   },
   {
     description: "Create a layout using CSS grid",
-    difficulty: "hard",
+    difficulty: "easy",
     handle: "grid",
     title: "Grid",
     topic: "css",
+    lastUpdated: "8/1/2024",
+    tags: ["css", "grid"],
   },
   {
     description: "Create a layout using CSS flexbox",
@@ -54,6 +68,8 @@ export const challengesSeedData = [
     handle: "flexbox",
     title: "Flexbox",
     topic: "css",
+    lastUpdated: "8/1/2024",
+    tags: ["css", "flexbox"],
   },
   {
     description: "Explain and demonstrate the CSS box model",
@@ -61,6 +77,8 @@ export const challengesSeedData = [
     handle: "box-model",
     title: "Box Model",
     topic: "css",
+    lastUpdated: "8/1/2024",
+    tags: ["css", "box-model"],
   },
   {
     description: "Create a styled button with hover effects",
@@ -68,6 +86,8 @@ export const challengesSeedData = [
     handle: "hover-button",
     title: "Hover Button",
     topic: "css",
+    lastUpdated: "8/1/2024",
+    tags: ["css", "button", "hover"],
   },
   {
     description: "Create a CSS-only dropdown menu",
@@ -75,6 +95,8 @@ export const challengesSeedData = [
     handle: "dropdown-menu",
     title: "Dropdown Menu",
     topic: "css",
+    lastUpdated: "8/1/2024",
+    tags: ["css", "dropdown"],
   },
   {
     description: "Style a form with input fields, labels, and buttons",
@@ -82,6 +104,8 @@ export const challengesSeedData = [
     handle: "form",
     title: "Form",
     topic: "css",
+    lastUpdated: "8/1/2024",
+    tags: ["css", "form"],
   },
   {
     description: "Create a responsive card layout using flexbox",
@@ -89,6 +113,8 @@ export const challengesSeedData = [
     handle: "responsive-card",
     title: "Responsive Card",
     topic: "css",
+    lastUpdated: "8/1/2024",
+    tags: ["css", "card", "responsive"],
   },
   {
     description: "Build a simple CSS tooltip that appears on hover",
@@ -96,6 +122,8 @@ export const challengesSeedData = [
     handle: "tooltip",
     title: "Tooltip",
     topic: "css",
+    lastUpdated: "8/1/2024",
+    tags: ["css", "tooltip", "hover"],
   },
   {
     description: "Create a form with input validation",
@@ -103,6 +131,8 @@ export const challengesSeedData = [
     handle: "form-input-validation",
     title: "Form with Input Validation",
     topic: "html",
+    lastUpdated: "8/1/2024",
+    tags: ["html", "form", "validation"],
   },
   {
     description:
@@ -111,6 +141,8 @@ export const challengesSeedData = [
     handle: "contact-form",
     title: "Contact Form",
     topic: "html",
+    lastUpdated: "8/1/2024",
+    tags: ["html", "form", "contact"],
   },
   {
     description: "Create a basic HTML page structure",
@@ -118,6 +150,8 @@ export const challengesSeedData = [
     handle: "basic-page-structure",
     title: "Basic Page Structure",
     topic: "html",
+    lastUpdated: "8/1/2024",
+    tags: ["html", "page-structure"],
   },
   {
     description: "Create a table with rows and columns displaying sample data",
@@ -125,13 +159,17 @@ export const challengesSeedData = [
     handle: "table",
     title: "Table with rows and columns",
     topic: "html",
+    lastUpdated: "8/1/2024",
+    tags: ["html", "table"],
   },
   {
     description: "A component that renders a todo list",
-    difficulty: "hard",
+    difficulty: "easy",
     handle: "todo-list",
     title: "Todo List",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "todo-list"],
   },
   {
     description:
@@ -140,6 +178,8 @@ export const challengesSeedData = [
     handle: "counter",
     title: "Counter",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "counter"],
   },
   {
     description:
@@ -148,6 +188,8 @@ export const challengesSeedData = [
     handle: "click-me",
     title: "Click me",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "button", "console"],
   },
   {
     description:
@@ -156,6 +198,8 @@ export const challengesSeedData = [
     handle: "toggle-two-states",
     title: "Toggle two states",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "button", "toggle"],
   },
   {
     description:
@@ -164,6 +208,8 @@ export const challengesSeedData = [
     handle: "list-of-items",
     title: "List of items",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "list", "map"],
   },
   {
     description: "Build a basic to-do list with add and remove functionality.",
@@ -171,6 +217,8 @@ export const challengesSeedData = [
     handle: "todo-list-add-remove",
     title: "To-Do List with Add and Remove",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "todo-list", "add-remove"],
   },
   {
     description:
@@ -179,6 +227,8 @@ export const challengesSeedData = [
     handle: "form-with-controlled-components",
     title: "Form with controlled components",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "form", "controlled-components"],
   },
   {
     description:
@@ -187,6 +237,8 @@ export const challengesSeedData = [
     handle: "current-date-and-time",
     title: "Current date and time component",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "date-time", "update"],
   },
   {
     description:
@@ -195,6 +247,8 @@ export const challengesSeedData = [
     handle: "alert-button",
     title: "Alert button",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "button", "alert"],
   },
   {
     description: "Create a component that stores user input to local storage.",
@@ -202,6 +256,8 @@ export const challengesSeedData = [
     handle: "local-storage-input",
     title: "Local storage - User input",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "local-storage", "input"],
   },
   {
     description:
@@ -210,6 +266,8 @@ export const challengesSeedData = [
     handle: "count-button-hovers",
     title: "Button hover count",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "button", "hover"],
   },
   {
     description: "Create a component that converts temperature.",
@@ -217,6 +275,8 @@ export const challengesSeedData = [
     handle: "convert-temperature",
     title: "Temperature conversion",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "temperature", "conversion"],
   },
   {
     description:
@@ -225,6 +285,8 @@ export const challengesSeedData = [
     handle: "user-list",
     title: "User list",
     topic: "react",
+    lastUpdated: "8/1/2024",
+    tags: ["react", "list", "user"],
   },
   {
     description: "Implement an ordered and unordered list.",
@@ -232,6 +294,8 @@ export const challengesSeedData = [
     handle: "ordered-and-unordered-list",
     title: "Ordered and unordered list",
     topic: "html",
+    lastUpdated: "8/1/2024",
+    tags: ["html", "list", "ordered", "unordered"],
   },
   {
     description: "Add an image to an HTML page and create a hyperlink.",
@@ -239,6 +303,8 @@ export const challengesSeedData = [
     handle: "image-and-hyperlink",
     title: "Image and hyperlink",
     topic: "html",
+    lastUpdated: "8/1/2024",
+    tags: ["html", "image", "hyperlink"],
   },
   {
     description: "Create a simple HTML page with a navigation bar.",
@@ -246,6 +312,8 @@ export const challengesSeedData = [
     handle: "navigation-bar",
     title: "Navigation bar",
     topic: "html",
+    lastUpdated: "8/1/2024",
+    tags: ["html", "navigation-bar"],
   },
   {
     description:
@@ -254,6 +322,8 @@ export const challengesSeedData = [
     handle: "form-with-submit",
     title: "Form with submit",
     topic: "html",
+    lastUpdated: "8/1/2024",
+    tags: ["html", "form", "submit"],
   },
   {
     description: "Create a list of links to your favorite website.",
@@ -261,6 +331,8 @@ export const challengesSeedData = [
     handle: "list-of-links",
     title: "List of links",
     topic: "html",
+    lastUpdated: "8/1/2024",
+    tags: ["html", "links"],
   },
   {
     description: "Add an iframe to embed a YouTube video on a webpage.",
@@ -268,6 +340,8 @@ export const challengesSeedData = [
     handle: "iframe",
     title: "iframe",
     topic: "html",
+    lastUpdated: "8/1/2024",
+    tags: ["html", "iframe", "youtube"],
   },
   {
     description: "Create a function that adds two numbers.",
@@ -275,6 +349,8 @@ export const challengesSeedData = [
     handle: "add-two-numbers",
     title: "Add two numbers",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "function", "addition"],
   },
   {
     description:
@@ -283,6 +359,8 @@ export const challengesSeedData = [
     handle: "simple-calculator",
     title: "Simple calculator",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "calculator", "basic-operations"],
   },
   {
     description:
@@ -291,6 +369,8 @@ export const challengesSeedData = [
     handle: "change-background-color",
     title: "Change background color",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "background-color", "button"],
   },
   {
     description: "Write a function that checks if a number is even or odd.",
@@ -298,6 +378,8 @@ export const challengesSeedData = [
     handle: "even-or-odd",
     title: "Even or odd",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "even", "odd"],
   },
   {
     description: "Create a function that finds the largest number in an array.",
@@ -305,6 +387,8 @@ export const challengesSeedData = [
     handle: "largest-number-in-array",
     title: "Largest number in array",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "array", "largest-number"],
   },
   {
     description: "Build a function that checks if a string is a palindrome.",
@@ -312,6 +396,8 @@ export const challengesSeedData = [
     handle: "palindrome",
     title: "Palindrome",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "string", "palindrome"],
   },
   {
     description: "Write a function to count the number of vowels in a string.",
@@ -319,6 +405,8 @@ export const challengesSeedData = [
     handle: "number-of-vowels",
     title: "Number of vowels",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "string", "vowels"],
   },
   {
     description:
@@ -327,6 +415,8 @@ export const challengesSeedData = [
     handle: "current-time",
     title: "Current time",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "clock", "current-time"],
   },
   {
     description:
@@ -335,5 +425,7 @@ export const challengesSeedData = [
     handle: "sort-array-of-numbers-ascending-order",
     title: "Sort array of numbers in ascending order",
     topic: "javascript",
+    lastUpdated: "8/1/2024",
+    tags: ["javascript", "array", "sort"],
   },
 ];

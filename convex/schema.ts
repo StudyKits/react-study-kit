@@ -23,6 +23,8 @@ export default defineSchema({
       v.literal("react"),
       v.literal("typescript"),
     ),
+    tags: v.array(v.string()),
+    lastUpdated: v.string(),
   }),
   decks: defineTable({
     handle: v.string(),
