@@ -16,13 +16,13 @@ const LayoutContext = createContext<LayoutContextType | undefined>(undefined);
 export const LayoutProvider = ({ children }: { children: ReactNode }) => {
   const [layout, setLayout] = useState(() => {
     // Initialize layout from localStorage or default to "2x2-grid"
-    const savedLayout = localStorage.getItem("layout");
+    const savedLayout = localStorage.getItem("code-playground-layout");
     return savedLayout || "2x2-grid";
   });
 
   // Update localStorage whenever layout changes
   useEffect(() => {
-    localStorage.setItem("layout", layout);
+    localStorage.setItem("code-playground-layout", layout);
   }, [layout]);
 
   return (

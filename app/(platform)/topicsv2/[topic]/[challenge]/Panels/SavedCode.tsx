@@ -97,7 +97,9 @@ export default function SavedCode({}: SavedCodeProps) {
         <Card className="size-full">
           <CardHeader>
             <CardDescription>
-              A list of your recent submissions. Click to view code.
+              {userSubmissions.length > 0
+                ? "A list of your saved code"
+                : "No saved code found"}
             </CardDescription>
           </CardHeader>
           <CardContent>
