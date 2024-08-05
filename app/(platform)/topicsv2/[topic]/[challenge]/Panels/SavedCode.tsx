@@ -53,58 +53,66 @@ export default function SavedCode({}: SavedCodeProps) {
         <Card className="size-full">
           <CardHeader>
             <CardDescription>
-              {userSubmissions.length > 0
-                ? "A list of your saved code"
-                : "No saved code found"}
+              {userSubmissions.length < 1 && "No saved code found"}
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {userSubmissions
-              ?.filter((submission) => submission.challengeName === challenge)
-              .map((submission) => {
-                const date = formattedSubmissionDateTime(
-                  new Date(submission._creationTime),
-                );
+            <div className="flex size-full gap-4">
+              <div className="flex-1">
+                {userSubmissions
+                  ?.filter(
+                    (submission) => submission.challengeName === challenge,
+                  )
+                  .map((submission) => {
+                    const date = formattedSubmissionDateTime(
+                      new Date(submission._creationTime),
+                    );
 
-                return (
-                  <Card
-                    key={submission._id}
-                    className="flex items-center justify-between p-2"
-                  >
-                    <div className="flex flex-col gap-1">
-                      <div className="text-md">{submission.title}</div>
-                      <div className="text-xs text-muted-foreground">
-                        {date}
-                      </div>
-                    </div>
-                    <div>
-                      <Button
-                        variant={"ghost"}
-                        onClick={() =>
-                          defaultConfig &&
-                          handleSendToCodePlayground(submission)
-                        }
-                        disabled
+                    return (
+                      <Card
+                        key={submission._id}
+                        className="flex items-center justify-between p-2"
                       >
-                        <Hint
-                          description={"Send to Code Playground"}
-                          sideOffset={15}
-                        >
-                          <PaperAirplaneIcon className="" width={20} />
-                        </Hint>
-                      </Button>
-                      <Button
-                        variant={"ghost"}
-                        onClick={() => handleDeleteSubmission(submission)}
-                      >
-                        <Hint description={"Delete Submission"} sideOffset={15}>
-                          <TrashIcon className="text-red-500" width={20} />
-                        </Hint>
-                      </Button>
-                    </div>
-                  </Card>
-                );
-              })}
+                        <div className="flex flex-col gap-1">
+                          <div className="text-md">{submission.title}</div>
+                          <div className="text-xs text-muted-foreground">
+                            {date}
+                          </div>
+                        </div>
+                        <div className="flex items-center justify-end">
+                          <Button
+                            variant={"ghost"}
+                            onClick={() =>
+                              defaultConfig &&
+                              handleSendToCodePlayground(submission)
+                            }
+                            disabled
+                          >
+                            <Hint
+                              description={"Send to Code Playground"}
+                              sideOffset={15}
+                            >
+                              <PaperAirplaneIcon className="" width={20} />
+                            </Hint>
+                          </Button>
+                          <Button
+                            variant={"ghost"}
+                            onClick={() => handleDeleteSubmission(submission)}
+                          >
+                            <Hint
+                              description={"Delete Submission"}
+                              sideOffset={15}
+                            >
+                              <TrashIcon className="text-red-500" width={20} />
+                            </Hint>
+                          </Button>
+                        </div>
+                      </Card>
+                    );
+                  })}
+              </div>
+              <div className="flex-1">View your saved code (Coming soon!)</div>
+            </div>
           </CardContent>
         </Card>
       ) : (
