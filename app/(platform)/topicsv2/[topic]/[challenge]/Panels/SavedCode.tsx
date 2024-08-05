@@ -19,14 +19,11 @@ import { Doc } from "@/convex/_generated/dataModel";
 import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
 import { formattedSubmissionDateTime } from "@/lib/utils";
 
-import Loading from "../Loading";
-
 interface SavedCodeProps {}
 
 export default function SavedCode({}: SavedCodeProps) {
   const [refresh, setRefresh] = useState(false);
   const { isAuthenticated } = useConvexAuth();
-  const [loading, setLoading] = useState(true);
 
   const [selectedSubmission, setSelectedSubmission] =
     useState<Doc<"submissions">>();
@@ -60,7 +57,7 @@ export default function SavedCode({}: SavedCodeProps) {
           : undefined;
 
         const configModule = await import(
-          `../../../../../content/challenges/${topic}/${challenge}/starterCode`
+          `../../../../../../content/challenges/${topic}/${challenge}/starterCode`
         );
         const defaultConfig = configModule.default;
 
@@ -93,17 +90,9 @@ export default function SavedCode({}: SavedCodeProps) {
     toast(`Submission: '${submission.title}' loaded into Code Playground`);
   };
 
-  useEffect(() => {
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
-  }, []);
-
   return (
     <Card className="flex size-full items-center justify-center rounded-lg">
-      {loading ? (
-        <Loading title="saved code" />
-      ) : isAuthenticated ? (
+      {isAuthenticated ? (
         <Card className="size-full">
           <CardHeader>
             <CardDescription>
