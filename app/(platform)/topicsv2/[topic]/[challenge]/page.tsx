@@ -67,7 +67,7 @@ export default function Playground() {
   }
 
   // Logic for what gets loaded into Sandpack
-  const config = defaultConfig;
+  const config = selectedSubmissionConfig || defaultConfig;
 
   return (
     <>

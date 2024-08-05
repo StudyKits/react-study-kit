@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { SignInButton } from "@clerk/nextjs";
-import { PaperAirplaneIcon } from "@heroicons/react/20/solid";
+import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { Lock, TrashIcon } from "lucide-react";
 import { useParams } from "next/navigation";
@@ -26,8 +26,6 @@ export default function SavedCode({}: SavedCodeProps) {
   const [refresh, setRefresh] = useState(false);
   const { isAuthenticated } = useConvexAuth();
 
-  const [selectedSubmission, setSelectedSubmission] =
-    useState<Doc<"submissions">>();
   const userSubmissions =
     useQuery(api.submissions.get, isAuthenticated ? undefined : "skip") || [];
   const deleteSubmission = useMutation(api.submissions.deleteSubmission);
@@ -43,50 +41,8 @@ export default function SavedCode({}: SavedCodeProps) {
   }>();
   const [defaultConfig, setDefaultConfig] =
     useState<ChallengeConfiguration | null>(null);
-  const [selectedSubmissionConfig, setSelectedSubmissionConfig] =
-    useState<ChallengeConfiguration | null>(null);
-
-  useEffect(() => {
-    async function fetchChallengeConfig() {
-      try {
-        const autosavedCodeData =
-          localStorage.getItem(`${topic}:${challenge}`) ?? "";
-        ``;
-
-        const autosavedCode = autosavedCodeData
-          ? JSON.parse(autosavedCodeData)
-          : undefined;
-
-        const configModule = await import(
-          `../../../../../../content/challenges/${topic}/${challenge}/starterCode`
-        );
-        const defaultConfig = configModule.default;
-
-        setDefaultConfig(defaultConfig);
-
-        // check local storage for previously saved code
-        if (autosavedCode) {
-          setSelectedSubmissionConfig({
-            ...defaultConfig,
-            files: autosavedCode,
-          });
-          // toast(`Auto saved code loaded into Code Playground`);
-        }
-      } catch (error) {
-        console.error("Failed to fetch challenge configuration:", error);
-      }
-    }
-
-    fetchChallengeConfig();
-  }, [challenge, topic]);
 
   const handleSendToCodePlayground = (submission: Doc<"submissions">) => {
-    if (defaultConfig) {
-      setSelectedSubmissionConfig({
-        ...defaultConfig,
-        files: submission.files,
-      });
-    }
     setRefresh(true);
     toast(`Submission: '${submission.title}' loaded into Code Playground`);
   };
@@ -113,8 +69,7 @@ export default function SavedCode({}: SavedCodeProps) {
                 return (
                   <Card
                     key={submission._id}
-                    className="flex cursor-pointer items-center justify-between p-2"
-                    onClick={() => setSelectedSubmission(submission)}
+                    className="flex items-center justify-between p-2"
                   >
                     <div className="flex flex-col gap-1">
                       <div className="text-md">{submission.title}</div>
@@ -129,6 +84,7 @@ export default function SavedCode({}: SavedCodeProps) {
                           defaultConfig &&
                           handleSendToCodePlayground(submission)
                         }
+                        disabled
                       >
                         <Hint
                           description={"Send to Code Playground"}
