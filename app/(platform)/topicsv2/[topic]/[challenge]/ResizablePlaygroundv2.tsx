@@ -58,7 +58,7 @@ export const ResizablePlaygroundv2 = ({}: ResizablePlaygroundProps) => {
                 id="2x2-grid-left-top-left"
                 order={2}
               >
-                <Custom />
+                <Custom defaultTabs={["Description"]} />
               </ResizablePanel>
               <ResizableHandle className="my-2 h-2" />
               <ResizablePanel
@@ -100,7 +100,7 @@ export const ResizablePlaygroundv2 = ({}: ResizablePlaygroundProps) => {
                 id="2x1x2-grid-left-top-left"
                 order={2}
               >
-                <Description />
+                <Custom defaultTabs={["Description"]} />
               </ResizablePanel>
               <ResizableHandle className="my-2 h-2" />
               <ResizablePanel
