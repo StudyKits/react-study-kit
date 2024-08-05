@@ -80,7 +80,8 @@ export default function ChallengesWithData() {
 
   return (
     <div className="flex size-full flex-col gap-4 p-4">
-      <div className="flex w-full flex-col justify-center gap-4 sm:mx-0 sm:justify-between">
+      <h1 className="text-xl font-bold">Challenges by Topic</h1>
+      <div className="flex w-full flex-col justify-center gap-4 sm:mx-0 sm:justify-between lg:flex-row">
         <Input
           placeholder="Search by challenge title..."
           value={search}
@@ -90,7 +91,10 @@ export default function ChallengesWithData() {
         <div className="flex flex-wrap gap-2">
           <Button
             onClick={resetFilters}
-            className="text-s flex"
+            className={cn(
+              "text-s flex",
+              selectedTopic === "" && "border border-b-primary",
+            )}
             variant={"ghost"}
           >
             All

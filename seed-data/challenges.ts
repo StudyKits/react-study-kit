@@ -1,32 +1,5 @@
 export const challengesSeedData = [
   {
-    description: "Explain and demonstrate the use of generics in TypeScript",
-    difficulty: "easy",
-    handle: "generics",
-    title: "Generics",
-    topic: "typescript",
-    lastUpdated: "8/1/2024",
-    tags: ["typescript", "generics"],
-  },
-  {
-    description: "Demonstrate how to define and use interfaces in TypeScript",
-    difficulty: "medium",
-    handle: "interfaces",
-    title: "Interfaces",
-    topic: "typescript",
-    lastUpdated: "8/1/2024",
-    tags: ["typescript", "interfaces"],
-  },
-  {
-    description: "Explain the basic types in TypeScript",
-    difficulty: "easy",
-    handle: "basic-types",
-    title: "Basic Types",
-    topic: "typescript",
-    lastUpdated: "8/1/2024",
-    tags: ["typescript", "basic-types"],
-  },
-  {
     description: "Find the max for a set of numbers",
     difficulty: "easy",
     handle: "find-max",
