@@ -1,49 +1,26 @@
 "use client";
 
-import { useQuery } from "convex/react";
-import { useParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
-import { LoadingSpinner } from "@/components/ui/loading-spinner";
-import { api } from "@/convex/_generated/api";
-import { Challenge, TopicHandle } from "@/lib/types";
+import { Card } from "@/components/ui/card";
 
-import ChallengesTable from "./challengesTable";
+import ChallengesWithData from "./[challenge]/ChallengesWithData";
+import Loading from "./[challenge]/Loading";
 
-export default function TopicsPage() {
-  const { topic, challenge } = useParams<{
-    topic: TopicHandle;
-    challenge: string;
-  }>();
-  const convexUser = useQuery(api.users.current);
+interface ChallengesProps {}
 
-  const challengesData = useQuery(api.challenges.getChallenges);
+export default function Challenges({}: ChallengesProps) {
+  const [loading, setLoading] = useState(true);
 
-  const challenges = challengesData?.map<Challenge>((challenge) => {
-    const isCompleted =
-      convexUser?.completedChallenges?.[
-        `${challenge.topic}/${challenge.handle}`
-      ];
-    return {
-      id: challenge._id,
-      description: challenge.description,
-      difficulty: challenge.difficulty,
-      handle: challenge.handle,
-      title: challenge.title,
-      topic: challenge.topic,
-      isCompleted,
-    };
-  });
+  useEffect(() => {
+    setTimeout(() => {
+      setLoading(false);
+    }, 200);
+  }, []);
 
   return (
-    <div className="h-[calc(100vh-128)] w-full pt-2 lg:flex lg:p-6">
-      {challenges ? (
-        <ChallengesTable data={challenges} />
-      ) : (
-        <div className="flex flex-col items-center justify-center p-6">
-          <LoadingSpinner />
-          <div className="mt-4 text-gray-600">Loading challenges...</div>
-        </div>
-      )}
-    </div>
+    <Card className="flex h-screen">
+      {loading ? <Loading title="challenges" /> : <ChallengesWithData />}
+    </Card>
   );
 }

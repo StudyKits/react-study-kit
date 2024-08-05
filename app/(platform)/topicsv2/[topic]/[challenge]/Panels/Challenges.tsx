@@ -13,7 +13,7 @@ export default function Challenges({}: ChallengesProps) {
   useEffect(() => {
     setTimeout(() => {
       setLoading(false);
-    }, 500);
+    }, 200);
   }, []);
 
   return (
