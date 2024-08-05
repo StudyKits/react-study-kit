@@ -52,6 +52,7 @@ export default function ChallengeActions({
 
     if (isCompleted) {
       await markAsIncomplete({ challengeHandle, challengeTopic });
+      toast.success("Challenge marked as incomplete");
       return;
     }
 
@@ -59,6 +60,7 @@ export default function ChallengeActions({
       challengeHandle,
       challengeTopic,
     });
+    toast.success("Challenge marked as complete");
   };
 
   const handleReset = () => {

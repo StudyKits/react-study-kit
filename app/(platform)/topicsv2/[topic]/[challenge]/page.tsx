@@ -11,7 +11,7 @@ import Footer from "./Footer";
 import Header from "./Header";
 import { LayoutProvider } from "./LayoutContext";
 import Loading from "./Loading";
-import { ResizablePlaygroundv2 } from "./ResizablePlaygroundv2";
+import { ResizablePlayground } from "./ResizablePlayground";
 import SandpackProviderWrapper from "./SandpackProviderWrapper";
 import { SaveProgressDialog } from "./SaveProgress";
 
@@ -67,7 +67,7 @@ export default function Playground() {
   }
 
   // Logic for what gets loaded into Sandpack
-  const config = defaultConfig;
+  const config = selectedSubmissionConfig || defaultConfig;
 
   return (
     <>
@@ -75,7 +75,7 @@ export default function Playground() {
         <SandpackProviderWrapper config={config}>
           <div className="flex h-screen w-full flex-col gap-4 p-4">
             <Header />
-            <ResizablePlaygroundv2 />
+            <ResizablePlayground />
             <Footer setIsSaveProgressDialogOpen={setIsSaveProgressDialogOpen} />
             <SaveProgressDialog
               open={isSaveProgressDialogOpen}
