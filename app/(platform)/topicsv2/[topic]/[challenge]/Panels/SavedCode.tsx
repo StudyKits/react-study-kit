@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { SignInButton } from "@clerk/nextjs";
 import { PaperAirplaneIcon } from "@heroicons/react/20/solid";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { Lock, TrashIcon } from "lucide-react";
@@ -69,7 +70,7 @@ export default function SavedCode({}: SavedCodeProps) {
             ...defaultConfig,
             files: autosavedCode,
           });
-          toast(`Auto saved code loaded into Code Playground`);
+          // toast(`Auto saved code loaded into Code Playground`);
         }
       } catch (error) {
         console.error("Failed to fetch challenge configuration:", error);
@@ -151,7 +152,16 @@ export default function SavedCode({}: SavedCodeProps) {
       ) : (
         <div className="flex items-center gap-2">
           <Lock />
-          Please log in to view your saved code
+          Please
+          <SignInButton>
+            <Button
+              variant={"ghost"}
+              className="p-0 text-sm font-bold text-primary"
+            >
+              log in
+            </Button>
+          </SignInButton>
+          to view your saved code
         </div>
       )}
     </Card>

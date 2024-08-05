@@ -1,4 +1,10 @@
-import { createContext, ReactNode, useContext, useState } from "react";
+import {
+  createContext,
+  ReactNode,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 
 interface LayoutContextType {
   layout: string;
@@ -8,7 +14,16 @@ interface LayoutContextType {
 const LayoutContext = createContext<LayoutContextType | undefined>(undefined);
 
 export const LayoutProvider = ({ children }: { children: ReactNode }) => {
-  const [layout, setLayout] = useState("2x2-grid");
+  const [layout, setLayout] = useState(() => {
+    // Initialize layout from localStorage or default to "2x2-grid"
+    const savedLayout = localStorage.getItem("layout");
+    return savedLayout || "2x2-grid";
+  });
+
+  // Update localStorage whenever layout changes
+  useEffect(() => {
+    localStorage.setItem("layout", layout);
+  }, [layout]);
 
   return (
     <LayoutContext.Provider value={{ layout, setLayout }}>
