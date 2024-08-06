@@ -75,6 +75,7 @@ export interface ChallengeConfiguration {
     visibleFiles: string[];
     activeFile: string;
     externalResources?: string[];
+    classes?: Record<string, string>;
   };
   template: template;
 }

@@ -86,7 +86,7 @@ export default function ChallengesWithData() {
           placeholder="Search by challenge title..."
           value={search}
           onChange={handleSearch}
-          className="max-w-sm bg-secondary"
+          className="max-w-sm bg-transparent"
         />
         <div className="flex flex-wrap gap-2">
           <Button
@@ -126,7 +126,7 @@ export default function ChallengesWithData() {
               onClick={() =>
                 router.push(`/topicsv2/${challenge.topic}/${challenge.handle}`)
               }
-              className="flex cursor-pointer rounded-lg border bg-secondary p-2"
+              className="flex cursor-pointer rounded-lg border bg-transparent p-2 hover:bg-secondary"
             >
               <div className="flex w-12 items-center">
                 {challenge.isCompleted ? (

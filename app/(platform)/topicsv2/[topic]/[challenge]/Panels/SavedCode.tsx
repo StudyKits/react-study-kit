@@ -1,6 +1,5 @@
-import { useState } from "react";
-
 import { SignInButton } from "@clerk/nextjs";
+import { useSandpack } from "@codesandbox/sandpack-react";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { Lock, TrashIcon } from "lucide-react";
@@ -12,14 +11,19 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
-import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
+import { TopicHandle } from "@/lib/types";
 import { formattedSubmissionDateTime } from "@/lib/utils";
 
 interface SavedCodeProps {}
 
 export default function SavedCode({}: SavedCodeProps) {
-  const [refresh, setRefresh] = useState(false);
+  const { topic, challenge } = useParams<{
+    topic: TopicHandle;
+    challenge: string;
+  }>();
   const { isAuthenticated } = useConvexAuth();
+  const { sandpack } = useSandpack();
+  const { updateFile } = sandpack;
 
   const userSubmissions =
     useQuery(api.submissions.get, isAuthenticated ? undefined : "skip") || [];
@@ -30,16 +34,9 @@ export default function SavedCode({}: SavedCodeProps) {
     toast.success(`${submission.title} deleted`);
   };
 
-  const { topic, challenge } = useParams<{
-    topic: TopicHandle;
-    challenge: string;
-  }>();
-  const [defaultConfig, setDefaultConfig] =
-    useState<ChallengeConfiguration | null>(null);
-
   const handleSendToCodePlayground = (submission: Doc<"submissions">) => {
-    setRefresh(true);
-    toast(`Submission: '${submission.title}' loaded into Code Playground`);
+    updateFile(submission.files);
+    toast.success(`'${submission.title}' loaded into Code Playground`);
   };
 
   return (
@@ -73,10 +70,9 @@ export default function SavedCode({}: SavedCodeProps) {
                           <Button
                             variant={"ghost"}
                             onClick={() =>
-                              defaultConfig &&
                               handleSendToCodePlayground(submission)
                             }
-                            disabled
+                            className="hover:text-primary"
                           >
                             <Hint
                               description={"Send to Code Playground"}

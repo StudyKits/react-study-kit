@@ -1,19 +1,13 @@
-import { Dispatch, SetStateAction } from "react";
-
 import ChallengeActions from "./ChallengeActions";
 import ChallengesListButton from "./ChallengesListButton";
 
-interface FooterProps {
-  setIsSaveProgressDialogOpen: Dispatch<SetStateAction<boolean>>;
-}
+interface FooterProps {}
 
-export default function Footer({ setIsSaveProgressDialogOpen }: FooterProps) {
+export default function Footer({}: FooterProps) {
   return (
     <div className="relative flex w-full items-center justify-between">
-      <ChallengesListButton />
-      <ChallengeActions
-        setIsSaveProgressDialogOpen={setIsSaveProgressDialogOpen}
-      />
+      <ChallengesListButton btnVariant={"outline"} />
+      <ChallengeActions />
     </div>
   );
 }
