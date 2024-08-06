@@ -41,7 +41,8 @@ const SandpackProviderWrapper = ({
         ``;
 
         // Check if empty so not to load empty config
-        const checkAutoSavedCodeData = !isEmptyObject(autosavedCodeData);
+        const checkAutoSavedCodeData =
+          !isEmptyObject(autosavedCodeData) && autosavedCodeData;
 
         const autosavedCode = checkAutoSavedCodeData
           ? JSON.parse(autosavedCodeData)
