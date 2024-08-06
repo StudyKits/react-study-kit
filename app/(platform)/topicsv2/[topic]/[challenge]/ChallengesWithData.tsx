@@ -118,7 +118,7 @@ export default function ChallengesWithData() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 overflow-auto">
+      <div className="grid grid-cols-1 gap-2 overflow-auto">
         {filteredData.length ? (
           filteredData.map((challenge: any) => (
             <div

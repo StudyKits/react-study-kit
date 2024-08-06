@@ -9,7 +9,7 @@ interface FileExplorerProps {}
 const FileExplorer = ({}: FileExplorerProps) => {
   return (
     <Card className="flex h-full items-center justify-center rounded-lg">
-      <SandpackFileExplorer className="h-full w-full" />
+      <SandpackFileExplorer className="h-full w-full" autoHiddenFiles />
     </Card>
   );
 };

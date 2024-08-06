@@ -7,10 +7,7 @@ import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
   DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
 
@@ -38,12 +35,8 @@ export default function ChallengesListButton({
           <List className="mr-2 h-4 w-4" /> Challenge list
         </Button>
       </DrawerTrigger>
-      <DrawerContent className="h-3/5 p-4">
+      <DrawerContent className="h-4/5 p-2">
         <div className="mx-auto w-full overflow-auto">
-          <DrawerHeader>
-            <DrawerTitle>Challenges list</DrawerTitle>
-            <DrawerDescription>Pick your next challenge!</DrawerDescription>
-          </DrawerHeader>
           <div className="flex h-3/4 items-center justify-center">
             <ChallengesWithData />
           </div>
