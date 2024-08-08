@@ -13,7 +13,6 @@ import { DocumentDuplicateIcon, HomeIcon } from "@heroicons/react/20/solid";
 import {
   Bars3Icon,
   CommandLineIcon,
-  NewspaperIcon,
   RectangleStackIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
@@ -50,19 +49,6 @@ const navigation = [
       { name: "TypeScript", href: "/topics/typescript", current: false },
       { name: "HTML", href: "/topics/html", current: false },
       { name: "CSS", href: "/topics/css", current: false },
-    ],
-  },
-  {
-    name: "Topicsv2",
-    href: "/topicsv2",
-    icon: NewspaperIcon,
-    current: false,
-    children: [
-      { name: "React", href: "/topicsv2/react", current: false },
-      { name: "JavaScript", href: "/topicsv2/javascript", current: false },
-      { name: "TypeScript", href: "/topicsv2/typescript", current: false },
-      { name: "HTML", href: "/topicsv2/html", current: false },
-      { name: "CSS", href: "/topicsv2/css", current: false },
     ],
   },
   {
