@@ -2,6 +2,8 @@ import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import { z } from "zod";
 
+import { challengesSeedData } from "@/seed-data/challenges";
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
@@ -58,3 +60,10 @@ export const formattedSubmissionDateTime = (date: Date) =>
     minute: "2-digit", // 00 to 59, always 2 digits
     hour12: true, // Use 12-hour time format with AM/PM
   });
+
+export const getTitleByHandle = (handle: string) => {
+  const challenge = challengesSeedData.find(
+    (challenge) => challenge.handle === handle,
+  );
+  return challenge ? challenge.title : "Handle not found";
+};

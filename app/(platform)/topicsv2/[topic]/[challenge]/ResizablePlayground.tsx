@@ -1,8 +1,11 @@
+import { useParams } from "next/navigation";
+
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
+import { TopicHandle } from "@/lib/types";
 
 import { useLayout } from "./LayoutContext";
 import CodeEditor from "./Panels/CodeEditor";
@@ -15,7 +18,13 @@ import Tests from "./Panels/Tests";
 type ResizablePlaygroundProps = {};
 
 export const ResizablePlayground = ({}: ResizablePlaygroundProps) => {
+  const { topic, challenge } = useParams<{
+    topic: TopicHandle;
+    challenge: string;
+  }>();
   const { layout } = useLayout();
+
+  const showPreview = ["react", "html", "css"].includes(topic);
 
   return (
     <ResizablePanelGroup direction="horizontal">
@@ -49,8 +58,8 @@ export const ResizablePlayground = ({}: ResizablePlaygroundProps) => {
           <CodeEditor />
         </ResizablePanel>
         <ResizableHandle className="w-2" />
-        <ResizablePanel defaultSize={40} id="3-columns-right" order={5}>
-          <Preview />
+        <ResizablePanel defaultSize={40} id="3-columns-right-1" order={5}>
+          {showPreview ? <Preview /> : <Console />}
         </ResizablePanel>
       </ResizablePanelGroup>
 
@@ -62,7 +71,7 @@ export const ResizablePlayground = ({}: ResizablePlaygroundProps) => {
           <ResizablePanelGroup direction="vertical">
             <ResizablePanel
               defaultSize={100 / 2}
-              id="2x2-grid-left-top-left"
+              id="2x2-grid-left-top"
               order={2}
             >
               <Custom
@@ -72,7 +81,7 @@ export const ResizablePlayground = ({}: ResizablePlaygroundProps) => {
             <ResizableHandle className="my-1 h-2" />
             <ResizablePanel
               defaultSize={100 / 2}
-              id="2x2-grid-left-bottom-left"
+              id="2x2-grid-left-bottom"
               order={3}
             >
               <CodeEditor />
@@ -84,10 +93,10 @@ export const ResizablePlayground = ({}: ResizablePlaygroundProps) => {
           <ResizablePanelGroup direction="vertical">
             <ResizablePanel
               defaultSize={100 / 2}
-              id="2x2-grid-right-top-left"
+              id="2x2-grid-right-top-1"
               order={5}
             >
-              <Preview />
+              {showPreview ? <Preview /> : <Tests />}
             </ResizablePanel>
             <ResizableHandle className="my-1 h-2" />
             <ResizablePanel
@@ -135,10 +144,14 @@ export const ResizablePlayground = ({}: ResizablePlaygroundProps) => {
           <ResizablePanelGroup direction="vertical">
             <ResizablePanel
               defaultSize={100 / 2}
-              id="2x1x2-grid-right-top-left"
+              id="2x1x2-grid-right-top-left-1"
               order={8}
             >
-              <Preview />
+              {showPreview ? (
+                <Preview />
+              ) : (
+                <Custom defaultTabs={["Notes", "Whiteboard"]} />
+              )}
             </ResizablePanel>
             <ResizableHandle className="my-1 h-2" />
             <ResizablePanel

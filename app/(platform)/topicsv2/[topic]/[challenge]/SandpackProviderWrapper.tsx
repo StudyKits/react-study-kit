@@ -79,6 +79,8 @@ const SandpackProviderWrapper = ({
   // Logic for what gets loaded into Sandpack
   const config = selectedSubmissionConfig || defaultConfig;
 
+  const shouldAutoReload = ["react", "css", "html"].includes(topic);
+
   return (
     <SandpackProvider
       customSetup={config.customSetup}
@@ -86,7 +88,7 @@ const SandpackProviderWrapper = ({
       template={config.template}
       theme="auto"
       options={{
-        autoReload: true,
+        autoReload: shouldAutoReload,
         ...config.options,
         classes: {
           ...sandpackClassnameOverrides,
