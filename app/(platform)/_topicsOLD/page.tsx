@@ -11,5 +11,5 @@ export async function generateStaticParams() {
 }
 
 export default async function TopicsPage() {
-  redirect("/topicsv2/react");
+  redirect("/topics/react");
 }

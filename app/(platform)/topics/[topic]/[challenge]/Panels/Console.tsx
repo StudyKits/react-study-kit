@@ -11,6 +11,7 @@ const Console = ({}: ConsoleProps) => {
         className="h-full w-full"
         showHeader={true}
         showSyntaxError={true}
+        showResetConsoleButton={true}
         showRestartButton={true}
       />
     </Card>

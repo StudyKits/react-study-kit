@@ -16,7 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { TopicHandle } from "@/lib/types";
-import { topicFormattedNameMap } from "@/lib/utils";
+import { getTitleByHandle, topicFormattedNameMap } from "@/lib/utils";
 
 interface BreadcrumbsProps {}
 
@@ -25,6 +25,8 @@ export function Breadcrumbs({}: BreadcrumbsProps) {
     topic: TopicHandle;
     challenge: string;
   }>();
+
+  const challengeTitle = getTitleByHandle(challenge);
 
   return (
     <Breadcrumb>
@@ -70,7 +72,7 @@ export function Breadcrumbs({}: BreadcrumbsProps) {
           <Slash />
         </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbPage>{challenge || "Challenge Title"}</BreadcrumbPage>
+          <BreadcrumbPage>{challengeTitle || "Challenge Title"}</BreadcrumbPage>
         </BreadcrumbItem>
       </BreadcrumbList>
     </Breadcrumb>

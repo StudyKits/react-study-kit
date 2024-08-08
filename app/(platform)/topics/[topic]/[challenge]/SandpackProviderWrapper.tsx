@@ -1,21 +1,29 @@
-"use client";
+import React, { useEffect, useState } from "react";
 
-import { useEffect, useState } from "react";
-
+import { SandpackLayout, SandpackProvider } from "@codesandbox/sandpack-react";
+import { isEmptyObject } from "@tiptap/react";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 
 import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
 
-import Footer from "./Footer";
-import Header from "./Header";
-import { LayoutProvider } from "./LayoutContext";
 import Loading from "./Loading";
-import { ResizablePlayground } from "./ResizablePlayground";
-import SandpackProviderWrapper from "./SandpackProviderWrapper";
-import { SaveProgressDialog } from "./SaveProgress";
 
-export default function Playground() {
+interface SandpackProviderWrapperProps {
+  children: React.ReactNode;
+}
+
+const sandpackClassnameOverrides = {
+  "sp-code-editor": "!bg-secondary h-full",
+  "sp-wrapper": "!h-auto sm:!h-100vh",
+  "sp-layout": "!bg-inherit !border-none size-full",
+  "sp-navigator": "!h-10 !border-b-green",
+  "sp-input": "!h-6 !rounded",
+};
+
+const SandpackProviderWrapper = ({
+  children,
+}: SandpackProviderWrapperProps) => {
   const { topic, challenge } = useParams<{
     topic: TopicHandle;
     challenge: string;
@@ -24,8 +32,6 @@ export default function Playground() {
     useState<ChallengeConfiguration | null>(null);
   const [selectedSubmissionConfig, setSelectedSubmissionConfig] =
     useState<ChallengeConfiguration | null>(null);
-  const [isSaveProgressDialogOpen, setIsSaveProgressDialogOpen] =
-    useState(false);
 
   useEffect(() => {
     async function fetchChallengeConfig() {
@@ -34,7 +40,11 @@ export default function Playground() {
           localStorage.getItem(`${topic}:${challenge}`) ?? "";
         ``;
 
-        const autosavedCode = autosavedCodeData
+        // Check if empty so not to load empty config
+        const checkAutoSavedCodeData =
+          !isEmptyObject(autosavedCodeData) && autosavedCodeData;
+
+        const autosavedCode = checkAutoSavedCodeData
           ? JSON.parse(autosavedCodeData)
           : undefined;
 
@@ -69,22 +79,27 @@ export default function Playground() {
   // Logic for what gets loaded into Sandpack
   const config = selectedSubmissionConfig || defaultConfig;
 
+  const shouldAutoReload = ["react", "css", "html"].includes(topic);
+
   return (
-    <>
-      <LayoutProvider>
-        <SandpackProviderWrapper config={config}>
-          <div className="flex h-screen w-full flex-col gap-4 p-4">
-            <Header />
-            <ResizablePlayground />
-            <Footer setIsSaveProgressDialogOpen={setIsSaveProgressDialogOpen} />
-            <SaveProgressDialog
-              open={isSaveProgressDialogOpen}
-              onOpenChange={setIsSaveProgressDialogOpen}
-              files={config.files}
-            />
-          </div>
-        </SandpackProviderWrapper>
-      </LayoutProvider>
-    </>
+    <SandpackProvider
+      customSetup={config.customSetup}
+      files={config.files}
+      template={config.template}
+      theme="auto"
+      options={{
+        autoReload: shouldAutoReload,
+        ...config.options,
+        classes: {
+          ...sandpackClassnameOverrides,
+          ...config.options?.classes,
+        },
+      }}
+      spellCheck
+    >
+      <SandpackLayout>{children}</SandpackLayout>
+    </SandpackProvider>
   );
-}
+};
+
+export default SandpackProviderWrapper;

@@ -16,7 +16,7 @@ const CodeEditor = ({}: CodeEditorProps) => {
         showTabs={true}
         showLineNumbers={true}
         showInlineErrors={true}
-        showRunButton={false}
+        showRunButton={true}
         wrapContent={true}
       />
     </Card>
