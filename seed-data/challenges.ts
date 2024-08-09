@@ -136,15 +136,6 @@ export const challengesSeedData = [
     tags: ["html", "table"],
   },
   {
-    description: "A component that renders a todo list",
-    difficulty: "easy",
-    handle: "todo-list",
-    title: "Todo List",
-    topic: "react",
-    lastUpdated: "8/1/2024",
-    tags: ["react", "todo-list"],
-  },
-  {
     description:
       "Build a simple counter component with increment and decrement buttons.",
     difficulty: "easy",
