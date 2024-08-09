@@ -14,6 +14,7 @@ import { UsersIcon } from "@heroicons/react/24/outline";
 // eslint-disable-next-line import/order
 import Image from "next/image";
 
+import { useRouter } from "next/navigation";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import Banner from "@/components/Banner";
@@ -88,6 +89,8 @@ const secondaryFeatures = [
 ];
 
 export default function MarketingPage() {
+  const router = useRouter();
+
   const flagMarketingPagePricingSection = useFeatureFlagEnabled(
     "marketing-page-pricing-section",
   );
@@ -175,13 +178,18 @@ export default function MarketingPage() {
               </div>
             </div>
             <div className="mx-auto mt-16 flex max-w-2xl sm:mt-24 lg:ml-10 lg:mr-0 lg:mt-0 lg:max-w-none lg:flex-none xl:ml-32">
-              <div className="max-w-3xl flex-none sm:max-w-5xl lg:max-w-none">
+              <div className="max-w-3xl flex-none cursor-pointer sm:max-w-5xl lg:max-w-none">
                 <Image
                   src="/flashcardsScreenshot2.png"
                   alt="App screenshot"
                   width={2432}
                   height={1442}
                   className="w-[76rem] rounded-md bg-white/5 shadow-2xl ring-1 ring-white/10"
+                  onClick={() =>
+                    router.push("/flashcards", {
+                      scroll: false,
+                    })
+                  }
                 />
               </div>
             </div>
@@ -290,13 +298,18 @@ export default function MarketingPage() {
             </div>
           </div>
           <div className="relative overflow-hidden pt-16">
-            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl cursor-pointer px-6 lg:px-8">
               <Image
-                src="/codePlaygroundScreenshot.png"
+                src="/CodePlaygroundScreenshot.png"
                 alt="Code Playground screenshot"
                 className="mb-[-12%] rounded-xl shadow-2xl ring-1 ring-white/10"
                 width={2432}
                 height={1442}
+                onClick={() =>
+                  router.push("/topics/react/local-storage-input", {
+                    scroll: false,
+                  })
+                }
               />
               <div className="relative" aria-hidden="true">
                 <div className="absolute -inset-x-20 bottom-0 bg-gradient-to-t from-gray-900 pt-[7%]" />
