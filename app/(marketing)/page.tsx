@@ -300,7 +300,7 @@ export default function MarketingPage() {
           <div className="relative overflow-hidden pt-16">
             <div className="mx-auto max-w-7xl cursor-pointer px-6 lg:px-8">
               <Image
-                src="/CodePlaygroundScreenshot.png"
+                src="/codePlaygroundMarketingPage.png"
                 alt="Code Playground screenshot"
                 className="mb-[-12%] rounded-xl shadow-2xl ring-1 ring-white/10"
                 width={2432}
