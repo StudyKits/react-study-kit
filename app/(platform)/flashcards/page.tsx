@@ -61,7 +61,7 @@ export default function FlashcardsPage() {
     false,
     { initializeWithValue: false },
   );
-  const { width: screenWidth } = useWindowSize();
+  const { height: screenHeight, width: screenWidth } = useWindowSize();
 
   const customDecks = useQuery(
     api.decks.getDecks,
@@ -102,7 +102,7 @@ export default function FlashcardsPage() {
   const [modifyingDeck, setModifyingDeck] = useState<Deck>();
   const [modifyingFlashcard, setModifyingFlashcard] = useState<Flashcard>();
 
-  const isMobile = screenWidth < 768;
+  const isMobile = screenWidth < 768 || screenHeight < 768;
 
   const selectedDeck =
     decks.find((deck) => deck.id === selectedDeckId) ?? decks[0];
@@ -675,18 +675,20 @@ export default function FlashcardsPage() {
 
   if (isMobile) {
     return (
-      <div className="flex h-full w-full flex-col items-center">
+      <div className="flex h-full w-full flex-col">
         {renderFlashcardViewer()}
-        <Drawer>
-          <DrawerTrigger asChild>
-            <Button className="mb-2" variant="secondary" size="xs">
-              <List className="mr-2 h-4 w-4" /> Flashcards list
-            </Button>
-          </DrawerTrigger>
-          <DrawerContent className="h-4/5 p-2">
-            <div className="mt-4 overflow-auto">{renderFlashcardsList()}</div>
-          </DrawerContent>
-        </Drawer>
+        <div className="flex justify-center">
+          <Drawer>
+            <DrawerTrigger asChild>
+              <Button className="mb-2" variant="secondary" size="xs">
+                <List className="mr-2 h-4 w-4" /> Flashcards list
+              </Button>
+            </DrawerTrigger>
+            <DrawerContent className="h-4/5 p-2">
+              <div className="mt-4 overflow-auto">{renderFlashcardsList()}</div>
+            </DrawerContent>
+          </Drawer>
+        </div>
       </div>
     );
   }
