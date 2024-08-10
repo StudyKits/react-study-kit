@@ -147,16 +147,6 @@ export const challengesSeedData = [
   },
   {
     description:
-      "A component containing a button called click me that logs 'clicked' to the console",
-    difficulty: "easy",
-    handle: "click-me",
-    title: "Click me",
-    topic: "react",
-    lastUpdated: "8/1/2024",
-    tags: ["react", "button", "console"],
-  },
-  {
-    description:
       "Create a button that toggles between two states (e.g., on/off).",
     difficulty: "easy",
     handle: "toggle-two-states",
