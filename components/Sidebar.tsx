@@ -134,7 +134,7 @@ export default function Sidebar() {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-gray-900/80" />
+            <div className="fixed inset-0 bg-black/70" />
           </TransitionChild>
 
           <div className="fixed inset-0 flex">
@@ -169,7 +169,7 @@ export default function Sidebar() {
                   </div>
                 </TransitionChild>
 
-                <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-2 ring-1 ring-white/10">
+                <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black px-6 pb-2 ring-1 ring-white/10">
                   <div className="flex h-16 shrink-0 items-center">
                     <a href="/">
                       <Image
@@ -334,7 +334,7 @@ export default function Sidebar() {
       </div>
 
       {/* Static sidebar for mobile */}
-      <div className="sticky top-0 z-40 flex h-14 items-center gap-x-6 border-b border-gray-800 px-1 py-1 shadow-sm sm:px-6 lg:hidden">
+      <div className="sticky top-0 z-40 flex h-14 items-center gap-x-6 border-b border-gray-800 px-1 px-6 py-1 shadow-sm lg:hidden">
         <button
           type="button"
           className="-m-2.5 p-2.5 text-gray-400 lg:hidden"

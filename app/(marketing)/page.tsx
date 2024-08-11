@@ -100,7 +100,6 @@ export default function MarketingPage() {
 
   return (
     <div className="">
-      {/* Header */}
       <Banner
         message="Join our free beta and shape our learning platform with your feedback!"
         type="banner-promotions"
