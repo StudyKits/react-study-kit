@@ -213,10 +213,7 @@ export default function Sidebar() {
 
       {/* Static sidebar for desktop */}
       <div className="hidden border-r lg:fixed lg:inset-y-0 lg:left-0 lg:top-0 lg:z-50 lg:block lg:w-14 lg:overflow-y-auto lg:pb-2 lg:pt-2">
-        <nav
-          className={cn("flex h-full flex-1 flex-col border-r")}
-          aria-label="Sidebar"
-        >
+        <nav className={cn("flex h-full flex-1 flex-col")} aria-label="Sidebar">
           {/* React Study Kit Panel */}
           <div className="flex h-full w-full flex-1 p-3">
             <a href="/">

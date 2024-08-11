@@ -226,12 +226,16 @@ export const getDeck = query({
 export const getDecks = query({
   args: {},
   handler: async (ctx) => {
-    const user = await getConvexUser(ctx);
-    return ctx.db
-      .query("decks")
-      .withIndex("by_userId")
-      .filter((q) => q.eq(q.field("userId"), user._id))
-      .collect();
+    try {
+      const user = await getConvexUser(ctx);
+      return ctx.db
+        .query("decks")
+        .withIndex("by_userId")
+        .filter((q) => q.eq(q.field("userId"), user._id))
+        .collect();
+    } catch {
+      return [];
+    }
   },
 });
 

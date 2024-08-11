@@ -4,9 +4,9 @@ import { useState } from "react";
 
 import { CheckIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
-import { MoreHorizontal } from "lucide-react";
+import { List, MoreHorizontal } from "lucide-react";
 import { toast } from "sonner";
-import { useWindowSize } from "usehooks-ts";
+import { useLocalStorage, useWindowSize } from "usehooks-ts";
 
 import { CopyFlashcardToDeckDialog } from "@/components/flashcards/CopyFlashcardToDeckDialog";
 import { CreateDeckDialog } from "@/components/flashcards/CreateDeckDialog";
@@ -46,11 +46,22 @@ import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import { Deck, Flashcard } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import Banner from "@/components/Banner";
+import { BannerVariant } from "@/components/ui/banner";
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
+
+const flashcardFlipMessage = "Click or tap on the flashcard to flip it!";
+const flashcardFlipBannerType: BannerVariant = "banner-promotions";
 
 export default function FlashcardsPage() {
   const { isAuthenticated } = useConvexAuth();
   const convex = useConvex();
-  const { width: screenWidth } = useWindowSize();
+  const [flashcardFlipDismissed, setFlashcardFlipDismissed] = useLocalStorage(
+    `dismissed-banner-${flashcardFlipBannerType}-${flashcardFlipMessage}`,
+    false,
+    { initializeWithValue: false },
+  );
+  const { height: screenHeight, width: screenWidth } = useWindowSize();
 
   const customDecks = useQuery(
     api.decks.getDecks,
@@ -74,12 +85,10 @@ export default function FlashcardsPage() {
   const [selectedDeckId, setSelectedDeckId] = useState(standardDecks[0].id);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const [knowCards, setKnowCards] = useState<Set<string>>(new Set());
-  const [stillLearningCards, setStillLearningCards] = useState<Set<string>>(
-    new Set(),
-  );
-  const [filter, setFilter] = useState<"all" | "know" | "stillLearning">("all");
-  const [hideKnown, setHideKnown] = useState(false);
+  const [reviewedCards, setReviewedCards] = useState<Set<string>>(new Set());
+  const [toReviewCards, setToReviewCards] = useState<Set<string>>(new Set());
+  const [filter, setFilter] = useState<"all" | "reviewed" | "toReview">("all");
+  const [hideReviewed, setHideReviewed] = useState(false);
   const [isAddToDeckDialogOpen, setIsAddToDeckDialogOpen] = useState(false);
   const [isCreateDeckDialogOpen, setIsCreateDeckDialogOpen] = useState(false);
   const [isCreateFlashcardDialogOpen, setIsCreateFlashcardDialogOpen] =
@@ -93,9 +102,10 @@ export default function FlashcardsPage() {
   const [modifyingDeck, setModifyingDeck] = useState<Deck>();
   const [modifyingFlashcard, setModifyingFlashcard] = useState<Flashcard>();
 
+  const isMobile = screenWidth < 768 || screenHeight < 768;
+
   const selectedDeck =
     decks.find((deck) => deck.id === selectedDeckId) ?? decks[0];
-
   const customFlashcards = useQuery(
     api.flashcards.getFlashcardsByDeck,
     selectedDeck.type === "standard"
@@ -118,13 +128,13 @@ export default function FlashcardsPage() {
   const selectedDeckCards = selectedDeck.cards ?? normalizedCustomFlashcards;
   const filteredCards = selectedDeckCards.filter((card) => {
     switch (filter) {
-      case "know":
-        return knowCards.has(card.id);
-      case "stillLearning":
-        return stillLearningCards.has(card.id);
+      case "reviewed":
+        return reviewedCards.has(card.id);
+      case "toReview":
+        return toReviewCards.has(card.id);
       default:
       case "all":
-        if (hideKnown && knowCards.has(card.id)) {
+        if (hideReviewed && reviewedCards.has(card.id)) {
           return false;
         }
 
@@ -142,17 +152,34 @@ export default function FlashcardsPage() {
   const selectedDeckIsCustom = selectedDeck.type === "custom";
   const showFlashcardMore = hasCustomDecks || selectedDeckIsCustom;
 
-  const handleFilterChange = (newFilter: "all" | "know" | "stillLearning") => {
+  const handleDeckChange = (value: string) => {
+    if (value === "_create") {
+      setIsCreateDeckDialogOpen(true);
+      return;
+    }
+
+    setToReviewCards(new Set());
+    setReviewedCards(new Set());
+    setSelectedDeckId(value);
+  };
+
+  const handleFilterChange = (newFilter: "all" | "reviewed" | "toReview") => {
     setFilter(newFilter);
     setCurrentIndex(0);
   };
 
-  const handleShowKnownChange = () => {
-    setHideKnown((hideKnown) => !hideKnown);
+  const handleShowReviewedChange = () => {
+    setHideReviewed((hideReviewed) => !hideReviewed);
     setCurrentIndex(0);
   };
 
-  const flipCard = () => setFlipped(!flipped);
+  const flipCard = () => {
+    if (!flashcardFlipDismissed) {
+      setFlashcardFlipDismissed(true);
+    }
+
+    setFlipped(!flipped);
+  };
 
   const goToPrevCard = () => {
     setFlipped(false);
@@ -172,29 +199,27 @@ export default function FlashcardsPage() {
       return;
     }
 
-    const updatedKnowCards = new Set(knowCards.add(currentCard.id));
-    const updatedStillLearningCards = new Set(stillLearningCards);
-    updatedStillLearningCards.delete(currentCard.id);
+    const updatedReviewedCards = new Set(reviewedCards.add(currentCard.id));
+    const updatedToReviewCards = new Set(toReviewCards);
+    updatedToReviewCards.delete(currentCard.id);
 
-    setKnowCards(updatedKnowCards);
-    setStillLearningCards(updatedStillLearningCards);
+    setReviewedCards(updatedReviewedCards);
+    setToReviewCards(updatedToReviewCards);
 
     goToNextCard();
   };
 
-  const markAsStillLearning = () => {
+  const markAsToReview = () => {
     if (!currentCard) {
       return;
     }
 
-    const updatedStillLearningCards = new Set(
-      stillLearningCards.add(currentCard.id),
-    );
-    const updatedKnowCards = new Set(knowCards);
-    updatedKnowCards.delete(currentCard.id);
+    const updatedToReviewCards = new Set(toReviewCards.add(currentCard.id));
+    const updatedReviewedCards = new Set(reviewedCards);
+    updatedReviewedCards.delete(currentCard.id);
 
-    setStillLearningCards(updatedStillLearningCards);
-    setKnowCards(updatedKnowCards);
+    setToReviewCards(updatedToReviewCards);
+    setReviewedCards(updatedReviewedCards);
 
     goToNextCard();
   };
@@ -285,15 +310,6 @@ export default function FlashcardsPage() {
     setIsEditFlashcardDialogOpen(true);
   };
 
-  const handleValueChange = (value: string) => {
-    if (value === "_create") {
-      setIsCreateDeckDialogOpen(true);
-      return;
-    }
-
-    setSelectedDeckId(value);
-  };
-
   const renderFlashcardsList = () => {
     return (
       <div className="h-full w-full overflow-y-auto">
@@ -301,7 +317,7 @@ export default function FlashcardsPage() {
           <Label className="mb-2">Flashcard Deck:</Label>
           <Select
             defaultValue="1"
-            onValueChange={handleValueChange}
+            onValueChange={handleDeckChange}
             value={selectedDeck.id}
           >
             <SelectTrigger className="">
@@ -329,11 +345,13 @@ export default function FlashcardsPage() {
                         side="right"
                         sideOffset={-1}
                       >
-                        <DropdownMenuItem
-                          onSelect={handleDuplicateStandardDeckSelect(deck)}
-                        >
-                          Duplicate
-                        </DropdownMenuItem>
+                        {isAuthenticated && (
+                          <DropdownMenuItem
+                            onSelect={handleDuplicateStandardDeckSelect(deck)}
+                          >
+                            Duplicate
+                          </DropdownMenuItem>
+                        )}
                       </DropdownMenuContent>
                     </DropdownMenu>
                   </div>
@@ -385,10 +403,14 @@ export default function FlashcardsPage() {
                   ))}
                 </SelectGroup>
               )}
-              <SelectSeparator />
-              <SelectItem overrideItemText value="_create">
-                <span className="font-semibold">New Deck</span>
-              </SelectItem>
+              {isAuthenticated && (
+                <>
+                  <SelectSeparator />
+                  <SelectItem overrideItemText value="_create">
+                    <span className="font-semibold">New Deck</span>
+                  </SelectItem>
+                </>
+              )}
             </SelectContent>
           </Select>
           <CreateDeckDialog
@@ -444,34 +466,34 @@ export default function FlashcardsPage() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all">All Cards</SelectItem>
-              <SelectItem value="know">Known</SelectItem>
-              <SelectItem value="stillLearning">Learning</SelectItem>
+              <SelectItem value="reviewed">Reviewed</SelectItem>
+              <SelectItem value="toReview">To Review</SelectItem>
             </SelectContent>
           </Select>
         </div>
 
         <div className="mt-4 flex items-center justify-start space-x-2 pl-4 pr-4">
           <Switch
-            checked={hideKnown}
+            checked={hideReviewed}
             disabled={filter !== "all"}
-            id="hide-known"
-            onCheckedChange={handleShowKnownChange}
+            id="hide-Reviewed"
+            onCheckedChange={handleShowReviewedChange}
           />
-          <Label htmlFor="hide-known">Hide Known in list below</Label>
+          <Label htmlFor="hide-Reviewed">Hide Reviewed in list below</Label>
         </div>
 
-        <div className="mb-4 flex justify-center p-4">
-          <div className="flex flex-col space-y-2">
+        <div className="mb-4 flex p-4">
+          <div className="flex w-full flex-col space-y-2">
             {filteredCards.map((flashcard, index) => (
               <Card
                 className={cn(
                   "cursor-pointer p-2",
                   { "bg-muted": currentIndex === index },
-                  knowCards.has(flashcard.id)
+                  reviewedCards.has(flashcard.id)
                     ? cn("bg-green-400 text-[#070503] hover:bg-green-200", {
                         "bg-green-200": currentIndex === index,
                       })
-                    : stillLearningCards.has(flashcard.id)
+                    : toReviewCards.has(flashcard.id)
                       ? cn("bg-red-400 text-[#070503] hover:bg-red-200", {
                           "bg-red-200": currentIndex === index,
                         })
@@ -546,18 +568,25 @@ export default function FlashcardsPage() {
   const renderFlashcardViewer = () => {
     return (
       <div className="flex h-full flex-col overflow-hidden p-4">
-        <div className="flex justify-between p-4">
+        <div className="flex justify-between px-4 pb-4">
           <div className="flex items-center space-x-2 text-red-500">
-            <div className="text-sm">{stillLearningCards.size}</div>
-            <div className="text-sm">Still Learning</div>
+            <span className="text-xs font-semibold">{toReviewCards.size}</span>
+            <span className="text-xs font-semibold">To Review</span>
           </div>
-          <div>{currentCard?.topic}</div>
+          <span className="text-md mx-2 text-center font-semibold">
+            {currentCard?.topic}
+          </span>
           <div className="flex items-center space-x-2 text-green-500">
-            <div className="text-sm">{knowCards.size}</div>
-            <div className="text-sm">Known</div>
+            <span className="text-xs font-semibold">{reviewedCards.size}</span>
+            <span className="text-xs font-semibold">Reviewed</span>
           </div>
         </div>
-        <Card className="flex h-full w-full flex-col justify-between rounded-lg p-4 shadow-md">
+        <Banner
+          className="mb-2"
+          message={flashcardFlipMessage}
+          type={flashcardFlipBannerType}
+        />
+        <Card className="flex h-full w-full flex-col justify-between overflow-auto rounded-lg p-4 shadow-md">
           <div
             onClick={flipCard}
             className="flex flex-1 cursor-pointer flex-col items-center justify-center"
@@ -589,9 +618,9 @@ export default function FlashcardsPage() {
               </div>
             )}
           </div>
-          <div className="flex justify-center space-x-4">
+          <div className="mt-4 flex justify-center space-x-4">
             <Button
-              onClick={markAsStillLearning}
+              onClick={markAsToReview}
               className="rounded-lg border p-3 hover:bg-red-300"
               variant={"secondary"}
             >
@@ -615,6 +644,13 @@ export default function FlashcardsPage() {
             Prev
           </Button>
           <Button
+            onClick={flipCard}
+            className="rounded-lg border p-3 hover:bg-green-300"
+            variant={"secondary"}
+          >
+            Flip Card
+          </Button>
+          <Button
             className="flex items-center space-x-2 text-sm"
             variant={"secondary"}
             onClick={goToNextCard}
@@ -626,37 +662,33 @@ export default function FlashcardsPage() {
     );
   };
 
-  if (screenWidth < 768) {
+  const renderWhiteboard = () => {
     return (
-      <div className="flex h-full w-full">
-        <ResizablePanelGroup direction="vertical" className="flex-grow">
-          <ResizablePanel
-            defaultSize={25}
-            minSize={20}
-            className="flex flex-col overflow-hidden"
-          >
-            {renderFlashcardViewer()}
-          </ResizablePanel>
-          <ResizableHandle />
-          <ResizablePanel
-            defaultSize={75}
-            minSize={50}
-            className="flex flex-col overflow-hidden"
-          >
-            <ResizablePanelGroup
-              direction="vertical"
-              className="h-full flex-grow"
-            >
-              <ResizablePanel
-                defaultSize={50}
-                minSize={40}
-                className="flex flex-col overflow-hidden"
-              >
-                {renderFlashcardsList()}
-              </ResizablePanel>
-            </ResizablePanelGroup>
-          </ResizablePanel>
-        </ResizablePanelGroup>
+      <div className="flex h-full flex-col p-4">
+        <span className="mb-2 text-center text-sm font-semibold">
+          Whiteboard
+        </span>
+        <Whiteboard />
+      </div>
+    );
+  };
+
+  if (isMobile) {
+    return (
+      <div className="flex h-full w-full flex-col">
+        {renderFlashcardViewer()}
+        <div className="flex justify-center">
+          <Drawer>
+            <DrawerTrigger asChild>
+              <Button className="mb-2" variant="secondary" size="xs">
+                <List className="mr-2 h-4 w-4" /> Flashcards list
+              </Button>
+            </DrawerTrigger>
+            <DrawerContent className="h-4/5 p-2">
+              <div className="mt-4 overflow-auto">{renderFlashcardsList()}</div>
+            </DrawerContent>
+          </Drawer>
+        </div>
       </div>
     );
   }
@@ -671,7 +703,7 @@ export default function FlashcardsPage() {
         >
           {renderFlashcardsList()}
         </ResizablePanel>
-        <ResizableHandle />
+        <ResizableHandle className="bg-muted" />
         <ResizablePanel
           defaultSize={75}
           minSize={50}
@@ -682,21 +714,19 @@ export default function FlashcardsPage() {
             className="h-full flex-grow"
           >
             <ResizablePanel
-              defaultSize={50}
+              defaultSize={70}
               minSize={40}
               className="flex flex-col overflow-hidden"
             >
               {renderFlashcardViewer()}
             </ResizablePanel>
-            <ResizableHandle />
+            <ResizableHandle className="bg-muted" />
             <ResizablePanel
-              defaultSize={50}
-              minSize={40}
+              defaultSize={30}
+              minSize={20}
               className="flex flex-col overflow-hidden"
             >
-              <div className="flex h-full flex-col p-4">
-                <Whiteboard />
-              </div>
+              {renderWhiteboard()}
             </ResizablePanel>
           </ResizablePanelGroup>
         </ResizablePanel>
