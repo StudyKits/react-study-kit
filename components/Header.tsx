@@ -3,9 +3,22 @@
 import React, { useState } from "react";
 
 import { SignInButton, UserButton } from "@clerk/nextjs";
-import { Dialog, DialogPanel } from "@headlessui/react";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
+import {
+  Dialog,
+  DialogPanel,
+  Transition,
+  TransitionChild,
+} from "@headlessui/react";
+import {
+  Bars3Icon,
+  CommandLineIcon,
+  DocumentDuplicateIcon,
+  HomeIcon,
+  RectangleStackIcon,
+  UserCircleIcon,
+  XMarkIcon,
+} from "@heroicons/react/24/outline";
+import { Authenticated, AuthLoading, Unauthenticated } from "convex/react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -56,6 +69,64 @@ const topics: topicsHeader[] = [
     description: "Styling & layout basics",
     href: "/topics/css",
     iconName: "css",
+  },
+];
+
+const navigation = [
+  { name: "Dashboard", href: "/dashboard", icon: HomeIcon, current: false },
+  {
+    name: "Topics",
+    href: "/topics",
+    icon: CommandLineIcon,
+    current: false,
+    children: [
+      { name: "React", href: "/topics/react", current: false },
+      { name: "JavaScript", href: "/topics/javascript", current: false },
+      { name: "TypeScript", href: "/topics/typescript", current: false },
+      { name: "HTML", href: "/topics/html", current: false },
+      { name: "CSS", href: "/topics/css", current: false },
+    ],
+  },
+  {
+    name: "Flashcards",
+    href: "/flashcards",
+    icon: RectangleStackIcon,
+    current: false,
+    children: [
+      { name: "React", href: "/flashcards/react", current: false },
+      { name: "JavaScript", href: "/flashcards/javascript", current: false },
+      { name: "TypeScript", href: "/flashcards/typescript", current: false },
+      { name: "HTML", href: "/flashcards/html", current: false },
+      { name: "CSS", href: "/flashcards/css", current: false },
+    ],
+  },
+  {
+    name: "Resources",
+    href: "/resources/version-control/git",
+    icon: DocumentDuplicateIcon,
+    current: false,
+    children: [
+      {
+        name: "Version Control",
+        href: "/resources/version-control/git",
+        current: false,
+      },
+      {
+        name: "Career Development",
+        href: "/resources/career-developmentl/resume",
+        current: false,
+      },
+      {
+        name: "Project Management",
+        href: "/resources/project-management/agile-vs-waterfall",
+        current: false,
+      },
+      {
+        name: "React Development",
+        href: "/resources/react-development/react",
+        current: false,
+      },
+    ],
   },
 ];
 
@@ -205,101 +276,109 @@ export default function Header() {
           </>
         </div>
       </nav>
-      <Dialog
-        className="lg:hidden"
-        open={mobileMenuOpen}
-        onClose={setMobileMenuOpen}
-      >
-        <div className="fixed inset-0 z-10" />
-        <DialogPanel className="fixed inset-y-0 right-0 z-10 flex w-full flex-col justify-between overflow-y-auto bg-white sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-          <div className="p-6">
-            <div className="flex items-center justify-between">
-              <a href="/" className="flex items-center justify-center">
-                <Image
-                  alt="ReactStudyKit logo"
-                  src="/logo.png"
-                  width={32}
-                  height={32}
-                />
-                <span className="text-black">ReactStudyKit</span>
-              </a>
-              <button
-                type="button"
-                className="-m-2.5 rounded-md p-2.5 text-primary"
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-              </button>
-            </div>
-            <div className="mt-6 flow-root">
-              <div className="-my-6 divide-y divide-gray-500/10">
-                <div className="space-y-2 py-6">
-                  <span className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50">
-                    Topics:
-                  </span>
-                  {topics.map((item) => (
-                    <a
-                      key={item.iconName}
-                      href={item.href}
-                      className="group -mx-3 ml-2 flex items-center gap-x-6 rounded-lg p-3 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
+
+      {/* Slide out menu for mobile */}
+      <Transition show={mobileMenuOpen}>
+        <Dialog className="relative z-50 lg:hidden" onClose={setMobileMenuOpen}>
+          <TransitionChild
+            enter="transition-opacity ease-linear duration-300"
+            enterFrom="opacity-0"
+            enterTo="opacity-100"
+            leave="transition-opacity ease-linear duration-300"
+            leaveFrom="opacity-100"
+            leaveTo="opacity-0"
+          >
+            <div className="fixed inset-0 bg-black/70" />
+          </TransitionChild>
+
+          <div className="fixed inset-0 flex">
+            <TransitionChild
+              enter="transition ease-in-out duration-300 transform"
+              enterFrom="-translate-x-full"
+              enterTo="translate-x-0"
+              leave="transition ease-in-out duration-300 transform"
+              leaveFrom="translate-x-0"
+              leaveTo="-translate-x-full"
+            >
+              <DialogPanel className="relative mr-16 flex w-full max-w-xs flex-1">
+                <TransitionChild
+                  enter="ease-in-out duration-300"
+                  enterFrom="opacity-0"
+                  enterTo="opacity-100"
+                  leave="ease-in-out duration-300"
+                  leaveFrom="opacity-100"
+                  leaveTo="opacity-0"
+                >
+                  <div className="absolute left-full top-0 flex w-16 justify-center pt-5">
+                    <button
+                      type="button"
+                      className="-m-2.5 p-2.5"
+                      onClick={() => setMobileMenuOpen(false)}
                     >
-                      <div className="flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
-                        <SVGIcon name={item.iconName} />
-                      </div>
-                      {item.iconName}
+                      <XMarkIcon
+                        className="h-6 w-6 text-white"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  </div>
+                </TransitionChild>
+
+                <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black px-6 pb-2 ring-1 ring-white/10">
+                  <div className="flex h-16 shrink-0 items-center gap-1">
+                    <a href="/">
+                      <Image
+                        src="/logo.png"
+                        alt="ReactStudyKit logo"
+                        width={50}
+                        height={50}
+                      />
                     </a>
-                  ))}
+                    <span className="text-white">ReactStudyKit</span>
+                  </div>
+                  <nav className="flex flex-1 flex-col">
+                    <ul role="list" className="-mx-2 flex-1 space-y-1">
+                      {navigation.map((item) => (
+                        <li key={item.name}>
+                          <a
+                            href={item.href}
+                            className={cn(
+                              item.current
+                                ? "bg-gray-800 text-white"
+                                : "text-gray-400 hover:bg-gray-800 hover:text-primary",
+                              "group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6",
+                            )}
+                          >
+                            <item.icon
+                              className="h-6 w-6 shrink-0"
+                              aria-hidden="true"
+                            />
+                            {item.name}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                  <div className="sticky bottom-2 flex items-center">
+                    <div className="text-gray-400 hover:bg-gray-800 hover:text-primary">
+                      <Unauthenticated>
+                        <SignInButton>
+                          <Button variant={"ghost"} className="flex gap-x-3">
+                            <UserCircleIcon width={24} />
+                            Sign in
+                          </Button>
+                        </SignInButton>
+                      </Unauthenticated>
+                      <Authenticated>
+                        <UserButton />
+                      </Authenticated>
+                    </div>
+                  </div>
                 </div>
-                <div className="space-y-2 py-6">
-                  <a
-                    href="/dashboard"
-                    className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Dashboard
-                  </a>
-
-                  <a
-                    href="/flashcards"
-                    className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Flashcards
-                  </a>
-
-                  <a
-                    href="/resources"
-                    className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    Resources
-                  </a>
-                </div>
-              </div>
-            </div>
+              </DialogPanel>
+            </TransitionChild>
           </div>
-          <div className="sticky bottom-0 grid grid-cols-2 divide-x divide-gray-900/5 bg-gray-50 text-center">
-            <div className="w-full">
-              {/* {!isSubscribed && (
-                <SubscribeButton
-                  className="w-full p-3 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-100"
-                  text="Upgrade"
-                />
-              )} */}
-            </div>
-            <div className="flex w-full justify-center align-middle text-black">
-              <Unauthenticated>
-                <SignInButton>
-                  <Button className="bg-inherit">Sign in</Button>
-                </SignInButton>
-              </Unauthenticated>
-              <Authenticated>
-                <UserButton />
-              </Authenticated>
-            </div>
-          </div>
-        </DialogPanel>
-      </Dialog>
+        </Dialog>
+      </Transition>
     </header>
   );
 }
