@@ -19,7 +19,6 @@ export default function Banner({ className, message, type }: BannerProps) {
     false,
     { initializeWithValue: false },
   );
-  console.log(`dismissed-banner-${type}-${message}`);
 
   const handleDismiss = () => {
     setDismissed(true);
