@@ -8,6 +8,7 @@ import { List, MoreHorizontal } from "lucide-react";
 import { toast } from "sonner";
 import { useLocalStorage, useWindowSize } from "usehooks-ts";
 
+import Banner from "@/components/Banner";
 import { CopyFlashcardToDeckDialog } from "@/components/flashcards/CopyFlashcardToDeckDialog";
 import { CreateDeckDialog } from "@/components/flashcards/CreateDeckDialog";
 import { CreateFlashcardDialog } from "@/components/flashcards/CreateFlashcardDialog";
@@ -15,8 +16,10 @@ import { DeleteDeckDialog } from "@/components/flashcards/DeleteDeckDialog";
 import { DeleteFlashcardDialog } from "@/components/flashcards/DeleteFlashcardDialog";
 import { EditDeckDialog } from "@/components/flashcards/EditDeckDialog";
 import { EditFlashcardDialog } from "@/components/flashcards/EditFlashcardDialog";
+import { BannerVariant } from "@/components/ui/banner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -46,9 +49,6 @@ import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import { Deck, Flashcard } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import Banner from "@/components/Banner";
-import { BannerVariant } from "@/components/ui/banner";
-import { Drawer, DrawerContent, DrawerTrigger } from "@/components/ui/drawer";
 
 const flashcardFlipMessage = "Click or tap on the flashcard to flip it!";
 const flashcardFlipBannerType: BannerVariant = "banner-promotions";
