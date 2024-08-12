@@ -1,6 +1,5 @@
-import { useState } from "react";
-
 import { SignInButton } from "@clerk/nextjs";
+import { useSandpack } from "@codesandbox/sandpack-react";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { Lock, TrashIcon } from "lucide-react";
@@ -9,22 +8,22 @@ import { toast } from "sonner";
 
 import { Hint } from "@/components/Hint";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-} from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
-import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
+import { TopicHandle } from "@/lib/types";
 import { formattedSubmissionDateTime } from "@/lib/utils";
 
 interface SavedCodeProps {}
 
 export default function SavedCode({}: SavedCodeProps) {
-  const [refresh, setRefresh] = useState(false);
+  const { topic, challenge } = useParams<{
+    topic: TopicHandle;
+    challenge: string;
+  }>();
   const { isAuthenticated } = useConvexAuth();
+  const { sandpack } = useSandpack();
+  const { updateFile } = sandpack;
 
   const userSubmissions =
     useQuery(api.submissions.get, isAuthenticated ? undefined : "skip") || [];
@@ -35,30 +34,18 @@ export default function SavedCode({}: SavedCodeProps) {
     toast.success(`${submission.title} deleted`);
   };
 
-  const { topic, challenge } = useParams<{
-    topic: TopicHandle;
-    challenge: string;
-  }>();
-  const [defaultConfig, setDefaultConfig] =
-    useState<ChallengeConfiguration | null>(null);
-
   const handleSendToCodePlayground = (submission: Doc<"submissions">) => {
-    setRefresh(true);
-    toast(`Submission: '${submission.title}' loaded into Code Playground`);
+    updateFile(submission.files);
+    toast.success(`'${submission.title}' loaded into Code Playground`);
   };
 
   return (
     <Card className="flex size-full items-center justify-center rounded-lg">
       {isAuthenticated ? (
-        <Card className="size-full">
-          <CardHeader>
-            <CardDescription>
-              {userSubmissions.length < 1 && "No saved code found"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex size-full gap-4">
-              <div className="flex-1">
+        <div className="flex size-full gap-4">
+          {userSubmissions.length > 0 ? (
+            <>
+              <div className="flex-1 overflow-auto">
                 {userSubmissions
                   ?.filter(
                     (submission) => submission.challengeName === challenge,
@@ -71,7 +58,7 @@ export default function SavedCode({}: SavedCodeProps) {
                     return (
                       <Card
                         key={submission._id}
-                        className="flex items-center justify-between p-2"
+                        className="mb-4 flex items-center justify-between p-2"
                       >
                         <div className="flex flex-col gap-1">
                           <div className="text-md">{submission.title}</div>
@@ -83,10 +70,9 @@ export default function SavedCode({}: SavedCodeProps) {
                           <Button
                             variant={"ghost"}
                             onClick={() =>
-                              defaultConfig &&
                               handleSendToCodePlayground(submission)
                             }
-                            disabled
+                            className="hover:text-primary"
                           >
                             <Hint
                               description={"Send to Code Playground"}
@@ -111,10 +97,14 @@ export default function SavedCode({}: SavedCodeProps) {
                     );
                   })}
               </div>
-              <div className="flex-1">View your saved code (Coming soon!)</div>
-            </div>
-          </CardContent>
-        </Card>
+              <div className="flex flex-1 items-center justify-center">
+                View your saved code (Coming soon!)
+              </div>
+            </>
+          ) : (
+            <div className="flex-1 text-center">No saved code found</div>
+          )}
+        </div>
       ) : (
         <div className="flex items-center gap-2">
           <Lock />

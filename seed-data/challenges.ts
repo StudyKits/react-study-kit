@@ -136,15 +136,6 @@ export const challengesSeedData = [
     tags: ["html", "table"],
   },
   {
-    description: "A component that renders a todo list",
-    difficulty: "easy",
-    handle: "todo-list",
-    title: "Todo List",
-    topic: "react",
-    lastUpdated: "8/1/2024",
-    tags: ["react", "todo-list"],
-  },
-  {
     description:
       "Build a simple counter component with increment and decrement buttons.",
     difficulty: "easy",
@@ -153,16 +144,6 @@ export const challengesSeedData = [
     topic: "react",
     lastUpdated: "8/1/2024",
     tags: ["react", "counter"],
-  },
-  {
-    description:
-      "A component containing a button called click me that logs 'clicked' to the console",
-    difficulty: "easy",
-    handle: "click-me",
-    title: "Click me",
-    topic: "react",
-    lastUpdated: "8/1/2024",
-    tags: ["react", "button", "console"],
   },
   {
     description:

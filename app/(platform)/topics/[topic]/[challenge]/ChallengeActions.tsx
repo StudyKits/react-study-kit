@@ -1,9 +1,6 @@
-import { Dispatch, SetStateAction, useEffect, useState } from "react";
+import { useState } from "react";
 
-import {
-  useSandpack,
-  useSandpackNavigation,
-} from "@codesandbox/sandpack-react";
+import { useSandpack } from "@codesandbox/sandpack-react";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { BookCheck, Save, Undo2 } from "lucide-react";
 import { useParams } from "next/navigation";
@@ -19,22 +16,23 @@ import {
 import { api } from "@/convex/_generated/api";
 import { SandpackBundlerFiles, TopicHandle } from "@/lib/types";
 
-interface ChallengeActionsProps {
-  setIsSaveProgressDialogOpen: Dispatch<SetStateAction<boolean>>;
-}
+import { SaveProgressDialog } from "./SaveProgress";
 
-export default function ChallengeActions({
-  setIsSaveProgressDialogOpen,
-}: ChallengeActionsProps) {
+interface ChallengeActionsProps {}
+
+export default function ChallengeActions({}: ChallengeActionsProps) {
   const { topic: challengeTopic, challenge: challengeHandle } = useParams<{
     topic: TopicHandle;
     challenge: string;
   }>();
-  const [reloading, setReloading] = useState(false);
+  const [, setValue] = useLocalStorage<SandpackBundlerFiles>(
+    `${challengeTopic}:${challengeHandle}`,
+    {},
+  );
+  const [isSaveProgressDialogOpen, setIsSaveProgressDialogOpen] =
+    useState(false);
 
-  const { sandpack, listen } = useSandpack();
-  const { files, resetAllFiles } = sandpack;
-  const { refresh } = useSandpackNavigation();
+  const { sandpack } = useSandpack();
 
   const { isAuthenticated } = useConvexAuth();
 
@@ -63,41 +61,22 @@ export default function ChallengeActions({
     toast.success("Challenge marked as complete");
   };
 
-  const handleReset = () => {
-    setReloading(true);
-    resetAllFiles();
-    refresh();
+  const handleReset = async () => {
+    const configModule = await import(
+      `../../../../../content/challenges/${challengeTopic}/${challengeHandle}/starterCode`
+    );
+    const defaultConfig = configModule.default;
+
+    sandpack.updateFile(defaultConfig.files);
     toast.success(`Code playground reset to default`);
   };
-
-  const [, setValue] = useLocalStorage<SandpackBundlerFiles>(
-    `${challengeTopic}:${challengeHandle}`,
-    {},
-  );
-
-  // Update local storage with latest files
-  useEffect(() => {
-    setValue(files);
-  }, [files, setValue]);
-
-  useEffect(() => {
-    const stopListening = listen((msg: any) => {
-      if (msg?.status === "idle") {
-        setReloading(false);
-      }
-    });
-
-    return () => {
-      stopListening();
-    };
-  }, [listen]);
 
   return (
     <div className="hidden gap-4 sm:flex">
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
-            variant={"secondary"}
+            variant={"outline"}
             size={"xs"}
             onClick={handleReset}
             disabled={sandpack?.status === "idle"}
@@ -112,7 +91,7 @@ export default function ChallengeActions({
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
-            variant={"secondary"}
+            variant={"outline"}
             size={"xs"}
             disabled={!isAuthenticated}
             onClick={handleMarkAsCompletedClick}
@@ -128,7 +107,7 @@ export default function ChallengeActions({
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
-            variant={"secondary"}
+            variant={"outline"}
             size={"xs"}
             onClick={() => setIsSaveProgressDialogOpen(true)}
             disabled={!isAuthenticated}
@@ -141,6 +120,11 @@ export default function ChallengeActions({
           <p>**Must be logged in to save</p>
         </TooltipContent>
       </Tooltip>
+      <SaveProgressDialog
+        open={isSaveProgressDialogOpen}
+        onOpenChange={setIsSaveProgressDialogOpen}
+        files={sandpack.files}
+      />
     </div>
   );
 }

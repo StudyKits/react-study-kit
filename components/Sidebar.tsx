@@ -13,7 +13,6 @@ import { DocumentDuplicateIcon, HomeIcon } from "@heroicons/react/20/solid";
 import {
   Bars3Icon,
   CommandLineIcon,
-  NewspaperIcon,
   RectangleStackIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
@@ -50,19 +49,6 @@ const navigation = [
       { name: "TypeScript", href: "/topics/typescript", current: false },
       { name: "HTML", href: "/topics/html", current: false },
       { name: "CSS", href: "/topics/css", current: false },
-    ],
-  },
-  {
-    name: "Topicsv2",
-    href: "/topicsv2",
-    icon: NewspaperIcon,
-    current: false,
-    children: [
-      { name: "React", href: "/topicsv2/react", current: false },
-      { name: "JavaScript", href: "/topicsv2/javascript", current: false },
-      { name: "TypeScript", href: "/topicsv2/typescript", current: false },
-      { name: "HTML", href: "/topicsv2/html", current: false },
-      { name: "CSS", href: "/topicsv2/css", current: false },
     ],
   },
   {
@@ -148,7 +134,7 @@ export default function Sidebar() {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-gray-900/80" />
+            <div className="fixed inset-0 bg-black/70" />
           </TransitionChild>
 
           <div className="fixed inset-0 flex">
@@ -183,7 +169,7 @@ export default function Sidebar() {
                   </div>
                 </TransitionChild>
 
-                <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-gray-900 px-6 pb-2 ring-1 ring-white/10">
+                <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black px-6 pb-2 ring-1 ring-white/10">
                   <div className="flex h-16 shrink-0 items-center">
                     <a href="/">
                       <Image
@@ -227,10 +213,7 @@ export default function Sidebar() {
 
       {/* Static sidebar for desktop */}
       <div className="hidden border-r lg:fixed lg:inset-y-0 lg:left-0 lg:top-0 lg:z-50 lg:block lg:w-14 lg:overflow-y-auto lg:pb-2 lg:pt-2">
-        <nav
-          className={cn("flex h-full flex-1 flex-col border-r")}
-          aria-label="Sidebar"
-        >
+        <nav className={cn("flex h-full flex-1 flex-col")} aria-label="Sidebar">
           {/* React Study Kit Panel */}
           <div className="flex h-full w-full flex-1 p-3">
             <a href="/">
@@ -351,7 +334,7 @@ export default function Sidebar() {
       </div>
 
       {/* Static sidebar for mobile */}
-      <div className="sticky top-0 z-40 flex h-14 items-center gap-x-6 border-b border-gray-800 px-1 py-1 shadow-sm sm:px-6 lg:hidden">
+      <div className="sticky top-0 z-40 flex h-14 items-center gap-x-6 border-b border-gray-800 px-1 px-6 py-1 shadow-sm lg:hidden">
         <button
           type="button"
           className="-m-2.5 p-2.5 text-gray-400 lg:hidden"
