@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react";
+import { memo } from "react";
 
 import { MDXProvider } from "@mdx-js/react";
 import dynamic from "next/dynamic";
@@ -6,8 +6,6 @@ import { useParams } from "next/navigation";
 
 import { Card } from "@/components/ui/card";
 import { TopicHandle } from "@/lib/types";
-
-import Loading from "../Loading";
 
 interface DescriptionProps {}
 
@@ -17,7 +15,6 @@ const Description = ({}: DescriptionProps) => {
     challenge: string;
   }>();
 
-  const [loading, setLoading] = useState(true);
   const MDXComponent = dynamic(
     () =>
       import(
@@ -25,25 +22,13 @@ const Description = ({}: DescriptionProps) => {
       ),
   );
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setLoading(false);
-    }, 500);
-
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <Card className="flex h-full items-center justify-center overflow-auto">
-      {loading ? (
-        <Loading title="description" />
-      ) : (
-        <MDXProvider>
-          <div className="markdown-body size-full p-4">
-            <MDXComponent />
-          </div>
-        </MDXProvider>
-      )}
+      <MDXProvider>
+        <div className="markdown-body size-full p-4">
+          <MDXComponent />
+        </div>
+      </MDXProvider>
     </Card>
   );
 };

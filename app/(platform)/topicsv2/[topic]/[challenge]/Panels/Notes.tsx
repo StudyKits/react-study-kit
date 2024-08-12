@@ -9,7 +9,6 @@ import { api } from "@/convex/_generated/api";
 import { TopicHandle } from "@/lib/types";
 import { debounce } from "@/lib/utils";
 
-import Loading from "../Loading";
 import TextEditor from "../TextEditor";
 
 interface NotesProps {}
@@ -20,7 +19,6 @@ export default function Notes({}: NotesProps) {
     challenge: string;
   }>();
   const { isAuthenticated } = useConvexAuth();
-  const [loading, setLoading] = useState(true);
 
   const createNote = useMutation(api.notes.createNote);
   const getNotes = useQuery(
@@ -50,17 +48,9 @@ export default function Notes({}: NotesProps) {
     [handleCreateorUpdateNote],
   );
 
-  useEffect(() => {
-    setTimeout(() => {
-      setLoading(false);
-    }, 500);
-  }, []);
-
   return (
     <Card className="flex size-full items-center justify-center rounded-lg">
-      {loading ? (
-        <Loading title="notes" />
-      ) : isAuthenticated ? (
+      {isAuthenticated ? (
         <TextEditor
           content={userNote}
           onChange={debouncedHandleCreateorUpdateNote}

@@ -45,9 +45,11 @@ interface Tab {
   footer: string;
 }
 
-interface CustomProps {}
+interface CustomProps {
+  defaultTabs?: string[];
+}
 
-export default function Custom({}: CustomProps) {
+export default function Custom({ defaultTabs = [] }: CustomProps) {
   const tabsList: Tab[] = [
     {
       enabled: true,
@@ -131,8 +133,10 @@ export default function Custom({}: CustomProps) {
     },
   ];
 
-  const [activeTabs, setActiveTabs] = useState<string[]>([]);
-  const [selectedTab, setSelectedTab] = useState<string | null>(null);
+  const [activeTabs, setActiveTabs] = useState<string[]>([...defaultTabs]);
+  const [selectedTab, setSelectedTab] = useState<string | null>(
+    defaultTabs ? defaultTabs[0] : null,
+  );
   const [showSelectionScreen, setShowSelectionScreen] = useState(false);
   const [mountedTabs, setMountedTabs] = useState<Set<string>>(new Set());
 

@@ -2,11 +2,12 @@ import { useEffect, useMemo, useState } from "react";
 
 import { CheckBadgeIcon } from "@heroicons/react/24/outline";
 import { useQuery } from "convex/react";
+import { MoreHorizontal } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 
 import SVGIcon from "@/components/SVGIcon";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -78,69 +79,84 @@ export default function ChallengesWithData() {
   }
 
   return (
-    <div className="flex size-full flex-col overflow-auto p-2">
-      <div className="mb-4 flex w-full flex-col justify-center sm:mx-0 sm:justify-between">
-        <div className="mb-1 flex w-full justify-between">
-          <Input
-            placeholder="Search by challenge title..."
-            value={search}
-            onChange={handleSearch}
-            className="max-w-sm"
-          />
-          <Button onClick={resetFilters} className="flex">
-            Reset Filters
+    <div className="flex size-full flex-col gap-4 p-4">
+      <h1 className="text-xl font-bold">Challenges by Topic</h1>
+      <div className="flex w-full flex-col justify-center gap-4 sm:mx-0 sm:justify-between lg:flex-row">
+        <Input
+          placeholder="Search by challenge title..."
+          value={search}
+          onChange={handleSearch}
+          className="max-w-sm bg-secondary"
+        />
+        <div className="flex flex-wrap gap-2">
+          <Button
+            onClick={resetFilters}
+            className={cn(
+              "text-s flex",
+              selectedTopic === "" && "border border-b-primary",
+            )}
+            variant={"ghost"}
+          >
+            All
           </Button>
-        </div>
-        <div className="flex flex-wrap justify-between gap-2">
           {topics.map((topic) => (
             <Button
               key={topic.name}
               variant="ghost"
               className={cn(
                 "flex items-center gap-1 rounded-md px-2 py-2 transition-colors duration-300",
-                selectedTopic === topic.handle && "bg-primary text-white",
+                selectedTopic === topic.handle &&
+                  "border border-b-primary text-white",
               )}
               onClick={() => handleTopicSelection(topic.handle)}
               aria-label={`Select ${topic.name}`}
             >
-              <SVGIcon name={topic.name} size={10} />
-              <div className="ml-1 text-xs">{topic.name}</div>
+              <SVGIcon name={topic.name} size={20} />
+              <div className="text-ss ml-1">{topic.name}</div>
             </Button>
           ))}
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4">
+      <div className="grid grid-cols-1 gap-4 overflow-auto">
         {filteredData.length ? (
           filteredData.map((challenge: any) => (
-            <Card
+            <div
               key={challenge.id}
               onClick={() =>
                 router.push(`/topicsv2/${challenge.topic}/${challenge.handle}`)
               }
+              className="flex cursor-pointer rounded-lg border bg-secondary p-2"
             >
-              <CardHeader>
-                <div className="flex items-center justify-between">
-                  <div className="flex">
-                    {challenge.isCompleted && (
-                      <CheckBadgeIcon
-                        height={24}
-                        width={24}
-                        className="text-primary"
-                      />
-                    )}
-                    <h2 className="text-lg font-bold">{challenge.title}</h2>
-                  </div>
-                  <p className="capitalize">{challenge.difficulty}</p>
+              <div className="flex w-12 items-center">
+                {challenge.isCompleted ? (
+                  <CheckBadgeIcon
+                    height={30}
+                    width={30}
+                    className="text-primary"
+                  />
+                ) : (
+                  <div className="w-10"></div>
+                )}
+              </div>
+              <div className="flex-1 flex-col">
+                <div className="text-lg font-bold">{challenge.title}</div>
+                <p className="text-sm text-gray-400">{challenge.description}</p>
+                <div className="mt-2 flex items-center gap-4">
+                  <SVGIcon name={challenge.topic} size={20} />
+                  <Badge
+                    variant={challenge.difficulty}
+                    className={cn("capitalize")}
+                  >
+                    {challenge.difficulty}
+                  </Badge>
                 </div>
-              </CardHeader>
-              <CardContent>
-                <p>{challenge.description}</p>
-                <p className="capitalize">Difficulty: {challenge.difficulty}</p>
+              </div>
+              <div className="flex items-center">
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" className="h-8 w-8 p-0">
-                      <span className="sr-only">Open menu</span>
+                    <Button variant="ghost">
+                      <MoreHorizontal className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
@@ -158,8 +174,8 @@ export default function ChallengesWithData() {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
-              </CardContent>
-            </Card>
+              </div>
+            </div>
           ))
         ) : (
           <p className="col-span-full text-center">No results.</p>
