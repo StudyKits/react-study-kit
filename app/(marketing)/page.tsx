@@ -98,12 +98,15 @@ export default function MarketingPage() {
     "marketing-page-stats-section",
   );
 
+  const bannerData = [
+    "Join our free beta and shape our learning platform with your feedback!",
+    "New features added weekly!",
+    "Check out our flashcards feature!",
+  ];
+
   return (
     <div className="">
-      <Banner
-        message="Join our free beta and shape our learning platform with your feedback!"
-        type="banner-promotions"
-      />
+      <Banner message={bannerData} type="banner-promotions" />
       <Header />
       {/* Main content */}
       <main className="pb-24">
