@@ -214,9 +214,9 @@ export default function DesignSystemPage() {
       <div className="flex-1 justify-center text-center">Banner</div>
       <div className="flex-1 space-x-4">
         <div className="flex flex-col items-center space-y-4">
-          <Banner message="News" type="banner-news" />
-          <Banner message="Promotions" type="banner-promotions" />
-          <Banner message="Site Status" type="banner-site-status" />
+          <Banner message={["News"]} type="banner-news" />
+          <Banner message={["Promotions"]} type="banner-promotions" />
+          <Banner message={["Site Status"]} type="banner-site-status" />
         </div>
       </div>
     </div>
