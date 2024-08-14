@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 
 import { SandpackLayout, SandpackProvider } from "@codesandbox/sandpack-react";
-import { isEmptyObject } from "@tiptap/react";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 
 import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
+import { isEmptyObject } from "@/lib/utils";
 
 import Loading from "./Loading";
 

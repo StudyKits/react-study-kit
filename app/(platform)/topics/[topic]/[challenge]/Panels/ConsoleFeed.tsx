@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { useSandpackConsole } from "@codesandbox/sandpack-react";
 import { Console } from "console-feed";
-import { Trash2Icon } from "lucide-react";
+import { CircleSlash2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -37,30 +37,31 @@ type Methods =
 
 interface ConsoleFeedProps {}
 
-const tailwindCdnLog =
-  "cdn.tailwindcss.com should not be used in production. To use Tailwind CSS in production, install it as a PostCSS plugin or use the Tailwind CLI: https://tailwindcss.com/docs/installation";
+const excludedErrorMessages = [
+  "cdn.tailwindcss.com should not be used in production. To use Tailwind CSS in production, install it as a PostCSS plugin or use the Tailwind CLI: https://tailwindcss.com/docs/installation",
+  "Download the React DevTools for a better development experience: https://reactjs.org/link/react-devtools",
+];
 
 const ConsoleFeed: React.FC<ConsoleFeedProps> = () => {
   const { logs, reset } = useSandpackConsole({ resetOnPreviewRestart: true });
   const [searchKeyword, setSearchKeyword] = useState<string>("");
   const [filterType, setFilterType] = useState<Methods>("all");
 
-  // Filter out the tailwindCdnLog
-  const filteredLogs = logs.filter(
-    (log: any) =>
-      !log.data.some(
-        (entry: any) =>
-          typeof entry === "string" && entry.includes(tailwindCdnLog),
-      ),
+  // Filter out logs that contain any of the excluded error messages
+  const filteredLogs = logs.filter((log: any) =>
+    log.data.every(
+      (entry: any) =>
+        typeof entry !== "string" || !excludedErrorMessages.includes(entry),
+    ),
   );
 
   return (
-    <Card className="flex h-full flex-col">
+    <Card className="flex h-full flex-col rounded-lg">
       <div className="flex items-center gap-2 border border-b-secondary">
         <Tooltip>
           <TooltipTrigger asChild>
             <Button variant="ghost" size="xs" onClick={reset}>
-              <Trash2Icon size={"20"} />
+              <CircleSlash2 size={"15"} />
             </Button>
           </TooltipTrigger>
           <TooltipContent>Clear all logs</TooltipContent>
@@ -74,7 +75,7 @@ const ConsoleFeed: React.FC<ConsoleFeedProps> = () => {
           onValueChange={(value: string) => setFilterType(value as Methods)}
         >
           <SelectTrigger>
-            <SelectValue placeholder="Log levels" />
+            <SelectValue placeholder="Log levels" className="w-auto" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>

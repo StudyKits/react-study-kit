@@ -1,0 +1,42 @@
+## Solution - Creating a User Object in TypeScript
+
+### Explanation:
+In this challenge, you were tasked with defining a `User` type and implementing a `createUser` function within a React component. The function should return a user object with specific properties that match the `User` type.
+
+### Implementation
+
+Here's how you can implement the solution:
+
+```typescript
+// Define the User type with the appropriate properties
+type User = {
+  id: number;
+  name: string;
+  isAdmin: boolean;
+};
+
+const UserComponent = () => {
+  // Implement the createUser function with correct types
+  function createUser(id: number, name: string, isAdmin: boolean): User {
+    return {
+      id,
+      name,
+      isAdmin,
+    };
+  }
+
+  // Example usage of createUser
+  const testUser = createUser(1, "Alice", true);
+
+  return (
+    <div className="bg-white p-6 rounded-lg shadow-md">
+      <h2 className="text-xl font-bold mb-4">User Info</h2>
+      <p className="text-lg"><span className="font-semibold">ID:</span> {testUser.id}</p>
+      <p className="text-lg"><span className="font-semibold">Name:</span> {testUser.name}</p>
+      <p className="text-lg"><span className="font-semibold">Is Admin:</span> {testUser.isAdmin ? "Yes" : "No"}</p>
+    </div>
+  );
+};
+
+export default UserComponent;
+```

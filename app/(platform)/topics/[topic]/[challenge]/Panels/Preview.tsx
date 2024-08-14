@@ -16,7 +16,7 @@ const Preview = ({}: PreviewProps) => {
             <div className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-primary">
               <Hint description="Feedback" sideOffset={15}>
                 <div>
-                  <Bug className="text-red-500" />
+                  <Bug className="cursor-pointer text-red-500" />
                 </div>
               </Hint>
             </div>

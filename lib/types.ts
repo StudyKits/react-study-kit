@@ -6,7 +6,7 @@ export type Resource = {
 };
 
 // Templates Ref: https://sandpack.codesandbox.io/docs/getting-started/usage#templates
-export type template = "vanilla" | "static" | "react";
+export type template = "vanilla" | "static" | "react" | "react-ts";
 
 export type Flashcard = {
   id: string;

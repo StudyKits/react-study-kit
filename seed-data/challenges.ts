@@ -382,4 +382,14 @@ export const challengesSeedData = [
     lastUpdated: "8/1/2024",
     tags: ["javascript", "array", "sort"],
   },
+  {
+    description:
+      "Create a TypeScript function within a React component that defines a User type and returns an object that matches the correct type.",
+    difficulty: "easy",
+    handle: "create-user-object",
+    title: "Create User Object",
+    topic: "typescript",
+    lastUpdated: "8/12/2024",
+    tags: ["typescript", "react", "function", "types"],
+  },
 ];
