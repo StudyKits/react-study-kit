@@ -394,9 +394,9 @@ export const challengesSeedData = [
   },
   {
     description:
-      "Use the `Readonly` utility type in TypeScript to enforce immutability on a UserProfile object within a React component.",
+      "Use the `Read only` utility type in TypeScript to enforce immutability on a UserProfile object within a React component.",
     difficulty: "easy",
-    handle: "readonly-utility",
+    handle: "read-only-utility",
     title: "Enforce Immutability with Readonly",
     topic: "typescript",
     lastUpdated: "8/12/2024",
