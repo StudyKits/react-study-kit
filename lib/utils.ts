@@ -67,3 +67,8 @@ export const getTitleByHandle = (handle: string) => {
   );
   return challenge ? challenge.title : "Handle not found";
 };
+
+// Utility function to check if an object is empty
+export const isEmptyObject = (obj: any): boolean => {
+  return obj && Object.keys(obj).length === 0 && obj.constructor === Object;
+};

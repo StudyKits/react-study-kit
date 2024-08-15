@@ -1,0 +1,44 @@
+## Solution - Using the `Partial` Utility Type in TypeScript
+
+### Explanation:
+In this challenge, you needed to create a `UserSettings` interface and then use the `Partial` utility type to allow for partial updates to the settings.
+
+### Implementation
+
+Here’s how you can implement the solution:
+
+```typescript
+interface UserSettings {
+  theme: string;
+  notifications: boolean;
+  privacyMode: boolean;
+}
+
+function updateSettings(settings: UserSettings, updates: Partial<UserSettings>): UserSettings {
+  return {
+    ...settings,
+    ...updates,
+  };
+}
+
+const SettingsComponent = () => {
+  const initialSettings: UserSettings = {
+    theme: "light",
+    notifications: true,
+    privacyMode: false,
+  };
+
+  const updatedSettings = updateSettings(initialSettings, { theme: "dark", privacyMode: true });
+
+  return (
+    <div className="bg-white p-6 rounded-lg shadow-md">
+      <h2 className="text-xl font-bold mb-4">User Settings</h2>
+      <p className="text-lg">Theme: {updatedSettings.theme}</p>
+      <p className="text-lg">Notifications: {updatedSettings.notifications ? "Enabled" : "Disabled"}</p>
+      <p className="text-lg">Privacy Mode: {updatedSettings.privacyMode ? "Enabled" : "Disabled"}</p>
+    </div>
+  );
+};
+
+export default SettingsComponent;
+```

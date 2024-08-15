@@ -1,0 +1,20 @@
+## Challenge - Using the `Exclude` Utility Type in TypeScript
+
+In this challenge, you'll work with TypeScript's `Exclude` utility type to filter out certain string literals from a union type.
+
+### Requirements
+1. **Create a `Roles` union type**:
+   - The union type should include the following string literals: `'admin'`, `'editor'`, `'viewer'`, `'guest'`.
+
+2. **Create a `NonAdminRoles` type**:
+   - Use TypeScript's `Exclude` utility type to create a new type that excludes `'admin'` from the `Roles` union type.
+
+3. **Implement the `assignRole` function**:
+   - The function should accept a parameter `role` of type `NonAdminRoles` and return a string message like `"Role assigned: {role}"`.
+   - Attempting to assign the `'admin'` role should result in a TypeScript error.
+
+<details>
+<summary>Hints</summary>
+- Use TypeScript's `Exclude` utility type to remove specific types from a union. [TypeScript Docs: Exclude](https://www.typescriptlang.org/docs/handbook/utility-types.html#excludeuniontype-excludedmembers)
+- The `assignRole` function should only accept roles that are not `'admin'`.
+</details>

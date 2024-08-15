@@ -382,4 +382,64 @@ export const challengesSeedData = [
     lastUpdated: "8/1/2024",
     tags: ["javascript", "array", "sort"],
   },
+  {
+    description:
+      "Create a TypeScript function within a React component that defines a User type and returns an object that matches the correct type.",
+    difficulty: "easy",
+    handle: "create-user-object",
+    title: "Create User Object",
+    topic: "typescript",
+    lastUpdated: "8/12/2024",
+    tags: ["typescript", "react", "function", "types"],
+  },
+  {
+    description:
+      "Use the `Readonly` utility type in TypeScript to enforce immutability on a UserProfile object within a React component.",
+    difficulty: "easy",
+    handle: "readonly-utility",
+    title: "Enforce Immutability with Readonly",
+    topic: "typescript",
+    lastUpdated: "8/12/2024",
+    tags: ["typescript", "react", "utility type", "readonly"],
+  },
+  {
+    description:
+      "Create a TypeScript function that utilizes the `Pick` utility type to select specific properties from a UserProfile object and return only those properties within a React component.",
+    difficulty: "easy",
+    handle: "pick-utility",
+    title: "Select Properties with Pick",
+    topic: "typescript",
+    lastUpdated: "8/12/2024",
+    tags: ["typescript", "react", "utility type", "pick"],
+  },
+  {
+    description:
+      "Use the `Partial` utility type in TypeScript to allow updating only certain properties of a UserSettings object within a React component.",
+    difficulty: "easy",
+    handle: "partial-utility",
+    title: "Partial Updates with Partial",
+    topic: "typescript",
+    lastUpdated: "8/12/2024",
+    tags: ["typescript", "react", "utility type", "partial"],
+  },
+  {
+    description:
+      "Implement a TypeScript function within a React component that converts an optional UserProfile into a complete profile by using the `Required` utility type.",
+    difficulty: "easy",
+    handle: "required-utility",
+    title: "Enforce Required Properties with Required",
+    topic: "typescript",
+    lastUpdated: "8/12/2024",
+    tags: ["typescript", "react", "utility type", "required"],
+  },
+  {
+    description:
+      "Create a TypeScript function within a React component that uses the `Exclude` utility type to exclude specific properties from a union type and return an object with the remaining properties.",
+    difficulty: "easy",
+    handle: "exclude-utility",
+    title: "Exclude Properties with Exclude",
+    topic: "typescript",
+    lastUpdated: "8/12/2024",
+    tags: ["typescript", "react", "utility type", "exclude"],
+  },
 ];

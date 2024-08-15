@@ -88,6 +88,12 @@ const secondaryFeatures = [
   },
 ];
 
+const bannerMessages = [
+  "Join our free beta and shape our learning platform with your feedback!",
+  "New features added weekly!",
+  "Check out our flashcards feature!",
+];
+
 export default function MarketingPage() {
   const router = useRouter();
 
@@ -98,15 +104,9 @@ export default function MarketingPage() {
     "marketing-page-stats-section",
   );
 
-  const bannerData = [
-    "Join our free beta and shape our learning platform with your feedback!",
-    "New features added weekly!",
-    "Check out our flashcards feature!",
-  ];
-
   return (
     <div className="">
-      <Banner message={bannerData} type="banner-promotions" />
+      <Banner message={bannerMessages} type="banner-promotions" />
       <Header />
       {/* Main content */}
       <main className="pb-24">

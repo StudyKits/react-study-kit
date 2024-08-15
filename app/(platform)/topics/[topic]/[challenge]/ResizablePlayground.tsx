@@ -10,6 +10,7 @@ import { TopicHandle } from "@/lib/types";
 import { useLayout } from "./LayoutContext";
 import CodeEditor from "./Panels/CodeEditor";
 import Console from "./Panels/Console";
+import ConsoleFeed from "./Panels/ConsoleFeed";
 import Custom from "./Panels/Custom";
 import FileExplorer from "./Panels/FileExplorer";
 import Preview from "./Panels/Preview";
@@ -24,7 +25,7 @@ export const ResizablePlayground = ({}: ResizablePlaygroundProps) => {
   }>();
   const { layout } = useLayout();
 
-  const showPreview = ["react", "html", "css"].includes(topic);
+  const showPreview = ["react", "html", "css", "typescript"].includes(topic);
 
   return (
     <ResizablePanelGroup direction="horizontal">
@@ -104,7 +105,7 @@ export const ResizablePlayground = ({}: ResizablePlaygroundProps) => {
               id="2x2-grid-right-bottom-left"
               order={6}
             >
-              <Console />
+              <ConsoleFeed />
             </ResizablePanel>
           </ResizablePanelGroup>
         </ResizablePanel>
@@ -159,7 +160,7 @@ export const ResizablePlayground = ({}: ResizablePlaygroundProps) => {
               id="2x1x2-grid-right-bottom-left"
               order={9}
             >
-              <Console />
+              <ConsoleFeed />
             </ResizablePanel>
           </ResizablePanelGroup>
         </ResizablePanel>
