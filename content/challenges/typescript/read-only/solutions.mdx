@@ -1,0 +1,46 @@
+## Solution - Using the `Readonly` Utility Type in TypeScript
+
+### Explanation:
+In this challenge, you needed to create a `UserProfile` interface and then use the `Readonly` utility type to ensure that the profile object could not be modified after creation.
+
+### Implementation
+
+Here’s how you can implement the solution:
+
+```typescript
+interface UserProfile {
+  username: string;
+  email: string;
+  age: number;
+}
+
+type ReadonlyUserProfile = Readonly<UserProfile>;
+
+function createProfile(): ReadonlyUserProfile {
+  const profile: ReadonlyUserProfile = {
+    username: "Alice",
+    email: "alice@example.com",
+    age: 30,
+  };
+
+  // Uncommenting the next line would result in a TypeScript error
+  // profile.age = 31;
+
+  return profile;
+}
+
+const ProfileComponent = () => {
+  const userProfile = createProfile();
+
+  return (
+    <div className="bg-white p-6 rounded-lg shadow-md">
+      <h2 className="text-xl font-bold mb-4">User Profile</h2>
+      <p className="text-lg">Username: {userProfile.username}</p>
+      <p className="text-lg">Email: {userProfile.email}</p>
+      <p className="text-lg">Age: {userProfile.age}</p>
+    </div>
+  );
+};
+
+export default ProfileComponent;
+```

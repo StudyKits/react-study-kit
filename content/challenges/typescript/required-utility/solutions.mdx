@@ -1,0 +1,49 @@
+## Solution - Using the `Required` Utility Type in TypeScript
+
+### Explanation:
+In this challenge, you needed to create a `UserProfile` interface with optional properties and then use the `Required` utility type to ensure all properties are mandatory when creating a complete user profile.
+
+### Implementation
+
+Here’s how you can implement the solution:
+
+```typescript
+interface UserProfile {
+  username: string;
+  email: string;
+  age?: number;
+  isAdmin?: boolean;
+}
+
+type CompleteUserProfile = Required<UserProfile>;
+
+function createCompleteProfile(profile: UserProfile): CompleteUserProfile {
+  return {
+    username: profile.username,
+    email: profile.email,
+    age: profile.age ?? 0, // Default age to 0 if not provided
+    isAdmin: profile.isAdmin ?? false, // Default isAdmin to false if not provided
+  };
+}
+
+const CompleteProfileComponent = () => {
+  const partialProfile: UserProfile = {
+    username: "Alice",
+    email: "alice@example.com",
+  };
+
+  const completeProfile = createCompleteProfile(partialProfile);
+
+  return (
+    <div className="bg-white p-6 rounded-lg shadow-md">
+      <h2 className="text-xl font-bold mb-4">Complete User Profile</h2>
+      <p className="text-lg">Username: {completeProfile.username}</p>
+      <p className="text-lg">Email: {completeProfile.email}</p>
+      <p className="text-lg">Age: {completeProfile.age}</p>
+      <p className="text-lg">Admin: {completeProfile.isAdmin ? "Yes" : "No"}</p>
+    </div>
+  );
+};
+
+export default CompleteProfileComponent;
+```

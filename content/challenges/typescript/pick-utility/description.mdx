@@ -1,0 +1,23 @@
+## Challenge - Using the `Pick` Utility Type in TypeScript
+
+In this challenge, you'll create an object that represents a user's profile. You'll then use the `Pick` utility type to create a new type that only includes selected properties from the original profile.
+
+### Requirements
+1. **Create a `UserProfile` interface**:
+   - The interface should include the following properties:
+     - `username`: a string representing the user's name.
+     - `email`: a string representing the user's email.
+     - `age`: a number representing the user's age.
+     - `isAdmin`: a boolean indicating if the user is an admin.
+
+2. **Create a `BasicUserInfo` type**:
+   - Use TypeScript's `Pick` utility type to create a `BasicUserInfo` type that only includes the `username` and `email` properties from the `UserProfile` interface.
+
+3. **Implement the `getBasicUserInfo` function**:
+   - The function should accept a `UserProfile` object and return an object of type `BasicUserInfo`.
+
+<details>
+<summary>Hints</summary>
+- Use TypeScript's `Pick` utility type to create a new type that only includes the selected properties. [TypeScript Docs: Pick](https://www.typescriptlang.org/docs/handbook/utility-types.html#picktype-keys)
+- The `getBasicUserInfo` function should return an object with only the `username` and `email` properties from the `UserProfile` object.
+</details>

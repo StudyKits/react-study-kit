@@ -1,0 +1,23 @@
+## Challenge - Using the `Required` Utility Type in TypeScript
+
+In this challenge, you'll create an object that represents a user's profile, where some properties are optional. You'll then use the `Required` utility type to create a new type that makes all properties mandatory.
+
+### Requirements
+1. **Create a `UserProfile` interface**:
+   - The interface should include the following properties:
+     - `username`: a string representing the user's name.
+     - `email`: a string representing the user's email.
+     - `age?`: an optional number representing the user's age.
+     - `isAdmin?`: an optional boolean indicating if the user is an admin.
+
+2. **Create a `CompleteUserProfile` type**:
+   - Use TypeScript's `Required` utility type to create a `CompleteUserProfile` type from the `UserProfile` interface. This type should make all properties required.
+
+3. **Implement the `createCompleteProfile` function**:
+   - The function should accept a `UserProfile` object and return an object of type `CompleteUserProfile` by filling in default values for any missing properties.
+
+<details>
+<summary>Hints</summary>
+- Use TypeScript's `Required` utility type to make all properties of a type mandatory. [TypeScript Docs: Required](https://www.typescriptlang.org/docs/handbook/utility-types.html#requiredtype)
+- You can use default values or conditional logic to fill in any missing properties when creating a `CompleteUserProfile`.
+</details>

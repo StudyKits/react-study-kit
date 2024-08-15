@@ -11,7 +11,6 @@ import { Button } from "./ui/button";
 interface BannerProps {
   className?: string;
   message: Array<string>;
-  onDismiss?: () => void;
   type: BannerVariant;
 }
 

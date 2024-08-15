@@ -1,0 +1,31 @@
+## Solution - Using the `Exclude` Utility Type in TypeScript
+
+### Explanation:
+In this challenge, you needed to create a `Roles` union type and then use the `Exclude` utility type to create a new type `NonAdminRoles` that excludes the `'admin'` role. The `assignRole` function should only accept roles that are not `'admin'`.
+
+### Implementation
+
+```typescript
+type Roles = 'admin' | 'editor' | 'viewer' | 'guest';
+
+type NonAdminRoles = Exclude<Roles, 'admin'>;
+
+function assignRole(role: NonAdminRoles): string {
+  return \`Role assigned: \${role}\`;
+}
+
+const RoleAssignmentComponent = () => {
+  const assignedRole = assignRole('editor');
+  // Uncommenting the next line would result in a TypeScript error
+  // const invalidAssignment = assignRole('admin');
+
+  return (
+    <div className="bg-white p-6 rounded-lg shadow-md">
+      <h2 className="text-xl font-bold mb-4">Role Assignment</h2>
+      <p className="text-lg">{assignedRole}</p>
+    </div>
+  );
+};
+
+export default RoleAssignmentComponent;
+```
