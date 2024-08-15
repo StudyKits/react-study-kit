@@ -3,7 +3,7 @@ import { ChallengeConfiguration } from "@/lib/types";
 const challengeCode = `import React, { useState, useEffect } from 'react';
 import './styles.css';
 
-const CurrentDateAndTime = () => {
+const DateTimeDisplay = () => {
   // Update your code here to display the current date and time
 
   return (
@@ -13,7 +13,7 @@ const CurrentDateAndTime = () => {
   );
 };
 
-export default CurrentDateAndTime;
+export default DateTimeDisplay;
 `;
 
 const stylesCode = `/* Add some basic styles for your HTML elements */
