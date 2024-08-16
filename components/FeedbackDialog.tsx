@@ -1,6 +1,5 @@
 import { PropsWithChildren, useState } from "react";
 
-import { useClerk } from "@clerk/nextjs";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "convex/react";
 import { usePathname } from "next/navigation";
@@ -9,7 +8,6 @@ import { toast } from "sonner";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
-import { Id } from "@/convex/_generated/dataModel";
 
 import { Button } from "./ui/button";
 import {
@@ -91,10 +89,9 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
 
       form.reset();
       setOpen(false);
-      toast.success("Feedback Submitted!", {
-        description:
-          "Thank you for your feedback. We appreciate you taking the time to share your thoughts with us.",
-      });
+      toast.success(
+        "Thank you for taking the time to submit feedback and help us improve our platform!  🙌",
+      );
     } catch (error) {
       console.error(error);
       setIsError(true);
