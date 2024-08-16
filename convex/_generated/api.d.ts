@@ -18,6 +18,7 @@ import type * as activities from "../activities.js";
 import type * as challenges from "../challenges.js";
 import type * as clerk from "../clerk.js";
 import type * as decks from "../decks.js";
+import type * as discord from "../discord.js";
 import type * as feedback from "../feedback.js";
 import type * as flashcards from "../flashcards.js";
 import type * as http from "../http.js";
@@ -41,6 +42,7 @@ declare const fullApi: ApiFromModules<{
   challenges: typeof challenges;
   clerk: typeof clerk;
   decks: typeof decks;
+  discord: typeof discord;
   feedback: typeof feedback;
   flashcards: typeof flashcards;
   http: typeof http;
