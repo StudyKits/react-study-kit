@@ -8,7 +8,7 @@ interface ChallengesProps {}
 
 export default function Challenges({}: ChallengesProps) {
   return (
-    <Card className="flex h-screen bg-inherit">
+    <Card className="flex h-full bg-inherit">
       <ChallengesWithData />
     </Card>
   );
