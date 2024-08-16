@@ -68,6 +68,12 @@ export const getTitleByHandle = (handle: string) => {
   return challenge ? challenge.title : "Handle not found";
 };
 
+export const cleanObject = <T extends object>(obj: T) => {
+  return Object.fromEntries(
+    Object.entries(obj).filter(([, value]) => value !== undefined),
+  );
+};
+
 // Utility function to check if an object is empty
 export const isEmptyObject = (obj: any): boolean => {
   return obj && Object.keys(obj).length === 0 && obj.constructor === Object;

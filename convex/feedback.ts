@@ -1,24 +1,59 @@
 import { v } from "convex/values";
 
 import { mutation } from "./_generated/server";
-import { getConvexUser } from "./util";
+import { getConvexUser, getUser } from "./util";
+import { internal } from "./_generated/api";
+
+export const feedbackSchema = {
+  challengeHandle: v.optional(v.string()),
+  message: v.string(),
+  pathname: v.string(),
+  resourceHandle: v.optional(v.string()),
+  topicHandle: v.optional(v.string()),
+  userAgent: v.string(),
+  windowDimensions: v.object({ height: v.number(), width: v.number() }),
+};
 
 export const sendFeedback = mutation({
-  args: {
-    challengeHandle: v.optional(v.string()),
-    message: v.string(),
-    pathname: v.string(),
-    resourceHandle: v.optional(v.string()),
-    topicHandle: v.optional(v.string()),
-    userAgent: v.string(),
-    windowDimensions: v.object({ height: v.number(), width: v.number() }),
-  },
+  args: { ...feedbackSchema },
   handler: async (ctx, args) => {
     try {
-      const user = await getConvexUser(ctx);
-      return ctx.db.insert("feedback", { ...args, userId: user._id });
-    } catch {
-      return ctx.db.insert("feedback", { ...args, userId: undefined });
+      let user;
+
+      try {
+        user = await (async () => getConvexUser(ctx))();
+      } catch (error) {
+        user = undefined;
+      }
+
+      const feedbackId = user
+        ? await ctx.db.insert("feedback", {
+            ...args,
+            userId: user._id,
+          })
+        : await ctx.db.insert("feedback", {
+            ...args,
+            userId: undefined,
+          });
+
+      if (feedbackId) {
+        const clerkUser = await getUser(ctx);
+        await ctx.scheduler.runAfter(
+          0,
+          internal.discord.sendFeedbackToChannel,
+          {
+            ...args,
+            userEmail: clerkUser?.email,
+            userProfileImage: clerkUser?.pictureUrl,
+            userProfileUrl: clerkUser?.profileUrl,
+            userId: user?._id,
+          },
+        );
+      }
+
+      return feedbackId;
+    } catch (error) {
+      console.error(error);
     }
   },
 });
