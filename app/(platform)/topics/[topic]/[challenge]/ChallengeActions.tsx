@@ -75,14 +75,16 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
     <div className="hidden gap-4 sm:flex">
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button
-            variant={"outline"}
-            size={"xs"}
-            onClick={handleReset}
-            disabled={sandpack?.status === "idle"}
-          >
-            <Undo2 className="mr-2 h-4 w-4" /> Reset
-          </Button>
+          <div className="cursor-help">
+            <Button
+              variant={"outline"}
+              size={"xs"}
+              onClick={handleReset}
+              disabled={sandpack?.status === "idle"}
+            >
+              <Undo2 className="mr-2 h-4 w-4" /> Reset
+            </Button>
+          </div>
         </TooltipTrigger>
         <TooltipContent>
           <p>*Resets all challenge files</p>
@@ -90,15 +92,17 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button
-            variant={"outline"}
-            size={"xs"}
-            disabled={!isAuthenticated}
-            onClick={handleMarkAsCompletedClick}
-          >
-            <BookCheck className="mr-2 h-4 w-4" />{" "}
-            {isCompleted ? "Mark as Incomplete" : "Mark as Completed"}
-          </Button>
+          <div className="cursor-help">
+            <Button
+              variant={"outline"}
+              size={"xs"}
+              disabled={!isAuthenticated}
+              onClick={handleMarkAsCompletedClick}
+            >
+              <BookCheck className="mr-2 h-4 w-4" />{" "}
+              {isCompleted ? "Mark as Incomplete" : "Mark as Completed"}
+            </Button>
+          </div>
         </TooltipTrigger>
         <TooltipContent>
           <p>*Ability to mark as complete or incomplete</p>
@@ -106,14 +110,16 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
       </Tooltip>
       <Tooltip>
         <TooltipTrigger asChild>
-          <Button
-            variant={"outline"}
-            size={"xs"}
-            onClick={() => setIsSaveProgressDialogOpen(true)}
-            disabled={!isAuthenticated}
-          >
-            <Save className="mr-2 h-4 w-4" /> Save to cloud
-          </Button>
+          <div className="cursor-help">
+            <Button
+              variant={"outline"}
+              size={"xs"}
+              onClick={() => setIsSaveProgressDialogOpen(true)}
+              disabled={!isAuthenticated}
+            >
+              <Save className="mr-2 h-4 w-4" /> Save to cloud
+            </Button>
+          </div>
         </TooltipTrigger>
         <TooltipContent>
           <p>*Local saving is automatic</p>
