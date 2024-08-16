@@ -14,8 +14,8 @@ interface SandpackProviderWrapperProps {
 }
 
 const sandpackClassnameOverrides = {
-  "sp-code-editor": "!bg-secondary h-full",
-  "sp-wrapper": "!h-auto sm:!h-100vh",
+  "sp-code-editor": "!bg-secondary !h-full",
+  "sp-wrapper": "!h-full sm:!h-100vh",
   "sp-layout": "!bg-inherit !border-none size-full",
   "sp-navigator": "!h-10 !border-b-green",
   "sp-input": "!h-6 !rounded",
