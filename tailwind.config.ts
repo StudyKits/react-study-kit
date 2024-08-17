@@ -11,6 +11,11 @@ const config = {
   important: true,
   prefix: "",
   theme: {
+    borderRadius: {
+      lg: "var(--radius)",
+      md: "calc(var(--radius) - 2px)",
+      sm: "calc(var(--radius) - 4px)",
+    },
     container: {
       center: true,
       padding: "2rem",
@@ -54,11 +59,7 @@ const config = {
           foreground: "hsl(var(--card-foreground))",
         },
       },
-      borderRadius: {
-        lg: "var(--radius)",
-        md: "calc(var(--radius) - 2px)",
-        sm: "calc(var(--radius) - 4px)",
-      },
+      fontSize: { xxs: ".6rem" },
       keyframes: {
         "accordion-down": {
           from: { height: "0" },
