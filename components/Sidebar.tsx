@@ -289,7 +289,7 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
                     )}
                   >
                     <Hint description={"Timer"} sideOffset={15}>
-                      <div className={cn("flex flex-col items-center")}>
+                      <div className={cn("flex flex-col")}>
                         <div className="flex items-center gap-3">
                           {renderTimerIcon()}
                           {isExpanded && <span className="">Timer</span>}
