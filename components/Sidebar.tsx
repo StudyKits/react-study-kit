@@ -196,7 +196,6 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
                             href={item.href}
                             className={cn(
                               "flex items-center p-2 text-sm font-semibold",
-                              isExpanded ? "space-x-4" : "justify-center",
                               item.current
                                 ? "bg-gray-800 text-white"
                                 : "text-gray-400 hover:bg-gray-700 hover:text-white",
@@ -346,7 +345,7 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
               <Authenticated>
                 <div className="flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline">
                   <UserButton />
-                  <span>Profile</span>
+                  {isExpanded && <span>Profile</span>}
                 </div>
               </Authenticated>
               <AuthLoading>
