@@ -84,7 +84,7 @@ const SandpackProviderWrapper = ({
       customSetup={config.customSetup}
       files={config.files}
       template={config.template}
-      theme="auto"
+      theme="dark"
       options={{
         autoReload: false,
         ...config.options,
