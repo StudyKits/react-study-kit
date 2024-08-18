@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { SignInButton, UserButton, useUser } from "@clerk/nextjs";
+import { SignInButton, UserButton } from "@clerk/nextjs";
 import {
   Dialog,
   DialogPanel,
@@ -17,22 +17,21 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
+import { PanelLeftClose, PanelRightClose } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { FaCoffee, FaHourglass, FaStopwatch, FaTree } from "react-icons/fa";
 import { MdOutlineFeedback } from "react-icons/md";
 import { SiDiscord } from "react-icons/si";
 
 import { joinDiscord } from "@/lib/constants";
-import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 import { cn } from "@/lib/utils";
 
 import { FeedbackDialog } from "./FeedbackDialog";
 import { Hint } from "./Hint";
 import PomodoroTimer from "./PomodoroTimer";
-import SubscribeButton from "./SubscribeButton";
-import { Button } from "./ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Skeleton } from "./ui/skeleton";
 
@@ -94,31 +93,39 @@ const navigation = [
   },
 ];
 
-export default function Sidebar() {
-  const isSubscribed = useIsSubscribed();
-  const pomodoroTimer = usePomodoroTimer();
-  const { user } = useUser();
+interface SidebarProps {
+  setExpandedWidth: (width: "w-14" | "w-64") => void;
+}
 
+export default function Sidebar({ setExpandedWidth }: SidebarProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
 
+  useEffect(() => {
+    setExpandedWidth(isExpanded ? "w-64" : "w-14");
+  }, [isExpanded]);
+
+  const pathname = usePathname();
+
+  const pomodoroTimer = usePomodoroTimer();
   const { isTimerStarted, pomodoroStep, timeDisplay, timerTab } = pomodoroTimer;
 
   const renderTimerIcon = () => {
     if (isTimerStarted) {
       if (timerTab === "pomodoro") {
         if (pomodoroStep.includes("short-break")) {
-          return <FaCoffee size={22} />;
+          return <FaCoffee size={28} />;
         }
 
         if (pomodoroStep === "long-break") {
-          return <FaTree size={22} />;
+          return <FaTree size={28} />;
         }
       }
 
-      return <FaHourglass size={22} />;
+      return <FaHourglass size={28} />;
     }
 
-    return <FaStopwatch size={22} />;
+    return <FaStopwatch size={28} />;
   };
 
   return (
@@ -162,7 +169,7 @@ export default function Sidebar() {
                       onClick={() => setSidebarOpen(false)}
                     >
                       <XMarkIcon
-                        className="h-6 w-6 text-white"
+                        className="h-7 w-7 text-white"
                         aria-hidden="true"
                       />
                     </button>
@@ -188,14 +195,14 @@ export default function Sidebar() {
                           <a
                             href={item.href}
                             className={cn(
+                              "flex items-center p-2 text-sm font-semibold",
                               item.current
                                 ? "bg-gray-800 text-white"
-                                : "text-gray-400 hover:bg-gray-800 hover:text-white",
-                              "group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6",
+                                : "text-gray-400 hover:bg-gray-700 hover:text-white",
                             )}
                           >
                             <item.icon
-                              className="h-6 w-6 shrink-0"
+                              className="h-7 w-7 shrink-0"
                               aria-hidden="true"
                             />
                             {item.name}
@@ -211,103 +218,116 @@ export default function Sidebar() {
         </Dialog>
       </Transition>
 
-      {/* Static sidebar for desktop */}
-      <div className="hidden border-r lg:fixed lg:inset-y-0 lg:left-0 lg:top-0 lg:z-50 lg:block lg:w-14 lg:overflow-y-auto lg:pb-2 lg:pt-2">
-        <nav className={cn("flex h-full flex-1 flex-col")} aria-label="Sidebar">
+      {/* Expandable sidebar for desktop */}
+      <div
+        className={cn(
+          "hidden border-r lg:fixed lg:inset-y-0 lg:left-0 lg:top-0 lg:z-50 lg:block lg:overflow-y-auto lg:pb-4 lg:pt-4",
+          isExpanded ? "lg:w-56" : "lg:w-14",
+          "transition-all duration-300 ease-in-out",
+        )}
+      >
+        <nav className={cn("flex h-full flex-col")} aria-label="Sidebar">
           {/* React Study Kit Panel */}
-          <div className="flex h-full w-full flex-1 p-3">
-            <a href="/">
-              <Image
-                src="/logo.png"
-                alt="ReactStudyKit logo"
-                width={200}
-                height={200}
-              />
+          <div className={cn("flex flex-col items-start space-y-4 px-4 py-4")}>
+            <a href="/" className="flex items-center gap-3">
+              <div className="relative h-7 w-7">
+                <Image
+                  src="/logo.png"
+                  alt="ReactStudyKit logo"
+                  layout="fill"
+                  objectFit="cover"
+                  objectPosition="center"
+                />
+              </div>
+              {isExpanded && <span className="">ReactStudyKit</span>}
             </a>
           </div>
 
           {/* Navigation Panel */}
-          <div className="flex h-full w-full flex-col justify-between pt-4">
+          <div className="flex flex-1 flex-col justify-between">
             {/* top */}
-            <ul role="list" className="flex flex-col items-center space-y-4">
-              {navigation.map((item) => (
-                <li key={item.name}>
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "justify-center",
-                      item.current
-                        ? "bg-gray-50 text-primary"
-                        : "text-white hover:text-primary",
-                      "group flex items-center gap-x-3 rounded-md text-sm font-semibold",
-                    )}
-                  >
-                    <Hint description={item.name} sideOffset={15}>
-                      <item.icon
-                        className={cn(
-                          item.current
-                            ? "text-primary"
-                            : "h-6 w-6 text-gray-400 group-hover:text-primary",
-                          "",
-                        )}
-                        aria-hidden="true"
-                      />
-                    </Hint>
-                  </Link>
-                </li>
-              ))}
+            <ul
+              role="list"
+              className={cn("flex flex-col items-start space-y-4 px-4 py-2")}
+            >
+              {navigation.map((item) => {
+                const isActive = pathname.startsWith(item.href);
+                return (
+                  <li key={item.name}>
+                    <Link
+                      href={item.href}
+                      className={cn(
+                        "flex items-center gap-3 text-sm font-semibold",
+                        isActive
+                          ? "text-primary"
+                          : "text-gray-400 hover:text-primary hover:no-underline",
+                      )}
+                    >
+                      <Hint description={item.name} sideOffset={15}>
+                        <item.icon
+                          className={cn("h-7 w-7")}
+                          aria-hidden="true"
+                        />
+                      </Hint>
+                      {isExpanded && <span className="">{item.name}</span>}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
+
             {/* bottom */}
             <div
-              className={cn(
-                "mb-2 flex-col items-center space-y-4",
-                "flex px-4 py-2 ",
-              )}
+              className={cn("flex flex-col items-start space-y-4 px-4 py-2")}
             >
               <Popover>
                 <PopoverTrigger asChild>
-                  <Button
+                  <div
                     className={cn(
-                      "text-gray-400 hover:text-primary hover:no-underline",
-                      isTimerStarted && "text-primary",
+                      "flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
                     )}
-                    size="icon-sm"
-                    variant="link"
                   >
-                    <Hint description="Timer" sideOffset={15}>
-                      <div className="flex flex-col items-center">
-                        {renderTimerIcon()}
-                        {isTimerStarted && <span>{timeDisplay}</span>}
+                    <Hint description={"Timer"} sideOffset={15}>
+                      <div className={cn("flex flex-col")}>
+                        <div className="flex items-center gap-3">
+                          {renderTimerIcon()}
+                          {isExpanded && <span className="">Timer</span>}
+                        </div>
+                        {isTimerStarted && (
+                          <span className="text-xxs">{timeDisplay}</span>
+                        )}
                       </div>
                     </Hint>
-                  </Button>
+                  </div>
                 </PopoverTrigger>
-                <PopoverContent align="end" side="right" sideOffset={20}>
+                <PopoverContent align="end" side="right" sideOffset={15}>
                   <PomodoroTimer {...pomodoroTimer} />
                 </PopoverContent>
               </Popover>
               <FeedbackDialog>
-                <div className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-primary">
-                  <Hint description="Feedback" sideOffset={15}>
-                    <div>
-                      <MdOutlineFeedback
-                        className="h-6 w-6 cursor-pointer text-gray-400 hover:text-primary"
-                        aria-hidden="true"
-                      />
+                <div
+                  className={cn(
+                    "flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
+                  )}
+                >
+                  <Hint description={"Feedback"} sideOffset={15}>
+                    <div className="flex items-center gap-3">
+                      <MdOutlineFeedback className="h-7 w-7" />
+                      {isExpanded && <span className="">Feedback</span>}
                     </div>
                   </Hint>
                 </div>
               </FeedbackDialog>
               <Link
                 href={joinDiscord}
-                className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-primary"
+                className={cn(
+                  "flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
+                )}
               >
-                <Hint description={"Join Discord"} sideOffset={15}>
-                  <div>
-                    <SiDiscord
-                      className="h-6 w-6 text-gray-400 hover:text-primary"
-                      aria-hidden="true"
-                    />
+                <Hint description={"Discord Community"} sideOffset={15}>
+                  <div className="flex items-center gap-3">
+                    <SiDiscord className="h-7 w-7" />
+                    {isExpanded && <span className="">Discord</span>}
                   </div>
                 </Hint>
               </Link>
@@ -317,18 +337,37 @@ export default function Sidebar() {
               >
                 <Hint description={"Settings"} sideOffset={15}>
                   <Cog6ToothIcon
-                    className="h-6 w-6 text-gray-400 hover:text-primary"
+                    className="h-7 w-7 text-gray-400 hover:text-primary"
                     aria-hidden="true"
                   />
                 </Hint>
               </Link> */}
               <Authenticated>
-                <UserButton />
+                <div className="flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline">
+                  <UserButton />
+                  {isExpanded && <span>Profile</span>}
+                </div>
               </Authenticated>
               <AuthLoading>
-                <Skeleton className="h-8 w-8 rounded-full" />
+                <Skeleton className="rounded-full h-7 w-7" />
               </AuthLoading>
             </div>
+          </div>
+
+          <div className="flex px-4 py-6">
+            <button
+              type="button"
+              className={cn(
+                "text-gray-400 hover:text-primary hover:no-underline",
+              )}
+              onClick={() => setIsExpanded(!isExpanded)}
+            >
+              {isExpanded ? (
+                <PanelLeftClose className="h-7 w-7" />
+              ) : (
+                <PanelRightClose className="h-7 w-7" />
+              )}
+            </button>
           </div>
         </nav>
       </div>
@@ -340,7 +379,7 @@ export default function Sidebar() {
           className="-m-2.5 p-2.5 text-gray-400 lg:hidden"
           onClick={() => setSidebarOpen(true)}
         >
-          <Bars3Icon className="h-6 w-6" aria-hidden="true" />
+          <Bars3Icon className="h-7 w-7" aria-hidden="true" />
         </button>
         <div className="flex-1 text-sm font-semibold leading-6 text-white">
           ReactStudyKit
@@ -348,7 +387,6 @@ export default function Sidebar() {
         <>
           <Authenticated>
             <div className="flex space-x-4">
-              {!isSubscribed && <SubscribeButton text="Upgrade" size={"xs"} />}
               <UserButton />
             </div>
           </Authenticated>
@@ -358,7 +396,7 @@ export default function Sidebar() {
           <AuthLoading>
             <div className="flex space-x-4">
               <Skeleton className="h-8 w-[90px]" />
-              <Skeleton className="h-8 w-8 rounded-full" />
+              <Skeleton className="rounded-full h-7 w-7" />
             </div>
           </AuthLoading>
         </>
