@@ -5,7 +5,7 @@ interface WhiteboardProps {}
 
 export default function WhiteboardPanel({}: WhiteboardProps) {
   return (
-    <Card className="flex h-full items-center justify-center rounded-lg">
+    <Card className="flex size-full items-center justify-center rounded-lg">
       <Whiteboard />
     </Card>
   );

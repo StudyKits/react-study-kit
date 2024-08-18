@@ -1,5 +1,7 @@
+import { Terminal } from "lucide-react";
 import { useParams } from "next/navigation";
 
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -29,6 +31,26 @@ export const ResizablePlayground = ({}: ResizablePlaygroundProps) => {
 
   return (
     <ResizablePanelGroup direction="horizontal">
+      <ResizablePanelGroup
+        direction="vertical"
+        className={layout === "mobile" ? "flex size-full flex-col" : "hidden"}
+      >
+        <ResizablePanel defaultSize={85} id="1-columns-top" order={1}>
+          <Custom defaultTabs={["Description", "Solutions", "Saved code"]} />
+        </ResizablePanel>
+        <ResizableHandle className="w-2" />
+        <ResizablePanel defaultSize={15} id="2-columns-bottom" order={2}>
+          <Alert className="mt-4" variant={"info"}>
+            <Terminal className="h-4 w-4" />
+            <AlertTitle>Please note:</AlertTitle>
+            <AlertDescription>
+              Coding is not supported on mobile screens. Try this page on a
+              wider screen size.
+            </AlertDescription>
+          </Alert>
+        </ResizablePanel>
+      </ResizablePanelGroup>
+
       <ResizablePanelGroup
         direction="horizontal"
         className={layout === "2-columns" ? "flex size-full" : "hidden"}

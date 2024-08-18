@@ -44,7 +44,7 @@ export default function SavedCode({}: SavedCodeProps) {
       {isAuthenticated ? (
         <div className="flex size-full gap-4">
           {userSubmissions.length > 0 ? (
-            <>
+            <div className="size-full">
               <div className="flex-1 overflow-auto">
                 {userSubmissions
                   ?.filter(
@@ -100,7 +100,7 @@ export default function SavedCode({}: SavedCodeProps) {
               <div className="flex flex-1 items-center justify-center">
                 View your saved code (Coming soon!)
               </div>
-            </>
+            </div>
           ) : (
             <div className="flex-1 text-center">No saved code found</div>
           )}

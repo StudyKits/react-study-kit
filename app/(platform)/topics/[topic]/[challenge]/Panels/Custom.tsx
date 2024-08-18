@@ -196,7 +196,7 @@ export default function Custom({ defaultTabs = [] }: CustomProps) {
               <span
                 className={cn(
                   selectedTab === tabTitle
-                    ? "absolute right-0 top-0 mb-10 ml-10 cursor-pointer text-primary hover:text-white"
+                    ? "absolute right-1 top-0 mb-10 ml-10 cursor-pointer text-primary hover:text-white"
                     : "hidden",
                 )}
                 onClick={(e) => {
@@ -211,7 +211,7 @@ export default function Custom({ defaultTabs = [] }: CustomProps) {
         </div>
       </div>
       {showSelectionScreen || activeTabs.length === 0 ? (
-        <CardContent className="grid size-full grid-cols-3 grid-rows-3 gap-4 overflow-auto p-4">
+        <CardContent className="sm-grid-cols-3 grid size-full grid-cols-2 grid-rows-3 gap-4 overflow-auto p-4">
           {tabsList
             .filter((tab) => tab.enabled)
             .map((tab) => (
@@ -221,7 +221,7 @@ export default function Custom({ defaultTabs = [] }: CustomProps) {
                 className="cursor-pointer"
               >
                 <CardHeader>
-                  <CardTitle className="flex items-center gap-2 sm:text-sm">
+                  <CardTitle className="flex items-center gap-2 text-sm sm:text-lg">
                     {/* {tab.icon && <tab.icon className="h-5 w-5" />} */}
                     {tab.title}
                   </CardTitle>
@@ -229,7 +229,7 @@ export default function Custom({ defaultTabs = [] }: CustomProps) {
                 </CardHeader>
                 {/* <CardContent className="flex items-center justify-center align-middle"></CardContent> */}
                 <CardFooter>
-                  <p>{tab.footer}</p>
+                  <p className="text-xs sm:text-sm">{tab.footer}</p>
                 </CardFooter>
               </Card>
             ))}

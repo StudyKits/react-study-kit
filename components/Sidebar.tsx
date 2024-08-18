@@ -261,7 +261,7 @@ export default function Sidebar() {
             <div
               className={cn(
                 "mb-2 flex-col items-center space-y-4",
-                "flex px-4 py-2 ",
+                "flex px-4 py-2",
               )}
             >
               <Popover>
@@ -334,7 +334,7 @@ export default function Sidebar() {
       </div>
 
       {/* Static sidebar for mobile */}
-      <div className="sticky top-0 z-40 flex h-14 items-center gap-x-6 border-b border-gray-800 px-1 px-6 py-1 shadow-sm lg:hidden">
+      <div className="sticky top-0 z-40 flex h-14 items-center gap-x-6 border-b border-gray-800 px-6 py-1 shadow-sm lg:hidden">
         <button
           type="button"
           className="-m-2.5 p-2.5 text-gray-400 lg:hidden"

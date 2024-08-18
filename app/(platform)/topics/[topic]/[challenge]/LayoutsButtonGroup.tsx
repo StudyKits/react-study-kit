@@ -1,6 +1,7 @@
 "use client";
 
 import { Columns2, Columns3, Grid3x3, LayoutGrid } from "lucide-react";
+import { useMediaQuery } from "usehooks-ts";
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
@@ -15,6 +16,13 @@ export default function LayoutsButtonGroup({
   className,
 }: LayoutsButtonGroupProps) {
   const { layout, setLayout } = useLayout();
+
+  // Check if the screen size is mobile (tailwind sm is 640px)
+  const isMobile = useMediaQuery("(max-width: 639px)");
+
+  if (isMobile && layout !== "mobile") {
+    setLayout("mobile");
+  }
 
   return (
     <div
