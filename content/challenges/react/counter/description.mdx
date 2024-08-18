@@ -1,20 +1,25 @@
-## Build a Simple Counter Component
+## Challenge - Build a Simple Counter Component in React with TypeScript
 
-### Description
-
-In this challenge, you will create a fun and interactive counter component with increment and decrement buttons. The counter should start at 0 and allow users to increase or decrease the count by clicking the respective buttons.
+In this challenge, you'll create a simple counter component using React and TypeScript. The counter should allow users to increment, decrement, and reset the count.
 
 ### Requirements
+1. **Create a `Counter` component**:
+   - The component should have a `count` state that starts at 0.
+   - Include buttons to increment, decrement, and reset the `count`.
+   - Ensure that the `count` cannot go below 0.
 
-1. The counter should start at 0.
-2. Implement the "Increment" function to increase the count by 1.
-3. Implement the "Decrement" function to decrease the count by 1.
-4. The counter value should update and display correctly.
+2. **TypeScript Types**:
+   - Define the types for your component's state and props (if any).
+   - Ensure that TypeScript enforces the correct types for your component's functionality.
 
-### Implementation
+3. **Functionality**:
+   - The "Increment" button should add 1 to the `count`.
+   - The "Decrement" button should subtract 1 from the `count`, but not go below 0.
+   - The "Reset" button should set the `count` back to 0.
 
-You will be provided with a starter code file containing a basic React component. Your task is to complete the component to meet the above requirements.
-
-### Tips
-
-- Use the `useState` hook to manage the counter's state.
+<details>
+<summary>Hints</summary>
+- Use TypeScript's `useState` hook to manage the `count` state. [TypeScript Docs: React useState](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/hooks/#usestate)
+- Use event handlers to handle the increment, decrement, and reset actions.
+- Consider how to ensure the `count` doesn't go below 0.
+</details>

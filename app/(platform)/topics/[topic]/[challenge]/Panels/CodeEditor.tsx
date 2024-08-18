@@ -26,7 +26,8 @@ const CodeEditor = ({}: CodeEditorProps) => {
   const [prettierError, setPrettierError] = useState(false);
   const [prettierSuccess, setPrettierSuccess] = useState(false);
   const { sandpack } = useSandpack();
-  const { setActiveFile, activeFile, files, visibleFiles } = sandpack;
+  const { setActiveFile, activeFile, files, visibleFiles, runSandpack } =
+    sandpack;
   const [, setValue] = useLocalStorage<SandpackBundlerFiles>(
     `${topic}:${challenge}`,
     {},
@@ -85,7 +86,7 @@ const CodeEditor = ({}: CodeEditorProps) => {
   return (
     <Card className="flex size-full flex-col rounded-lg">
       <div className="flex justify-between space-x-2 border-b-2">
-        <div className="flex overflow-auto">
+        <div className="flex overflow-x-auto">
           {Object.keys(files)
             .filter((file) => {
               const isHidden = files[file].hidden;
@@ -120,16 +121,18 @@ const CodeEditor = ({}: CodeEditorProps) => {
           Prettier
         </Button>
       </div>
-      <SandpackCodeEditor
-        className="h-full w-full"
-        extensions={[]}
-        extensionsKeymap={[]}
-        showTabs={false}
-        showLineNumbers={true}
-        showInlineErrors={true}
-        showRunButton={true}
-        wrapContent={true}
-      />
+      <div className="flex h-full overflow-auto">
+        <SandpackCodeEditor
+          className="size-full"
+          extensions={[]}
+          extensionsKeymap={[]}
+          showTabs={false}
+          showLineNumbers={true}
+          showInlineErrors={true}
+          showRunButton={true}
+          wrapContent={false}
+        />
+      </div>
     </Card>
   );
 };

@@ -90,7 +90,7 @@ const typeScriptChallengeConfiguration: ChallengeConfiguration = {
   },
   customSetup: {
     dependencies: {
-      react: "^18.2.0",
+      react: "latest",
       "react-dom": "^18.2.0",
       "react-scripts": "latest",
       "@testing-library/react": "^14.0.0",

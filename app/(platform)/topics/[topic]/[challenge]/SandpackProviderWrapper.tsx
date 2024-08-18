@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 
 import { SandpackLayout, SandpackProvider } from "@codesandbox/sandpack-react";
+import { sandpackDark } from "@codesandbox/sandpack-themes";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 
@@ -84,7 +85,7 @@ const SandpackProviderWrapper = ({
       customSetup={config.customSetup}
       files={config.files}
       template={config.template}
-      theme="auto"
+      theme={sandpackDark}
       options={{
         autoReload: false,
         ...config.options,
