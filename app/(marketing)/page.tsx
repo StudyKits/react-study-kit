@@ -20,6 +20,9 @@ import { useFeatureFlagEnabled } from "posthog-js/react";
 import Banner from "@/components/Banner";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import GradualSpacing from "@/components/magicui/gradual-spacing";
+import SparklesText from "@/components/magicui/sparkles-text";
+import TypingAnimation from "@/components/magicui/typing-animation";
 import Pricing from "@/components/Pricing";
 import Stats from "@/components/Stats";
 import SVGIcon from "@/components/SVGIcon";
@@ -159,18 +162,20 @@ export default function MarketingPage() {
               <h1 className="mt-10 text-4xl font-bold tracking-tight dark:text-white sm:text-6xl">
                 Elevate Your Skills with ReactStudyKit!
               </h1>
-              <p className="mt-6 text-lg leading-8 text-muted-foreground">
-                Step into a world where keeping your React skills sharp is not
+              <TypingAnimation
+                className="mt-6 text-left text-lg leading-8 text-muted-foreground"
+                duration={20}
+                text="Step into a world where keeping your React skills sharp is not
                 just a goal, but a fun and engaging journey. Whether it’s
                 brushing up on the basics or tackling advanced topics,
-                we&apos;ve got the comprehensive toolkit to refine your
+                we've got the comprehensive toolkit to refine your
                 experitise and stay impactful on your team (and interview
-                ready).
-              </p>
+                ready)."
+              />
 
               <div className="mt-10 flex items-center gap-x-6">
                 <Button variant="default">
-                  <a href="/topics/react">Find a challenge</a>
+                  <a href="/topics/react">Try a challenge</a>
                 </Button>
                 <Button variant="ghost">
                   <a href="/flashcards">
@@ -242,9 +247,10 @@ export default function MarketingPage() {
             <h2 className="text-base font-semibold leading-7 text-primary">
               Your React Studying Begins Here
             </h2>
-            <p className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl">
-              All the tools you need to excel in React
-            </p>
+            <GradualSpacing
+              className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl"
+              text="All the tools you need to excel in React"
+            />
             <p className="mt-6 text-lg leading-8 text-muted-foreground">
               From foundational concepts to advanced topics, ReactStudyKit
               offers an expansive suite of learning materials, interactive
@@ -289,9 +295,10 @@ export default function MarketingPage() {
               <h2 className="text-base font-semibold leading-7 text-primary">
                 Integrated Development Environment
               </h2>
-              <p className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl">
-                Code, Test, and Deploy – All in One Place
-              </p>
+              <SparklesText
+                className="mt-2 text-3xl tracking-tight dark:text-white sm:text-4xl"
+                text="Code, Test, and Deploy – All in One Place"
+              />
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
                 Our powerful online IDE allows you to write, test, and view
                 results directly in your browser. Practice React development
