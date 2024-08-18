@@ -278,7 +278,7 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
 
             {/* bottom */}
             <div
-              className={cn("flex flex-col items-start space-y-4 px-4 py-2")}
+              className={cn("flex flex-col items-center space-y-4 px-4 py-2")}
             >
               <Popover>
                 <PopoverTrigger asChild>
