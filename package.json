@@ -86,7 +86,7 @@
     "react-resizable-panels": "^2.0.22",
     "recharts": "^2.12.7",
     "remark-frontmatter": "^5.0.0",
-    "resend": "^3.2.0",
+    "resend": "^4.0.0",
     "sonner": "^1.5.0",
     "stripe": "^15.7.0",
     "svix": "^1.24.0",
