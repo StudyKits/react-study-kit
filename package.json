@@ -50,7 +50,7 @@
     "@tiptap/extension-character-count": "^2.4.0",
     "@tiptap/extension-code-block": "^2.4.0",
     "@tiptap/extension-color": "^2.4.0",
-    "@tiptap/extension-highlight": "^2.5.7",
+    "@tiptap/extension-highlight": "^2.6.4",
     "@tiptap/extension-link": "^2.4.0",
     "@tiptap/extension-paragraph": "^2.4.0",
     "@tiptap/extension-placeholder": "^2.4.0",
