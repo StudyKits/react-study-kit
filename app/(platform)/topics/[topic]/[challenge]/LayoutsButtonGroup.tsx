@@ -1,7 +1,6 @@
 "use client";
 
 import { Columns2, Columns3, Grid3x3, LayoutGrid } from "lucide-react";
-import { useMediaQuery } from "usehooks-ts";
 
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { cn } from "@/lib/utils";
@@ -17,22 +16,15 @@ export default function LayoutsButtonGroup({
 }: LayoutsButtonGroupProps) {
   const { layout, setLayout } = useLayout();
 
-  // Check if the screen size is mobile (tailwind sm is 640px)
-  const isMobile = useMediaQuery("(max-width: 639px)");
-
-  if (isMobile && layout !== "mobile") {
-    setLayout("mobile");
-  }
-
   return (
     <div
       className={cn("hidden items-center gap-1 text-white sm:flex", className)}
     >
       <ToggleGroup
         type="single"
-        value={layout}
+        value={layout !== "mobile" ? layout : "2x2-grid"} // Avoid "mobile" layout in ToggleGroup
         onValueChange={(value) => {
-          if (value) setLayout(value);
+          if (value && value !== "mobile") setLayout(value);
         }}
         className="h-5"
       >
