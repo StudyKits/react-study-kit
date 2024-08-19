@@ -20,7 +20,7 @@ export const Hint = ({
 }: HintProps) => {
   return (
     <TooltipProvider>
-      <Tooltip delayDuration={0}>
+      <Tooltip>
         <TooltipTrigger asChild>{children}</TooltipTrigger>
         <TooltipContent
           sideOffset={sideOffset}

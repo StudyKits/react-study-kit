@@ -10,6 +10,7 @@ Prod: https://reactstudykit.com/
 - [Tailwind CSS](https://tailwindcss.com/) - utility-first CSS framework
 - [Tailwind UI](https://tailwindui.com/) - components and templates designed by Tailwind CSS team (paid version - Hemesh)
 - [shadcn/ui](https://app.clickup.com/t/86az6140a) - open source component library
+- [Magic UI](https://magicui.design/) - open source animated component library
 - [usehooks-ts](https://usehooks-ts.com/) - react hooks library, ready to use, written in Typescript
 - [react-resizable-panels](https://github.com/bvaughn/react-resizable-panels) - resizable panel groups/layouts
 - [React Icons](https://react-icons.github.io/react-icons/) - popular icons

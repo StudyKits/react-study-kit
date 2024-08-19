@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 import Sidebar from "@/components/Sidebar";
 
 export default function PlatformLayout({
@@ -5,10 +9,16 @@ export default function PlatformLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const [sidebarWidth, setSidebarWidth] = useState("w-14");
+
   return (
     <>
-      <Sidebar />
-      <main className="h-[calc(100vh-56px)] lg:h-screen lg:pl-14">
+      <Sidebar setExpandedWidth={setSidebarWidth} />
+      <main
+        className={`h-[calc(100vh-56px)] transition-all duration-300 ease-in-out lg:h-screen ${
+          sidebarWidth === "w-64" ? "lg:pl-64" : "lg:pl-14"
+        }`}
+      >
         {children}
       </main>
     </>
