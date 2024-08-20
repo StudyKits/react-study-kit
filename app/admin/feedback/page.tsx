@@ -2,24 +2,30 @@
 // Admin feedback list
 import { useQuery } from "convex/react";
 
+import { LoadingSpinner } from "@/components/ui/loading-spinner";
 import { api } from "@/convex/_generated/api";
 
 export default function Feedback() {
-  const data = useQuery(api.feedback.getFeedback);
+  const feedbackData = useQuery(api.feedback.getFeedback);
 
-  if (!data) {
-    return <div>Loading...</div>;
+  if (!feedbackData) {
+    return (
+      <div className="flex h-screen flex-col items-center justify-center gap-y-2">
+        <LoadingSpinner size={50} /> <div>Loading...</div>
+      </div>
+    );
   }
 
   const timeFormat = new Intl.DateTimeFormat("en-us", {
-    timeStyle: "short",
+    timeStyle: "long",
     dateStyle: "long",
+    timeZone: "US/Central",
   });
 
   return (
     <div className="flex size-full flex-col gap-4 p-4">
       <h1>Admin Feedback</h1>
-      {data.map((data) => (
+      {feedbackData.map((data) => (
         <div
           key={data._id}
           className="flex cursor-pointer rounded-lg border bg-transparent p-2 hover:bg-secondary"
