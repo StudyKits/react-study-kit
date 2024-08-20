@@ -1,8 +1,8 @@
 import { v } from "convex/values";
 
-import { mutation } from "./_generated/server";
-import { getConvexUser, getUser } from "./util";
 import { internal } from "./_generated/api";
+import { mutation, query } from "./_generated/server";
+import { getConvexUser, getUser } from "./util";
 
 export const feedbackSchema = {
   challengeHandle: v.optional(v.string()),
@@ -55,5 +55,11 @@ export const sendFeedback = mutation({
     } catch (error) {
       console.error(error);
     }
+  },
+});
+
+export const getFeedback = query({
+  handler: async (ctx) => {
+    return ctx.db.query("feedback").collect();
   },
 });
