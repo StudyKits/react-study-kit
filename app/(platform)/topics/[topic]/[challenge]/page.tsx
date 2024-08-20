@@ -11,7 +11,7 @@ export default function Playground() {
     <>
       <LayoutProvider>
         <SandpackProviderWrapper>
-          <div className="flex h-full w-full flex-col gap-4 p-4">
+          <div className="flex size-full flex-col gap-4 p-4">
             <Header />
             <ResizablePlayground />
             <Footer />
