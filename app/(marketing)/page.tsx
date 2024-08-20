@@ -311,7 +311,7 @@ export default function MarketingPage() {
               <Image
                 src="/codePlaygroundMarketingPage.png"
                 alt="Code Playground screenshot"
-                className="mb-[-12%] rounded-xl shadow-2xl ring-1 ring-white/10"
+                className="rounded-xl mb-[-12%] shadow-2xl ring-1 ring-white/10"
                 width={2432}
                 height={1442}
                 onClick={() =>

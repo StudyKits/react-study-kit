@@ -22,9 +22,9 @@ export default function LayoutsButtonGroup({
     >
       <ToggleGroup
         type="single"
-        value={layout}
+        value={layout !== "mobile" ? layout : "2x2-grid"} // Avoid "mobile" layout in ToggleGroup
         onValueChange={(value) => {
-          if (value) setLayout(value);
+          if (value && value !== "mobile") setLayout(value);
         }}
         className="h-5"
       >

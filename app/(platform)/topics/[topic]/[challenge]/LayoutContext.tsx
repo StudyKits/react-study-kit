@@ -6,6 +6,8 @@ import {
   useState,
 } from "react";
 
+import { useMediaQuery } from "usehooks-ts";
+
 interface LayoutContextType {
   layout: string;
   setLayout: (layout: string) => void;
@@ -14,22 +16,25 @@ interface LayoutContextType {
 const LayoutContext = createContext<LayoutContextType | undefined>(undefined);
 
 export const LayoutProvider = ({ children }: { children: ReactNode }) => {
-  const [layout, setLayout] = useState(() => {
-    // Initialize layout from localStorage or default to "2x2-grid"
-    let savedLayout = null;
-    // const savedLayout = localStorage.getItem("code-playground-layout");
-    if (global?.window !== undefined) {
-      // Now it's safe to access window and localStorage
-      savedLayout = localStorage.getItem("code-playground-layout");
-    }
+  const isMobile = useMediaQuery("(max-width: 639px)");
+  const [layout, setLayout] = useState<string>("");
 
-    return savedLayout === null ? "2x2-grid" : savedLayout;
-  });
-
-  // Update localStorage whenever layout changes
   useEffect(() => {
-    if (global?.window !== undefined) {
-      // Now it's safe to access window and localStorage
+    // Initialize layout from localStorage or default to "2x2-grid"
+    if (typeof window !== "undefined") {
+      const savedLayout = localStorage.getItem("code-playground-layout");
+
+      if (isMobile) {
+        setLayout("mobile");
+      } else {
+        setLayout(savedLayout || "2x2-grid");
+      }
+    }
+  }, [isMobile]);
+
+  useEffect(() => {
+    // Update localStorage whenever layout changes, but avoid updating for "mobile"
+    if (typeof window !== "undefined" && layout && layout !== "mobile") {
       localStorage.setItem("code-playground-layout", layout);
     }
   }, [layout]);

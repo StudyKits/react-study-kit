@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { SignInButton } from "@clerk/nextjs";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { Lock } from "lucide-react";
 import { useParams } from "next/navigation";
 
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { api } from "@/convex/_generated/api";
 import { TopicHandle } from "@/lib/types";
@@ -58,7 +60,16 @@ export default function Notes({}: NotesProps) {
       ) : (
         <div className="flex items-center gap-2">
           <Lock />
-          Please log in to view your saved code
+          Please
+          <SignInButton>
+            <Button
+              variant={"ghost"}
+              className="p-0 text-sm font-bold text-primary"
+            >
+              log in
+            </Button>
+          </SignInButton>
+          to view your saved notes
         </div>
       )}
     </Card>

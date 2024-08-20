@@ -4,8 +4,6 @@ import { useEffect, useState } from "react";
 
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 
-import { Button } from "./ui/button";
-
 export default function Whiteboard() {
   const [Excalidraw, setExcalidraw] = useState(null);
   const [excalidrawAPI, setExcalidrawAPI] = useState(null);
@@ -23,25 +21,28 @@ export default function Whiteboard() {
       excalidrawAPI.resetScene();
     }
   };
+
   return (
     <>
       {Excalidraw ? (
-        <Excalidraw
-          theme={"dark"}
-          UIOptions={UIOptions}
-          excalidrawAPI={(api) => setExcalidrawAPI(api)}
-          renderTopRightUI={() => {
-            return (
-              <Button
-                variant={"destructive"}
-                onClick={handleClear}
-                className="max-sm ml-4"
-              >
-                Clear
-              </Button>
-            );
-          }}
-        />
+        <div className="size-full">
+          <Excalidraw
+            theme={"dark"}
+            UIOptions={UIOptions}
+            excalidrawAPI={(api) => setExcalidrawAPI(api)}
+            // renderTopRightUI={() => {
+            //   return (
+            //     <Button
+            //       variant={"destructive"}
+            //       onClick={handleClear}
+            //       className="max-sm ml-4"
+            //     >
+            //       Clear
+            //     </Button>
+            //   );
+            // }}
+          />
+        </div>
       ) : (
         <div className="flex h-screen flex-col items-center justify-center gap-y-2">
           <LoadingSpinner size={50} /> <div>Loading whiteboard</div>
