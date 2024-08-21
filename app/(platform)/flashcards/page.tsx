@@ -2,9 +2,8 @@
 
 import { useState } from "react";
 
-import { CheckIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
-import { List, MoreHorizontal } from "lucide-react";
+import { Check, List, MoreHorizontal, X } from "lucide-react";
 import { toast } from "sonner";
 import { useLocalStorage, useWindowSize } from "usehooks-ts";
 
@@ -43,12 +42,13 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
-import Whiteboard from "@/components/Whiteboard";
 import { standardDecks } from "@/content/flashcards/decks";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import { Deck, Flashcard } from "@/lib/types";
 import { cn } from "@/lib/utils";
+
+import Whiteboard from "../topics/[topic]/[challenge]/Panels/Whiteboard";
 
 const flashcardFlipMessage = ["Click or tap on the flashcard to flip it!"];
 const flashcardFlipBannerType: BannerVariant = "banner-promotions";
@@ -312,62 +312,29 @@ export default function FlashcardsPage() {
 
   const renderFlashcardsList = () => {
     return (
-      <div className="h-full w-full overflow-y-auto">
-        <div className="flex flex-col p-4">
-          <Label className="mb-2">Flashcard Deck:</Label>
-          <Select
-            defaultValue="1"
-            onValueChange={handleDeckChange}
-            value={selectedDeck.id}
-          >
-            <SelectTrigger className="">
-              <SelectValue placeholder="Decks">
-                {selectedDeck.title}
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent position="popper">
-              <SelectGroup>
-                <SelectLabel>Standard Decks</SelectLabel>
-                {standardDecks.map((deck) => (
-                  <div className="flex items-center" key={deck.id}>
-                    <SelectItem value={deck.id}>{deck.title}</SelectItem>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                        <Button
-                          className="-my-2 h-full w-8 p-2"
-                          variant="ghost"
-                        >
-                          <MoreHorizontal className="h-4 w-4" />
-                        </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent
-                        align="start"
-                        side="right"
-                        sideOffset={-1}
-                      >
-                        {isAuthenticated && (
-                          <DropdownMenuItem
-                            onSelect={handleDuplicateStandardDeckSelect(deck)}
-                          >
-                            Duplicate
-                          </DropdownMenuItem>
-                        )}
-                      </DropdownMenuContent>
-                    </DropdownMenu>
-                  </div>
-                ))}
-              </SelectGroup>
-              {!!customDecks?.length && (
+      <Card className="flex size-full flex-col rounded-lg">
+        <div className="flex flex-col">
+          <div className="flex h-[42px] items-center space-x-2 border-b-2 px-4 py-2 text-sm">
+            Flashcards
+          </div>
+          <div className="flex flex-col p-2">
+            <Label className="mb-2">Deck:</Label>
+            <Select
+              defaultValue="1"
+              onValueChange={handleDeckChange}
+              value={selectedDeck.id}
+            >
+              <SelectTrigger className="">
+                <SelectValue placeholder="Decks">
+                  {selectedDeck.title}
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent position="popper">
                 <SelectGroup>
-                  <SelectSeparator />
-                  <SelectLabel>Custom Decks</SelectLabel>
-                  {normalizedCustomDecks.map((deck) => (
+                  <SelectLabel>Standard Decks</SelectLabel>
+                  {standardDecks.map((deck) => (
                     <div className="flex items-center" key={deck.id}>
-                      <SelectItem overrideItemText value={deck.id}>
-                        <div className="flex items-center justify-between">
-                          <p>{deck.title}</p>
-                        </div>
-                      </SelectItem>
+                      <SelectItem value={deck.id}>{deck.title}</SelectItem>
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button
@@ -382,83 +349,121 @@ export default function FlashcardsPage() {
                           side="right"
                           sideOffset={-1}
                         >
-                          <DropdownMenuItem
-                            onSelect={handleEditDeckSelect(deck)}
-                          >
-                            Edit
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onSelect={handleDeleteDeckSelect(deck)}
-                          >
-                            Delete
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onSelect={handleDuplicateDeckSelect(deck)}
-                          >
-                            Duplicate
-                          </DropdownMenuItem>
+                          {isAuthenticated && (
+                            <DropdownMenuItem
+                              onSelect={handleDuplicateStandardDeckSelect(deck)}
+                            >
+                              Duplicate
+                            </DropdownMenuItem>
+                          )}
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
                   ))}
                 </SelectGroup>
-              )}
-              {isAuthenticated && (
-                <>
-                  <SelectSeparator />
-                  <SelectItem overrideItemText value="_create">
-                    <span className="font-semibold">New Deck</span>
-                  </SelectItem>
-                </>
-              )}
-            </SelectContent>
-          </Select>
-          <CreateDeckDialog
-            open={isCreateDeckDialogOpen}
-            onOpenChange={setIsCreateDeckDialogOpen}
-          />
-          <CreateFlashcardDialog
-            deck={selectedDeck}
-            open={isCreateFlashcardDialogOpen}
-            onOpenChange={setIsCreateFlashcardDialogOpen}
-          />
-          {modifyingDeck && (
-            <>
-              <DeleteDeckDialog
-                deck={modifyingDeck}
-                open={isDeleteDeckDialogOpen}
-                onOpenChange={setIsDeleteDeckDialogOpen}
-              />
-              <EditDeckDialog
-                deck={modifyingDeck}
-                open={isEditDeckDialogOpen}
-                onOpenChange={setIsEditDeckDialogOpen}
-              />
-            </>
-          )}
-          {modifyingFlashcard && (
-            <>
-              <CopyFlashcardToDeckDialog
-                decks={normalizedCustomDecks}
-                flashcard={modifyingFlashcard}
-                open={isAddToDeckDialogOpen}
-                onOpenChange={setIsAddToDeckDialogOpen}
-              />
-              <DeleteFlashcardDialog
-                flashcard={modifyingFlashcard}
-                open={isDeleteFlashcardDialogOpen}
-                onOpenChange={setIsDeleteFlashcardDialogOpen}
-              />
-              <EditFlashcardDialog
-                flashcard={modifyingFlashcard}
-                open={isEditFlashcardDialogOpen}
-                onOpenChange={setIsEditFlashcardDialogOpen}
-              />
-            </>
-          )}
+                {!!customDecks?.length && (
+                  <SelectGroup>
+                    <SelectSeparator />
+                    <SelectLabel>Custom Decks</SelectLabel>
+                    {normalizedCustomDecks.map((deck) => (
+                      <div className="flex items-center" key={deck.id}>
+                        <SelectItem overrideItemText value={deck.id}>
+                          <div className="flex items-center justify-between">
+                            <p>{deck.title}</p>
+                          </div>
+                        </SelectItem>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              className="-my-2 h-full w-8 p-2"
+                              variant="ghost"
+                            >
+                              <MoreHorizontal className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent
+                            align="start"
+                            side="right"
+                            sideOffset={-1}
+                          >
+                            <DropdownMenuItem
+                              onSelect={handleEditDeckSelect(deck)}
+                            >
+                              Edit
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onSelect={handleDeleteDeckSelect(deck)}
+                            >
+                              Delete
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onSelect={handleDuplicateDeckSelect(deck)}
+                            >
+                              Duplicate
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </div>
+                    ))}
+                  </SelectGroup>
+                )}
+                {isAuthenticated && (
+                  <>
+                    <SelectSeparator />
+                    <SelectItem overrideItemText value="_create">
+                      <span className="font-semibold">New Deck</span>
+                    </SelectItem>
+                  </>
+                )}
+              </SelectContent>
+            </Select>
+            <CreateDeckDialog
+              open={isCreateDeckDialogOpen}
+              onOpenChange={setIsCreateDeckDialogOpen}
+            />
+            <CreateFlashcardDialog
+              deck={selectedDeck}
+              open={isCreateFlashcardDialogOpen}
+              onOpenChange={setIsCreateFlashcardDialogOpen}
+            />
+            {modifyingDeck && (
+              <>
+                <DeleteDeckDialog
+                  deck={modifyingDeck}
+                  open={isDeleteDeckDialogOpen}
+                  onOpenChange={setIsDeleteDeckDialogOpen}
+                />
+                <EditDeckDialog
+                  deck={modifyingDeck}
+                  open={isEditDeckDialogOpen}
+                  onOpenChange={setIsEditDeckDialogOpen}
+                />
+              </>
+            )}
+            {modifyingFlashcard && (
+              <>
+                <CopyFlashcardToDeckDialog
+                  decks={normalizedCustomDecks}
+                  flashcard={modifyingFlashcard}
+                  open={isAddToDeckDialogOpen}
+                  onOpenChange={setIsAddToDeckDialogOpen}
+                />
+                <DeleteFlashcardDialog
+                  flashcard={modifyingFlashcard}
+                  open={isDeleteFlashcardDialogOpen}
+                  onOpenChange={setIsDeleteFlashcardDialogOpen}
+                />
+                <EditFlashcardDialog
+                  flashcard={modifyingFlashcard}
+                  open={isEditFlashcardDialogOpen}
+                  onOpenChange={setIsEditFlashcardDialogOpen}
+                />
+              </>
+            )}
+          </div>
         </div>
 
-        <div className="flex flex-col p-4">
+        <div className="flex flex-col p-2">
           <Label className="mb-2">Filter:</Label>
           <Select onValueChange={handleFilterChange} value={filter}>
             <SelectTrigger>
@@ -472,7 +477,7 @@ export default function FlashcardsPage() {
           </Select>
         </div>
 
-        <div className="mt-4 flex items-center justify-start space-x-2 pl-4 pr-4">
+        <div className="flex items-center justify-start space-x-2 p-2">
           <Switch
             checked={hideReviewed}
             disabled={filter !== "all"}
@@ -482,7 +487,7 @@ export default function FlashcardsPage() {
           <Label htmlFor="hide-Reviewed">Hide Reviewed in list below</Label>
         </div>
 
-        <div className="mb-4 flex p-4">
+        <div className="mb-4 flex overflow-y-auto p-2">
           <div className="flex w-full flex-col space-y-2">
             {filteredCards.map((flashcard, index) => (
               <Card
@@ -561,32 +566,32 @@ export default function FlashcardsPage() {
             )}
           </div>
         </div>
-      </div>
+      </Card>
     );
   };
 
   const renderFlashcardViewer = () => {
     return (
-      <div className="flex h-full flex-col overflow-hidden p-4">
-        <div className="flex justify-between px-4 pb-4">
-          <div className="flex items-center space-x-2 text-red-500">
-            <span className="text-xs font-semibold">{toReviewCards.size}</span>
-            <span className="text-xs font-semibold">To Review</span>
-          </div>
-          <span className="text-md mx-2 text-center font-semibold">
-            {currentCard?.topic}
-          </span>
-          <div className="flex items-center space-x-2 text-green-500">
-            <span className="text-xs font-semibold">{reviewedCards.size}</span>
-            <span className="text-xs font-semibold">Reviewed</span>
+      <Card className="flex size-full flex-col rounded-lg">
+        <div className="flex h-[42px] items-center justify-between space-x-2 border-b-2 px-4 py-2 text-sm">
+          {currentCard?.topic}
+          <div className="flex flex-col text-xxs">
+            <div className="flex items-center space-x-1 text-red-500">
+              <span className="font-semibold">{toReviewCards.size}</span>
+              <span className="font-semibold">To Review</span>
+            </div>
+            <div className="flex items-center space-x-1 text-green-500">
+              <span className="font-semibold">{reviewedCards.size}</span>
+              <span className="font-semibold">Reviewed</span>
+            </div>
           </div>
         </div>
-        <Banner
-          className="mb-2"
-          message={flashcardFlipMessage}
-          type={flashcardFlipBannerType}
-        />
-        <Card className="flex h-full w-full flex-col justify-between overflow-auto rounded-lg p-4 shadow-md">
+
+        <div className="flex h-full w-full flex-col justify-between overflow-auto rounded-lg p-4 shadow-md">
+          <Banner
+            message={flashcardFlipMessage}
+            type={flashcardFlipBannerType}
+          />
           <div
             onClick={flipCard}
             className="flex flex-1 cursor-pointer flex-col items-center justify-center"
@@ -618,24 +623,8 @@ export default function FlashcardsPage() {
               </div>
             )}
           </div>
-          <div className="mt-4 flex justify-center space-x-4">
-            <Button
-              onClick={markAsToReview}
-              className="rounded-lg border p-3 hover:bg-red-300"
-              variant={"secondary"}
-            >
-              <XMarkIcon className="h-7 w-7 text-red-500" />
-            </Button>
-            <Button
-              onClick={markAsKnow}
-              className="rounded-lg border p-3 hover:bg-green-300"
-              variant={"secondary"}
-            >
-              <CheckIcon className="h-7 w-7 text-green-500" />
-            </Button>
-          </div>
-        </Card>
-        <div className="flex justify-between p-4">
+        </div>
+        <div className="flex items-center justify-between p-2 align-middle">
           <Button
             className="flex items-center space-x-2 text-sm"
             variant={"secondary"}
@@ -643,13 +632,31 @@ export default function FlashcardsPage() {
           >
             Prev
           </Button>
-          <Button
-            onClick={flipCard}
-            className="rounded-lg border p-3 hover:bg-green-300"
-            variant={"secondary"}
-          >
-            Flip Card
-          </Button>
+          <div className="flex space-x-4 align-baseline">
+            <Button
+              onClick={markAsToReview}
+              className="rounded-lg border hover:bg-red-300"
+              variant={"secondary"}
+              isIcon
+            >
+              <X className="text-red-500" />
+            </Button>
+            <Button
+              onClick={flipCard}
+              className="rounded-lg border"
+              variant={"secondary"}
+            >
+              Flip Card
+            </Button>
+            <Button
+              onClick={markAsKnow}
+              className="rounded-lg border hover:bg-green-300"
+              variant={"secondary"}
+              isIcon
+            >
+              <Check className="text-green-500" />
+            </Button>
+          </div>
           <Button
             className="flex items-center space-x-2 text-sm"
             variant={"secondary"}
@@ -658,29 +665,18 @@ export default function FlashcardsPage() {
             Next
           </Button>
         </div>
-      </div>
-    );
-  };
-
-  const renderWhiteboard = () => {
-    return (
-      <div className="flex h-full flex-col p-4">
-        <span className="mb-2 text-center text-sm font-semibold">
-          Whiteboard
-        </span>
-        <Whiteboard />
-      </div>
+      </Card>
     );
   };
 
   if (isMobile) {
     return (
-      <div className="flex h-full w-full flex-col">
+      <div className="flex h-full w-full flex-col p-4">
         {renderFlashcardViewer()}
         <div className="flex justify-center">
           <Drawer>
             <DrawerTrigger asChild>
-              <Button className="mb-2" variant="secondary" size="xs">
+              <Button className="mt-4" variant="secondary" size="sm">
                 <List className="mr-2 h-4 w-4" /> Flashcards list
               </Button>
             </DrawerTrigger>
@@ -694,7 +690,7 @@ export default function FlashcardsPage() {
   }
 
   return (
-    <div className="flex h-full w-full">
+    <div className="flex size-full flex-col gap-4 p-4">
       <ResizablePanelGroup direction="horizontal" className="flex-grow">
         <ResizablePanel
           defaultSize={25}
@@ -703,30 +699,23 @@ export default function FlashcardsPage() {
         >
           {renderFlashcardsList()}
         </ResizablePanel>
-        <ResizableHandle className="bg-muted" />
+        <ResizableHandle className="w-2" />
         <ResizablePanel
           defaultSize={75}
           minSize={50}
           className="flex flex-col overflow-hidden"
         >
-          <ResizablePanelGroup
-            direction="vertical"
-            className="h-full flex-grow"
-          >
+          <ResizablePanelGroup direction="vertical">
             <ResizablePanel
-              defaultSize={70}
+              defaultSize={50}
               minSize={40}
               className="flex flex-col overflow-hidden"
             >
               {renderFlashcardViewer()}
             </ResizablePanel>
-            <ResizableHandle className="bg-muted" />
-            <ResizablePanel
-              defaultSize={30}
-              minSize={20}
-              className="flex flex-col overflow-hidden"
-            >
-              {renderWhiteboard()}
+            <ResizableHandle className="my-1 h-2" />
+            <ResizablePanel defaultSize={50} minSize={20}>
+              <Whiteboard header />
             </ResizablePanel>
           </ResizablePanelGroup>
         </ResizablePanel>
