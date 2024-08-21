@@ -671,12 +671,12 @@ export default function FlashcardsPage() {
 
   if (isMobile) {
     return (
-      <div className="flex h-full w-full flex-col">
+      <div className="flex h-full w-full flex-col p-4">
         {renderFlashcardViewer()}
         <div className="flex justify-center">
           <Drawer>
             <DrawerTrigger asChild>
-              <Button className="mb-2" variant="secondary" size="xs">
+              <Button className="mt-4" variant="secondary" size="sm">
                 <List className="mr-2 h-4 w-4" /> Flashcards list
               </Button>
             </DrawerTrigger>
