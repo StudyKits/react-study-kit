@@ -44,13 +44,12 @@ export default function GuidePage({
   useEffect(() => {
     const defaultGuide = params.category ? params.category : guides[0]?.path;
 
-    const defaultPage = params.guide
-      ? params.guide
-      : guides.find((guide) => guide.path === defaultGuide)?.sections[0]
-          ?.pages[0]?.path;
+    const defaultPage = guides.find((guide) => guide.path === defaultGuide)
+      ?.sections[0]?.pages[0];
 
     setSelectedGuide(defaultGuide);
-    setSelectedPagePath(defaultPage);
+    setSelectedPage(defaultPage);
+    setSelectedPagePath(defaultPage?.path);
   }, [params.category, params.guide]);
 
   useEffect(() => {
@@ -71,6 +70,7 @@ export default function GuidePage({
       newGuide.sections[0].pages.length > 0
     ) {
       // Set the first page of the selected guide
+      setSelectedPage(newGuide.sections[0].pages[0]);
       setSelectedPagePath(newGuide.sections[0].pages[0].path);
     } else {
       // If no pages are available, set selectedPagePath to null
@@ -85,9 +85,9 @@ export default function GuidePage({
   const currentGuide = guides.find((guide) => guide.path === selectedGuide);
 
   return (
-    <div className="flex h-full w-full flex-col gap-4 p-4 md:flex-row">
+    <div className="flex h-[calc(100vh-56px)] flex-col gap-4 p-4 sm:size-full sm:flex-row">
       {/* Mobile View */}
-      <div className="flex flex-col gap-1 p-4 md:hidden">
+      <div className="flex flex-col gap-2 sm:hidden">
         <Select value={selectedGuide || ""} onValueChange={handleGuideChange}>
           <SelectTrigger className="w-full">
             <SelectValue placeholder="Select a Guide" />
@@ -174,14 +174,14 @@ export default function GuidePage({
       </Card>
 
       {/* Content Area */}
-      <Card className="flex size-full flex-col rounded-lg md:w-3/4">
+      <Card className="flex size-full flex-col overflow-auto">
         <div className="flex h-[42px] items-center space-x-2 border-b-2 px-4 py-2 text-sm">
           {selectedPage?.pageTitle}
         </div>
         <div className="flex-1 overflow-auto rounded-b-lg">
           {selectedPagePath ? (
             <MDXProvider>
-              <div className="markdown-body bg-inherit p-4">
+              <div className="markdown-body size-full bg-inherit p-4">
                 <MDXComponent />
               </div>
             </MDXProvider>
