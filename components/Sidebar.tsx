@@ -23,9 +23,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaCoffee, FaHourglass, FaStopwatch, FaTree } from "react-icons/fa";
 import { MdOutlineFeedback } from "react-icons/md";
-import { SiDiscord } from "react-icons/si";
+import { SiDiscord, SiReddit } from "react-icons/si";
 
-import { joinDiscord } from "@/lib/constants";
+import { joinDiscord, joinReddit } from "@/lib/constants";
 import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 import { cn } from "@/lib/utils";
 
@@ -318,8 +318,23 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
                   </Hint>
                 </div>
               </FeedbackDialog>
-              <Link
+              <a
+                href={joinReddit}
+                target="_blank"
+                className={cn(
+                  "flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
+                )}
+              >
+                <Hint description={"Reddit Community"} sideOffset={15}>
+                  <div className="flex items-center gap-3">
+                    <SiReddit className="h-7 w-7" />
+                    {isExpanded && <span className="">Reddit</span>}
+                  </div>
+                </Hint>
+              </a>
+              <a
                 href={joinDiscord}
+                target="_blank"
                 className={cn(
                   "flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
                 )}
@@ -330,7 +345,7 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
                     {isExpanded && <span className="">Discord</span>}
                   </div>
                 </Hint>
-              </Link>
+              </a>
               {/* <Link
                 href={"/settings"}
                 className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-primary"
