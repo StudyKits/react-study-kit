@@ -116,7 +116,7 @@ export default function MarketingPage() {
         message={bannerMessages}
         type="banner-promotions"
         dismissible={false}
-        timer={3000}
+        timer={30000}
       />
       <Header />
       {/* Main content */}
