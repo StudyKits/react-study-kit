@@ -198,7 +198,7 @@ export default function DesignSystemPage() {
       <div className="flex-1 justify-center text-center">Loading Skeleton</div>
       <div className="flex-1 space-x-4">
         <div className="flex items-center space-x-4">
-          <Skeleton className="h-12 w-12 rounded-full" />
+          <Skeleton className="rounded-full h-12 w-12" />
           <div className="space-y-2">
             <Skeleton className="h-4 w-[250px]" />
             <Skeleton className="h-4 w-[200px]" />
@@ -214,9 +214,12 @@ export default function DesignSystemPage() {
       <div className="flex-1 justify-center text-center">Banner</div>
       <div className="flex-1 space-x-4">
         <div className="flex flex-col items-center space-y-4">
-          <Banner message={["News"]} type="banner-news" />
-          <Banner message={["Promotions"]} type="banner-promotions" />
-          <Banner message={["Site Status"]} type="banner-site-status" />
+          <Banner message={[{ text: "News" }]} type="banner-news" />
+          <Banner message={[{ text: "Promotions" }]} type="banner-promotions" />
+          <Banner
+            message={[{ text: "Site Status" }]}
+            type="banner-site-status"
+          />
         </div>
       </div>
     </div>

@@ -50,7 +50,9 @@ import { Id } from "@/convex/_generated/dataModel";
 import { Deck, Flashcard } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-const flashcardFlipMessage = ["Click or tap on the flashcard to flip it!"];
+const flashcardFlipMessage = [
+  { text: "Click or tap on the flashcard to flip it!" },
+];
 const flashcardFlipBannerType: BannerVariant = "banner-promotions";
 
 export default function FlashcardsPage() {
