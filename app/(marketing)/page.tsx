@@ -21,7 +21,6 @@ import Banner from "@/components/Banner";
 import Community from "@/components/Community";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import GradualSpacing from "@/components/magicui/gradual-spacing";
 import SparklesText from "@/components/magicui/sparkles-text";
 import TypingAnimation from "@/components/magicui/typing-animation";
 import Pricing from "@/components/Pricing";
@@ -248,10 +247,9 @@ export default function MarketingPage() {
             <h2 className="text-base font-semibold leading-7 text-primary">
               Your React Studying Begins Here
             </h2>
-            <GradualSpacing
-              className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl"
-              text="All the tools you need to excel in React"
-            />
+            <p className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl">
+              All the tools you need to excel in React
+            </p>
             <p className="mt-6 text-lg leading-8 text-muted-foreground">
               From foundational concepts to advanced topics, ReactStudyKit
               offers an expansive suite of learning materials, interactive
