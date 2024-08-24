@@ -18,9 +18,9 @@ import { useRouter } from "next/navigation";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import Banner from "@/components/Banner";
+import Community from "@/components/Community";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import GradualSpacing from "@/components/magicui/gradual-spacing";
 import SparklesText from "@/components/magicui/sparkles-text";
 import TypingAnimation from "@/components/magicui/typing-animation";
 import Pricing from "@/components/Pricing";
@@ -214,7 +214,7 @@ export default function MarketingPage() {
         {/* Question Types Section */}
         <div className="mx-auto mt-8 max-w-7xl px-6 sm:mt-16 lg:px-8">
           <h2 className="text-center text-lg font-semibold leading-8 dark:text-white">
-            Elevate Your Code: Tackle Web Dev with Engaging Challenges!
+            Tackle Web Dev with Engaging Challenges!
           </h2>
           <div className="mx-auto mt-10 grid max-w-lg grid-cols-1 items-center justify-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-3 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-5">
             <div className="flex flex-col items-center">
@@ -255,10 +255,9 @@ export default function MarketingPage() {
             <h2 className="text-base font-semibold leading-7 text-primary">
               Your React Studying Begins Here
             </h2>
-            <GradualSpacing
-              className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl"
-              text="All the tools you need to excel in React"
-            />
+            <p className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl">
+              All the tools you need to excel in React
+            </p>
             <p className="mt-6 text-lg leading-8 text-muted-foreground">
               From foundational concepts to advanced topics, ReactStudyKit
               offers an expansive suite of learning materials, interactive
@@ -350,6 +349,8 @@ export default function MarketingPage() {
             </dl>
           </div>
         </div>
+
+        <Community />
 
         {/* Stats */}
         {flagMarketingPageStatsSection && <Stats />}
