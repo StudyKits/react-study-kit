@@ -50,7 +50,9 @@ import { cn } from "@/lib/utils";
 
 import Whiteboard from "../topics/[topic]/[challenge]/Panels/Whiteboard";
 
-const flashcardFlipMessage = ["Click or tap on the flashcard to flip it!"];
+const flashcardFlipMessage = [
+  { text: "Click or tap on the flashcard to flip it!" },
+];
 const flashcardFlipBannerType: BannerVariant = "banner-promotions";
 
 export default function FlashcardsPage() {

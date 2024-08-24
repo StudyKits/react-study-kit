@@ -92,9 +92,12 @@ const secondaryFeatures = [
 ];
 
 const bannerMessages = [
-  "Join our free beta and shape our learning platform with your feedback!",
-  "New features added weekly!",
-  "Check out our flashcards feature!",
+  {
+    text: "Join our free beta and shape our learning platform with your feedback!",
+  },
+  { text: "New features added weekly!" },
+  { text: "Check out our flashcards feature!", url: "/flashcards" },
+  { text: "Click here  to check out helpful resources!", url: "/resources" },
 ];
 
 export default function MarketingPage() {
@@ -109,7 +112,12 @@ export default function MarketingPage() {
 
   return (
     <div className="">
-      <Banner message={bannerMessages} type="banner-promotions" />
+      <Banner
+        message={bannerMessages}
+        type="banner-promotions"
+        dismissible={false}
+        timer={30000}
+      />
       <Header />
       {/* Main content */}
       <main className="pb-24">
