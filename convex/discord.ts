@@ -20,6 +20,45 @@ const formatFieldMessage = (
   }
 };
 
+const generateGithubIssueLink = ({
+  email,
+  message,
+}: {
+  email?: string;
+  message: string;
+}) => {
+  let feedbackMessage = message.trim();
+  let feedbackSnippet = feedbackMessage.substring(0, 40).trim();
+
+  if (feedbackMessage.length > feedbackSnippet.length) {
+    feedbackSnippet += "...";
+  }
+
+  if (email) {
+    feedbackMessage = `${encodeURIComponent(`Email: ${email}`)}\n\n${feedbackMessage}`;
+  }
+
+  const issueTitle = `Feedback - ${feedbackSnippet}`;
+  let linkPrefix = `[link](https://github.com/StudyKits/react-study-kit/issues/new?title=${encodeURIComponent(issueTitle)}&labels=feedback&projects=StudyKits/1&body=`;
+  let linkSuffix = `)`;
+  let maxBodyLength = 1024 - (linkPrefix.length + linkSuffix.length);
+  let encodedFeedback = encodeURIComponent(feedbackMessage);
+
+  // Truncating message to ensure that the url stays within 1024 characters
+  if (encodedFeedback.length > maxBodyLength) {
+    let safeCutOff = maxBodyLength - 3;
+
+    if (encodedFeedback.lastIndexOf("%", safeCutOff) > safeCutOff - 3) {
+      safeCutOff = encodedFeedback.lastIndexOf("%", safeCutOff);
+    }
+
+    encodedFeedback = encodedFeedback.substring(0, safeCutOff) + "...";
+  }
+
+  const githubIssueLink = linkPrefix + encodedFeedback + linkSuffix;
+  return githubIssueLink;
+};
+
 export const sendFeedbackToChannel = internalAction({
   args: {
     ...feedbackSchema,
@@ -29,7 +68,7 @@ export const sendFeedbackToChannel = internalAction({
     userId: v.optional(v.id("users")),
   },
   handler: async (_ctx, args) => {
-    const embeddedMessage = {
+    const feedbackEmbed = {
       title: "Feedback",
       description: args.message ? `>>> ${args.message}` : "_",
       author: args.userEmail
@@ -76,19 +115,36 @@ export const sendFeedbackToChannel = internalAction({
             "code",
           ),
         },
+        {
+          name: "Create Issue",
+          value: generateGithubIssueLink({
+            email: args.userEmail,
+            message: args.message,
+          }),
+        },
       ],
     };
 
     const discordFeedbackWebhook = process.env.DISCORD_FEEDBACK_WEBHOOK;
 
     if (discordFeedbackWebhook) {
-      await fetch(discordFeedbackWebhook, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ embeds: [cleanObject(embeddedMessage)] }),
-      });
+      try {
+        const response = await fetch(discordFeedbackWebhook, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            embeds: [cleanObject(feedbackEmbed)],
+          }),
+        });
+
+        if (!response.ok) {
+          throw response;
+        }
+      } catch (error) {
+        console.error(error);
+      }
     }
   },
 });
