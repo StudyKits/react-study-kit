@@ -71,7 +71,7 @@ export const getTitleByHandle = (handle: string) => {
 export const cleanObject = <T extends object>(obj: T) => {
   return Object.fromEntries(
     Object.entries(obj).filter(([, value]) => value !== undefined),
-  );
+  ) as Partial<{ [K in keyof T]-?: Exclude<T[K], undefined> }>;
 };
 
 // Utility function to check if an object is empty
