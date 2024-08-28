@@ -671,14 +671,115 @@ export default function FlashcardsPage() {
     );
   };
 
+  const renderFlashcardViewerMobile = () => {
+    return (
+      <Card className="flex size-full flex-col rounded-lg">
+        <div className="flex h-[42px] items-center justify-between space-x-2 border-b-2 px-4 py-2 text-sm">
+          {currentCard?.topic}
+          <div className="flex flex-col text-xxs">
+            <div className="flex items-center space-x-1 text-red-500">
+              <span className="font-semibold">{toReviewCards.size}</span>
+              <span className="font-semibold">To Review</span>
+            </div>
+            <div className="flex items-center space-x-1 text-green-500">
+              <span className="font-semibold">{reviewedCards.size}</span>
+              <span className="font-semibold">Reviewed</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex h-full w-full flex-col justify-between overflow-auto rounded-lg p-4 shadow-md">
+          <Banner
+            message={flashcardFlipMessage}
+            type={flashcardFlipBannerType}
+          />
+          <div
+            onClick={flipCard}
+            className="flex flex-1 cursor-pointer flex-col items-center justify-center"
+          >
+            {flipped ? (
+              <>
+                <div className="text-center text-xl font-semibold">
+                  {currentCard?.answer}
+                </div>
+                {currentCard?.resources && (
+                  <div className="mt-4">
+                    {currentCard.resources.map((resource, index) => (
+                      <a
+                        key={index}
+                        href={resource.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block text-blue-500 hover:text-blue-600"
+                      >
+                        {resource.title}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="text-center text-xl font-semibold">
+                {currentCard?.question}
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="flex items-center justify-between p-2 align-middle">
+          <Button
+            className="flex items-center space-x-2 text-sm"
+            variant={"secondary"}
+            onClick={goToPrevCard}
+            size={"sm"}
+          >
+            Prev
+          </Button>
+          <Button
+            onClick={markAsToReview}
+            className="rounded-lg border hover:bg-red-300"
+            variant={"secondary"}
+            size={"sm"}
+            isIcon
+          >
+            <X className="text-red-500" />
+          </Button>
+          <Button
+            onClick={flipCard}
+            className="rounded-lg border"
+            variant={"secondary"}
+            size={"sm"}
+          >
+            Flip Card
+          </Button>
+          <Button
+            onClick={markAsKnow}
+            className="rounded-lg border hover:bg-green-300"
+            variant={"secondary"}
+            isIcon
+            size={"sm"}
+          >
+            <Check className="text-green-500" />
+          </Button>
+          <Button
+            className="flex items-center space-x-2 text-sm"
+            variant={"secondary"}
+            onClick={goToNextCard}
+            size={"sm"}
+          >
+            Next
+          </Button>
+        </div>
+      </Card>
+    );
+  };
+
   if (isMobile) {
     return (
-      <div className="flex h-full w-full flex-col p-4">
-        {renderFlashcardViewer()}
+      <div className="flex h-[calc(100vh-56px)] w-full flex-col gap-4 p-4">
         <div className="flex justify-center">
           <Drawer>
             <DrawerTrigger asChild>
-              <Button className="mt-4" variant="secondary" size="sm">
+              <Button className="" variant="secondary" size="sm">
                 <List className="mr-2 h-4 w-4" /> Flashcards list
               </Button>
             </DrawerTrigger>
@@ -687,6 +788,7 @@ export default function FlashcardsPage() {
             </DrawerContent>
           </Drawer>
         </div>
+        {renderFlashcardViewerMobile()}
       </div>
     );
   }
