@@ -387,8 +387,8 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
         </nav>
       </div>
 
-      {/* Static sidebar for mobile */}
-      <div className="sticky top-0 z-40 flex h-14 items-center gap-x-6 border-b border-gray-800 px-6 py-1 shadow-sm lg:hidden">
+      {/* Static top header for mobile */}
+      <div className="flex h-14 items-center gap-x-6 border-b border-gray-800 bg-inherit px-6 py-1 shadow-sm lg:hidden">
         <button
           type="button"
           className="-m-2.5 p-2.5 text-gray-400 lg:hidden"

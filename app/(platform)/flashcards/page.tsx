@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { useConvex, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { Check, List, MoreHorizontal, X } from "lucide-react";
@@ -48,6 +48,7 @@ import { Id } from "@/convex/_generated/dataModel";
 import { Deck, Flashcard } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+import Loading from "../loading";
 import Whiteboard from "../topics/[topic]/[challenge]/Panels/Whiteboard";
 
 const flashcardFlipMessage = [
@@ -103,8 +104,14 @@ export default function FlashcardsPage() {
   const [isEditDeckDialogOpen, setIsEditDeckDialogOpen] = useState(false);
   const [modifyingDeck, setModifyingDeck] = useState<Deck>();
   const [modifyingFlashcard, setModifyingFlashcard] = useState<Flashcard>();
-
+  const [loading, setLoading] = useState(true);
   const isMobile = screenWidth < 768 || screenHeight < 768;
+
+  useEffect(() => {
+    if (screenHeight && screenWidth) {
+      setLoading(false);
+    }
+  }, [screenHeight, screenWidth]);
 
   const selectedDeck =
     decks.find((deck) => deck.id === selectedDeckId) ?? decks[0];
@@ -593,6 +600,7 @@ export default function FlashcardsPage() {
           <Banner
             message={flashcardFlipMessage}
             type={flashcardFlipBannerType}
+            dismissible
           />
           <div
             onClick={flipCard}
@@ -692,6 +700,7 @@ export default function FlashcardsPage() {
           <Banner
             message={flashcardFlipMessage}
             type={flashcardFlipBannerType}
+            dismissible
           />
           <div
             onClick={flipCard}
@@ -773,9 +782,13 @@ export default function FlashcardsPage() {
     );
   };
 
+  if (loading) {
+    return <Loading />;
+  }
+
   if (isMobile) {
     return (
-      <div className="flex h-[calc(100vh-56px)] w-full flex-col gap-4 p-4">
+      <div className="flex size-full flex-col gap-4 p-4">
         <div className="flex justify-center">
           <Drawer>
             <DrawerTrigger asChild>

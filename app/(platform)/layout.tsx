@@ -12,7 +12,7 @@ export default function PlatformLayout({
   const [sidebarWidth, setSidebarWidth] = useState("w-14");
 
   return (
-    <>
+    <div className="h-screen w-screen">
       <Sidebar setExpandedWidth={setSidebarWidth} />
       <main
         className={`h-[calc(100vh-56px)] transition-all duration-300 ease-in-out lg:h-screen ${
@@ -21,6 +21,6 @@ export default function PlatformLayout({
       >
         {children}
       </main>
-    </>
+    </div>
   );
 }
