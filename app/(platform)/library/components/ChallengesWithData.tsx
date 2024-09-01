@@ -74,7 +74,7 @@ export default function ChallengesWithData({
       data.filter(
         (challenge: Challenge) =>
           challenge.title.toLowerCase().includes(search.toLowerCase()) &&
-          (!selectedTopic || challenge.topic === selectedTopic) &&
+          (selectedTopic === "all" || challenge.topic === selectedTopic) &&
           (filterByCompletion === "all" ||
             (filterByCompletion === "completed" && challenge.isCompleted) ||
             (filterByCompletion === "notCompleted" && !challenge.isCompleted)),
@@ -91,7 +91,7 @@ export default function ChallengesWithData({
   }
 
   return (
-    <div className="flex size-full flex-col gap-4 p-4">
+    <div className="flex size-full flex-col gap-4 p-2 md:p-4">
       <div className="flex w-full flex-col justify-center gap-4 sm:mx-0 sm:justify-between lg:flex-row">
         <Input
           placeholder="Search by challenge title..."

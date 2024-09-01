@@ -26,7 +26,7 @@ export default function CustomPanel({
       </div>
 
       {/* Content with overflow handling */}
-      <div className="flex-1 overflow-y-auto p-4">{children}</div>
+      <div className="flex-1 overflow-auto p-4">{children}</div>
     </div>
   );
 }
