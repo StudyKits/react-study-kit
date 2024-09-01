@@ -31,7 +31,16 @@ export type Deck = {
 export type Challenge = {
   id: string;
   description: string;
-  difficulty: string;
+  difficulty:
+    | "easy"
+    | "medium"
+    | "hard"
+    | "default"
+    | "outline"
+    | "secondary"
+    | "destructive"
+    | null
+    | undefined;
   handle: string;
   title: string;
   topic: string;
@@ -110,4 +119,22 @@ export interface Guide {
   category: string;
   path: string;
   sections: Section[];
+}
+
+export interface FindTheBugQuestion {
+  id: number;
+  topic: "react" | "javascript" | "typescript" | "css" | "html";
+  code: string;
+  question: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+  incorrectExplanations: {
+    [key: string]: string;
+  };
+  hint: string;
+  resources: {
+    text: string;
+    url: string;
+  }[];
 }

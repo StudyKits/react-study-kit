@@ -9,15 +9,16 @@ import {
   Transition,
   TransitionChild,
 } from "@headlessui/react";
-import { DocumentDuplicateIcon, HomeIcon } from "@heroicons/react/20/solid";
+import { DocumentDuplicateIcon } from "@heroicons/react/20/solid";
 import {
   Bars3Icon,
+  ChartPieIcon,
   CommandLineIcon,
   RectangleStackIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
-import { PanelLeftClose, PanelRightClose, Vote } from "lucide-react";
+import { BugIcon, LibraryIcon, PanelLeftClose, PanelRightClose, Vote } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -36,11 +37,29 @@ import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Skeleton } from "./ui/skeleton";
 
 const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: HomeIcon, current: false },
+  {
+    name: "Dashboard",
+    href: "/dashboard",
+    icon: ChartPieIcon,
+    current: false,
+  },
   {
     name: "Topics",
     href: "/topics",
     icon: CommandLineIcon,
+    current: false,
+    children: [
+      { name: "React", href: "/topics/react", current: false },
+      { name: "JavaScript", href: "/topics/javascript", current: false },
+      { name: "TypeScript", href: "/topics/typescript", current: false },
+      { name: "HTML", href: "/topics/html", current: false },
+      { name: "CSS", href: "/topics/css", current: false },
+    ],
+  },
+  {
+    name: "Library",
+    href: "/library",
+    icon: LibraryIcon,
     current: false,
     children: [
       { name: "React", href: "/topics/react", current: false },
@@ -92,6 +111,12 @@ const navigation = [
     ],
   },
   { name: "Polls", href: "/polls", icon: Vote, current: false },
+  {
+    name: "Find the bug",
+    href: "/find-the-bug",
+    icon: BugIcon,
+    current: false,
+  },
 ];
 
 interface SidebarProps {
@@ -178,13 +203,13 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
                 </TransitionChild>
 
                 <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black px-6 pb-2 ring-1 ring-white/10">
-                  <div className="flex h-16 shrink-0 items-center">
+                  <div className="flex h-16 shrink-0 items-center gap-1">
                     <a href="/">
                       <Image
                         src="/logo.png"
                         alt="ReactStudyKit logo"
-                        width={75}
-                        height={75}
+                        width={50}
+                        height={50}
                       />
                     </a>
                     <span className="text-white">ReactStudyKit</span>
@@ -200,6 +225,7 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
                               item.current
                                 ? "bg-gray-800 text-white"
                                 : "text-gray-400 hover:bg-gray-700 hover:text-white",
+                              "group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6",
                             )}
                           >
                             <item.icon

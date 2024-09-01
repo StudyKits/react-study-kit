@@ -32,7 +32,10 @@ const nextConfig = {
     missingSuspenseWithCSRBailout: false,
   },
   images: {
-    remotePatterns: [{ hostname: "tailwindui.com" }],
+    remotePatterns: [
+      { hostname: "tailwindui.com" },
+      { hostname: "images.unsplash.com" },
+    ],
   },
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
 };
