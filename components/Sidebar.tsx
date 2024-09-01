@@ -18,7 +18,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
-import { BugIcon, LibraryIcon, PanelLeftClose, PanelRightClose } from "lucide-react";
+import { BugIcon, LibraryIcon, PanelLeftClose, PanelRightClose, Vote } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -110,6 +110,7 @@ const navigation = [
       },
     ],
   },
+  { name: "Polls", href: "/polls", icon: Vote, current: false },
   {
     name: "Find the bug",
     href: "/find-the-bug",

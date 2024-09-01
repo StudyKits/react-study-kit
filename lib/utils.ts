@@ -74,7 +74,15 @@ export const cleanObject = <T extends object>(obj: T) => {
   ) as Partial<{ [K in keyof T]-?: Exclude<T[K], undefined> }>;
 };
 
-// Utility function to check if an object is empty
 export const isEmptyObject = (obj: any): boolean => {
   return obj && Object.keys(obj).length === 0 && obj.constructor === Object;
 };
+
+export function getAdminIds(): string[] {
+  const adminIdsString = process.env.ADMIN_IDS;
+  if (!adminIdsString) {
+    console.warn("ADMIN_IDS environment variable is not set");
+    return [];
+  }
+  return adminIdsString.split(",");
+}

@@ -89,4 +89,26 @@ export default defineSchema({
     ),
     userId: v.id("users"),
   }).index("by_userId", ["userId"]),
+  polls: defineTable({
+    question: v.string(),
+    options: v.array(v.string()),
+    startAt: v.number(),
+    endAt: v.number(),
+    createdAt: v.number(),
+  })
+    .index("by_startAt", ["startAt"])
+    .index("by_endAt", ["endAt"]),
+  votes: defineTable({
+    pollId: v.id("polls"),
+    optionIndex: v.number(),
+    userId: v.string(),
+  })
+    .index("by_poll", ["pollId"])
+    .index("by_poll_and_user", ["pollId", "userId"]),
+  suggestedPolls: defineTable({
+    question: v.string(),
+    options: v.array(v.string()),
+    suggestedBy: v.string(),
+    status: v.string(), // "pending", "approved", "rejected"
+  }),
 });
