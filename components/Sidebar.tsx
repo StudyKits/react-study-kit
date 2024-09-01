@@ -17,7 +17,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
-import { PanelLeftClose, PanelRightClose } from "lucide-react";
+import { BugIcon, PanelLeftClose, PanelRightClose } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -90,6 +90,12 @@ const navigation = [
         current: false,
       },
     ],
+  },
+  {
+    name: "Find the bug",
+    href: "/find-the-bug",
+    icon: BugIcon,
+    current: false,
   },
 ];
 
@@ -177,13 +183,13 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
                 </TransitionChild>
 
                 <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black px-6 pb-2 ring-1 ring-white/10">
-                  <div className="flex h-16 shrink-0 items-center">
+                  <div className="flex h-16 shrink-0 items-center gap-1">
                     <a href="/">
                       <Image
                         src="/logo.png"
                         alt="ReactStudyKit logo"
-                        width={75}
-                        height={75}
+                        width={50}
+                        height={50}
                       />
                     </a>
                     <span className="text-white">ReactStudyKit</span>
@@ -199,6 +205,7 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
                               item.current
                                 ? "bg-gray-800 text-white"
                                 : "text-gray-400 hover:bg-gray-700 hover:text-white",
+                              "group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6",
                             )}
                           >
                             <item.icon
