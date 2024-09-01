@@ -31,7 +31,16 @@ export type Deck = {
 export type Challenge = {
   id: string;
   description: string;
-  difficulty: string;
+  difficulty:
+    | "easy"
+    | "medium"
+    | "hard"
+    | "default"
+    | "outline"
+    | "secondary"
+    | "destructive"
+    | null
+    | undefined;
   handle: string;
   title: string;
   topic: string;

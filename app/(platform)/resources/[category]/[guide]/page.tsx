@@ -85,7 +85,7 @@ export default function GuidePage({
   const currentGuide = guides.find((guide) => guide.path === selectedGuide);
 
   return (
-    <div className="flex h-[calc(100vh-56px)] flex-col gap-4 p-4 sm:size-full sm:flex-row">
+    <div className="flex h-[calc(100vh-56px)] flex-col gap-2 p-4 sm:size-full sm:flex-row">
       {/* Mobile View */}
       <div className="flex flex-col gap-2 sm:hidden">
         <Select value={selectedGuide || ""} onValueChange={handleGuideChange}>
