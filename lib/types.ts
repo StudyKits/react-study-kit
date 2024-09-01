@@ -120,3 +120,21 @@ export interface Guide {
   path: string;
   sections: Section[];
 }
+
+export interface FindTheBugQuestion {
+  id: number;
+  topic: "react" | "javascript" | "typescript" | "css" | "html";
+  code: string;
+  question: string;
+  options: string[];
+  correctAnswer: string;
+  explanation: string;
+  incorrectExplanations: {
+    [key: string]: string;
+  };
+  hint: string;
+  resources: {
+    text: string;
+    url: string;
+  }[];
+}
