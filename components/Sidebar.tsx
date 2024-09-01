@@ -9,9 +9,10 @@ import {
   Transition,
   TransitionChild,
 } from "@headlessui/react";
-import { DocumentDuplicateIcon, HomeIcon } from "@heroicons/react/20/solid";
+import { DocumentDuplicateIcon } from "@heroicons/react/20/solid";
 import {
   Bars3Icon,
+  ChartPieIcon,
   CommandLineIcon,
   RectangleStackIcon,
   XMarkIcon,
@@ -36,10 +37,28 @@ import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Skeleton } from "./ui/skeleton";
 
 const navigation = [
-  { name: "Dashboard", href: "/dashboard", icon: HomeIcon, current: false },
+  {
+    name: "Dashboard",
+    href: "/dashboard",
+    icon: ChartPieIcon,
+    current: false,
+  },
   {
     name: "Topics",
     href: "/topics",
+    icon: CommandLineIcon,
+    current: false,
+    children: [
+      { name: "React", href: "/topics/react", current: false },
+      { name: "JavaScript", href: "/topics/javascript", current: false },
+      { name: "TypeScript", href: "/topics/typescript", current: false },
+      { name: "HTML", href: "/topics/html", current: false },
+      { name: "CSS", href: "/topics/css", current: false },
+    ],
+  },
+  {
+    name: "Library",
+    href: "/library",
     icon: CommandLineIcon,
     current: false,
     children: [
