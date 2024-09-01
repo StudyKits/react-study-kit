@@ -18,7 +18,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
-import { PanelLeftClose, PanelRightClose } from "lucide-react";
+import { LibraryIcon, PanelLeftClose, PanelRightClose } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -59,7 +59,7 @@ const navigation = [
   {
     name: "Library",
     href: "/library",
-    icon: CommandLineIcon,
+    icon: LibraryIcon,
     current: false,
     children: [
       { name: "React", href: "/topics/react", current: false },
