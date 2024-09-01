@@ -81,3 +81,13 @@
 .markdown-body ol {
   padding-left: 2em;
 }
+
+/* Custom Tailwind class for Confetti */
+.confetti-container {
+  @apply fixed left-0 top-0 h-full max-h-full w-full max-w-full overflow-hidden;
+  z-index: 50; /* Adjust z-index as needed */
+}
+
+canvas.react-confetti {
+  @apply h-full w-full; /* Ensure it covers the full viewport */
+}
