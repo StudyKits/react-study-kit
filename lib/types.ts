@@ -138,3 +138,7 @@ export interface FindTheBugQuestion {
     url: string;
   }[];
 }
+
+export type TopicColors = {
+  [key: string]: string;
+};

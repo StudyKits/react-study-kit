@@ -106,3 +106,41 @@ export const logDailyVisit = mutation({
     });
   },
 });
+
+export const getActivityCountsByMonth = query({
+  args: {
+    startTimestamp: v.number(),
+    endTimestamp: v.number(),
+  },
+  handler: async (ctx, args) => {
+    const user = await getConvexUser(ctx);
+
+    const activities = await ctx.db
+      .query("activities")
+      .withIndex("by_userId", (q) => q.eq("userId", user._id))
+      .filter((q) =>
+        q.and(
+          q.gte(q.field("_creationTime"), args.startTimestamp),
+          q.lt(q.field("_creationTime"), args.endTimestamp),
+        ),
+      )
+      .collect();
+
+    const monthlyCounts = new Map();
+
+    activities.forEach((activity) => {
+      const date = new Date(activity._creationTime);
+      const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+      monthlyCounts.set(monthKey, (monthlyCounts.get(monthKey) || 0) + 1);
+    });
+
+    const result = Array.from(monthlyCounts.entries()).map(
+      ([month, count]) => ({
+        month,
+        activities: count,
+      }),
+    );
+
+    return result.sort((a, b) => a.month.localeCompare(b.month));
+  },
+});
