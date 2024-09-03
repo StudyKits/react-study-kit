@@ -43,31 +43,31 @@ const topics: topicsHeader[] = [
   {
     title: "React",
     description: "Component-based UI & hooks",
-    href: "/topics/react",
+    href: "/library/react",
     iconName: "react",
   },
   {
     title: "JavaScript",
     description: "Cover ES6+ features, closures, and event loop intricacies.",
-    href: "/topics/javascript",
+    href: "/library/javascript",
     iconName: "javascript",
   },
   {
     title: "TypeScript",
     description: "JavaScript with types",
-    href: "/topics/typescript",
+    href: "/library/typescript",
     iconName: "typescript",
   },
   {
     title: "HTML",
     description: "Webpage structure essentials",
-    href: "/topics/html",
+    href: "/library/html",
     iconName: "html",
   },
   {
     title: "CSS",
     description: "Styling & layout basics",
-    href: "/topics/css",
+    href: "/library/css",
     iconName: "css",
   },
 ];
@@ -76,15 +76,15 @@ const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: HomeIcon, current: false },
   {
     name: "Topics",
-    href: "/topics",
+    href: "/library",
     icon: CommandLineIcon,
     current: false,
     children: [
-      { name: "React", href: "/topics/react", current: false },
-      { name: "JavaScript", href: "/topics/javascript", current: false },
-      { name: "TypeScript", href: "/topics/typescript", current: false },
-      { name: "HTML", href: "/topics/html", current: false },
-      { name: "CSS", href: "/topics/css", current: false },
+      { name: "React", href: "/library/react", current: false },
+      { name: "JavaScript", href: "/library/javascript", current: false },
+      { name: "TypeScript", href: "/library/typescript", current: false },
+      { name: "HTML", href: "/library/html", current: false },
+      { name: "CSS", href: "/library/css", current: false },
     ],
   },
   {
@@ -149,7 +149,7 @@ export default function Header() {
               height={50}
             />
           </a>
-          <span className="ml-2 font-bold text-primary">ReactStudyKit</span>
+          <span className="ml-2 font-bold text-white">ReactStudyKit</span>
         </div>
         <div className="flex lg:hidden">
           <button
@@ -270,7 +270,7 @@ export default function Header() {
             <AuthLoading>
               <div className="flex space-x-4">
                 {/* <Skeleton className="h-8 w-[90px]" /> */}
-                <Skeleton className="h-8 w-8 rounded-full" />
+                <Skeleton className="rounded-full h-8 w-8" />
               </div>
             </AuthLoading>
           </>

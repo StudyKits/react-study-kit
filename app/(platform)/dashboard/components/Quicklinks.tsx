@@ -10,10 +10,10 @@ interface QuickLink {
 
 const quickLinks: QuickLink[] = [
   {
-    title: "Topics",
+    title: "Library",
     description:
       "Dive into a wide range of topics from CSS to TypeScript. Explore tutorials, challenges, and in-depth articles tailored to all levels. Perfect your skills, one topic at a time.",
-    path: "/topics",
+    path: "/library",
   },
   {
     title: "Flashcards",
