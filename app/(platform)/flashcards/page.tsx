@@ -48,8 +48,8 @@ import { Id } from "@/convex/_generated/dataModel";
 import { Deck, Flashcard } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+import Whiteboard from "../library/[topic]/[challenge]/Panels/Whiteboard";
 import Loading from "../loading";
-import Whiteboard from "../topics/[topic]/[challenge]/Panels/Whiteboard";
 
 const flashcardFlipMessage = [
   { text: "Click or tap on the flashcard to flip it!" },

@@ -183,7 +183,7 @@ export default function MarketingPage() {
 
               <div className="mt-10 flex items-center gap-x-6">
                 <Button variant="default">
-                  <a href="/topics/react">Try a challenge</a>
+                  <a href="/library/react">Try a challenge</a>
                 </Button>
                 <Button variant="ghost">
                   <a href="/flashcards">
@@ -322,7 +322,7 @@ export default function MarketingPage() {
                 width={2432}
                 height={1442}
                 onClick={() =>
-                  router.push("/topics/react/local-storage-input", {
+                  router.push("/library/react/local-storage-input", {
                     scroll: false,
                   })
                 }

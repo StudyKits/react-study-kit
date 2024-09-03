@@ -124,7 +124,7 @@ export default function ChallengesWithData() {
             <div
               key={challenge.id}
               onClick={() =>
-                router.push(`/topics/${challenge.topic}/${challenge.handle}`)
+                router.push(`/library/${challenge.topic}/${challenge.handle}`)
               }
               className="flex cursor-pointer rounded-lg border bg-transparent p-2 hover:bg-secondary"
             >
@@ -166,7 +166,7 @@ export default function ChallengesWithData() {
                       onClick={(e) => {
                         e.stopPropagation(); // Prevent card click event
                         navigator.clipboard.writeText(
-                          `/topics/${challenge.topic}/${challenge.handle}`,
+                          `/library/${challenge.topic}/${challenge.handle}`,
                         );
                       }}
                     >

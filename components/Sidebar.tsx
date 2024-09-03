@@ -13,17 +13,23 @@ import { DocumentDuplicateIcon } from "@heroicons/react/20/solid";
 import {
   Bars3Icon,
   ChartPieIcon,
-  CommandLineIcon,
   RectangleStackIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
-import { BugIcon, LibraryIcon, PanelLeftClose, PanelRightClose, Vote } from "lucide-react";
+import {
+  BugIcon,
+  HelpCircle,
+  LibraryIcon,
+  PanelLeftClose,
+  PanelRightClose,
+  UserX,
+  Vote,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaCoffee, FaHourglass, FaStopwatch, FaTree } from "react-icons/fa";
-import { MdOutlineFeedback } from "react-icons/md";
 import { SiDiscord, SiReddit } from "react-icons/si";
 
 import { joinDiscord, joinReddit } from "@/lib/constants";
@@ -37,36 +43,18 @@ import { Popover, PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Skeleton } from "./ui/skeleton";
 
 const navigation = [
-  {
-    name: "Dashboard",
-    href: "/dashboard",
-    icon: ChartPieIcon,
-    current: false,
-  },
-  {
-    name: "Topics",
-    href: "/topics",
-    icon: CommandLineIcon,
-    current: false,
-    children: [
-      { name: "React", href: "/topics/react", current: false },
-      { name: "JavaScript", href: "/topics/javascript", current: false },
-      { name: "TypeScript", href: "/topics/typescript", current: false },
-      { name: "HTML", href: "/topics/html", current: false },
-      { name: "CSS", href: "/topics/css", current: false },
-    ],
-  },
+  { name: "Dashboard", href: "/dashboard", icon: ChartPieIcon, current: false },
   {
     name: "Library",
     href: "/library",
     icon: LibraryIcon,
     current: false,
     children: [
-      { name: "React", href: "/topics/react", current: false },
-      { name: "JavaScript", href: "/topics/javascript", current: false },
-      { name: "TypeScript", href: "/topics/typescript", current: false },
-      { name: "HTML", href: "/topics/html", current: false },
-      { name: "CSS", href: "/topics/css", current: false },
+      { name: "React", href: "/library/react", current: false },
+      { name: "JavaScript", href: "/library/javascript", current: false },
+      { name: "TypeScript", href: "/library/typescript", current: false },
+      { name: "HTML", href: "/library/html", current: false },
+      { name: "CSS", href: "/library/css", current: false },
     ],
   },
   {
@@ -123,13 +111,13 @@ interface SidebarProps {
   setExpandedWidth: (width: "w-14" | "w-64") => void;
 }
 
-export default function Sidebar({ setExpandedWidth }: SidebarProps) {
+export default function Component({ setExpandedWidth }: SidebarProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
   useEffect(() => {
     setExpandedWidth(isExpanded ? "w-64" : "w-14");
-  }, [isExpanded]);
+  }, [isExpanded, setExpandedWidth]);
 
   const pathname = usePathname();
 
@@ -142,21 +130,150 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
         if (pomodoroStep.includes("short-break")) {
           return <FaCoffee size={28} />;
         }
-
         if (pomodoroStep === "long-break") {
           return <FaTree size={28} />;
         }
       }
-
       return <FaHourglass size={28} />;
     }
-
     return <FaStopwatch size={28} />;
   };
 
+  const renderNavItems = (isMobile = false) => (
+    <ul
+      role="list"
+      className={cn(
+        "flex flex-col items-start space-y-4",
+        isMobile ? "px-2" : "px-4 py-2",
+      )}
+    >
+      {navigation.map((item) => {
+        const isActive = pathname.startsWith(item.href);
+        return (
+          <li key={item.name}>
+            <Link
+              href={item.href}
+              className={cn(
+                "flex items-center gap-3 text-sm font-semibold",
+                isActive
+                  ? "text-primary"
+                  : "text-gray-400 hover:text-primary hover:no-underline",
+              )}
+            >
+              <Hint description={item.name} sideOffset={15}>
+                <item.icon className={cn("h-7 w-7")} aria-hidden="true" />
+              </Hint>
+              {(isExpanded || isMobile) && (
+                <span className="">{item.name}</span>
+              )}
+            </Link>
+          </li>
+        );
+      })}
+      <li>
+        <a
+          href={joinReddit}
+          target="_blank"
+          className={cn(
+            "flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
+          )}
+        >
+          <Hint description={"Reddit Community"} sideOffset={15}>
+            <div className="flex items-center gap-3">
+              <SiReddit className="h-7 w-7" />
+              {(isExpanded || isMobile) && <span className="">Reddit</span>}
+            </div>
+          </Hint>
+        </a>
+      </li>
+      <li>
+        <a
+          href={joinDiscord}
+          target="_blank"
+          className={cn(
+            "flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
+          )}
+        >
+          <Hint description={"Discord Community"} sideOffset={15}>
+            <div className="flex items-center gap-3">
+              <SiDiscord className="h-7 w-7" />
+              {(isExpanded || isMobile) && <span className="">Discord</span>}
+            </div>
+          </Hint>
+        </a>
+      </li>
+    </ul>
+  );
+
+  const renderBottomItems = (isMobile = false) => (
+    <div
+      className={cn(
+        "flex flex-col items-start space-y-4",
+        isMobile ? "px-2" : "px-4 py-2",
+      )}
+    >
+      <Popover>
+        <PopoverTrigger asChild>
+          <div
+            className={cn(
+              "flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
+            )}
+          >
+            <Hint description={"Timer"} sideOffset={15}>
+              <div className={cn("flex flex-col")}>
+                <div className="flex items-center gap-3">
+                  {renderTimerIcon()}
+                  {(isExpanded || isMobile) && <span className="">Timer</span>}
+                </div>
+                {isTimerStarted && (
+                  <span className="text-xxs">{timeDisplay}</span>
+                )}
+              </div>
+            </Hint>
+          </div>
+        </PopoverTrigger>
+        <PopoverContent align="end" side="right" sideOffset={15}>
+          <PomodoroTimer {...pomodoroTimer} />
+        </PopoverContent>
+      </Popover>
+      <FeedbackDialog>
+        <div
+          className={cn(
+            "flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
+          )}
+        >
+          <Hint description={"Support"} sideOffset={15}>
+            <div className="flex items-center gap-3">
+              <HelpCircle className="h-7 w-7" />
+              {(isExpanded || isMobile) && <span className="">Support</span>}
+            </div>
+          </Hint>
+        </div>
+      </FeedbackDialog>
+      <Authenticated>
+        <div className="flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline">
+          <UserButton />
+          {(isExpanded || isMobile) && <span>Profile</span>}
+        </div>
+      </Authenticated>
+      <Unauthenticated>
+        <SignInButton mode="modal">
+          <button className="flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline">
+            <Hint description={"Sign In"} sideOffset={15}>
+              <UserX className="h-7 w-7" />
+            </Hint>
+            {(isExpanded || isMobile) && <span>Sign In</span>}
+          </button>
+        </SignInButton>
+      </Unauthenticated>
+      <AuthLoading>
+        <Skeleton className="rounded-full h-7 w-7" />
+      </AuthLoading>
+    </div>
+  );
+
   return (
     <>
-      {/* Slide out menu for mobile */}
       <Transition show={sidebarOpen}>
         <Dialog className="relative z-50 lg:hidden" onClose={setSidebarOpen}>
           <TransitionChild
@@ -169,7 +286,6 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
           >
             <div className="fixed inset-0 bg-black/70" />
           </TransitionChild>
-
           <div className="fixed inset-0 flex">
             <TransitionChild
               enter="transition ease-in-out duration-300 transform"
@@ -201,7 +317,6 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
                     </button>
                   </div>
                 </TransitionChild>
-
                 <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black px-6 pb-2 ring-1 ring-white/10">
                   <div className="flex h-16 shrink-0 items-center gap-1">
                     <a href="/">
@@ -215,46 +330,23 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
                     <span className="text-white">ReactStudyKit</span>
                   </div>
                   <nav className="flex flex-1 flex-col">
-                    <ul role="list" className="-mx-2 flex-1 space-y-1">
-                      {navigation.map((item) => (
-                        <li key={item.name}>
-                          <a
-                            href={item.href}
-                            className={cn(
-                              "flex items-center p-2 text-sm font-semibold",
-                              item.current
-                                ? "bg-gray-800 text-white"
-                                : "text-gray-400 hover:bg-gray-700 hover:text-white",
-                              "group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6",
-                            )}
-                          >
-                            <item.icon
-                              className="h-7 w-7 shrink-0"
-                              aria-hidden="true"
-                            />
-                            {item.name}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
+                    {renderNavItems(true)}
                   </nav>
+                  {renderBottomItems(true)}
                 </div>
               </DialogPanel>
             </TransitionChild>
           </div>
         </Dialog>
       </Transition>
-
-      {/* Expandable sidebar for desktop */}
       <div
         className={cn(
           "hidden border-r lg:fixed lg:inset-y-0 lg:left-0 lg:top-0 lg:z-50 lg:block lg:overflow-y-auto lg:pb-4 lg:pt-4",
-          isExpanded ? "lg:w-56" : "lg:w-14",
+          isExpanded ? "lg:w-64" : "lg:w-14",
           "transition-all duration-300 ease-in-out",
         )}
       >
         <nav className={cn("flex h-full flex-col")} aria-label="Sidebar">
-          {/* React Study Kit Panel */}
           <div className={cn("flex flex-col items-start space-y-4 px-4 py-4")}>
             <a href="/" className="flex items-center gap-3">
               <div className="relative h-7 w-7">
@@ -269,152 +361,35 @@ export default function Sidebar({ setExpandedWidth }: SidebarProps) {
               {isExpanded && <span className="">ReactStudyKit</span>}
             </a>
           </div>
-
-          {/* Navigation Panel */}
           <div className="flex flex-1 flex-col justify-between">
-            {/* top */}
-            <ul
-              role="list"
-              className={cn("flex flex-col items-start space-y-4 px-4 py-2")}
-            >
-              {navigation.map((item) => {
-                const isActive = pathname.startsWith(item.href);
-                return (
-                  <li key={item.name}>
-                    <Link
-                      href={item.href}
-                      className={cn(
-                        "flex items-center gap-3 text-sm font-semibold",
-                        isActive
-                          ? "text-primary"
-                          : "text-gray-400 hover:text-primary hover:no-underline",
-                      )}
-                    >
-                      <Hint description={item.name} sideOffset={15}>
-                        <item.icon
-                          className={cn("h-7 w-7")}
-                          aria-hidden="true"
-                        />
-                      </Hint>
-                      {isExpanded && <span className="">{item.name}</span>}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-
-            {/* bottom */}
-            <div
-              className={cn("flex flex-col items-start space-y-4 px-4 py-2")}
-            >
-              <Popover>
-                <PopoverTrigger asChild>
-                  <div
-                    className={cn(
-                      "flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
-                    )}
-                  >
-                    <Hint description={"Timer"} sideOffset={15}>
-                      <div className={cn("flex flex-col")}>
-                        <div className="flex items-center gap-3">
-                          {renderTimerIcon()}
-                          {isExpanded && <span className="">Timer</span>}
-                        </div>
-                        {isTimerStarted && (
-                          <span className="text-xxs">{timeDisplay}</span>
-                        )}
-                      </div>
-                    </Hint>
-                  </div>
-                </PopoverTrigger>
-                <PopoverContent align="end" side="right" sideOffset={15}>
-                  <PomodoroTimer {...pomodoroTimer} />
-                </PopoverContent>
-              </Popover>
-              <FeedbackDialog>
-                <div
-                  className={cn(
-                    "flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
-                  )}
-                >
-                  <Hint description={"Feedback"} sideOffset={15}>
-                    <div className="flex items-center gap-3">
-                      <MdOutlineFeedback className="h-7 w-7" />
-                      {isExpanded && <span className="">Feedback</span>}
-                    </div>
-                  </Hint>
-                </div>
-              </FeedbackDialog>
-              <a
-                href={joinReddit}
-                target="_blank"
-                className={cn(
-                  "flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
-                )}
-              >
-                <Hint description={"Reddit Community"} sideOffset={15}>
-                  <div className="flex items-center gap-3">
-                    <SiReddit className="h-7 w-7" />
-                    {isExpanded && <span className="">Reddit</span>}
-                  </div>
-                </Hint>
-              </a>
-              <a
-                href={joinDiscord}
-                target="_blank"
-                className={cn(
-                  "flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
-                )}
-              >
-                <Hint description={"Discord Community"} sideOffset={15}>
-                  <div className="flex items-center gap-3">
-                    <SiDiscord className="h-7 w-7" />
-                    {isExpanded && <span className="">Discord</span>}
-                  </div>
-                </Hint>
-              </a>
-              {/* <Link
-                href={"/settings"}
-                className="flex items-center gap-x-3 rounded-md text-sm font-semibold leading-6 hover:text-primary"
-              >
-                <Hint description={"Settings"} sideOffset={15}>
-                  <Cog6ToothIcon
-                    className="h-7 w-7 text-gray-400 hover:text-primary"
-                    aria-hidden="true"
-                  />
-                </Hint>
-              </Link> */}
-              <Authenticated>
-                <div className="flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline">
-                  <UserButton />
-                  {isExpanded && <span>Profile</span>}
-                </div>
-              </Authenticated>
-              <AuthLoading>
-                <Skeleton className="rounded-full h-7 w-7" />
-              </AuthLoading>
-            </div>
+            {renderNavItems()}
+            {renderBottomItems()}
           </div>
-
           <div className="flex px-4 py-6">
-            <button
-              type="button"
-              className={cn(
-                "text-gray-400 hover:text-primary hover:no-underline",
-              )}
-              onClick={() => setIsExpanded(!isExpanded)}
+            <Hint
+              description={isExpanded ? "Collapse sidebar" : "Expand sidebar"}
+              sideOffset={15}
             >
-              {isExpanded ? (
-                <PanelLeftClose className="h-7 w-7" />
-              ) : (
-                <PanelRightClose className="h-7 w-7" />
-              )}
-            </button>
+              <button
+                type="button"
+                className={cn(
+                  "flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
+                )}
+                onClick={() => setIsExpanded(!isExpanded)}
+              >
+                {isExpanded ? (
+                  <PanelLeftClose className="h-7 w-7" />
+                ) : (
+                  <PanelRightClose className="h-7 w-7" />
+                )}
+                {isExpanded && (
+                  <span>{isExpanded ? "Collapse" : "Expand"}</span>
+                )}
+              </button>
+            </Hint>
           </div>
         </nav>
       </div>
-
-      {/* Static top header for mobile */}
       <div className="flex h-14 items-center gap-x-6 border-b border-gray-800 bg-inherit px-6 py-1 shadow-sm lg:hidden">
         <button
           type="button"
