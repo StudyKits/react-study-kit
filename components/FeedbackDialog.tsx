@@ -87,6 +87,8 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
           height: window.innerHeight,
           width: window.innerWidth,
         },
+        status: "New",
+        date: new Date().toISOString(),
       });
 
       form.reset();

@@ -12,6 +12,8 @@ export const feedbackSchema = {
   topicHandle: v.optional(v.string()),
   userAgent: v.string(),
   windowDimensions: v.object({ height: v.number(), width: v.number() }),
+  status: v.optional(v.string()),
+  date: v.string(),
 };
 
 export const sendFeedback = mutation({
@@ -25,6 +27,11 @@ export const sendFeedback = mutation({
       } catch (error) {
         user = undefined;
       }
+
+      const feedbackData = {
+        ...args,
+        date: new Date().toISOString(),
+      };
 
       const feedbackId = user
         ? await ctx.db.insert("feedback", {

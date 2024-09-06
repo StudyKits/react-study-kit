@@ -48,6 +48,8 @@ export default defineSchema({
     userAgent: v.string(),
     userId: v.optional(v.id("users")),
     windowDimensions: v.object({ height: v.number(), width: v.number() }),
+    status: v.optional(v.string()),
+    date: v.string(),
   }),
   flashcards: defineTable({
     answer: v.string(),
