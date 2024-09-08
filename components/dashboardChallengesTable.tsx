@@ -163,7 +163,7 @@ export default function DashboardChallengesTable({
   });
 
   return (
-    <div className="h-full w-full">
+    <div className="size-full">
       <div className="flex items-center py-4">
         <Input
           placeholder="Search by challenge title..."
@@ -200,7 +200,7 @@ export default function DashboardChallengesTable({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="max-h-[100vh] w-full overflow-auto rounded-md border">
+      <div className="size-full rounded-md border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (

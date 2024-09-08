@@ -23,9 +23,7 @@ export const ActivityList = () => {
   };
 
   return (
-    <div
-      className={cn(activities.length > 3 && "max-h-[1000px] overflow-auto")}
-    >
+    <div className={cn(activities.length > 3 && "size-full overflow-auto")}>
       {activities?.map((activity) => {
         const date = new Date(activity._creationTime);
 

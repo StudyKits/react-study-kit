@@ -23,7 +23,6 @@ import { api } from "@/convex/_generated/api";
 import { Challenge as OriginalChallenge } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-// Extend the existing Challenge type locally
 type Challenge = OriginalChallenge & {
   isCompleted?: boolean;
 };
@@ -37,10 +36,10 @@ export default function ChallengesWithData({
   selectedTopic,
   setSelectedTopic,
 }: ChallengesWithDataProps) {
-  const convexUser = useQuery(api.users.current); // Fetch current user data
-  const challengesData = useQuery(api.challenges.getChallenges); // Fetch challenges data
+  const convexUser = useQuery(api.users.current);
+  const challengesData = useQuery(api.challenges.getChallenges);
 
-  const isAuthenticated = !!convexUser; // Check if user is authenticated
+  const isAuthenticated = !!convexUser;
 
   const data: Challenge[] = useMemo(
     () =>
@@ -91,15 +90,15 @@ export default function ChallengesWithData({
   }
 
   return (
-    <div className="flex size-full flex-col gap-4 p-2 md:p-4">
-      <div className="flex w-full flex-col justify-center gap-4 sm:mx-0 sm:justify-between lg:flex-row">
-        <Input
-          placeholder="Search by challenge title..."
-          value={search}
-          onChange={handleSearch}
-          className="max-w-sm bg-transparent"
-        />
-        <div className="flex">
+    <div className="flex h-full flex-col">
+      <div className="flex flex-col gap-4 p-4">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row">
+          <Input
+            placeholder="Search by challenge title..."
+            value={search}
+            onChange={handleSearch}
+            className="max-w-sm bg-transparent"
+          />
           <ToggleGroup variant="outline" type="single">
             <ToggleGroupItem
               value="completed"
@@ -119,76 +118,84 @@ export default function ChallengesWithData({
             </ToggleGroupItem>
           </ToggleGroup>
         </div>
+
+        {!isAuthenticated && (
+          <p className="text-center text-gray-500">
+            Log in to track your progress and see completed challenges!
+          </p>
+        )}
       </div>
 
-      {!isAuthenticated && (
-        <p className="text-center text-gray-500">
-          Log in to track your progress and see completed challenges!
-        </p>
-      )}
-
-      <div className="grid size-full grid-cols-1 gap-2 overflow-auto">
-        {filteredData.length ? (
-          filteredData.map((challenge: Challenge) => (
-            <div
-              key={challenge.id}
-              onClick={() =>
-                router.push(`/library/${challenge.topic}/${challenge.handle}`)
-              }
-              className="flex cursor-pointer rounded-lg border bg-transparent p-2 hover:bg-secondary"
-            >
-              <div className="flex w-12 items-center">
-                {challenge.isCompleted ? (
-                  <CheckBadgeIcon
-                    height={30}
-                    width={30}
-                    className="text-primary"
-                  />
-                ) : (
-                  <div className="w-10"></div>
-                )}
-              </div>
-              <div className="flex-1 flex-col">
-                <div className="text-lg font-bold">{challenge.title}</div>
-                <p className="text-sm text-gray-400">{challenge.description}</p>
-                <div className="mt-2 flex items-center gap-4">
-                  <SVGIcon name={challenge.topic} size={20} />
-                  <Badge
-                    variant={challenge.difficulty}
-                    className={cn("capitalize")}
-                  >
-                    {challenge.difficulty}
-                  </Badge>
+      <div className="flex-grow overflow-auto p-4">
+        <div className="grid gap-4">
+          {filteredData.length ? (
+            filteredData.map((challenge: Challenge) => (
+              <div
+                key={challenge.id}
+                onClick={() =>
+                  router.push(`/library/${challenge.topic}/${challenge.handle}`)
+                }
+                className="flex h-32 cursor-pointer rounded-lg border bg-transparent p-4 hover:bg-secondary"
+              >
+                <div className="flex w-12 items-start pt-1">
+                  {challenge.isCompleted ? (
+                    <CheckBadgeIcon
+                      height={30}
+                      width={30}
+                      className="text-primary"
+                    />
+                  ) : (
+                    <div className="w-10"></div>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col justify-between">
+                  <div>
+                    <h3 className="line-clamp-1 text-lg font-bold">
+                      {challenge.title}
+                    </h3>
+                    <p className="line-clamp-2 text-sm text-gray-400">
+                      {challenge.description}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <SVGIcon name={challenge.topic} size={20} />
+                    <Badge
+                      variant={challenge.difficulty}
+                      className={cn("capitalize")}
+                    >
+                      {challenge.difficulty}
+                    </Badge>
+                  </div>
+                </div>
+                <div className="flex items-start">
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost">
+                        <MoreHorizontal className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                      <DropdownMenuItem
+                        className="cursor-pointer"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          navigator.clipboard.writeText(
+                            `/library/${challenge.topic}/${challenge.handle}`,
+                          );
+                        }}
+                      >
+                        Copy challenge link
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 </div>
               </div>
-              <div className="flex items-center">
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost">
-                      <MoreHorizontal className="h-4 w-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                    <DropdownMenuItem
-                      className="cursor-pointer"
-                      onClick={(e) => {
-                        e.stopPropagation(); // Prevent card click event
-                        navigator.clipboard.writeText(
-                          `/library/${challenge.topic}/${challenge.handle}`,
-                        );
-                      }}
-                    >
-                      Copy challenge link
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              </div>
-            </div>
-          ))
-        ) : (
-          <p className="col-span-full text-center">No results.</p>
-        )}
+            ))
+          ) : (
+            <p className="text-center">No results.</p>
+          )}
+        </div>
       </div>
     </div>
   );

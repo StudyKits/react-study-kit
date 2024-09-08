@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import { useUser } from "@clerk/nextjs";
 import { useMutation, useQuery } from "convex/react";
-import { Plus, Trash2 } from "lucide-react";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -15,146 +15,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Progress } from "@/components/ui/progress";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 
-function CountdownTimer({ targetDate }: { targetDate: number }) {
-  const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft());
-
-  function calculateTimeLeft() {
-    const difference = targetDate - new Date().getTime();
-    if (difference > 0) {
-      const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((difference / 1000 / 60) % 60);
-      const seconds = Math.floor((difference / 1000) % 60);
-      return { days, hours, minutes, seconds };
-    }
-    return { days: 0, hours: 0, minutes: 0, seconds: 0 };
-  }
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft(calculateTimeLeft());
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [targetDate]);
-
-  return (
-    <div className="text-center font-mono">
-      {timeLeft.days > 0 && `${timeLeft.days}d `}
-      {timeLeft.hours.toString().padStart(2, "0")}:
-      {timeLeft.minutes.toString().padStart(2, "0")}:
-      {timeLeft.seconds.toString().padStart(2, "0")}
-    </div>
-  );
-}
-
-function SuggestPollDialog() {
-  const { user } = useUser();
-  const suggestPoll = useMutation(api.polls.suggestPoll);
-  const [newPoll, setNewPoll] = useState({ question: "", options: ["", ""] });
-
-  const handleSuggestPoll = async () => {
-    if (!user) return;
-    try {
-      await suggestPoll({
-        question: newPoll.question,
-        options: newPoll.options.filter((option) => option.trim() !== ""),
-        suggestedBy: user.id,
-      });
-      setNewPoll({ question: "", options: ["", ""] });
-      alert("Poll suggestion submitted successfully!");
-    } catch (error) {
-      alert("Error suggesting poll: " + (error as Error).message);
-    }
-  };
-
-  return (
-    <Dialog>
-      <DialogTrigger asChild>
-        <Button>Suggest a Poll</Button>
-      </DialogTrigger>
-      <DialogContent>
-        <DialogHeader>
-          <DialogTitle>Suggest a New Poll</DialogTitle>
-          <DialogDescription>
-            Suggest a new poll for the community. Our moderators will review
-            your suggestion.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="grid gap-4 py-4">
-          <div className="grid gap-2">
-            <Label htmlFor="question">Question</Label>
-            <Input
-              id="question"
-              value={newPoll.question}
-              onChange={(e) =>
-                setNewPoll((prev) => ({ ...prev, question: e.target.value }))
-              }
-              placeholder="Enter your poll question"
-            />
-          </div>
-          {newPoll.options.map((option, index) => (
-            <div key={index} className="grid gap-2">
-              <Label htmlFor={`option-${index}`}>Option {index + 1}</Label>
-              <Input
-                id={`option-${index}`}
-                value={option}
-                onChange={(e) =>
-                  setNewPoll((prev) => ({
-                    ...prev,
-                    options: prev.options.map((o, i) =>
-                      i === index ? e.target.value : o,
-                    ),
-                  }))
-                }
-                placeholder={`Enter option ${index + 1}`}
-              />
-            </div>
-          ))}
-          <Button
-            onClick={() =>
-              setNewPoll((prev) => ({
-                ...prev,
-                options: [...prev.options, ""],
-              }))
-            }
-          >
-            <Plus className="mr-2 h-4 w-4" /> Add Option
-          </Button>
-          <Button
-            onClick={() =>
-              setNewPoll((prev) => ({
-                ...prev,
-                options: prev.options.slice(0, -1),
-              }))
-            }
-          >
-            <Trash2 className="mr-2 h-4 w-4" /> Remove Last Option
-          </Button>
-        </div>
-        <DialogFooter>
-          <Button onClick={handleSuggestPoll}>Submit Suggestion</Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
-}
+import { CountdownTimer } from "./components/CountdownTimer";
+import { SuggestPollDialog } from "./components/SuggestPollDialog";
 
 export default function PollsPage() {
   const { user, isSignedIn } = useUser();
@@ -168,7 +36,7 @@ export default function PollsPage() {
 
   const handleVote = async (pollId: Id<"polls">, optionIndex: number) => {
     if (!isSignedIn || !user) {
-      alert("You must be signed in to vote.");
+      toast.error("You must be signed in to vote.");
       return;
     }
 
@@ -177,7 +45,7 @@ export default function PollsPage() {
       // Update local state to reflect the vote
       setSelectedOptions((prev) => ({ ...prev, [pollId]: optionIndex }));
     } catch (error) {
-      alert("Error voting: " + (error as Error).message);
+      toast.error("Error voting: " + (error as Error).message);
     }
   };
 
