@@ -76,9 +76,15 @@ const topics: topicsHeader[] = [
 const games: { title: string; href: string; description: string }[] = [
   {
     title: "Find the Bug",
-    href: "/find-the-bug",
+    href: "/games/find-the-bug",
     description:
       "A fun way to learn about topics by spotting the bug in the code.",
+  },
+  {
+    title: "Code Puzzle",
+    href: "/games/code-puzzle",
+    description:
+      "Drag, drop, and master React coding challenges in this addictive puzzle game for developers of all levels.",
   },
 ];
 
