@@ -19,6 +19,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { Authenticated, AuthLoading, Unauthenticated } from "convex/react";
+import { Vote } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -72,6 +73,15 @@ const topics: topicsHeader[] = [
   },
 ];
 
+const games: { title: string; href: string; description: string }[] = [
+  {
+    title: "Find the Bug",
+    href: "/find-the-bug",
+    description:
+      "A fun way to learn about topics by spotting the bug in the code.",
+  },
+];
+
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: HomeIcon, current: false },
   {
@@ -100,6 +110,7 @@ const navigation = [
       { name: "CSS", href: "/flashcards/css", current: false },
     ],
   },
+  { name: "Polls", href: "/polls", icon: Vote, current: false },
   {
     name: "Resources",
     href: "/resources/version-control/git",
@@ -162,16 +173,6 @@ export default function Header() {
         </div>
         <NavigationMenu className="hidden lg:block">
           <NavigationMenuList>
-            {isAuthenticated && (
-              <NavigationMenuItem>
-                <Link href="/dashboard" legacyBehavior passHref>
-                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Dashboard
-                  </NavigationMenuLink>
-                </Link>
-              </NavigationMenuItem>
-            )}
-
             <NavigationMenuItem>
               <NavigationMenuTrigger>Topics</NavigationMenuTrigger>
               <NavigationMenuContent>
@@ -195,6 +196,29 @@ export default function Header() {
                   Flashcards
                 </NavigationMenuLink>
               </Link>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <Link href="/polls" legacyBehavior passHref>
+                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  Polls
+                </NavigationMenuLink>
+              </Link>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Games</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                  {games.map((game) => (
+                    <ListItem
+                      key={game.title}
+                      title={game.title}
+                      href={game.href}
+                    >
+                      {game.description}
+                    </ListItem>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
@@ -253,6 +277,11 @@ export default function Header() {
                 {/* {!isSubscribed && (
                   <SubscribeButton text="Upgrade" size={"xs"} />
                 )} */}
+                <a href="/dashboard">
+                  <Button variant={"ghost"} className="text-base font-bold">
+                    Dashboard
+                  </Button>
+                </a>
                 <UserButton />
               </div>
             )}
@@ -269,7 +298,7 @@ export default function Header() {
             </Unauthenticated>
             <AuthLoading>
               <div className="flex space-x-4">
-                {/* <Skeleton className="h-8 w-[90px]" /> */}
+                <Skeleton className="h-8 w-[90px]" />
                 <Skeleton className="rounded-full h-8 w-8" />
               </div>
             </AuthLoading>

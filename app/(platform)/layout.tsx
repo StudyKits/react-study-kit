@@ -15,7 +15,7 @@ export default function PlatformLayout({
     <div className="h-screen w-screen">
       <Sidebar setExpandedWidth={setSidebarWidth} />
       <main
-        className={`h-[calc(100vh-56px)] transition-all duration-300 ease-in-out lg:h-screen ${
+        className={`h-[calc(100vh-56px)] overflow-auto transition-all duration-300 ease-in-out lg:h-screen ${
           sidebarWidth === "w-64" ? "lg:pl-64" : "lg:pl-14"
         }`}
       >

@@ -10,9 +10,7 @@ import { api } from "@/convex/_generated/api";
 import { Challenge } from "@/lib/types";
 
 import ChallengeProgress from "./components/ChallengeProgress";
-import DifficultyBreakdown from "./components/DifficultyBreakdown";
 import QuickLinks from "./components/Quicklinks";
-import TopicDistribution from "./components/TopicDistribution";
 
 export default function DashboardPage() {
   const { user } = useClerk();
@@ -39,8 +37,8 @@ export default function DashboardPage() {
   const description = "Let's dive deeper into your learning adventure!";
 
   return (
-    <div className="m-4 flex flex-col gap-4">
-      <div>
+    <div className="m-4 flex h-full flex-col gap-4">
+      <div className="size-full">
         <h1 className="mb-2 text-3xl font-bold tracking-tight">
           {user?.firstName ? `Welcome back, ${user.firstName}!` : "Welcome!"}
         </h1>
@@ -49,19 +47,12 @@ export default function DashboardPage() {
 
       <ChallengeProgress />
 
-      <div className="flex flex-col gap-4 md:flex-row">
+      {/* <div className="flex flex-col gap-4 md:flex-row">
         <TopicDistribution />
         <DifficultyBreakdown />
-      </div>
+      </div> */}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Quick Links</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <QuickLinks />
-        </CardContent>
-      </Card>
+      <QuickLinks />
 
       <div className="flex flex-col gap-4 md:flex-row">
         <Card>

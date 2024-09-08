@@ -280,14 +280,6 @@ export default function MarketingPage() {
                   </dt>
                   <dd className="mt-1 flex flex-auto flex-col text-base leading-7 text-muted-foreground">
                     <p className="flex-auto">{feature.description}</p>
-                    {/* <p className="mt-6">
-                      <a
-                        href={feature.href}
-                        className="text-sm font-semibold leading-6 text-primary"
-                      >
-                        Learn more <span aria-hidden="true">→</span>
-                      </a>
-                    </p> */}
                   </dd>
                 </div>
               ))}
