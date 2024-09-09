@@ -18,9 +18,9 @@ import { useRouter } from "next/navigation";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import Banner from "@/components/Banner";
+import CombinedNavigation from "@/components/CombinedNavigation";
 import Community from "@/components/Community";
 import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import SparklesText from "@/components/magicui/sparkles-text";
 import TypingAnimation from "@/components/magicui/typing-animation";
 import Pricing from "@/components/Pricing";
@@ -118,7 +118,7 @@ export default function MarketingPage() {
         dismissible={false}
         timer={30000}
       />
-      <Header />
+      <CombinedNavigation isMarketingPage={true} />
       {/* Main content */}
       <main className="pb-24">
         {/* Hero section */}

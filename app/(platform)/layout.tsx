@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import Sidebar from "@/components/Sidebar";
+import CombinedNavigation from "@/components/CombinedNavigation";
 
 export default function PlatformLayout({
   children,
@@ -13,7 +13,7 @@ export default function PlatformLayout({
 
   return (
     <div className="size-full">
-      <Sidebar setExpandedWidth={setSidebarWidth} />
+      <CombinedNavigation setExpandedWidth={setSidebarWidth} />
       <main
         className={`h-[calc(100vh-56px)] overflow-auto transition-all duration-300 ease-in-out lg:h-screen ${
           sidebarWidth === "w-64" ? "lg:pl-64" : "lg:pl-14"
