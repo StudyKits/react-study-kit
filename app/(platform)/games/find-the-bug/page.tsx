@@ -113,7 +113,7 @@ export default function Component() {
   );
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
+    <div className="flex h-full items-center justify-center bg-background p-4">
       <Card className="w-full max-w-2xl overflow-hidden bg-card">
         {showConfetti && (
           <Confetti

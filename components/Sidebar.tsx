@@ -23,6 +23,7 @@ import {
   LibraryIcon,
   PanelLeftClose,
   PanelRightClose,
+  PuzzleIcon,
   UserX,
   Vote,
 } from "lucide-react";
@@ -101,8 +102,14 @@ const navigation = [
   { name: "Polls", href: "/polls", icon: Vote, current: false },
   {
     name: "Find the bug",
-    href: "/find-the-bug",
+    href: "/games/find-the-bug",
     icon: BugIcon,
+    current: false,
+  },
+  {
+    name: "Code Puzzle",
+    href: "/games/code-puzzle",
+    icon: PuzzleIcon,
     current: false,
   },
 ];
