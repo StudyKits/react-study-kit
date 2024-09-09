@@ -401,7 +401,9 @@ export default function MarketingPage() {
                     </li>
                     <li className="flex items-center">
                       <Heart className="mr-2 h-5 w-5 text-amber-600" />
-                      <span>Warm fuzzy feelings of supporting open-source</span>
+                      <span>
+                        Satisfaction of supporting educational innovation
+                      </span>
                     </li>
                   </ul>
                 </CardContent>
