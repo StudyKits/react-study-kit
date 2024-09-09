@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import {
   ArrowDownOnSquareIcon,
   ArrowPathIcon,
@@ -12,8 +14,8 @@ import {
 } from "@heroicons/react/20/solid";
 import { UsersIcon } from "@heroicons/react/24/outline";
 // eslint-disable-next-line import/order
+import { Brain, Coffee, Heart, Zap } from "lucide-react";
 import Image from "next/image";
-
 import { useRouter } from "next/navigation";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 
@@ -27,6 +29,15 @@ import Pricing from "@/components/Pricing";
 import Stats from "@/components/Stats";
 import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { buyMeACoffee } from "@/lib/constants";
 
 const primaryFeatures = [
   {
@@ -102,7 +113,7 @@ const bannerMessages = [
 
 export default function MarketingPage() {
   const router = useRouter();
-
+  const [showCoffeeModal, setShowCoffeeModal] = useState(false);
   const flagMarketingPagePricingSection = useFeatureFlagEnabled(
     "marketing-page-pricing-section",
   );
@@ -344,6 +355,73 @@ export default function MarketingPage() {
 
         <Community />
 
+        {/* Coffee-themed Pricing Section */}
+        <div className="from-amber-100 to-amber-200 py-24 dark:from-gray-800 dark:to-gray-700 sm:py-32">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 className="text-3xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-4xl">
+                Fuel Our Development
+              </h2>
+              <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-gray-300">
+                Help us keep the caffeine flowing and the code growing!
+              </p>
+            </div>
+            <div className="mt-16 flex justify-center">
+              <Card className="w-full max-w-md">
+                <CardHeader>
+                  <CardTitle className="text-center text-2xl font-extrabold">
+                    ReactStudyKit Caffeine Plan
+                  </CardTitle>
+                  <CardDescription className="text-center">
+                    Fuel our devs, fuel your learning!
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="text-center">
+                    <span className="text-4xl font-bold">$0</span>
+                    <span className="text-xl font-medium text-muted-foreground">
+                      /month*
+                    </span>
+                  </div>
+                  <p className="text-center text-sm text-muted-foreground">
+                    *Just kidding! We run on coffee, not subscriptions!
+                  </p>
+                  <ul className="space-y-2">
+                    <li className="flex items-center">
+                      <Coffee className="mr-2 h-5 w-5 text-amber-600" />
+                      <span>Unlimited virtual high-fives</span>
+                    </li>
+                    <li className="flex items-center">
+                      <Zap className="mr-2 h-5 w-5 text-amber-600" />
+                      <span>Energized developers (thanks to you!)</span>
+                    </li>
+                    <li className="flex items-center">
+                      <Brain className="mr-2 h-5 w-5 text-amber-600" />
+                      <span>Brain-boosting React knowledge</span>
+                    </li>
+                    <li className="flex items-center">
+                      <Heart className="mr-2 h-5 w-5 text-amber-600" />
+                      <span>Warm fuzzy feelings of supporting open-source</span>
+                    </li>
+                  </ul>
+                </CardContent>
+                <CardFooter className="flex flex-col items-center space-y-2">
+                  <Button
+                    className="w-full bg-amber-600 hover:bg-amber-700"
+                    onClick={() => setShowCoffeeModal(true)}
+                  >
+                    <Coffee className="mr-2 h-4 w-4" /> Buy Us a Coffee
+                  </Button>
+                  <p className="text-center text-sm text-muted-foreground">
+                    Every cup counts! Help us stay caffeinated and keep the
+                    React goodness flowing.
+                  </p>
+                </CardFooter>
+              </Card>
+            </div>
+          </div>
+        </div>
+
         {/* Stats */}
         {flagMarketingPageStatsSection && <Stats />}
 
@@ -352,6 +430,31 @@ export default function MarketingPage() {
       </main>
       {/* Footer  */}
       <Footer />
+
+      {showCoffeeModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="w-full max-w-md rounded-lg bg-white p-8 dark:bg-gray-800">
+            <h3 className="mb-4 text-2xl font-bold">Thanks for the coffee!</h3>
+            <p className="mb-4">
+              Your support helps us continue improving ReactStudyKit for
+              everyone.
+            </p>
+            <Button
+              className="w-full"
+              onClick={() => window.open(buyMeACoffee, "_blank")}
+            >
+              Proceed to Buy Me a Coffee
+            </Button>
+            <Button
+              variant="ghost"
+              className="mt-2 w-full"
+              onClick={() => setShowCoffeeModal(false)}
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
