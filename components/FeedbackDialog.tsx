@@ -1,7 +1,8 @@
 import { PropsWithChildren, useState } from "react";
 
+import { useClerk } from "@clerk/nextjs";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { usePathname } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { SiDiscord, SiReddit } from "react-icons/si";
@@ -56,6 +57,7 @@ const parseHandleFromPathname = (pathname: string) => {
 export const FeedbackDialog = ({ children }: PropsWithChildren) => {
   const pathname = usePathname();
   const sendFeedback = useMutation(api.feedback.sendFeedback);
+  const { user } = useClerk();
 
   const [isError, setIsError] = useState(false);
   const [open, setOpen] = useState(false);
@@ -89,6 +91,7 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
         },
         status: "New",
         date: new Date().toISOString(),
+        userEmail: user?.primaryEmailAddress?.emailAddress,
       });
 
       form.reset();

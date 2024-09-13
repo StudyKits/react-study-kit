@@ -1,12 +1,9 @@
 "use client";
 
 import * as React from "react";
+import { useState } from "react";
 
-import {
-  CaretSortIcon,
-  ChevronDownIcon,
-  DotsHorizontalIcon,
-} from "@radix-ui/react-icons";
+import { CaretSortIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 import {
   type ColumnDef,
   type ColumnFiltersState,
@@ -19,16 +16,13 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
+import { useMutation } from "convex/react";
 
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
@@ -40,57 +34,146 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { api } from "@/convex/_generated/api";
 
 export type Feedback = {
+  _id: string;
   challengeHandle?: string;
   message: string;
   pathname: string;
   resourceHandle?: string;
   topicHandle?: string;
   userAgent?: string;
+  userId?: string;
   windowDimensions?: { height: number; width: number };
   status?: string;
   date: string;
+  userEmail?: string;
+};
+
+const MessageCell: React.FC<{ message: string }> = ({ message }) => {
+  const [isExpanded, setIsExpanded] = useState<boolean>(false);
+  const truncatedMessage =
+    message.length > 30 ? message.slice(0, 30) + "..." : message;
+
+  return (
+    <div className="pl-[15px]">
+      <div
+        className="cursor-pointer"
+        onClick={() => setIsExpanded(!isExpanded)}
+        style={{ whiteSpace: "normal", wordBreak: "break-word" }}
+      >
+        {isExpanded ? message : truncatedMessage}
+      </div>
+    </div>
+  );
+};
+
+const StatusDropdown: React.FC<{
+  currentStatus: string;
+  feedbackId: any;
+}> = ({ currentStatus, feedbackId }) => {
+  const [status, setStatus] = useState<string>(currentStatus);
+
+  const updateStatus = useMutation(api.feedback.updateStatus);
+
+  const handleStatusChange = async (
+    event: React.ChangeEvent<HTMLSelectElement>,
+  ) => {
+    const newStatus = event.target.value;
+    setStatus(newStatus);
+
+    await updateStatus({ id: feedbackId._id, status: newStatus });
+  };
+
+  return (
+    <select
+      value={status}
+      onChange={handleStatusChange}
+      className="rounded-md border border-input bg-background text-sm text-white"
+    >
+      <option value="New">New</option>
+      <option value="Resolved">Resolved</option>
+      <option value="Reviewed">Reviewed</option>
+    </select>
+  );
 };
 
 export const columns: ColumnDef<Feedback>[] = [
   {
-    id: "select",
-    header: ({ table }) => (
-      <Checkbox
-        checked={
-          table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
-        }
-        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
-      />
-    ),
-    cell: ({ row }) => (
-      <Checkbox
-        checked={row.getIsSelected()}
-        onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
-      />
-    ),
-    enableSorting: false,
-    enableHiding: false,
-  },
-  {
-    accessorKey: "pathname",
+    accessorKey: "challengeHandle",
     header: ({ column }) => {
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Pathname
+          ChallengeHandle
           <CaretSortIcon className="ml-2 h-4 w-4" />
         </Button>
       );
     },
     cell: ({ row }) => (
-      <div className="pl-[15px] capitalize">{row.getValue("pathname")}</div>
+      <div className="pl-[15px] capitalize">
+        {row.getValue("challengeHandle")}
+      </div>
+    ),
+  },
+  {
+    accessorKey: "resourceHandle",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          ResourceHandle
+          <CaretSortIcon className="ml-2 h-4 w-4" />
+        </Button>
+      );
+    },
+    cell: ({ row }) => (
+      <div className="pl-[15px] capitalize">
+        {row.getValue("resourceHandle")}
+      </div>
+    ),
+  },
+  {
+    accessorKey: "topicHandle",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          TopicHandle
+          <CaretSortIcon className="ml-2 h-4 w-4" />
+        </Button>
+      );
+    },
+    cell: ({ row }) => (
+      <div className="pl-[15px] capitalize">{row.getValue("topicHandle")}</div>
+    ),
+  },
+  {
+    accessorKey: "userEmail",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          UserEmail
+          <CaretSortIcon className="ml-2 h-4 w-4" />
+        </Button>
+      );
+    },
+    cell: ({ row }) => (
+      <div className="pl-[15px]">
+        <a href={`mailto:${row.getValue("userEmail")}`}>
+          {row.getValue("userEmail")}
+        </a>
+      </div>
     ),
   },
   {
@@ -106,9 +189,10 @@ export const columns: ColumnDef<Feedback>[] = [
         </Button>
       );
     },
-    cell: ({ row }) => (
-      <div className="pl-[15px] capitalize">{row.getValue("message")}</div>
-    ),
+    cell: ({ row }) => {
+      const message: string = row.getValue("message");
+      return <MessageCell message={message} />;
+    },
   },
   {
     accessorKey: "status",
@@ -123,9 +207,13 @@ export const columns: ColumnDef<Feedback>[] = [
         </Button>
       );
     },
-    cell: ({ row }) => (
-      <div className="pl-[15px] lowercase">{row.getValue("status")}</div>
-    ),
+    cell: ({ row }) => {
+      const status: string = row.getValue("status");
+
+      return (
+        <StatusDropdown currentStatus={status} feedbackId={row.original} />
+      );
+    },
   },
   {
     accessorKey: "date",

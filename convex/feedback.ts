@@ -11,9 +11,13 @@ export const feedbackSchema = {
   resourceHandle: v.optional(v.string()),
   topicHandle: v.optional(v.string()),
   userAgent: v.string(),
+  userId: v.optional(v.string()),
   windowDimensions: v.object({ height: v.number(), width: v.number() }),
   status: v.optional(v.string()),
   date: v.string(),
+  githubIssue: v.optional(v.string()),
+  note: v.optional(v.string()),
+  userEmail: v.optional(v.string()),
 };
 
 export const sendFeedback = mutation({
@@ -68,5 +72,14 @@ export const sendFeedback = mutation({
 export const getFeedback = query({
   handler: async (ctx) => {
     return ctx.db.query("feedback").collect();
+  },
+});
+
+export const updateStatus = mutation({
+  args: { id: v.id("feedback"), status: v.string() },
+  handler: async (ctx, args) => {
+    const { id, status } = args;
+
+    await ctx.db.patch(id, { status: status });
   },
 });

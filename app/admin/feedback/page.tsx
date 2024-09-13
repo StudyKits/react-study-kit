@@ -1,5 +1,7 @@
 "use client";
-// Admin feedback list
+
+import * as React from "react";
+
 import { useQuery } from "convex/react";
 import { subDays, format, eachDayOfInterval } from "date-fns";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
@@ -9,6 +11,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -38,12 +41,6 @@ export default function Feedback() {
       </div>
     );
   }
-
-  const timeFormat = new Intl.DateTimeFormat("en-us", {
-    timeStyle: "long",
-    dateStyle: "long",
-    timeZone: "US/Central",
-  });
 
   const today = new Date();
   const sevenDaysAgo = subDays(today, 6);
@@ -80,6 +77,27 @@ export default function Feedback() {
     date,
     feedback: aggregatedData[date] || 0,
   }));
+
+  const statusCounts = feedbackData.reduce(
+    (acc, feedback) => {
+      console.log(feedback.status);
+      switch (feedback.status) {
+        case "New":
+          acc.newStatus += 1;
+          break;
+        case "Resolved":
+          acc.resolvedStatus += 1;
+          break;
+        case "Reviewed":
+          acc.reviewedStatus += 1;
+          break;
+        default:
+          break;
+      }
+      return acc;
+    },
+    { newStatus: 0, resolvedStatus: 0, reviewedStatus: 0 },
+  );
 
   return (
     <div className="flex size-full flex-col gap-4 p-4">
@@ -122,29 +140,26 @@ export default function Feedback() {
             </AreaChart>
           </ChartContainer>
         </CardContent>
-      </Card>
-      <FeedbackTable data={feedbackData} />
-      {/* {feedbackData.map((data) => (
-        <div
-          key={data._id}
-          className="flex cursor-pointer rounded-lg border bg-transparent p-2 hover:bg-secondary"
-        >
-          <div className="flex-1 flex-col">
-            <div className="text-lg font-bold">
-              {timeFormat.format(new Date(data.date))}
-            </div>
-            <p className="text-sm text-gray-400">{data.pathname}</p>
-            <p className="text-sm text-gray-400">
-              {data.challengeHandle}
-              {data.resourceHandle}
-              {data.topicHandle}
-            </p>
-            <div className="mt-2 flex items-center gap-4">
-              <p>{data.message}</p>
+        <CardFooter>
+          <div className="flex w-full items-start gap-2 text-sm">
+            <div className="grid gap-2">
+              <div className="flex items-center gap-2 font-medium leading-none">
+                Total Feedback: {feedbackData.length}
+              </div>
+              <div className="flex items-center gap-2 font-medium leading-none">
+                New Status: {statusCounts.newStatus}
+              </div>
+              <div className="flex items-center gap-2 font-medium leading-none">
+                Resolved Status: {statusCounts.resolvedStatus}
+              </div>
+              <div className="flex items-center gap-2 font-medium leading-none">
+                Reviewed Status: {statusCounts.reviewedStatus}
+              </div>
             </div>
           </div>
-        </div>
-      ))} */}
+        </CardFooter>
+      </Card>
+      <FeedbackTable data={feedbackData} />
     </div>
   );
 }
