@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 
 import { SignInButton, UserButton } from "@clerk/nextjs";
-import { Dialog, Transition } from "@headlessui/react";
+import { Dialog, Transition, TransitionChild } from "@headlessui/react";
 import {
   Bars3Icon,
   ChartPieIcon,
@@ -50,6 +50,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { joinDiscord, joinReddit } from "@/lib/constants";
 import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 import { cn } from "@/lib/utils";
+
+import { ThemeToggle } from "./ThemeToggle";
 
 interface NavItem {
   name: string;
@@ -360,7 +362,7 @@ const BottomItems: React.FC<{
   <div
     className={cn(
       "flex flex-col items-start space-y-4",
-      isMobile ? "px-2" : "px-4 py-2",
+      isMobile ? "px-2 pb-2" : "px-4 py-2",
     )}
   >
     {!isMarketingPage && !isMobile && (
@@ -383,12 +385,26 @@ const BottomItems: React.FC<{
             </Hint>
           </div>
         </FeedbackDialog>
+        <div
+          className={cn(
+            "flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
+          )}
+        >
+          <Hint description="Theme" sideOffset={15}>
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
+              {(isExpanded || isMobile || isMarketingPage) && (
+                <span>Theme</span>
+              )}
+            </div>
+          </Hint>
+        </div>
       </>
     )}
     <Authenticated>
       <div className="flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline">
         <UserButton />
-        {(isExpanded || isMobile || isMarketingPage) && <span>Profile</span>}
+        {(isExpanded || isMobile) && <span>Profile</span>}
       </div>
     </Authenticated>
     <Unauthenticated>
@@ -535,7 +551,7 @@ const MarketingHeader: React.FC<{
       </NavigationMenu>
       <div className="hidden lg:flex lg:flex-1 lg:justify-end">
         <BottomItems
-          isExpanded={true}
+          isExpanded={false}
           isMobile={false}
           isMarketingPage={true}
         />
@@ -613,7 +629,7 @@ const MobileMenu: React.FC<{
 }> = ({ sidebarOpen, setSidebarOpen }) => (
   <Transition show={sidebarOpen}>
     <Dialog className="relative z-50 lg:hidden" onClose={setSidebarOpen}>
-      <Transition.Child
+      <TransitionChild
         enter="transition-opacity ease-linear duration-300"
         enterFrom="opacity-0"
         enterTo="opacity-100"
@@ -622,9 +638,9 @@ const MobileMenu: React.FC<{
         leaveTo="opacity-0"
       >
         <div className="fixed inset-0 bg-black/70" />
-      </Transition.Child>
+      </TransitionChild>
       <div className="fixed inset-0 flex">
-        <Transition.Child
+        <TransitionChild
           enter="transition ease-in-out duration-300 transform"
           enterFrom="-translate-x-full"
           enterTo="translate-x-0"
@@ -668,7 +684,7 @@ const MobileMenu: React.FC<{
               />
             </div>
           </Dialog.Panel>
-        </Transition.Child>
+        </TransitionChild>
       </div>
     </Dialog>
   </Transition>
