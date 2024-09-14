@@ -1,7 +1,6 @@
 "use client";
 
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
+import CombinedNavigation from "@/components/CombinedNavigation";
 
 export default function CompanyLayout({
   children,
@@ -10,9 +9,8 @@ export default function CompanyLayout({
 }) {
   return (
     <div>
-      <Header />
+      <CombinedNavigation />
       <main className="h-[calc(100vh-56px)] lg:h-screen">{children}</main>
-      <Footer />
     </div>
   );
 }
