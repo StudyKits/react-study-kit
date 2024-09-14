@@ -25,7 +25,7 @@ export default clerkMiddleware((auth, req) => {
     }
 
     const adminIds = getAdminIds();
-    console.log(adminIds, userId);
+
     if (!adminIds.includes(userId)) {
       return NextResponse.redirect(new URL("/403", req.url));
     }
