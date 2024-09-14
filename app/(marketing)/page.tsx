@@ -27,6 +27,7 @@ import SparklesText from "@/components/magicui/sparkles-text";
 import TypingAnimation from "@/components/magicui/typing-animation";
 import Pricing from "@/components/Pricing";
 import Stats from "@/components/Stats";
+import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -227,7 +228,32 @@ export default function MarketingPage() {
             Tackle Web Dev with Engaging Challenges!
           </h2>
           <div className="mx-auto mt-10 grid max-w-lg grid-cols-1 items-center justify-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-3 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-5">
-            {/* ... (keep the existing SVG icons) */}
+            <div className="flex flex-col items-center">
+              <SVGIcon name="react" />
+              <span className="mt-2 text-sm text-muted-foreground">React</span>
+            </div>
+            <div className="flex flex-col items-center">
+              <SVGIcon name="typeScript" />
+              <span className="mt-2 text-sm text-muted-foreground">
+                TypeScript
+              </span>
+            </div>
+            <div className="flex flex-col items-center">
+              <SVGIcon name="javaScript" />
+              <span className="mt-2 text-sm text-muted-foreground">
+                JavaScript
+              </span>
+            </div>
+            {/* HTML Icon */}
+            <div className="flex flex-col items-center">
+              <SVGIcon name="html" />
+              <span className="mt-2 text-sm text-muted-foreground">HTML</span>
+            </div>
+            {/* CSS Icon */}
+            <div className="flex flex-col items-center">
+              <SVGIcon name="css" />
+              <span className="mt-2 text-sm text-muted-foreground">CSS</span>
+            </div>{" "}
           </div>
         </div>
 
