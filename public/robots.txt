@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: "https://reactstudykit.com
+Host: https://reactstudykit.com
 
 # Sitemaps
-Sitemap: "https://reactstudykit.com/sitemap.xml
+Sitemap: https://reactstudykit.com/sitemap.xml
