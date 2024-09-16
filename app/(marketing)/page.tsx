@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+
 import {
   ArrowDownOnSquareIcon,
   ArrowPathIcon,
@@ -12,21 +14,30 @@ import {
 } from "@heroicons/react/20/solid";
 import { UsersIcon } from "@heroicons/react/24/outline";
 // eslint-disable-next-line import/order
+import { Brain, Coffee, Heart, Zap } from "lucide-react";
 import Image from "next/image";
-
 import { useRouter } from "next/navigation";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import Banner from "@/components/Banner";
+import CombinedNavigation from "@/components/CombinedNavigation";
 import Community from "@/components/Community";
 import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import SparklesText from "@/components/magicui/sparkles-text";
 import TypingAnimation from "@/components/magicui/typing-animation";
 import Pricing from "@/components/Pricing";
 import Stats from "@/components/Stats";
 import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { buyMeACoffee } from "@/lib/constants";
 
 const primaryFeatures = [
   {
@@ -92,9 +103,6 @@ const secondaryFeatures = [
 ];
 
 const bannerMessages = [
-  {
-    text: "Join our free beta and shape our learning platform with your feedback!",
-  },
   { text: "New features added weekly!" },
   { text: "Check out our flashcards feature!", url: "/flashcards" },
   { text: "Click here  to check out helpful resources!", url: "/resources" },
@@ -102,7 +110,7 @@ const bannerMessages = [
 
 export default function MarketingPage() {
   const router = useRouter();
-
+  const [showCoffeeModal, setShowCoffeeModal] = useState(false);
   const flagMarketingPagePricingSection = useFeatureFlagEnabled(
     "marketing-page-pricing-section",
   );
@@ -111,21 +119,20 @@ export default function MarketingPage() {
   );
 
   return (
-    <div className="">
+    <div className="bg-background text-foreground">
       <Banner
         message={bannerMessages}
         type="banner-promotions"
         dismissible={false}
         timer={30000}
       />
-      <Header />
+      <CombinedNavigation isMarketingPage={true} />
       {/* Main content */}
       <main className="pb-24">
         {/* Hero section */}
-
         <div className="relative isolate overflow-hidden">
           <svg
-            className="light:hidden absolute inset-0 -z-10 h-full w-full stroke-white/10 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)]"
+            className="absolute inset-0 -z-10 h-full w-full stroke-gray-200 [mask-image:radial-gradient(100%_100%_at_top_right,white,transparent)] dark:stroke-gray-600"
             aria-hidden="true"
           >
             <defs>
@@ -140,7 +147,11 @@ export default function MarketingPage() {
                 <path d="M.5 200V.5H200" fill="none" />
               </pattern>
             </defs>
-            <svg x="50%" y={-1} className="overflow-visible fill-gray-800/20">
+            <svg
+              x="50%"
+              y={-1}
+              className="overflow-visible fill-gray-50 dark:fill-gray-800/20"
+            >
               <path
                 d="M-200 0h201v201h-201Z M600 0h201v201h-201Z M-400 600h201v201h-201Z M200 800h201v201h-201Z"
                 strokeWidth={0}
@@ -167,14 +178,14 @@ export default function MarketingPage() {
           </div>
           <div className="mx-auto max-w-7xl px-6 pb-24 pt-10 sm:pb-40 lg:flex lg:px-8 lg:pt-40">
             <div className="mx-auto my-auto max-w-2xl flex-shrink-0 lg:mx-0 lg:max-w-xl lg:pt-8">
-              <h1 className="mt-10 text-4xl font-bold tracking-tight dark:text-white sm:text-6xl">
+              <h1 className="mt-10 text-4xl font-bold tracking-tight sm:text-6xl">
                 Elevate Your Skills with ReactStudyKit!
               </h1>
               <TypingAnimation
                 className="mt-6 text-left text-lg leading-8 text-muted-foreground"
                 duration={20}
                 text="Step into a world where keeping your React skills sharp is not
-                just a goal, but a fun and engaging journey. Whether it’s
+                just a goal, but a fun and engaging journey. Whether it's
                 brushing up on the basics or tackling advanced topics,
                 we've got the comprehensive toolkit to refine your
                 experitise and stay impactful on your team (and interview
@@ -183,7 +194,7 @@ export default function MarketingPage() {
 
               <div className="mt-10 flex items-center gap-x-6">
                 <Button variant="default">
-                  <a href="/topics/react">Try a challenge</a>
+                  <a href="/library/react">Try a challenge</a>
                 </Button>
                 <Button variant="ghost">
                   <a href="/flashcards">
@@ -213,7 +224,7 @@ export default function MarketingPage() {
 
         {/* Question Types Section */}
         <div className="mx-auto mt-8 max-w-7xl px-6 sm:mt-16 lg:px-8">
-          <h2 className="text-center text-lg font-semibold leading-8 dark:text-white">
+          <h2 className="text-center text-lg font-semibold leading-8">
             Tackle Web Dev with Engaging Challenges!
           </h2>
           <div className="mx-auto mt-10 grid max-w-lg grid-cols-1 items-center justify-center gap-x-8 gap-y-10 sm:max-w-xl sm:grid-cols-3 sm:gap-x-10 lg:mx-0 lg:max-w-none lg:grid-cols-5">
@@ -242,7 +253,7 @@ export default function MarketingPage() {
             <div className="flex flex-col items-center">
               <SVGIcon name="css" />
               <span className="mt-2 text-sm text-muted-foreground">CSS</span>
-            </div>
+            </div>{" "}
           </div>
         </div>
 
@@ -255,7 +266,7 @@ export default function MarketingPage() {
             <h2 className="text-base font-semibold leading-7 text-primary">
               Your React Studying Begins Here
             </h2>
-            <p className="mt-2 text-3xl font-bold tracking-tight dark:text-white sm:text-4xl">
+            <p className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
               All the tools you need to excel in React
             </p>
             <p className="mt-6 text-lg leading-8 text-muted-foreground">
@@ -269,10 +280,10 @@ export default function MarketingPage() {
             <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-3">
               {primaryFeatures.map((feature) => (
                 <div key={feature.name} className="flex flex-col">
-                  <dt className="text-base font-semibold leading-7 dark:text-white">
+                  <dt className="text-base font-semibold leading-7">
                     <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-lg bg-primary">
                       <feature.icon
-                        className="h-6 w-6 text-white"
+                        className="h-6 w-6 text-primary-foreground"
                         aria-hidden="true"
                       />
                     </div>
@@ -280,14 +291,6 @@ export default function MarketingPage() {
                   </dt>
                   <dd className="mt-1 flex flex-auto flex-col text-base leading-7 text-muted-foreground">
                     <p className="flex-auto">{feature.description}</p>
-                    {/* <p className="mt-6">
-                      <a
-                        href={feature.href}
-                        className="text-sm font-semibold leading-6 text-primary"
-                      >
-                        Learn more <span aria-hidden="true">→</span>
-                      </a>
-                    </p> */}
                   </dd>
                 </div>
               ))}
@@ -303,7 +306,7 @@ export default function MarketingPage() {
                 Integrated Development Environment
               </h2>
               <SparklesText
-                className="mt-2 text-3xl tracking-tight dark:text-white sm:text-4xl"
+                className="mt-2 text-3xl tracking-tight sm:text-4xl"
                 text="Code, Test, and Deploy – All in One Place"
               />
               <p className="mt-6 text-lg leading-8 text-muted-foreground">
@@ -322,13 +325,13 @@ export default function MarketingPage() {
                 width={2432}
                 height={1442}
                 onClick={() =>
-                  router.push("/topics/react/local-storage-input", {
+                  router.push("/library/react/local-storage-input", {
                     scroll: false,
                   })
                 }
               />
               <div className="relative" aria-hidden="true">
-                <div className="absolute -inset-x-20 bottom-0 bg-gradient-to-t from-gray-900 pt-[7%]" />
+                <div className="absolute -inset-x-20 bottom-0 bg-gradient-to-t from-background pt-[7%]" />
               </div>
             </div>
           </div>
@@ -336,7 +339,7 @@ export default function MarketingPage() {
             <dl className="mx-auto grid max-w-2xl grid-cols-1 gap-x-6 gap-y-10 text-base leading-7 text-muted-foreground sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3 lg:gap-x-8 lg:gap-y-16">
               {secondaryFeatures.map((feature) => (
                 <div key={feature.name} className="relative pl-9">
-                  <dt className="inline font-semibold dark:text-white">
+                  <dt className="inline font-semibold text-foreground">
                     <feature.icon
                       className="absolute left-1 top-1 h-5 w-5 text-primary"
                       aria-hidden="true"
@@ -352,6 +355,75 @@ export default function MarketingPage() {
 
         <Community />
 
+        {/* Coffee-themed Pricing Section */}
+        <div className="py-24 sm:py-32">
+          <div className="mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                Fuel Our Development
+              </h2>
+              <p className="mt-6 text-lg leading-8 text-muted-foreground">
+                Help us keep the caffeine flowing and the code growing!
+              </p>
+            </div>
+            <div className="mt-16 flex justify-center">
+              <Card className="w-full max-w-md">
+                <CardHeader>
+                  <CardTitle className="text-center text-2xl font-extrabold">
+                    ReactStudyKit Caffeine Plan
+                  </CardTitle>
+                  <CardDescription className="text-center">
+                    Fuel our devs, fuel your learning!
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div className="text-center">
+                    <span className="text-4xl font-bold">$0</span>
+                    <span className="text-xl font-medium text-muted-foreground">
+                      /month*
+                    </span>
+                  </div>
+                  <p className="text-center text-sm text-muted-foreground">
+                    *Just kidding! We run on coffee, not subscriptions!
+                  </p>
+                  <ul className="space-y-2">
+                    <li className="flex items-center">
+                      <Coffee className="mr-2 h-5 w-5 text-primary" />
+                      <span>Unlimited virtual high-fives</span>
+                    </li>
+                    <li className="flex items-center">
+                      <Zap className="mr-2 h-5 w-5 text-primary" />
+                      <span>Energized developers (thanks to you!)</span>
+                    </li>
+                    <li className="flex items-center">
+                      <Brain className="mr-2 h-5 w-5 text-primary" />
+                      <span>Brain-boosting React knowledge</span>
+                    </li>
+                    <li className="flex items-center">
+                      <Heart className="mr-2 h-5 w-5 text-primary" />
+                      <span>
+                        Satisfaction of supporting educational innovation
+                      </span>
+                    </li>
+                  </ul>
+                </CardContent>
+                <CardFooter className="flex flex-col items-center space-y-2">
+                  <Button
+                    className="w-full"
+                    onClick={() => setShowCoffeeModal(true)}
+                  >
+                    <Coffee className="mr-2 h-4 w-4" /> Buy Us a Coffee
+                  </Button>
+                  <p className="text-center text-sm text-muted-foreground">
+                    Every cup counts! Help us stay caffeinated and keep the
+                    React goodness flowing.
+                  </p>
+                </CardFooter>
+              </Card>
+            </div>
+          </div>
+        </div>
+
         {/* Stats */}
         {flagMarketingPageStatsSection && <Stats />}
 
@@ -360,6 +432,31 @@ export default function MarketingPage() {
       </main>
       {/* Footer  */}
       <Footer />
+
+      {showCoffeeModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="w-full max-w-md rounded-lg bg-background p-8">
+            <h3 className="mb-4 text-2xl font-bold">Thanks for the coffee!</h3>
+            <p className="mb-4">
+              Your support helps us continue improving ReactStudyKit for
+              everyone.
+            </p>
+            <Button
+              className="w-full"
+              onClick={() => window.open(buyMeACoffee, "_blank")}
+            >
+              Proceed to Buy Me a Coffee
+            </Button>
+            <Button
+              variant="ghost"
+              className="mt-2 w-full"
+              onClick={() => setShowCoffeeModal(false)}
+            >
+              Close
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

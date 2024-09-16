@@ -7,7 +7,6 @@ import {
   flexRender,
   getCoreRowModel,
   getFilteredRowModel,
-  getPaginationRowModel,
   getSortedRowModel,
   useReactTable,
   type ColumnDef,
@@ -102,7 +101,7 @@ export const columns: ColumnDef<Challenge>[] = [
     enableHiding: false,
     cell: ({ row }) => {
       const challenge = row.original;
-      const challengeLink = `/topics/${challenge.topic}/${challenge.handle}`;
+      const challengeLink = `/library/${challenge.topic}/${challenge.handle}`;
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -164,7 +163,7 @@ export default function DashboardChallengesTable({
   });
 
   return (
-    <div className="h-full w-full">
+    <div className="size-full">
       <div className="flex items-center py-4">
         <Input
           placeholder="Search by challenge title..."
@@ -201,7 +200,7 @@ export default function DashboardChallengesTable({
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
-      <div className="max-h-[100vh] w-full overflow-auto rounded-md border">
+      <div className="size-full rounded-md border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
@@ -229,7 +228,7 @@ export default function DashboardChallengesTable({
                   data-state={row.getIsSelected() && "selected"}
                   onClick={() =>
                     router.push(
-                      `/topics/${row.original.topic}/${row.original.handle}`,
+                      `/library/${row.original.topic}/${row.original.handle}`,
                     )
                   }
                   className="cursor-pointer"

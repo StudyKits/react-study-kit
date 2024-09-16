@@ -6,11 +6,11 @@ import { joinDiscord } from "@/lib/constants";
 
 const navigation = {
   topics: [
-    { name: "React", href: "/topics/react" },
-    { name: "JavaScript", href: "/topics/javascript" },
-    { name: "TypeScript", href: "/topics/typescript" },
-    { name: "HTML", href: "/topics/html" },
-    { name: "CSS", href: "/topics/css" },
+    { name: "React", href: "/library/react" },
+    { name: "JavaScript", href: "/library/javascript" },
+    { name: "TypeScript", href: "/library/typescript" },
+    { name: "HTML", href: "/library/html" },
+    { name: "CSS", href: "/library/css" },
   ],
   resources: [
     { name: "Version Control", href: "/resources/version-control/git" },

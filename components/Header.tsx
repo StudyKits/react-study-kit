@@ -19,6 +19,7 @@ import {
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { Authenticated, AuthLoading, Unauthenticated } from "convex/react";
+import { Vote } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -43,32 +44,47 @@ const topics: topicsHeader[] = [
   {
     title: "React",
     description: "Component-based UI & hooks",
-    href: "/topics/react",
+    href: "/library/react",
     iconName: "react",
   },
   {
     title: "JavaScript",
     description: "Cover ES6+ features, closures, and event loop intricacies.",
-    href: "/topics/javascript",
+    href: "/library/javascript",
     iconName: "javascript",
   },
   {
     title: "TypeScript",
     description: "JavaScript with types",
-    href: "/topics/typescript",
+    href: "/library/typescript",
     iconName: "typescript",
   },
   {
     title: "HTML",
     description: "Webpage structure essentials",
-    href: "/topics/html",
+    href: "/library/html",
     iconName: "html",
   },
   {
     title: "CSS",
     description: "Styling & layout basics",
-    href: "/topics/css",
+    href: "/library/css",
     iconName: "css",
+  },
+];
+
+const games: { title: string; href: string; description: string }[] = [
+  {
+    title: "Find the Bug",
+    href: "/games/find-the-bug",
+    description:
+      "A fun way to learn about topics by spotting the bug in the code.",
+  },
+  {
+    title: "Code Puzzle",
+    href: "/games/code-puzzle",
+    description:
+      "Drag, drop, and master React coding challenges in this addictive puzzle game for developers of all levels.",
   },
 ];
 
@@ -76,15 +92,15 @@ const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: HomeIcon, current: false },
   {
     name: "Topics",
-    href: "/topics",
+    href: "/library",
     icon: CommandLineIcon,
     current: false,
     children: [
-      { name: "React", href: "/topics/react", current: false },
-      { name: "JavaScript", href: "/topics/javascript", current: false },
-      { name: "TypeScript", href: "/topics/typescript", current: false },
-      { name: "HTML", href: "/topics/html", current: false },
-      { name: "CSS", href: "/topics/css", current: false },
+      { name: "React", href: "/library/react", current: false },
+      { name: "JavaScript", href: "/library/javascript", current: false },
+      { name: "TypeScript", href: "/library/typescript", current: false },
+      { name: "HTML", href: "/library/html", current: false },
+      { name: "CSS", href: "/library/css", current: false },
     ],
   },
   {
@@ -100,6 +116,7 @@ const navigation = [
       { name: "CSS", href: "/flashcards/css", current: false },
     ],
   },
+  { name: "Polls", href: "/polls", icon: Vote, current: false },
   {
     name: "Resources",
     href: "/resources/version-control/git",
@@ -140,17 +157,6 @@ export default function Header() {
         className="mx-auto flex max-w-7xl items-center justify-between p-2"
         aria-label="Global"
       >
-        <div className="flex items-center align-middle lg:flex-1">
-          <a href="/" className="">
-            <Image
-              alt="ReactStudyKit logo"
-              src="/logo.png"
-              width={50}
-              height={50}
-            />
-          </a>
-          <span className="ml-2 font-bold text-primary">ReactStudyKit</span>
-        </div>
         <div className="flex lg:hidden">
           <button
             type="button"
@@ -160,18 +166,20 @@ export default function Header() {
             <Bars3Icon className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
+        <div className="flex items-center align-middle lg:flex-1">
+          <a href="/" className="">
+            <Image
+              alt="ReactStudyKit logo"
+              src="/logo.png"
+              width={30}
+              height={30}
+            />
+          </a>
+          <span className="ml-2 font-bold text-white">ReactStudyKit</span>
+        </div>
+
         <NavigationMenu className="hidden lg:block">
           <NavigationMenuList>
-            {isAuthenticated && (
-              <NavigationMenuItem>
-                <Link href="/dashboard" legacyBehavior passHref>
-                  <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                    Dashboard
-                  </NavigationMenuLink>
-                </Link>
-              </NavigationMenuItem>
-            )}
-
             <NavigationMenuItem>
               <NavigationMenuTrigger>Topics</NavigationMenuTrigger>
               <NavigationMenuContent>
@@ -195,6 +203,29 @@ export default function Header() {
                   Flashcards
                 </NavigationMenuLink>
               </Link>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <Link href="/polls" legacyBehavior passHref>
+                <NavigationMenuLink className={navigationMenuTriggerStyle()}>
+                  Polls
+                </NavigationMenuLink>
+              </Link>
+            </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Games</NavigationMenuTrigger>
+              <NavigationMenuContent>
+                <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                  {games.map((game) => (
+                    <ListItem
+                      key={game.title}
+                      title={game.title}
+                      href={game.href}
+                    >
+                      {game.description}
+                    </ListItem>
+                  ))}
+                </ul>
+              </NavigationMenuContent>
             </NavigationMenuItem>
             <NavigationMenuItem>
               <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
@@ -253,6 +284,11 @@ export default function Header() {
                 {/* {!isSubscribed && (
                   <SubscribeButton text="Upgrade" size={"xs"} />
                 )} */}
+                <a href="/dashboard">
+                  <Button variant={"ghost"} className="text-base font-bold">
+                    Dashboard
+                  </Button>
+                </a>
                 <UserButton />
               </div>
             )}
@@ -269,8 +305,8 @@ export default function Header() {
             </Unauthenticated>
             <AuthLoading>
               <div className="flex space-x-4">
-                {/* <Skeleton className="h-8 w-[90px]" /> */}
-                <Skeleton className="h-8 w-8 rounded-full" />
+                <Skeleton className="h-8 w-[90px]" />
+                <Skeleton className="rounded-full h-8 w-8" />
               </div>
             </AuthLoading>
           </>
