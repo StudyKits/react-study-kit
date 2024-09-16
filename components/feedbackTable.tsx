@@ -17,6 +17,8 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { useMutation } from "convex/react";
+import { parseISO } from "date-fns";
+import { formatInTimeZone } from "date-fns-tz";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -228,9 +230,16 @@ export const columns: ColumnDef<Feedback>[] = [
         </Button>
       );
     },
-    cell: ({ row }) => (
-      <div className="pl-[15px] capitalize">{row.getValue("date")}</div>
-    ),
+    cell: ({ row }) => {
+      const dateValue = parseISO(row.getValue("date"));
+      const formattedDate = formatInTimeZone(
+        dateValue,
+        "America/Chicago",
+        "eee MMM d h:mma zzz",
+      );
+
+      return <div className="pl-[15px] capitalize">{formattedDate}</div>;
+    },
   },
 ];
 
