@@ -50,8 +50,6 @@ export default function Feedback() {
     end: today,
   }).map((date) => format(date, "MM-dd"));
 
-  console.log(dateRange);
-
   const filteredData = feedbackData.filter((data) => {
     const creationDate = new Date(data.date);
     const formattedDate = format(creationDate, "MM-dd");
@@ -80,7 +78,6 @@ export default function Feedback() {
 
   const statusCounts = feedbackData.reduce(
     (acc, feedback) => {
-      console.log(feedback.status);
       switch (feedback.status) {
         case "New":
           acc.newStatus += 1;

@@ -22,6 +22,27 @@ const formatFieldMessage = (
   }
 };
 
+const getDeviceInfo = (userAgent: string) => {
+  let deviceType = "Desktop";
+  let deviceModel = undefined;
+
+  if (/Mobi|Android/i.test(userAgent)) {
+    deviceType = "Mobile";
+  } else if (/Tablet|iPad/i.test(userAgent)) {
+    deviceType = "Tablet";
+  }
+
+  if (/iPhone/i.test(userAgent)) {
+    deviceModel = "iPhone";
+  } else if (/iPad/i.test(userAgent)) {
+    deviceModel = "iPad";
+  } else if (/Samsung|Galaxy/i.test(userAgent)) {
+    deviceModel = "Samsung Galaxy";
+  }
+
+  return { deviceType, deviceModel };
+};
+
 const generateGithubIssueLink = ({
   email,
   message,
@@ -70,6 +91,9 @@ export const sendFeedbackToChannel = internalAction({
     userId: v.optional(v.id("users")),
   },
   handler: async (_ctx, args) => {
+    const { deviceType, deviceModel } = args.userAgent
+      ? getDeviceInfo(args.userAgent)
+      : { deviceType: undefined, deviceModel: undefined };
     const feedbackEmbed = {
       title: "Feedback",
       description: args.message ? `>>> ${args.message}` : "_",
@@ -109,6 +133,14 @@ export const sendFeedbackToChannel = internalAction({
         {
           name: "User Agent",
           value: formatFieldMessage(args.userAgent),
+        },
+        {
+          name: "Device Type",
+          value: formatFieldMessage(
+            args.userAgent
+              ? `${deviceType}${deviceModel ? ` (${deviceModel})` : ""}`
+              : deviceType,
+          ),
         },
         {
           name: "Window Dimensions",
