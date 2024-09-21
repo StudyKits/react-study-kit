@@ -16,6 +16,7 @@ import {
   GraduationCapIcon,
   HelpCircle,
   LibraryIcon,
+  Newspaper,
   PanelLeftClose,
   PanelRightClose,
   PuzzleIcon,
@@ -118,6 +119,7 @@ const navigation: NavItem[] = [
     ],
   },
   { name: "Polls", href: "/polls", icon: Vote, current: false },
+  { name: "News", href: "/news", icon: Newspaper, current: false },
   {
     name: "Find the bug",
     href: "/games/find-the-bug",

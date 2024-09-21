@@ -1,4 +1,5 @@
 import { clsx, type ClassValue } from "clsx";
+import { parse } from "rss-to-json";
 import { twMerge } from "tailwind-merge";
 import { z } from "zod";
 
@@ -85,4 +86,21 @@ export function getAdminIds(): string[] {
     return [];
   }
   return adminIdsString.split(",");
+}
+
+export async function fetchRSS(url: string) {
+  try {
+    const feed = await parse(url);
+    return feed.items.map((item: any) => ({
+      title: item.title,
+      description: item.description,
+      publishedAt: item.published,
+      url: item.link,
+      source: { name: feed.title },
+      tags: item.category || [],
+    }));
+  } catch (error) {
+    console.error("Error fetching RSS feed:", error);
+    return [];
+  }
 }
