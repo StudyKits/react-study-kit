@@ -109,4 +109,77 @@ export const guides: Guide[] = [
       },
     ],
   },
+  {
+    category: "DevOps for Front-End",
+    path: "devops-for-frontend",
+    sections: [
+      {
+        sectionTitle: "CI/CD Fundamentals",
+        pages: [
+          { pageTitle: "Introduction to CI/CD", path: "intro-to-cicd" },
+          { pageTitle: "Setting Up GitHub Actions", path: "github-actions" },
+          { pageTitle: "Automated Testing in CI", path: "automated-testing" },
+        ],
+      },
+      {
+        sectionTitle: "Containerization",
+        pages: [
+          {
+            pageTitle: "Docker for Front-End Projects",
+            path: "docker-frontend",
+          },
+          {
+            pageTitle: "Kubernetes Basics for FE Devs",
+            path: "kubernetes-basics",
+          },
+        ],
+      },
+      {
+        sectionTitle: "Cloud Deployment",
+        pages: [
+          { pageTitle: "Deploying to Vercel", path: "vercel-deployment" },
+          { pageTitle: "AWS Amplify for React Apps", path: "aws-amplify" },
+          { pageTitle: "Netlify and JAMstack", path: "netlify-jamstack" },
+        ],
+      },
+      {
+        sectionTitle: "Performance Monitoring",
+        pages: [
+          { pageTitle: "Implementing Logging", path: "logging" },
+          {
+            pageTitle: "Error Tracking with Sentry",
+            path: "sentry-integration",
+          },
+          {
+            pageTitle: "Performance Monitoring Tools",
+            path: "performance-monitoring",
+          },
+        ],
+      },
+      {
+        sectionTitle: "Infrastructure as Code",
+        pages: [
+          { pageTitle: "Intro to Terraform", path: "terraform-basics" },
+          {
+            pageTitle: "Managing DNS with Route53",
+            path: "route53-management",
+          },
+        ],
+      },
+      {
+        sectionTitle: "Security Best Practices",
+        pages: [
+          { pageTitle: "HTTPS and SSL/TLS", path: "https-ssl-tls" },
+          {
+            pageTitle: "Managing Secrets in CI/CD",
+            path: "secrets-management",
+          },
+          {
+            pageTitle: "Security Headers for Web Apps",
+            path: "security-headers",
+          },
+        ],
+      },
+    ],
+  },
 ];
