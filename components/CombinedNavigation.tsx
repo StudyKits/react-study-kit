@@ -182,6 +182,19 @@ const games = [
   },
 ];
 
+const communities = [
+  {
+    title: "Reddit",
+    href: joinReddit,
+    description: "Dive into in-depth discussions",
+  },
+  {
+    title: "Discord",
+    href: joinDiscord,
+    description: "Engage in real-time conversations",
+  },
+];
+
 interface CombinedNavigationProps {
   isMarketingPage?: boolean;
   setExpandedWidth?: (width: "w-14" | "w-64") => void;
@@ -496,6 +509,23 @@ const MarketingHeader: React.FC<{
                     href={game.href}
                   >
                     {game.description}
+                  </ListItem>
+                ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
+            <NavigationMenuTrigger>Community</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                {communities.map((community) => (
+                  <ListItem
+                    key={community.title}
+                    title={community.title}
+                    href={community.href}
+                    target="_blank"
+                  >
+                    {community.description}
                   </ListItem>
                 ))}
               </ul>
