@@ -24,7 +24,6 @@ import CombinedNavigation from "@/components/CombinedNavigation";
 import Community from "@/components/Community";
 import Footer from "@/components/Footer";
 import SparklesText from "@/components/magicui/sparkles-text";
-import TypingAnimation from "@/components/magicui/typing-animation";
 import Pricing from "@/components/Pricing";
 import Stats from "@/components/Stats";
 import SVGIcon from "@/components/SVGIcon";
@@ -37,7 +36,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { buyMeACoffee } from "@/lib/constants";
+import { buyMeACoffee, joinDiscord } from "@/lib/constants";
 
 const primaryFeatures = [
   {
@@ -104,8 +103,9 @@ const secondaryFeatures = [
 
 const bannerMessages = [
   { text: "New features added weekly!" },
-  { text: "Check out our flashcards feature!", url: "/flashcards" },
-  { text: "Click here  to check out helpful resources!", url: "/resources" },
+  { text: "Practice with flashcards!", url: "/flashcards" },
+  { text: "Check out our resources section!", url: "/resources" },
+  { text: "Join a growing Discord community!", url: joinDiscord },
 ];
 
 export default function MarketingPage() {
@@ -124,7 +124,7 @@ export default function MarketingPage() {
         message={bannerMessages}
         type="banner-promotions"
         dismissible={false}
-        timer={30000}
+        timer={10000}
       />
       <CombinedNavigation isMarketingPage={true} />
       {/* Main content */}
@@ -181,24 +181,26 @@ export default function MarketingPage() {
               <h1 className="mt-10 text-4xl font-bold tracking-tight sm:text-6xl">
                 Elevate Your Skills with ReactStudyKit!
               </h1>
-              <TypingAnimation
-                className="mt-6 text-left text-lg leading-8 text-muted-foreground"
-                duration={20}
-                text="Step into a world where keeping your React skills sharp is not
-                just a goal, but a fun and engaging journey. Whether it's
+              <p className="mt-6 text-lg leading-8 text-muted-foreground">
+                Step into a world where keeping your React skills sharp is not
+                just a goal, but a fun and engaging journey. Whether it’s
                 brushing up on the basics or tackling advanced topics,
-                we've got the comprehensive toolkit to refine your
+                we&apos;ve got the comprehensive toolkit to refine your
                 experitise and stay impactful on your team (and interview
-                ready)."
-              />
+                ready).
+              </p>
 
               <div className="mt-10 flex items-center gap-x-6">
                 <Button variant="default">
-                  <a href="/library/react">Try a challenge</a>
+                  <a href="/flashcards">Try flashcards</a>
                 </Button>
                 <Button variant="ghost">
-                  <a href="/flashcards">
-                    Try flashcards <span aria-hidden="true">→</span>
+                  <a
+                    href={joinDiscord}
+                    target="_blank"
+                    className="text-indigo-500"
+                  >
+                    Join our Discord Community <span aria-hidden="true">→</span>
                   </a>
                 </Button>
               </div>
