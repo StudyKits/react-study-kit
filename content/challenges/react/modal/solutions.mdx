@@ -1,0 +1,42 @@
+Solution - Build a Simple Modal Component in React with TypeScript
+
+**Explanation**:
+In this challenge, you were asked to create a modal component that opens when a button is clicked and closes when the "Close" button is clicked or when clicking outside the modal area.
+
+**Implementation**:
+Here’s how you can implement the solution:
+
+```tsx
+import React from 'react';
+
+type ModalProps = {
+  isOpen: boolean;
+  onClose: () => void;
+};
+
+const Modal: React.FC<ModalProps> = ({ isOpen, onClose, children }) => {
+  if (!isOpen) return null;
+
+  return (
+    <div
+      className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-60 transition-opacity duration-300"
+      onClick={onClose} // Close modal if clicking outside the modal content
+    >
+      <div
+        className="bg-white rounded-lg p-8 w-full max-w-lg mx-4 shadow-lg relative"
+        onClick={(e) => e.stopPropagation()} // Prevent modal from closing when clicking inside it
+      >
+        {children}
+      </div>
+    </div>
+  );
+};
+
+export default Modal;
+```
+
+In this solution:
+
+- The Modal component accepts isOpen and onClose props to manage whether the modal is visible or not.
+- Clicking outside the modal or pressing the "Close" button closes the modal by invoking the onClose handler.
+- The modal is centered on the screen with a background overlay for a clean and focused UI.

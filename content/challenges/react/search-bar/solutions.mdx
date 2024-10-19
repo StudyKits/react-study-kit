@@ -1,0 +1,59 @@
+Solution - Build a Search Bar Component in React with TypeScript
+
+**Explanation**:
+In this challenge, you were asked to create a search bar component that filters a list of items based on user input. When a user types into the search bar, only the items that match the search query are displayed.
+
+**Implementation**:
+Here’s how you can implement the solution:
+
+```tsx
+import React, { useState } from 'react';
+
+type SearchBarProps = {
+  items: string[];
+};
+
+const SearchBar: React.FC<SearchBarProps> = ({ items }) => {
+  // Step 1: Use state to track the search query
+  const [query, setQuery] = useState('');
+
+  // Step 2: Filter the items based on the query
+  const filteredItems = items.filter(item =>
+    item.toLowerCase().includes(query.toLowerCase())
+  );
+
+  return (
+    <div className="w-full max-w-lg mx-auto">
+      {/* Step 3: Input field bound to the query state */}
+      <input
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search..."
+        className="w-full p-2 border border-gray-300 rounded mb-4"
+      />
+
+      {/* Step 4: Conditionally render filtered items or a "no items found" message */}
+      <ul className="bg-white border border-gray-300 rounded shadow min-h-[150px]">
+        {filteredItems.length > 0 ? (
+          filteredItems.map((item, index) => (
+            <li key={index} className="p-2 border-b border-gray-200">
+              {item}
+            </li>
+          ))
+        ) : (
+          <li className="p-2 text-gray-500">No items found</li>
+        )}
+      </ul>
+    </div>
+  );
+};
+
+export default SearchBar;
+```
+
+Explanation:
+
+- State Management: The query state holds the search query input by the user.
+- Filtering: The filter method is used to filter the list of items based on the search query. Both the query and items are converted to lowercase for case-insensitive matching.
+- Rendering: The input field and filtered list are rendered, and when no items match the query, a message is displayed.

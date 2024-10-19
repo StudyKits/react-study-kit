@@ -1,0 +1,42 @@
+Solution - Build a Responsive Card Grid Component in React with TypeScript
+
+**Explanation**:
+In this challenge, you were asked to create a responsive card grid where the number of columns adjusts based on the screen size. Each card displays product information such as name, description, and price.
+
+**Implementation**:
+Here’s how you can implement the solution:
+
+```tsx
+import React from 'react';
+
+type Product = {
+  name: string;
+  description: string;
+  price: string;
+};
+
+type CardGridProps = {
+  products: Product[];
+};
+
+const CardGrid: React.FC<CardGridProps> = ({ products }) => {
+  return (
+    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {products.map((product, index) => (
+        <div key={index} className="bg-white p-4 rounded shadow">
+          <h2 className="text-xl font-bold mb-2">{product.name}</h2>
+          <p className="text-gray-600 mb-2">{product.description}</p>
+          <span className="text-green-600 font-semibold">{product.price}</span>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export default CardGrid;
+```
+
+Explanation:
+
+- Responsive Layout: The grid is responsive using grid-cols-1, sm:grid-cols-2, and lg:grid-cols-3 to adapt based on the screen size.
+- Card Content: Each card dynamically displays the product's name, description, and price using the map function.

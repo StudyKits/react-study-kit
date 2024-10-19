@@ -1,0 +1,77 @@
+Solution - Build a Pagination Component in React with TypeScript
+
+**Explanation**:
+In this challenge, you were asked to create a pagination component that allows users to navigate between different pages of content using page numbers and next/previous buttons.
+
+**Implementation**:
+Here’s how you can implement the solution:
+
+```tsx
+import React, { useState } from 'react';
+
+type PaginationProps = {
+  totalPages: number;
+};
+
+const Pagination: React.FC<PaginationProps> = ({ totalPages }) => {
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const handlePageClick = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const handlePreviousClick = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
+  const handleNextClick = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  return (
+    <div className="flex items-center space-x-2">
+      <button
+        onClick={handlePreviousClick}
+        className="px-4 py-2 bg-gray-200 text-gray-700 rounded disabled:opacity-50"
+        disabled={currentPage === 1}
+      >
+        Previous
+      </button>
+
+      {[...Array(totalPages).keys()].map((_, index) => (
+        <button
+          key={index}
+          onClick={() => handlePageClick(index + 1)}
+          className={`px-4 py-2 rounded ${
+            currentPage === index + 1
+              ? 'bg-blue-500 text-white'
+              : 'bg-gray-200 text-gray-700'
+          }`}
+        >
+          {index + 1}
+        </button>
+      ))}
+
+      <button
+        onClick={handleNextClick}
+        className="px-4 py-2 bg-gray-200 text-gray-700 rounded disabled:opacity-50"
+        disabled={currentPage === totalPages}
+      >
+        Next
+      </button>
+    </div>
+  );
+};
+
+export default Pagination;
+```
+
+Explanation:
+
+- State Management: The currentPage state is used to track the current page.
+- Previous/Next Buttons: The buttons are conditionally disabled based on the current page, and event handlers are attached to change the page.
+- Rendering Pages: The page numbers are rendered dynamically based on the total number of pages, and clicking on a number changes the current page.
