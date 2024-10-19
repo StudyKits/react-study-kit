@@ -442,4 +442,104 @@ export const challengesSeedData = [
     lastUpdated: "8/12/2024",
     tags: ["typescript", "react", "utility type", "exclude"],
   },
+  {
+    description:
+      "Build a simple accordion component that can expand and collapse sections.",
+    difficulty: "easy",
+    handle: "accordion",
+    title: "Accordion",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "accordion"],
+  },
+  {
+    description:
+      "Build a simple tabs navigation component that allows switching between content views.",
+    difficulty: "easy",
+    handle: "tabs-navigation",
+    title: "Tabs Navigation",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "tabs", "navigation"],
+  },
+  {
+    description:
+      "Build a simple modal component that opens and closes on button click.",
+    difficulty: "easy",
+    handle: "modal",
+    title: "Modal",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "modal", "ui"],
+  },
+  {
+    description:
+      "Build a dropdown menu component that allows users to select an option from a list.",
+    difficulty: "easy",
+    handle: "dropdown-menu",
+    title: "Dropdown Menu",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "dropdown", "ui"],
+  },
+  {
+    description:
+      "Build a pagination component that allows users to navigate between different pages of content.",
+    difficulty: "easy",
+    handle: "pagination",
+    title: "Pagination",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "pagination", "ui"],
+  },
+  {
+    description:
+      "Build a search bar component that filters a list of items based on user input.",
+    difficulty: "easy",
+    handle: "search-bar",
+    title: "Search Bar",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "search", "ui"],
+  },
+  {
+    description:
+      "Build a responsive card grid component that adjusts the number of columns based on the screen size.",
+    difficulty: "easy",
+    handle: "responsive-card-grid",
+    title: "Responsive Card Grid",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "responsive", "grid", "ui"],
+  },
+  {
+    description:
+      "Build a modal with a form component that opens and closes on button click and allows form submission.",
+    difficulty: "easy",
+    handle: "modal-with-form",
+    title: "Modal with Form",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "modal", "form", "ui"],
+  },
+  {
+    description:
+      "Build a collapsible sidebar navigation component that contains links to different sections and expands or collapses based on user interaction.",
+    difficulty: "easy",
+    handle: "sidebar-navigation",
+    title: "Sidebar Navigation",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "sidebar", "navigation", "ui"],
+  },
+  {
+    description:
+      "Build a file uploader component that allows users to select a file and displays the file's name and size.",
+    difficulty: "easy",
+    handle: "file-uploader",
+    title: "File Uploader",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "file-upload", "ui"],
+  },
 ];

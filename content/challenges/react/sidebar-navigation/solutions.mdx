@@ -1,0 +1,57 @@
+Solution - Build a Sidebar Navigation Component in React with TypeScript
+
+**Explanation**:
+In this challenge, you were asked to create a collapsible sidebar with navigation links. The sidebar should expand or collapse when a button is clicked, and clicking a navigation link should log the clicked section to the console.
+
+**Implementation**:
+Here’s how you can implement the solution:
+
+```tsx
+import React, { useState } from 'react';
+
+type SidebarProps = {
+  sections: string[];
+};
+
+const Sidebar: React.FC<SidebarProps> = ({ sections }) => {
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const handleToggle = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  const handleLinkClick = (section: string) => {
+    console.log(`Navigating to: ${section}`);
+  };
+
+  return (
+    <div className={`h-screen bg-gray-800 ${isExpanded ? 'w-64' : 'w-16'} transition-all duration-300`}>
+      <button
+        onClick={handleToggle}
+        className="text-white p-2 m-2 bg-gray-600 hover:bg-gray-700 rounded"
+      >
+        {isExpanded ? 'Collapse' : 'Expand'}
+      </button>
+      <nav className="mt-4">
+        {sections.map((section, index) => (
+          <button
+            key={index}
+            onClick={() => handleLinkClick(section)}
+            className="text-white block py-2 px-4 hover:bg-gray-700"
+          >
+            {isExpanded ? section : section.charAt(0)}
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
+};
+
+export default Sidebar;
+```
+
+Explanation:
+
+- Sidebar State: The sidebar’s expanded state is managed with the useState hook, and the button toggles between expanding and collapsing the sidebar.
+- Dynamic Links: The sections are passed as an array, and the map function dynamically renders each link.
+- Collapsed State: When collapsed, the sidebar only shows the first letter of each section, and clicking on a link logs the section name to the console.

@@ -1,0 +1,76 @@
+Solution - Build a Dropdown Menu Component in React with TypeScript
+
+**Explanation**:
+In this challenge, you were asked to create a dropdown menu component that opens when clicking a button and closes when an option is selected or when clicking outside the dropdown.
+
+**Implementation**:
+Here’s how you can implement the solution:
+
+```tsx
+import React, { useState, useRef, useEffect } from 'react';
+
+type DropdownProps = {
+  options: string[];
+};
+
+const Dropdown: React.FC<DropdownProps> = ({ options }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  const handleToggle = () => setIsOpen(!isOpen);
+
+  const handleOptionClick = (option: string) => {
+    setSelectedOption(option);
+    setIsOpen(false);
+  };
+
+  const handleClickOutside = (e: MouseEvent) => {
+    if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+      setIsOpen(false);
+    }
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isOpen]);
+
+  return (
+    <div className="relative" ref={dropdownRef}>
+      <button
+        className="bg-blue-500 text-white px-4 py-2 rounded"
+        onClick={handleToggle}
+      >
+        {selectedOption ? `Selected: ${selectedOption}` : 'Select an option'}
+      </button>
+
+      {isOpen && (
+        <ul className="absolute mt-2 bg-white border border-gray-300 rounded shadow-lg w-48">
+          {options.map((option, index) => (
+            <li
+              key={index}
+              className="px-4 py-2 hover:bg-gray-100 cursor-pointer"
+              onClick={() => handleOptionClick(option)}
+            >
+              {option}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+};
+
+export default Dropdown;
+```
+
+Explanation:
+
+- State Management: The isOpen state is used to toggle the dropdown open and closed. The selectedOption state stores the currently selected option.
+- Click Outside Detection: The useEffect hook listens for clicks outside of the dropdown using the handleClickOutside function.
+- Rendering Options: The dropdown options are displayed in an unordered list, and when an option is selected, it is displayed on the button.
