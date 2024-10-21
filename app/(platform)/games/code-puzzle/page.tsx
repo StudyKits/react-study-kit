@@ -296,7 +296,7 @@ const initialPuzzles: Record<string, Puzzle[]> = {
   ],
 };
 
-export default function ReactPuzzlePro() {
+export default function CodePuzzle() {
   const [level, setLevel] = useState<"junior" | "mid" | "senior">("junior");
   const [puzzles, setPuzzles] = useState(initialPuzzles);
   const [currentPuzzleIndex, setCurrentPuzzleIndex] = useState(0);
@@ -461,7 +461,7 @@ export default function ReactPuzzlePro() {
         <Card className="mx-auto flex size-full max-w-4xl flex-col bg-gradient-to-br from-primary/10 to-secondary/10 shadow-lg md:h-full">
           <CardHeader className="bg-primary/20 py-4">
             <CardTitle className="flex flex-col items-center justify-between gap-4 text-xl font-bold text-primary md:flex-row md:text-2xl">
-              <span>ReactPuzzle Pro</span>
+              <span>CodePuzzle</span>
               <div className="flex items-center space-x-4">
                 <div className="flex items-center">
                   <Trophy className="mr-1 h-5 w-5 text-yellow-400" />

@@ -200,7 +200,7 @@ export default function MarketingPage() {
                     target="_blank"
                     className="text-indigo-500"
                   >
-                    Join our Discord Community <span aria-hidden="true">→</span>
+                    Join Discord Server <span aria-hidden="true">→</span>
                   </a>
                 </Button>
               </div>

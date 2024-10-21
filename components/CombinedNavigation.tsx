@@ -193,6 +193,11 @@ const communities = [
     href: joinDiscord,
     description: "Engage in real-time conversations",
   },
+  {
+    title: "Polls",
+    href: "/polls",
+    description: "Participate in trending polls",
+  },
 ];
 
 interface CombinedNavigationProps {
@@ -491,13 +496,13 @@ const MarketingHeader: React.FC<{
               </NavigationMenuLink>
             </Link>
           </NavigationMenuItem>
-          <NavigationMenuItem>
+          {/* <NavigationMenuItem>
             <Link href="/polls" legacyBehavior passHref>
               <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                 Polls
               </NavigationMenuLink>
             </Link>
-          </NavigationMenuItem>
+          </NavigationMenuItem> */}
           <NavigationMenuItem>
             <NavigationMenuTrigger>Games</NavigationMenuTrigger>
             <NavigationMenuContent>
