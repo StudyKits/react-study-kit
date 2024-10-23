@@ -57,7 +57,7 @@ export function NewsSection() {
     setLoading(true);
     setError(null);
     try {
-      const query = category !== "All" ? category.toLowerCase() : "";
+      const query = category !== "All" ? category.toLowerCase() : search;
       const response = await fetch(
         `/api/news?q=${encodeURIComponent(query)}&page=${page}`,
       );
