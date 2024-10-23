@@ -1,0 +1,25 @@
+Challenge - Build a Carousel Component in React with TypeScript
+
+In this challenge, you'll create a carousel using React and TypeScript. The component will allow users to scroll through a series of items, such as images or content cards, using "Next" and "Previous" buttons.
+
+**Requirements**:
+- Create a `Carousel` component that displays a set of items (e.g., images or cards).
+- Include "Next" and "Previous" buttons to navigate through the items.
+- Display one item at a time and loop back to the first item after the last one.
+- Disable the "Previous" button if on the first item, and disable the "Next" button on the last item.
+- Use Tailwind CSS to style the carousel and navigation buttons.
+
+**TypeScript Types**:
+- Define types for your component’s props and state.
+- Ensure that TypeScript enforces the correct types for handling the current item and total items.
+
+**Functionality**:
+- The component should maintain state for the current item.
+- Clicking on "Next" and "Previous" buttons should update the current item.
+- The "Previous" button should be disabled when the first item is shown, and the "Next" button should be disabled on the last item.
+
+<details>
+<summary>Hints</summary>
+- Use `useState` to manage the current item index.
+- Use the `Array.map` function to render each item based on the current index. [React Docs: Lists and Keys](https://reactjs.org/docs/lists-and-keys.html)
+</details>

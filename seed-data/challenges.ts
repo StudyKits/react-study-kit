@@ -542,4 +542,104 @@ export const challengesSeedData = [
     lastUpdated: "10/19/2024",
     tags: ["react", "file-upload", "ui"],
   },
+  {
+    description:
+      "Build a stepper component that allows users to navigate between steps and displays the current step out of the total steps.",
+    difficulty: "easy",
+    handle: "stepper",
+    title: "Stepper",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "stepper", "navigation", "ui"],
+  },
+  {
+    description:
+      "Build a searchable dropdown component that filters options based on user input.",
+    difficulty: "easy",
+    handle: "searchable-dropdown",
+    title: "Searchable Dropdown",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "dropdown", "search", "ui"],
+  },
+  {
+    description:
+      "Build a star rating component that allows users to select a rating by clicking on stars.",
+    difficulty: "easy",
+    handle: "star-rating",
+    title: "Star Rating",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "rating", "stars", "ui"],
+  },
+  {
+    description:
+      "Build a tooltip component that appears when a user hovers over or focuses on a target element.",
+    difficulty: "easy",
+    handle: "tooltip",
+    title: "Tooltip",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "tooltip", "ui"],
+  },
+  {
+    description:
+      "Build a carousel component that allows navigation through a set of items using Next and Previous buttons.",
+    difficulty: "easy",
+    handle: "carousel",
+    title: "Carousel",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "carousel", "navigation", "ui"],
+  },
+  {
+    description:
+      "Build a dynamic list component that allows users to add and remove items.",
+    difficulty: "easy",
+    handle: "dynamic-list",
+    title: "Dynamic List",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "list", "add-remove", "ui"],
+  },
+  {
+    description:
+      "Build a counter component that automatically increments every second using useState and useEffect.",
+    difficulty: "easy",
+    handle: "auto-increment-counter",
+    title: "Auto-Increment Counter",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useState", "useEffect"],
+  },
+  {
+    description:
+      "Build a counter component using useReducer to manage the state.",
+    difficulty: "easy",
+    handle: "reducer-counter",
+    title: "Reducer Counter",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useReducer", "state-management"],
+  },
+  {
+    description:
+      "Build a theme toggle component using useContext and useReducer to manage global state.",
+    difficulty: "easy",
+    handle: "theme-toggle",
+    title: "Theme Toggle",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useContext", "useReducer", "state-management"],
+  },
+  {
+    description:
+      "Build a focusable input component that uses useRef to programmatically set focus on the input field.",
+    difficulty: "easy",
+    handle: "focusable-input",
+    title: "Focusable Input",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useRef", "DOM-manipulation"],
+  },
 ];

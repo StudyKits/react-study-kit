@@ -1,0 +1,26 @@
+Challenge - Build a Stepper Component in React with TypeScript
+
+In this challenge, you'll create a stepper component using React and TypeScript. The stepper will display a series of steps, allowing users to navigate forward and backward between steps.
+
+**Requirements**:
+- Create a `Stepper` component that displays steps and allows navigation between them.
+- Display the current step out of the total number of steps (e.g., "Step 2 of 4").
+- Include "Next" and "Previous" buttons to navigate between steps.
+- Disable the "Previous" button on the first step and the "Next" button on the last step.
+- Use Tailwind CSS to style the stepper and buttons.
+
+**TypeScript Types**:
+- Define types for your component’s props and state.
+- Ensure that TypeScript enforces the correct types for handling the current step and navigation.
+
+**Functionality**:
+- The component should maintain state for the current step.
+- The "Previous" button should be disabled on the first step, and the "Next" button should be disabled on the last step.
+- The current step number should be displayed along with the total number of steps.
+
+<details>
+<summary>Hints</summary>
+- Use `useState` to manage the current step.
+- The "Previous" and "Next" buttons should increment or decrement the step number.
+- Ensure the buttons are conditionally disabled based on the current step. [React Docs: Conditional Rendering](https://react.dev/learn/conditional-rendering)
+</details>

@@ -1,0 +1,95 @@
+Solution - Build a Counter Component Using useReducer
+
+**Explanation**:
+We’ll walk through each of the steps outlined in the starter code to implement a counter using `useReducer`. The `useReducer` hook is useful when state logic becomes more complex, especially when there are multiple state transitions (like incrementing, decrementing, and resetting).
+
+### Step-by-step Solution:
+
+1. **Defining the state**:
+   The state in this challenge is a simple object with a `count` property. We initialize this in the `useReducer` hook.
+
+2. **Defining the actions**:
+   We define three actions: `increment`, `decrement`, and `reset`. Each action will have a `type` field that the reducer function uses to update the state accordingly.
+
+3. **Creating the reducer function**:
+   The reducer function receives the current state and the dispatched action. Based on the action type, the reducer updates the state:
+   - For "increment", the count increases by 1.
+   - For "decrement", the count decreases by 1 (but doesn’t go below 0).
+   - For "reset", the count is reset to 0.
+
+4. **Using `useReducer`**:
+   We call `useReducer` with the reducer function and the initial state. This hook returns the current state and the `dispatch` function, which we use to trigger state transitions.
+
+5. **Dispatching actions from buttons**:
+   We create buttons to trigger the actions. When a button is clicked, we call the `dispatch` function with the corresponding action type to update the counter.
+
+Here’s the code:
+
+```tsx
+import React, { useReducer } from 'react';
+
+// Step 1: Define the shape of the state (counter state)
+type State = {
+  count: number;
+};
+
+// Step 2: Define the action types (increment, decrement, reset)
+type Action = { type: 'increment' } | { type: 'decrement' } | { type: 'reset' };
+
+// Step 3: Create the reducer function to handle state updates
+const reducer = (state: State, action: Action): State => {
+  switch (action.type) {
+    case 'increment':
+      return { count: state.count + 1 };
+    case 'decrement':
+      return { count: Math.max(state.count - 1, 0) }; // Prevent negative count
+    case 'reset':
+      return { count: 0 };
+    default:
+      return state;
+  }
+};
+
+// Step 4: Use useReducer in the ReducerCounter component to manage state
+const ReducerCounter: React.FC = () => {
+  const [state, dispatch] = useReducer(reducer, { count: 0 });
+
+  return (
+    <div className="flex flex-col items-center justify-center h-screen bg-gray-100">
+      {/* Display the count */}
+      <div className="text-4xl font-bold mb-4">Count: {state.count}</div>
+
+      {/* Step 5: Dispatch actions from buttons */}
+      <div className="space-x-4">
+        <button
+          onClick={() => dispatch({ type: 'increment' })}
+          className="bg-blue-500 text-white px-4 py-2 rounded"
+        >
+          Increment
+        </button>
+        <button
+          onClick={() => dispatch({ type: 'decrement' })}
+          className="bg-red-500 text-white px-4 py-2 rounded"
+        >
+          Decrement
+        </button>
+        <button
+          onClick={() => dispatch({ type: 'reset' })}
+          className="bg-gray-500 text-white px-4 py-2 rounded"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default ReducerCounter;
+```
+
+Summary:
+
+- State: We define a count in the state, which tracks the current value of the counter.
+- Actions: We define three actions (increment, decrement, reset), each updating the state in different ways.
+- Reducer: The reducer function manages state updates based on the dispatched action.
+- Dispatching actions: We use dispatch to trigger state changes when the buttons are clicked.
