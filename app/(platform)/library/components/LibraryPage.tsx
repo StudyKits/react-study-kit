@@ -1,13 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-import { Code, List } from "lucide-react";
+import { Code, List, MoreHorizontal } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 
 import CustomPanel from "@/components/CustomPanel";
 import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Select,
   SelectContent,
@@ -29,6 +36,19 @@ export default function LibraryPage() {
     topicRoutingMap[topic] || "all",
   );
 
+  const [playlists, setPlaylists] = useState<string[]>([]);
+  const [newPlaylistName, setNewPlaylistName] = useState<string>("");
+  const [isInputVisible, setIsInputVisible] = useState<boolean>(false);
+  const [isDeleteConfirmVisible, setIsDeleteConfirmVisible] =
+    useState<boolean>(false);
+  const [playlistToDelete, setPlaylistToDelete] = useState<number | null>(null);
+
+  const [isEditingPlaylist, setIsEditingPlaylist] = useState<boolean>(false);
+  const [editingPlaylistIndex, setEditingPlaylistIndex] = useState<
+    number | null
+  >(null);
+  const [editingPlaylistName, setEditingPlaylistName] = useState<string>("");
+
   function handleTopicSelection(topic: string) {
     setSelectedTopic(topic);
     updateURLParams(topic);
@@ -37,6 +57,49 @@ export default function LibraryPage() {
   function updateURLParams(topic: string) {
     const newPath = topic !== "all" ? `/library/${topic}` : "/library";
     router.push(newPath);
+  }
+
+  function handleAddPlaylist() {
+    if (newPlaylistName.trim() === "") {
+      alert("Enter playlist name.");
+      return;
+    }
+    setPlaylists([...playlists, newPlaylistName]);
+    setNewPlaylistName("");
+    setIsInputVisible(false);
+  }
+
+  function handleDeletePlaylist(index: number) {
+    setPlaylistToDelete(index);
+    setIsDeleteConfirmVisible(true);
+  }
+
+  function confirmDeletePlaylist() {
+    if (playlistToDelete !== null) {
+      const updatedPlaylists = playlists.filter(
+        (_, i) => i !== playlistToDelete,
+      );
+      setPlaylists(updatedPlaylists);
+    }
+    setIsDeleteConfirmVisible(false);
+    setPlaylistToDelete(null);
+  }
+
+  function handleEditPlaylist(index: number, name: string) {
+    setEditingPlaylistIndex(index);
+    setEditingPlaylistName(name);
+    setIsEditingPlaylist(true);
+  }
+
+  function confirmEditPlaylist() {
+    if (editingPlaylistIndex !== null) {
+      const updatedPlaylists = [...playlists];
+      updatedPlaylists[editingPlaylistIndex] = editingPlaylistName;
+      setPlaylists(updatedPlaylists);
+      setIsEditingPlaylist(false);
+      setEditingPlaylistIndex(null);
+      setEditingPlaylistName("");
+    }
   }
 
   return (
@@ -119,19 +182,94 @@ export default function LibraryPage() {
                 Your Playlists
               </h2>
               <div className="space-y-1 p-2">
-                {[...Array(3)].map((_, index) => (
-                  <Button
-                    key={index}
-                    variant="ghost"
-                    className="w-full justify-start font-normal"
-                    disabled
-                  >
-                    <List size={20} />
-                    Coming soon
-                  </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => setIsInputVisible(!isInputVisible)} // 입력창 토글
+                  className="w-full justify-start"
+                >
+                  + Add Playlist
+                </Button>
+
+                {isInputVisible && (
+                  <div className="mt-2 flex items-center">
+                    <input
+                      type="text"
+                      value={newPlaylistName}
+                      onChange={(e) => setNewPlaylistName(e.target.value)}
+                      placeholder="New playlist name"
+                      className="w-full rounded-md border-gray-300 p-2 text-black"
+                    />
+                    <Button
+                      variant="ghost"
+                      onClick={handleAddPlaylist}
+                      className="ml-2"
+                    >
+                      Add
+                    </Button>
+                  </div>
+                )}
+
+                {playlists.map((playlist, index) => (
+                  <div key={index} className="flex items-center">
+                    {isEditingPlaylist && editingPlaylistIndex === index ? (
+                      // 이름 수정 중일 때 input 창 표시
+                      <input
+                        type="text"
+                        value={editingPlaylistName}
+                        onChange={(e) => setEditingPlaylistName(e.target.value)}
+                        className="w-full rounded-md border-gray-300 p-2 text-black"
+                      />
+                    ) : (
+                      <Button
+                        variant="ghost"
+                        className="w-full justify-start font-normal"
+                      >
+                        <List size={20} />
+                        {playlist}
+                      </Button>
+                    )}
+                    <div className="flex items-start">
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="ghost">
+                            <MoreHorizontal className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                          <DropdownMenuItem
+                            onClick={() => handleDeletePlaylist(index)}
+                            className="cursor-pointer"
+                          >
+                            Delete
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            onClick={() => handleEditPlaylist(index, playlist)} // 이름 변경 시작
+                            className="cursor-pointer"
+                          >
+                            Change playlist name
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
+
+            {isEditingPlaylist && (
+              <div className="edit-buttons flex justify-center gap-5">
+                <Button variant="outline" onClick={confirmEditPlaylist}>
+                  Save
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={() => setIsEditingPlaylist(false)}
+                >
+                  Cancel
+                </Button>
+              </div>
+            )}
 
             {/* Community Playlists Section */}
             <div className="py-2">
@@ -166,6 +304,31 @@ export default function LibraryPage() {
           setSelectedTopic={handleTopicSelection}
         />
       </CustomPanel>
+
+      {isDeleteConfirmVisible && (
+        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
+          <div className="rounded-md bg-white p-4 text-black shadow">
+            <h2 className="text-lg font-semibold">Delete Confirmation</h2>
+            <p>Are you sure you want to delete this playlist?</p>
+            <div className="mt-4 flex justify-end">
+              <Button
+                variant="outline"
+                onClick={confirmDeletePlaylist}
+                className="mr-2 text-white"
+              >
+                Yes
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => setIsDeleteConfirmVisible(false)}
+                className="text-white"
+              >
+                No
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

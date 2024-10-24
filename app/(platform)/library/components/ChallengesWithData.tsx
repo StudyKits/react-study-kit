@@ -187,6 +187,9 @@ export default function ChallengesWithData({
                       >
                         Copy challenge link
                       </DropdownMenuItem>
+                      <DropdownMenuItem className="cursor-pointer">
+                        Add to My Playlist
+                      </DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
