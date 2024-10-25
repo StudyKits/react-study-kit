@@ -34,15 +34,7 @@ interface NewsArticle {
   tags: string[];
 }
 
-const categories = [
-  "All",
-  "React",
-  "Next.js",
-  "Remix",
-  "JavaScript",
-  "CSS",
-  "HTML",
-];
+const categories = ["All", "React", "Remix", "JavaScript", "CSS", "HTML"];
 
 export function NewsSection() {
   const [articles, setArticles] = useState<NewsArticle[]>([]);
