@@ -1,0 +1,56 @@
+Solution - Generate Unique IDs for Form Elements Using useId
+
+**Explanation**:
+The `useId` hook generates unique IDs for form elements, ensuring that each input is associated with the correct label for accessibility. This is especially useful for forms that are dynamically generated.
+
+### Step-by-step Solution:
+
+1. **Generating IDs**:
+   We use `useId` to generate a unique ID for each form element, ensuring that both the input and label share the same ID.
+
+2. **Associating the label and input**:
+   The `htmlFor` attribute on the label should match the `id` attribute of the corresponding input to create a proper association for screen readers and accessibility tools.
+
+Here’s the code:
+
+```tsx
+import React, { useId } from 'react';
+
+const AccessibleForm: React.FC = () => {
+  // Step 1: Generate unique IDs using useId
+  const firstNameId = useId();
+  const lastNameId = useId();
+
+  return (
+    <form className="space-y-4">
+      {/* Step 2: Create a label and input with matching IDs */}
+      <div className="flex flex-col">
+        <label htmlFor={firstNameId} className="mb-2">
+          First Name
+        </label>
+        <input id={firstNameId} type="text" className="border p-2 rounded" />
+      </div>
+
+      <div className="flex flex-col">
+        <label htmlFor={lastNameId} className="mb-2">
+          Last Name
+        </label>
+        <input id={lastNameId} type="text" className="border p-2 rounded" />
+      </div>
+
+      <button type="submit" className="bg-blue-500 text-white px-4 py-2 rounded">
+        Submit
+      </button>
+    </form>
+  );
+};
+
+export default AccessibleForm;
+```
+
+**Summary**:
+
+- useId: We use useId to generate unique IDs for form elements, ensuring proper associations between labels and inputs.
+- Accessibility: This ensures that screen readers and accessibility tools correctly interpret the form structure.
+
+That’s how you generate unique IDs for form elements using useId!
