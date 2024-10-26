@@ -1,0 +1,73 @@
+Solution - Expose a Custom Method Using useImperativeHandle
+
+**Explanation**:
+The `useImperativeHandle` hook is used to customize what is exposed to the parent component when using a `ref`. In this challenge, we’ll use it to expose methods like `openModal` and `closeModal` from the child component (modal) to the parent.
+
+### Step-by-step Solution:
+
+1. **Setting up the modal component**:
+   We create a modal component that has `open` and `close` functionality.
+
+2. **Using `useImperativeHandle`**:
+   We use `useImperativeHandle` inside the modal to expose `openModal` and `closeModal` methods to the parent, allowing the parent to control the modal.
+
+Here’s the code:
+
+```tsx
+import React, { useImperativeHandle, useState, forwardRef, useRef } from 'react';
+
+// Modal component
+const Modal = forwardRef((props, ref) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  // Step 2: Expose openModal and closeModal methods to the parent using useImperativeHandle
+  useImperativeHandle(ref, () => ({
+    openModal() {
+      setIsOpen(true);
+    },
+    closeModal() {
+      setIsOpen(false);
+    }
+  }));
+
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+      <div className="bg-white p-6 rounded shadow-lg">
+        <p>This is the modal content.</p>
+        <button onClick={() => setIsOpen(false)} className="mt-4 bg-red-500 text-white px-4 py-2 rounded">
+          Close Modal
+        </button>
+      </div>
+    </div>
+  );
+});
+
+const ModalParent: React.FC = () => {
+  const modalRef = useRef<{ openModal: () => void; closeModal: () => void } | null>(null);
+
+  return (
+    <div className="flex flex-col items-center space-y-4">
+      <button
+        onClick={() => modalRef.current?.openModal()}
+        className="bg-blue-500 text-white px-4 py-2 rounded"
+      >
+        Open Modal
+      </button>
+
+      {/* Step 3: Attach the ref to the Modal component */}
+      <Modal ref={modalRef} />
+    </div>
+  );
+};
+
+export default ModalParent;
+```
+
+**Summary**:
+
+- useImperativeHandle: We use useImperativeHandle to expose the openModal and closeModal methods to the parent component, allowing it to control the modal via a ref.
+- Modal control: The parent component can now call openModal and closeModal from the modal component.
+
+That’s how you expose custom methods from a child component using useImperativeHandle!

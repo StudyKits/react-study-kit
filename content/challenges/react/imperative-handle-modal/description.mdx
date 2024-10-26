@@ -1,0 +1,21 @@
+Challenge - Expose a Custom Method Using useImperativeHandle
+
+In this challenge, you'll create a component that exposes a custom method (such as opening and closing a modal) using React's `useImperativeHandle` hook. This allows the parent component to control the child component via a ref.
+
+**Requirements**:
+- Use `useImperativeHandle` to expose custom methods from the child component to the parent.
+- Implement a modal component that can be controlled (opened/closed) from the parent component using a ref.
+- Use Tailwind CSS to style the modal and button.
+
+**TypeScript Types**:
+- Define types for the ref and the custom methods exposed to the parent.
+- Ensure that TypeScript enforces the correct types for controlling the child component.
+
+**Functionality**:
+- The modal should open and close when the parent component calls the custom methods via the ref.
+- Use `useImperativeHandle` to expose these methods from the modal component.
+
+<details>
+<summary>Hints</summary>
+- Use `useImperativeHandle` to expose the `openModal` and `closeModal` methods to the parent component. [React Docs: useImperativeHandle](https://reactjs.org/docs/hooks-reference.html#useimperativehandle)
+</details>

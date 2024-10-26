@@ -1,0 +1,22 @@
+Challenge - Memoize Event Handlers Using useCallback
+
+In this challenge, you'll create a component where event handlers (like button clicks) are memoized using React's `useCallback` hook. This will prevent the function reference from changing unnecessarily between renders, improving performance.
+
+**Requirements**:
+- Use `useCallback` to memoize the event handler functions.
+- Ensure that the event handler function only re-creates when its dependencies change.
+- Display a button that triggers the memoized event handler when clicked.
+- Use Tailwind CSS to style the button.
+
+**TypeScript Types**:
+- Define types for the event handler functions and their dependencies.
+- Ensure that TypeScript enforces the correct types for handling the memoized event handler.
+
+**Functionality**:
+- The event handler should be re-created only when its dependencies change.
+- Use `useCallback` to memoize the event handler function and improve performance.
+
+<details>
+<summary>Hints</summary>
+- Use `useCallback` to memoize the event handler function and only recreate it when its dependencies change. [React Docs: useCallback](https://reactjs.org/docs/hooks-reference.html#usecallback)
+</details>

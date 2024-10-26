@@ -1,0 +1,50 @@
+Solution - Memoize Event Handlers Using useCallback
+
+**Explanation**:
+The `useCallback` hook is used to memoize functions, particularly event handlers, so they are not re-created on every render unless their dependencies change. This helps with performance optimization, especially when passing functions as props to child components.
+
+### Step-by-step Solution:
+
+1. **Setting up the button**:
+   We need a button that triggers a click event. Normally, every re-render would re-create the event handler function.
+
+2. **Memoizing the event handler**:
+   We use `useCallback` to memoize the event handler function, ensuring it only re-creates when the input dependencies change.
+
+Here’s the code:
+
+```tsx
+import React, { useState, useCallback } from 'react';
+
+const MemoizedCallback: React.FC = () => {
+  const [count, setCount] = useState(0);
+
+  // Step 2: Use useCallback to memoize the increment function
+  const handleIncrement = useCallback(() => {
+    setCount((prevCount) => prevCount + 1);
+  }, []);
+
+  return (
+    <div className="flex flex-col items-center space-y-4">
+      <div className="text-lg">
+        Count: {count}
+      </div>
+      <button
+        onClick={handleIncrement}
+        className="bg-blue-500 text-white px-4 py-2 rounded"
+      >
+        Increment
+      </button>
+    </div>
+  );
+};
+
+export default MemoizedCallback;
+```
+
+**Summary**:
+
+- useCallback: We use useCallback to memoize the event handler (handleIncrement), ensuring that its reference doesn’t change between renders unless necessary.
+- Event handler: The memoized event handler ensures optimal performance by preventing unnecessary re-renders and function re-creations.
+
+That’s how you memoize event handlers using useCallback!

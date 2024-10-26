@@ -37,7 +37,7 @@ export const challengesSeedData = [
   },
   {
     description: "Create a layout using CSS flexbox",
-    difficulty: "medium",
+    difficulty: "easy",
     handle: "flexbox",
     title: "Flexbox",
     topic: "css",
@@ -167,7 +167,7 @@ export const challengesSeedData = [
   },
   {
     description: "Build a basic to-do list with add and remove functionality.",
-    difficulty: "medium",
+    difficulty: "easy",
     handle: "todo-list-add-remove",
     title: "To-Do List with Add and Remove",
     topic: "react",
@@ -641,5 +641,105 @@ export const challengesSeedData = [
     topic: "react",
     lastUpdated: "10/19/2024",
     tags: ["react", "hooks", "useRef", "DOM-manipulation"],
+  },
+  {
+    description:
+      "Optimize an expensive calculation using useMemo to prevent unnecessary re-runs.",
+    difficulty: "easy",
+    handle: "memoized-calculation",
+    title: "Memoized Calculation",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useMemo", "optimization"],
+  },
+  {
+    description:
+      "Memoize event handlers using useCallback to prevent unnecessary re-renders.",
+    difficulty: "easy",
+    handle: "memoized-callback",
+    title: "Memoized Callback",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useCallback", "event-handling"],
+  },
+  {
+    description:
+      "Measure the size of a DOM element using useLayoutEffect to update the layout before rendering.",
+    difficulty: "easy",
+    handle: "measure-element",
+    title: "Measure Element",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useLayoutEffect", "DOM-manipulation"],
+  },
+  {
+    description:
+      "Expose custom methods from a child component to the parent using useImperativeHandle and control the child component via ref.",
+    difficulty: "easy",
+    handle: "imperative-handle-modal",
+    title: "Imperative Handle Modal",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useImperativeHandle", "refs", "modal"],
+  },
+  {
+    description:
+      "Generate unique IDs for form elements using useId to ensure accessibility.",
+    difficulty: "easy",
+    handle: "use-id-form",
+    title: "Unique ID Form",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useId", "accessibility"],
+  },
+  {
+    description:
+      "Create an input field with a character limit that displays the number of characters left as the user types.",
+    difficulty: "easy",
+    handle: "input-character-limit",
+    title: "Input with Character Limit",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "input", "character-limit"],
+  },
+  {
+    description:
+      "Create a rating component where users can give a rating by selecting a number of stars.",
+    difficulty: "easy",
+    handle: "rating-component",
+    title: "Rating Component",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "rating", "stars"],
+  },
+  {
+    description:
+      "Implement a 'Scroll to Top' button that appears when the user scrolls down and, when clicked, scrolls the page to the top.",
+    difficulty: "easy",
+    handle: "scroll-to-top",
+    title: "Scroll to Top Button",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "button", "scroll"],
+  },
+  {
+    description:
+      "Create a textarea component that tracks and displays the number of words typed.",
+    difficulty: "easy",
+    handle: "word-count",
+    title: "Word Count",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "textarea", "word-count"],
+  },
+  {
+    description:
+      "Build an accordion list where users can click on a section to expand or collapse it.",
+    difficulty: "easy",
+    handle: "accordion-list",
+    title: "Accordion List",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "accordion", "list"],
   },
 ];
