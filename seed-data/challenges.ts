@@ -37,7 +37,7 @@ export const challengesSeedData = [
   },
   {
     description: "Create a layout using CSS flexbox",
-    difficulty: "medium",
+    difficulty: "easy",
     handle: "flexbox",
     title: "Flexbox",
     topic: "css",
@@ -167,7 +167,7 @@ export const challengesSeedData = [
   },
   {
     description: "Build a basic to-do list with add and remove functionality.",
-    difficulty: "medium",
+    difficulty: "easy",
     handle: "todo-list-add-remove",
     title: "To-Do List with Add and Remove",
     topic: "react",
@@ -675,7 +675,7 @@ export const challengesSeedData = [
   {
     description:
       "Expose custom methods from a child component to the parent using useImperativeHandle and control the child component via ref.",
-    difficulty: "medium",
+    difficulty: "easy",
     handle: "imperative-handle-modal",
     title: "Imperative Handle Modal",
     topic: "react",
