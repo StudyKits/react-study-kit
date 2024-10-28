@@ -17,9 +17,32 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
+  applicationName: "ReactStudyKit",
+  category: "technology",
+  creator: "Hemesh Patel",
   description: siteConfig.description,
   icons: [{ url: "/logo.png", href: "/logo.png" }],
+  keywords: [
+    "Next.js",
+    "React",
+    "JavaScript",
+    "ReactStudyKit",
+    "Study",
+    "CSS",
+    "HTML",
+    "Tailwind",
+    "Flashcards",
+    "Games",
+    "Puzzles",
+    "Community",
+    "Resources",
+    "Guides",
+    "Frontend Engineer",
+    "Resources",
+    "Developer",
+    "Engineer",
+    "Web developer",
+  ],
   openGraph: {
     title: siteConfig.name,
     description: siteConfig.description,
@@ -41,6 +64,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     type: "website",
   },
+  title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
 };
 
 const PostHogPageView = dynamic(() => import("../providers/posthog-pageview"), {
