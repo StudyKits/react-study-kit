@@ -1,0 +1,36 @@
+Solution - Step Progress Bar 🧭
+
+**Explanation**:
+In this challenge, you built a **step progress bar** that shows the user’s current step in a multi-step process. This is particularly useful in guiding users through multiple steps, ensuring they know their progress.
+
+### Step-by-step Solution:
+
+1. **Show the current step**:
+   Use the `currentStep` and `totalSteps` to visually represent the user’s progress.
+
+2. **Handle edge cases**:
+   Ensure that if there are no steps or only one step, the component still behaves correctly and displays appropriate information.
+
+```js 
+export default function StepProgressBar(totalSteps, currentStep) {
+  if (totalSteps === 0) {
+    return 'No steps to display';
+  }
+  
+  return \`Step \${currentStep} of \${totalSteps}\`;
+}
+
+// Descriptive console log to test progress bar
+console.log(StepProgressBar(5, 2)); // Expected output: Step 2 of 5
+console.log(StepProgressBar(4, 4)); // Expected output: Step 4 of 4
+console.log(StepProgressBar(3, 1)); // Expected output: Step 1 of 3
+
+```
+
+**Why It’s Useful**:
+Step progress bars are a great way to enhance user experience by providing clear feedback on where the user is in a multi-step process. They are commonly used in checkout processes, onboarding steps, and multi-step forms to give users a sense of progress.
+
+**Pro Tip**:
+Make the progress bar more interactive by visually updating it with each step. For example, you could turn this into a graphical progress bar or use colored text to highlight the current step.
+
+Nice work! You’ve just built a key feature for multi-step forms! 🎉

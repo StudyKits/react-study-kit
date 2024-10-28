@@ -1,0 +1,27 @@
+Challenge - Debounced Search ⏳
+
+In this challenge, you’ll build a **debounce** function that delays the execution of another function until a certain amount of time has passed. This is useful for improving performance in situations like search inputs, where you want to wait for the user to finish typing before sending a request.
+
+**What You'll Be Building:**
+You’ll create a **debounce** function that takes two arguments: 
+1. A function to debounce (`func`), 
+2. A delay (`delay`), which is the time to wait before calling the function.
+
+The debounce function should return a new function that delays calling `func` until after `delay` milliseconds have passed since the last call.
+
+**Your Mission:**
+- Implement the debounce logic so that the `func` is only called after the delay.
+- Reset the delay timer if the returned function is called again before the delay completes.
+
+**Requirements:**
+- Use JavaScript’s `setTimeout` to create the delay.
+- Use `clearTimeout` to reset the timer if the function is called again before the delay is up.
+
+<details>
+<summary>Hints</summary>
+
+- Use `setTimeout` to delay calling the function.
+- Use `clearTimeout` to cancel the previous timer and reset it if the function is called again.
+- Here's more information on debouncing: [Debounce Explained](https://www.freecodecamp.org/news/javascript-debounce-example/)
+
+</details>
