@@ -742,4 +742,94 @@ export const challengesSeedData = [
     lastUpdated: "10/19/2024",
     tags: ["react", "accordion", "list"],
   },
+  {
+    description:
+      "Create a button with smooth hover effects using CSS transitions. The button should change color and scale up when hovered.",
+    difficulty: "easy",
+    handle: "transition-hover-button",
+    title: "Transition Hover Button",
+    topic: "css",
+    lastUpdated: "10/19/2024",
+    tags: ["css", "transition", "hover", "button"],
+  },
+  {
+    description:
+      "Build a simple spinning loader using CSS animations. The loader should continuously spin to indicate that something is loading.",
+    difficulty: "easy",
+    handle: "spinning-loader",
+    title: "Spinning Loader",
+    topic: "css",
+    lastUpdated: "10/19/2024",
+    tags: ["css", "animation", "loader"],
+  },
+  {
+    description:
+      "Create an image hover effect where the image zooms in slightly when hovered over.",
+    difficulty: "easy",
+    handle: "image-hover-zoom",
+    title: "Image Hover Zoom",
+    topic: "css",
+    lastUpdated: "10/27/2024",
+    tags: ["css", "hover", "zoom", "image"],
+  },
+  {
+    description:
+      "Create a card component with a hover shadow effect that increases when the user hovers over the card.",
+    difficulty: "easy",
+    handle: "card-hover-shadow",
+    title: "Card Hover Shadow",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "card", "hover", "shadow"],
+  },
+  {
+    description:
+      "Create a responsive navbar that adjusts its layout based on screen size, switching between a horizontal layout on desktop and a vertical layout on mobile.",
+    difficulty: "medium",
+    handle: "responsive-navbar",
+    title: "Responsive Navbar",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "navbar", "responsive", "media queries"],
+  },
+  {
+    description:
+      "Create a responsive card layout using CSS Grid, where the number of columns adjusts based on screen size.",
+    difficulty: "medium",
+    handle: "responsive-grid-layout",
+    title: "Responsive Grid Layout",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "grid", "responsive", "layout"],
+  },
+  {
+    description:
+      "Create a multi-step form with CSS that visually highlights the active step, showing progress through the form.",
+    difficulty: "medium",
+    handle: "multi-step-form",
+    title: "Multi-Step Form",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "form", "multi-step", "progress"],
+  },
+  {
+    description:
+      "Create a dropdown menu with CSS that includes submenus, showing and hiding submenus based on hover and active states.",
+    difficulty: "medium",
+    handle: "dropdown-with-submenu",
+    title: "Dropdown with Submenu",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "dropdown", "submenu", "hover"],
+  },
+  {
+    description:
+      "Create a sticky sidebar that stays fixed as the user scrolls through the content of the page, using CSS.",
+    difficulty: "medium",
+    handle: "sticky-sidebar",
+    title: "Sticky Sidebar",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "sticky", "sidebar", "scroll"],
+  },
 ];

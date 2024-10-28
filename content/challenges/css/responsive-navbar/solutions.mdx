@@ -1,0 +1,88 @@
+Solution - Responsive Navbar
+
+**Explanation**:
+In this challenge, you built a responsive navbar using CSS flexbox for layout and media queries for responsiveness. The navbar changes layout depending on the screen size.
+
+### Step-by-step Solution:
+
+1. **Setting up the navbar**:
+   We use `display: flex` for the navbar layout, which aligns the links horizontally on larger screens.
+
+2. **Adding responsiveness**:
+   We use CSS `@media` queries to adjust the layout for smaller screens, switching the navbar to a vertical layout.
+
+Here’s the code:
+
+```tsx
+import React from 'react';
+import './ResponsiveNavbar.css';
+
+const ResponsiveNavbar: React.FC = () => {
+  return (
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  );
+};
+
+export default ResponsiveNavbar;
+```
+
+In the CSS file (ResponsiveNavbar.css):
+
+```css
+/* Basic styles for the navbar */
+nav {
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  background-color: #f4f4f4;
+}
+
+/* Styling the navbar links */
+ul {
+  display: flex;
+  list-style-type: none;
+}
+
+li {
+  margin: 0 15px;
+}
+
+a {
+  text-decoration: none;
+  color: black;
+  font-weight: bold;
+}
+
+a:hover {
+  color: #3498db;
+}
+
+/* Media query for responsiveness */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: center;
+  }
+  ul {
+    flex-direction: column;
+    align-items: center;
+  }
+  li {
+    margin: 10px 0;
+  }
+}
+```
+
+Summary:
+
+- CSS Flexbox: We use flexbox for a horizontal layout on larger screens.
+- Media Queries: CSS media queries switch the layout to a vertical arrangement on smaller screens.
+
+That’s how you create a responsive navbar using CSS flexbox and media queries!
