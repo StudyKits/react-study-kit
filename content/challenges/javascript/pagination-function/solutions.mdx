@@ -1,0 +1,38 @@
+Solution - Pagination Function 📄
+
+**Explanation**:
+In this challenge, you built a **pagination function** that divides an array into pages. Pagination is essential when working with large datasets, as it helps reduce the amount of data shown at once and improves performance.
+
+### Step-by-step Solution:
+
+1. **Calculate the indices for each page**:
+   To paginate the array, you need to calculate the start and end indices for the slice method. The start index is `(currentPage - 1) * pageSize`, and the end index is `currentPage * pageSize`.
+
+2. **Handle edge cases**:
+   Ensure that the function returns an empty array when the page number is out of range or the array is empty.
+
+```js
+export default function paginate(items, pageSize, currentPage) {
+  const start = (currentPage - 1) * pageSize;
+  const end = currentPage * pageSize;
+
+  return items.slice(start, end);
+}
+
+// Sample data for testing
+const items = ['item1', 'item2', 'item3', 'item4', 'item5', 'item6', 'item7', 'item8'];
+
+// Descriptive console log for testing
+console.log("Page 1 (page size 3):", paginate(items, 3, 1)); // Expected: ['item1', 'item2', 'item3']
+console.log("Page 2 (page size 3):", paginate(items, 3, 2)); // Expected: ['item4', 'item5', 'item6']
+console.log("Page 3 (page size 3):", paginate(items, 3, 3)); // Expected: ['item7', 'item8']
+
+```
+
+**Why It’s Useful**:
+Pagination is a common feature in applications that deal with large datasets. It helps improve performance by limiting the number of items shown to the user at once. This is especially useful in e-commerce websites, blogs, and search results.
+
+**Pro Tip**:
+Make the pagination interactive by allowing users to select which page they want to view. You can also add features like “Next” and “Previous” buttons for easier navigation.
+
+Great job! You’ve just built a feature that enhances user experience and performance! 🚀
