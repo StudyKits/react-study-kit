@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { useTheme } from "next-themes";
+
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 
 export default function Whiteboard() {
@@ -22,13 +24,15 @@ export default function Whiteboard() {
     }
   };
 
+  const currentTheme = useTheme().theme;
+
   return (
     <>
       {Excalidraw ? (
         <div className="size-full">
           <Excalidraw
-            className="bg-inherit"
-            theme={"dark"}
+            className="bg-primary"
+            theme={currentTheme}
             UIOptions={UIOptions}
             excalidrawAPI={(api) => setExcalidrawAPI(api)}
             // renderTopRightUI={() => {
