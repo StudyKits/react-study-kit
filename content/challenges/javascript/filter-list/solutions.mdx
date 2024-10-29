@@ -1,0 +1,33 @@
+Solution - Filter List by Input 🔎
+
+**Explanation**:
+In this challenge, you built a function that filters a list of items based on a search term. The goal is to return only the items that match the search term, helping users quickly find what they’re looking for.
+
+### Step-by-step Solution:
+
+1. **Using the `filter` method**:
+   The `filter` method allows you to loop through an array and return a new array with only the items that meet the condition.
+
+2. **Using `includes` to match search terms**:
+   We use the `includes` method to check if each item contains the search term. If it does, we include that item in the new array.
+
+```js
+export default function filterList(items, searchTerm) {
+  return items.filter(item => item.includes(searchTerm));
+}
+
+// Descriptive console log for testing the function
+const items = ["apple", "banana", "cherry", "date", "fig"];
+console.log("Filter for 'a':", filterList(items, 'a')); // Expected output: ["apple", "banana", "date"]
+console.log("Filter for 'ch':", filterList(items, 'ch')); // Expected output: ["cherry"]
+console.log("Filter for 'x':", filterList(items, 'x')); // Expected output: []
+```
+
+**Why It’s Useful**:
+This function is a core feature in many web applications, especially in search functionality for e-commerce or blog websites. It allows users to filter through large sets of data quickly and efficiently.
+
+**Pro Tip**:
+Consider making the search case-insensitive by converting both the items and the search term to lowercase before comparison. This would improve the search experience for users!
+
+Awesome job! You've just built a key feature for modern web apps! 🎉
+

@@ -832,4 +832,104 @@ export const challengesSeedData = [
     lastUpdated: "10/25/2024",
     tags: ["css", "sticky", "sidebar", "scroll"],
   },
+  {
+    description:
+      "Create a toggle feature that shows or hides content when a button is clicked.",
+    difficulty: "easy",
+    handle: "toggle-visibility",
+    title: "Toggle Visibility",
+    topic: "javascript",
+    lastUpdated: "10/28/2024",
+    tags: ["javascript", "toggle", "visibility"],
+  },
+  {
+    description:
+      "Create a function that filters a list of items based on a search input.",
+    difficulty: "easy",
+    handle: "filter-list",
+    title: "Filter List by Input",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "filter", "list", "input"],
+  },
+  {
+    description:
+      "Create a function that implements a debounced search input, delaying the search function call until the user stops typing.",
+    difficulty: "medium",
+    handle: "debounced-search",
+    title: "Debounced Search",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "debounce", "search", "input"],
+  },
+  {
+    description:
+      "Create a form validation function that checks if input fields are filled and if an email address is valid.",
+    difficulty: "medium",
+    handle: "form-validation",
+    title: "Form Validation",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "form", "validation"],
+  },
+  {
+    description:
+      "Build an accordion component where only one section is expanded at a time.",
+    difficulty: "medium",
+    handle: "accordion-component",
+    title: "Accordion Component",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "accordion", "component"],
+  },
+  {
+    description:
+      "Create a step progress bar that visually indicates which step a user is on in a multi-step process.",
+    difficulty: "easy",
+    handle: "step-progress-bar",
+    title: "Step Progress Bar",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "progress", "steps", "ui"],
+  },
+  {
+    description:
+      "Create a function that sorts an array of objects based on a specific property.",
+    difficulty: "medium",
+    handle: "sort-by-property",
+    title: "Sort by Property",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "sort", "array", "objects"],
+  },
+  {
+    description:
+      "Create a pagination function that divides an array of items into pages of a specified size.",
+    difficulty: "medium",
+    handle: "pagination-function",
+    title: "Pagination Function",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "pagination", "array", "data"],
+  },
+  {
+    description:
+      "Create a function that generates a unique random ID consisting of alphanumeric characters.",
+    difficulty: "medium",
+    handle: "random-id-generator",
+    title: "Random ID Generator",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "random", "id", "generator"],
+  },
+  {
+    description:
+      "Create a countdown timer that counts down from a specified number of seconds and displays the remaining time in minutes and seconds.",
+    difficulty: "medium",
+    handle: "countdown-timer",
+    title: "Countdown Timer",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "timer", "countdown", "setInterval"],
+  },
 ];

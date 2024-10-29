@@ -1,0 +1,54 @@
+Solution - Accordion Component 📂
+
+**Explanation**:
+In this challenge, you built a **dynamic accordion** component where only one section is expanded at a time. This is a common UI pattern in web development, especially for FAQs, sidebars, or collapsible navigation menus.
+
+### Step-by-step Solution:
+
+1. **Track the active section**:
+   You need to manage which section is currently expanded. When a new section is clicked, update the active section and collapse the others.
+
+2. **Toggle sections**:
+   If a section is already open, clicking on it should collapse it, and clicking on a new section should collapse the previously opened one.
+
+```js 
+export default function Accordion(sections) {
+  let activeSection = sections.length > 0 ? sections[0].title : null;
+
+  function toggleSection(title) {
+    if (activeSection === title) {
+      activeSection = null;
+    } else {
+      activeSection = title;
+    }
+    return activeSection;
+  }
+
+  return {
+    sections,
+    activeSection,
+    toggleSection,
+  };
+}
+
+// Sample sections for testing
+const sections = [
+  { title: "Section 1", content: "Content of section 1" },
+  { title: "Section 2", content: "Content of section 2" },
+  { title: "Section 3", content: "Content of section 3" },
+];
+
+// Descriptive console log for testing
+console.log("Accordion with no sections:", Accordion([])); // Expected: []
+console.log("Accordion with multiple sections:", Accordion(sections)); // Expected: Render accordion with only one section expanded at a time
+
+```
+
+**Why It’s Useful**:
+Accordion components are frequently used in user interfaces for navigation menus, FAQs, and similar patterns. They help organize content while allowing users to interactively view specific sections.
+
+**Pro Tip**:
+Accordions are excellent for reducing clutter on a webpage. Consider using them to organize complex information and improve user experience by hiding and showing content as needed.
+
+You did it! You’ve built a clean, interactive UI component! 🚀
+
