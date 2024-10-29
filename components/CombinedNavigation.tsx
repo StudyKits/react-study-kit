@@ -52,8 +52,6 @@ import { joinDiscord, joinReddit } from "@/lib/constants";
 import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 import { cn } from "@/lib/utils";
 
-import { ThemeToggle } from "./ThemeToggle";
-
 interface NavItem {
   name: string;
   href: string;
@@ -405,7 +403,7 @@ const BottomItems: React.FC<{
             </Hint>
           </div>
         </FeedbackDialog>
-        <div
+        {/* <div
           className={cn(
             "flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
           )}
@@ -418,7 +416,7 @@ const BottomItems: React.FC<{
               )}
             </div>
           </Hint>
-        </div>
+        </div> */}
       </>
     )}
     <Authenticated>
@@ -438,7 +436,7 @@ const BottomItems: React.FC<{
       </SignInButton>
     </Unauthenticated>
     <AuthLoading>
-      <Skeleton className="rounded-full h-7 w-7" />
+      <Skeleton className="h-7 w-7 rounded-full" />
     </AuthLoading>
   </div>
 );
