@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 
 import { ArrowLeft } from "lucide-react";
-import { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -11,6 +10,8 @@ import CheatSheetContent from "./CheatSheetContent";
 import DownloadButton from "./DownloadButton";
 import TableOfContents from "./TableOfContents";
 
+type Params = Promise<{ slug: string }>;
+
 export async function generateStaticParams() {
   const cheatSheets = await getCheatSheets();
   return cheatSheets.map((sheet) => ({
@@ -18,11 +19,8 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Promise<Metadata> {
+export async function generateMetadata(props: { params: Params }) {
+  const params = await props.params;
   const cheatSheet = await getCheatSheetBySlug(params.slug);
 
   if (!cheatSheet) {
@@ -37,11 +35,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function CheatSheetPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
+export default async function CheatSheetPage(props: { params: Params }) {
+  const params = await props.params;
   const cheatSheet = await getCheatSheetBySlug(params.slug);
 
   if (!cheatSheet) {

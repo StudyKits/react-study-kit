@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 
 import { MDXProvider } from "@mdx-js/react";
 import dynamic from "next/dynamic";
@@ -20,11 +20,10 @@ import { cn } from "@/lib/utils";
 
 import { guides } from "./guides";
 
-export default function GuidePage({
-  params,
-}: {
-  params: { category: string; guide: string };
-}) {
+type Params = Promise<{ category: string; guide: string }>;
+
+export default function GuidePage(props: { params: Params }) {
+  const params = use(props.params);
   const [selectedGuide, setSelectedGuide] = useState<string | null>(null);
   const [selectedPage, setSelectedPage] = useState<Page | undefined>(undefined);
   const [selectedPagePath, setSelectedPagePath] = useState<string | undefined>(

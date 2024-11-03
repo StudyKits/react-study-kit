@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { Inter } from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
@@ -67,10 +66,6 @@ export const metadata: Metadata = {
   title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
 };
 
-const PostHogPageView = dynamic(() => import("../providers/posthog-pageview"), {
-  ssr: false,
-});
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -100,7 +95,6 @@ export default function RootLayout({
               enableSystem
               disableTransitionOnChange
             >
-              <PostHogPageView />
               <TooltipProvider>{children}</TooltipProvider>
             </ThemeProvider>
           </ConvexClientProvider>

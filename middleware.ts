@@ -10,13 +10,13 @@ const isProtectedRoute = createRouteMatcher([
 
 const isAdminRoute = createRouteMatcher(["/admin(.*)"]);
 
-export default clerkMiddleware((auth, req) => {
+export default clerkMiddleware(async (auth, req) => {
   if (isProtectedRoute(req)) {
-    auth().protect();
+    await auth.protect();
   }
 
   if (isAdminRoute(req)) {
-    const { userId } = auth();
+    const { userId } = await auth();
 
     if (!userId) {
       const signInUrl = new URL("/sign-in", req.url);
