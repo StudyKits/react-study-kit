@@ -1,6 +1,4 @@
-/* eslint-disable import/order */
 import { ArrowLeft } from "lucide-react";
-import { MDXRemote } from "next-mdx-remote/rsc";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -49,7 +47,7 @@ export default async function CheatSheetPage({
     notFound();
   }
 
-  const { frontmatter, content, rawContent } = cheatSheet;
+  const { frontmatter, content } = cheatSheet;
 
   return (
     <div className="min-h-screen bg-background px-4 py-12 sm:px-6 lg:px-8">
@@ -62,8 +60,8 @@ export default async function CheatSheetPage({
             </Link>
           </Button>
           <DownloadButton
-            content={rawContent}
-            filename={`${params.slug}.mdx`}
+            content={JSON.stringify(cheatSheet)}
+            filename={`${params.slug}.json`}
           />
         </div>
         <Card>
@@ -83,7 +81,7 @@ export default async function CheatSheetPage({
             <div className="flex flex-col lg:flex-row">
               <div className="lg:w-3/4 lg:pr-8">
                 <div className="prose max-w-none dark:prose-invert">
-                  <MDXRemote source={content as any} />
+                  {content}
                 </div>
               </div>
               <div className="mt-8 lg:mt-0 lg:w-1/4">

@@ -15,13 +15,24 @@ export default function TableOfContents() {
 
   useEffect(() => {
     const headings = document.querySelectorAll("h2, h3, h4");
-    const tocItems: TOCItem[] = Array.from(headings).map((heading) => ({
-      id: heading.id,
+    const tocItems: TOCItem[] = Array.from(headings).map((heading, index) => ({
+      id: heading.id || `heading-${index}`,
       text: heading.textContent || "",
       level: parseInt(heading.tagName[1]),
     }));
     setToc(tocItems);
+
+    // Add IDs to headings that don't have them
+    headings.forEach((heading, index) => {
+      if (!heading.id) {
+        heading.id = `heading-${index}`;
+      }
+    });
   }, []);
+
+  if (toc.length === 0) {
+    return null;
+  }
 
   return (
     <nav className="rounded-lg border border-border bg-background p-4 shadow-md">
@@ -30,11 +41,15 @@ export default function TableOfContents() {
         Table of Contents
       </h2>
       <ul className="space-y-2">
-        {toc.map((item) => (
-          <li key={item.id} className={`pl-${(item.level - 2) * 4}`}>
+        {toc.map((item, index) => (
+          <li
+            key={`${item.id}-${index}`}
+            className={`pl-${(item.level - 2) * 4} text-sm`}
+            style={{ paddingLeft: `${(item.level - 2) * 0.5}rem` }}
+          >
             <a
               href={`#${item.id}`}
-              className="text-sm text-primary hover:text-primary/80 hover:underline"
+              className="text-primary hover:text-primary/80 hover:underline"
             >
               {item.text}
             </a>

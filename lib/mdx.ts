@@ -3,6 +3,7 @@ import path from "path";
 
 import matter from "gray-matter";
 import { compileMDX } from "next-mdx-remote/rsc";
+import rehypePrettyCode from "rehype-pretty-code";
 
 const cheatSheetsDirectory = path.join(process.cwd(), "content/cheat-sheets");
 
@@ -16,8 +17,22 @@ export interface CheatSheet {
   slug: string;
   frontmatter: CheatSheetFrontmatter;
   content: React.ReactElement;
-  rawContent: string;
 }
+
+const rehypePrettyCodeOptions = {
+  theme: "github-dark",
+  onVisitLine(node: any) {
+    if (node.children.length === 0) {
+      node.children = [{ type: "text", value: " " }];
+    }
+  },
+  onVisitHighlightedLine(node: any) {
+    node.properties.className.push("highlighted");
+  },
+  onVisitHighlightedWord(node: any) {
+    node.properties.className = ["word"];
+  },
+};
 
 export async function getCheatSheetBySlug(
   slug: string,
@@ -31,20 +46,20 @@ export async function getCheatSheetBySlug(
       source: content,
       options: {
         parseFrontmatter: true,
+        mdxOptions: {
+          rehypePlugins: [[rehypePrettyCode, rehypePrettyCodeOptions]],
+        },
       },
     });
 
     return {
       slug,
       frontmatter: {
-        ...data,
-        ...frontmatter,
         title: data.title || frontmatter.title || "",
         description: data.description || frontmatter.description || "",
         tags: data.tags || frontmatter.tags || [],
       },
       content: mdxContent,
-      rawContent: content,
     };
   } catch (error) {
     console.error(`Error loading cheat sheet ${slug}:`, error);

@@ -11,6 +11,7 @@ import { ThemeProvider } from "@/providers/theme-provider";
 
 import "github-markdown-css/github-markdown-dark.css";
 import "highlight.js/styles/github-dark.css";
+import "../styles/syntax-highlighting.css";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
