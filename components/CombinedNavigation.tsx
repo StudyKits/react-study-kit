@@ -7,6 +7,7 @@ import { Dialog, Transition, TransitionChild } from "@headlessui/react";
 import {
   Bars3Icon,
   ChartPieIcon,
+  ClipboardDocumentListIcon,
   DocumentDuplicateIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
@@ -87,6 +88,12 @@ const navigation: NavItem[] = [
       { name: "HTML", href: "/flashcards/html", current: false },
       { name: "CSS", href: "/flashcards/css", current: false },
     ],
+  },
+  {
+    name: "Cheat Sheets",
+    href: "/cheat-sheets",
+    icon: ClipboardDocumentListIcon,
+    current: false,
   },
   {
     name: "Resources",
@@ -494,13 +501,6 @@ const MarketingHeader: React.FC<{
               </NavigationMenuLink>
             </Link>
           </NavigationMenuItem>
-          {/* <NavigationMenuItem>
-            <Link href="/polls" legacyBehavior passHref>
-              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                Polls
-              </NavigationMenuLink>
-            </Link>
-          </NavigationMenuItem> */}
           <NavigationMenuItem>
             <NavigationMenuTrigger>Games</NavigationMenuTrigger>
             <NavigationMenuContent>
@@ -542,7 +542,7 @@ const MarketingHeader: React.FC<{
                   <NavigationMenuLink asChild>
                     <a
                       className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
-                      href="/resources"
+                      href="/cheat-sheets"
                     >
                       <Image
                         alt="ReactStudyKit logo"
@@ -551,11 +551,11 @@ const MarketingHeader: React.FC<{
                         height={50}
                       />
                       <div className="mb-2 mt-4 text-lg font-medium">
-                        Explore Our Guides
+                        Cheat Sheets
                       </div>
                       <p className="text-sm leading-tight text-muted-foreground">
-                        Discover a wide range of guides covering essential
-                        topics like React, 1:1s, Git, and more!
+                        Useful quick guides for React, CSS, and web development
+                        fundamentals.
                       </p>
                     </a>
                   </NavigationMenuLink>

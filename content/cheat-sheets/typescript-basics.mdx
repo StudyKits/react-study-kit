@@ -1,0 +1,88 @@
+---
+title: 'TypeScript Basics Cheat Sheet'
+description: 'Quick reference for fundamental TypeScript concepts and syntax'
+tags: ['typescript', 'basics', 'types']
+---
+
+## Basic Types
+
+- `boolean`: true or false
+- `number`: Floating point numbers
+- `string`: Text data
+- `array`: List of items
+- `tuple`: Fixed-length array
+- `enum`: A set of named constants
+- `any`: Any type
+- `void`: Absence of a return value
+- `null` and `undefined`: Represent null and undefined values
+- `never`: Represents the type of values that never occur
+
+## Type Annotations
+
+```typescript
+let isDone: boolean = false;
+let decimal: number = 6;
+let color: string = "blue";
+let list: number[] = [1, 2, 3];
+let x: [string, number] = ["hello", 10]; // tuple
+```
+
+## Interfaces
+
+```typescript
+interface User {
+  name: string;
+  id: number;
+}
+
+const user: User = {
+  name: "Hayes",
+  id: 0,
+};
+```
+
+## Functions
+
+```typescript
+function add(x: number, y: number): number {
+  return x + y;
+}
+
+// Optional and default parameters
+function buildName(firstName: string, lastName?: string): string {
+  return lastName ? firstName + " " + lastName : firstName;
+}
+
+// Rest parameters
+function buildNameRest(firstName: string, ...restOfName: string[]): string {
+  return firstName + " " + restOfName.join(" ");
+}
+```
+
+## Classes
+
+```typescript
+class Greeter {
+  greeting: string;
+  constructor(message: string) {
+    this.greeting = message;
+  }
+  greet() {
+    return "Hello, " + this.greeting;
+  }
+}
+
+let greeter = new Greeter("world");
+```
+
+## Generics
+
+```typescript
+function identity<T>(arg: T): T {
+  return arg;
+}
+
+let output = identity<string>("myString");
+```
+
+Remember, this is just a basic overview. TypeScript has many more features and nuances to explore!

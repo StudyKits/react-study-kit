@@ -1,0 +1,65 @@
+---
+title: 'Tailwind CSS Basics Cheat Sheet'
+description: 'Quick reference for fundamental Tailwind CSS classes and concepts'
+tags: ['tailwind', 'css', 'basics']
+---
+
+## Layout
+
+- Container: `container`
+- Display: `block`, `inline-block`, `inline`, `flex`, `inline-flex`, `grid`, `hidden`
+- Flexbox:
+  - `flex-row`, `flex-col`, `flex-wrap`
+  - `justify-start`, `justify-end`, `justify-center`, `justify-between`, `justify-around`
+  - `items-start`, `items-end`, `items-center`, `items-baseline`, `items-stretch`
+
+## Spacing
+
+- Padding: `p-{size}`, `px-{size}`, `py-{size}`, `pt-{size}`, `pr-{size}`, `pb-{size}`, `pl-{size}`
+- Margin: `m-{size}`, `mx-{size}`, `my-{size}`, `mt-{size}`, `mr-{size}`, `mb-{size}`, `ml-{size}`
+- Space Between: `space-x-{size}`, `space-y-{size}`
+
+## Sizing
+
+- Width: `w-{size}`, `w-full`, `w-screen`
+- Height: `h-{size}`, `h-full`, `h-screen`
+- Max-Width: `max-w-{size}`, `max-w-full`, `max-w-screen-{breakpoint}`
+- Max-Height: `max-h-{size}`, `max-h-full`, `max-h-screen`
+
+## Typography
+
+- Font Size: `text-xs`, `text-sm`, `text-base`, `text-lg`, `text-xl`, `text-2xl`, ...
+- Font Weight: `font-thin`, `font-light`, `font-normal`, `font-medium`, `font-bold`, `font-extrabold`
+- Text Color: `text-{color}-{shade}`
+- Text Alignment: `text-left`, `text-center`, `text-right`, `text-justify`
+
+## Backgrounds
+
+- Background Color: `bg-{color}-{shade}`
+- Background Size: `bg-auto`, `bg-cover`, `bg-contain`
+- Background Position: `bg-center`, `bg-top`, `bg-bottom`, `bg-left`, `bg-right`
+
+## Borders
+
+- Border Width: `border`, `border-{size}`
+- Border Color: `border-{color}-{shade}`
+- Border Radius: `rounded`, `rounded-{size}`, `rounded-full`
+
+## Effects
+
+- Opacity: `opacity-{percentage}`
+- Box Shadow: `shadow-sm`, `shadow`, `shadow-md`, `shadow-lg`, `shadow-xl`, `shadow-2xl`
+
+## Responsive Design
+
+Prefix any utility with a breakpoint name to apply it at that breakpoint and above:
+
+- `sm:` (640px)
+- `md:` (768px)
+- `lg:` (1024px)
+- `xl:` (1280px)
+- `2xl:` (1536px)
+
+Example: `md:flex-row lg:justify-between`
+
+Remember, Tailwind is highly customizable. These are just the default utilities, and you can extend or modify them in your `tailwind.config.js` file.

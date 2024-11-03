@@ -1,0 +1,88 @@
+---
+title: 'TypeScript Advanced Types Cheat Sheet'
+description: 'Quick reference for advanced TypeScript types and type manipulations'
+tags: ['typescript', 'advanced', 'types']
+---
+
+## Union Types
+
+```typescript
+type StringOrNumber = string | number;
+let value: StringOrNumber = "hello";
+value = 42; // OK
+```
+
+## Intersection Types
+
+```typescript
+type Printable = { print: () => void };
+type Loggable = { log: () => void };
+type PrintableLoggable = Printable & Loggable;
+```
+
+## Type Aliases
+
+```typescript
+type Point = {
+  x: number;
+  y: number;
+};
+
+type ID = string | number;
+```
+
+## Literal Types
+
+```typescript
+type Directions = "North" | "East" | "South" | "West";
+let direction: Directions = "North"; // OK
+// direction = "Northeast"; // Error
+```
+
+## Nullable Types
+
+```typescript
+let name: string | null = "John";
+name = null; // OK
+```
+
+## Conditional Types
+
+```typescript
+type IsArray<T> = T extends any[] ? true : false;
+type WithArray = IsArray<string[]>; // true
+type WithoutArray = IsArray<number>; // false
+```
+
+## Mapped Types
+
+```typescript
+type Readonly<T> = {
+  readonly [P in keyof T]: T[P];
+};
+
+type Partial<T> = {
+  [P in keyof T]?: T[P];
+};
+```
+
+## Index Types
+
+```typescript
+type Person = { age: number; name: string; alive: boolean };
+type Age = Person["age"]; // number
+```
+
+## Utility Types
+
+- `Partial<T>`: Makes all properties in T optional
+- `Required<T>`: Makes all properties in T required
+- `Readonly<T>`: Makes all properties in T readonly
+- `Record<K,T>`: Constructs a type with a set of properties K of type T
+- `Pick<T,K>`: Constructs a type by picking the set of properties K from T
+- `Omit<T,K>`: Constructs a type by omitting the set of properties K from T
+- `Exclude<T,U>`: Excludes from T those types that are assignable to U
+- `Extract<T,U>`: Extracts from T those types that are assignable to U
+- `NonNullable<T>`: Excludes null and undefined from T
+
+Remember, these advanced types allow for powerful type manipulations in TypeScript!
