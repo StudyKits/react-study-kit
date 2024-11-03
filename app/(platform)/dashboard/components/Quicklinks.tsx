@@ -22,10 +22,10 @@ const quickLinks: QuickLink[] = [
     path: "/flashcards",
   },
   {
-    title: "Resources",
+    title: "Cheat Sheets",
     description:
       "Access an extensive collection of resources including documentation, best practices, and cutting-edge tools. Elevate your development workflow and stay updated with the latest in web technologies.",
-    path: "/resources",
+    path: "/cheat-sheets",
   },
 ];
 

@@ -95,6 +95,10 @@ export default function Footer() {
                   src="/logo.png"
                   width={50}
                   height={50}
+                  style={{
+                    maxWidth: "100%",
+                    height: "auto",
+                  }}
                 />
               </a>
               <span className="ml-2 font-bold text-white">ReactStudyKit</span>

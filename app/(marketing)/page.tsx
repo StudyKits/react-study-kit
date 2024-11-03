@@ -102,9 +102,8 @@ const secondaryFeatures = [
 ];
 
 const bannerMessages = [
-  { text: "New features added weekly!" },
   { text: "Practice with flashcards!", url: "/flashcards" },
-  { text: "Check out our resources section!", url: "/resources" },
+  { text: "Check out our Cheat Sheets!", url: "/cheat-sheets" },
   { text: "Join a growing Discord community!", url: joinDiscord },
 ];
 
@@ -218,6 +217,10 @@ export default function MarketingPage() {
                       scroll: false,
                     })
                   }
+                  style={{
+                    maxWidth: "100%",
+                    height: "auto",
+                  }}
                 />
               </div>
             </div>
@@ -331,6 +334,10 @@ export default function MarketingPage() {
                     scroll: false,
                   })
                 }
+                style={{
+                  maxWidth: "100%",
+                  height: "auto",
+                }}
               />
               <div className="relative" aria-hidden="true">
                 <div className="absolute -inset-x-20 bottom-0 bg-gradient-to-t from-background pt-[7%]" />
@@ -434,7 +441,6 @@ export default function MarketingPage() {
       </main>
       {/* Footer  */}
       <Footer />
-
       {showCoffeeModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
           <div className="w-full max-w-md rounded-lg bg-background p-8">

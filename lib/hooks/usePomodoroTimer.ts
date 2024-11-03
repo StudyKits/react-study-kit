@@ -1,4 +1,4 @@
-import { ChangeEvent, KeyboardEvent, useEffect, useRef, useState } from "react";
+import { ChangeEvent, KeyboardEvent, useEffect, useState } from "react";
 
 import { toast } from "sonner";
 import { useCountdown } from "usehooks-ts";
@@ -65,8 +65,6 @@ const formatTime = (seconds: number) => {
 };
 
 export const usePomodoroTimer = () => {
-  const audioRef = useRef<HTMLAudioElement | null>(null);
-
   const [timerTab, setTimerTab] = useState<TimerTab>("countdown");
   const [countdownStep, setCountdownStep] = useState<CountdownStep>("15-min");
   const [pomodoroStep, setPomodoroStep] = useState<PomodoroStep>("pomodoro-1");
@@ -171,8 +169,6 @@ export const usePomodoroTimer = () => {
 
   useEffect(() => {
     if (count === 0) {
-      audioRef.current?.play().catch(console.error);
-
       if (isTimerStarted && timerTab === "countdown") {
         toast.success("Countdown Complete!", {
           description:
@@ -243,11 +239,6 @@ export const usePomodoroTimer = () => {
       stopCountdown();
     };
   }, [stopCountdown]);
-
-  useEffect(() => {
-    audioRef.current = new Audio("timer-finish.wav");
-    audioRef.current.volume = 0.75;
-  }, []);
 
   return {
     countdownEditValue,

@@ -8,7 +8,6 @@ import {
   Bars3Icon,
   ChartPieIcon,
   ClipboardDocumentListIcon,
-  DocumentDuplicateIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
@@ -94,34 +93,6 @@ const navigation: NavItem[] = [
     href: "/cheat-sheets",
     icon: ClipboardDocumentListIcon,
     current: false,
-  },
-  {
-    name: "Resources",
-    href: "/resources/version-control/git",
-    icon: DocumentDuplicateIcon,
-    current: false,
-    children: [
-      {
-        name: "Version Control",
-        href: "/resources/version-control/git",
-        current: false,
-      },
-      {
-        name: "Career Development",
-        href: "/resources/career-development/resume",
-        current: false,
-      },
-      {
-        name: "Project Management",
-        href: "/resources/project-management/agile-vs-waterfall",
-        current: false,
-      },
-      {
-        name: "React Development",
-        href: "/resources/react-development/react",
-        current: false,
-      },
-    ],
   },
   { name: "Polls", href: "/polls", icon: Vote, current: false },
   { name: "News", href: "/news", icon: Newspaper, current: false },
@@ -463,6 +434,10 @@ const MarketingHeader: React.FC<{
             src="/logo.png"
             width={30}
             height={30}
+            style={{
+              maxWidth: "100%",
+              height: "auto",
+            }}
           />
           <span className="font-bold text-white">ReactStudyKit</span>
         </a>
@@ -549,6 +524,10 @@ const MarketingHeader: React.FC<{
                         src="/logo.png"
                         width={50}
                         height={50}
+                        style={{
+                          maxWidth: "100%",
+                          height: "auto",
+                        }}
                       />
                       <div className="mb-2 mt-4 text-lg font-medium">
                         Cheat Sheets
@@ -560,24 +539,15 @@ const MarketingHeader: React.FC<{
                     </a>
                   </NavigationMenuLink>
                 </li>
-                <ListItem
-                  href="/resources/version-control/git"
-                  title="Git Basics"
-                >
-                  Essential Git commands and workflows for managing your code.
+                <ListItem href="/cheat-sheets/css-flexbox" title="CSS Flexbox">
+                  Quick reference for CSS Flexbox properties and usage.
                 </ListItem>
-                <ListItem
-                  href="/resources/career-development/resume"
-                  title="Building a Resume"
-                >
-                  Tips and best practices for crafting a standout resume.
+                <ListItem href="/cheat-sheets/react-hooks" title="React Hooks">
+                  A quick reference guide for React Hooks.
                 </ListItem>
-                <ListItem
-                  href="/resources/react-development/react"
-                  title="What is React"
-                >
-                  An introduction to React and its core concepts for building
-                  modern web applications.
+                <ListItem href="/cheat-sheets/zustand" title="Zustand">
+                  Quick reference for managing state in React applications using
+                  Zustand.
                 </ListItem>
               </ul>
             </NavigationMenuContent>
@@ -613,9 +583,12 @@ const Sidebar: React.FC<{
             <Image
               src="/logo.png"
               alt="ReactStudyKit logo"
-              layout="fill"
-              objectFit="cover"
-              objectPosition="center"
+              fill
+              sizes="100vw"
+              style={{
+                objectFit: "cover",
+                objectPosition: "center",
+              }}
             />
           </div>
           {isExpanded && <span>ReactStudyKit</span>}
@@ -701,6 +674,10 @@ const MobileMenu: React.FC<{
                     alt="ReactStudyKit logo"
                     width={50}
                     height={50}
+                    style={{
+                      maxWidth: "100%",
+                      height: "auto",
+                    }}
                   />
                 </a>
                 <span className="text-white">ReactStudyKit</span>
