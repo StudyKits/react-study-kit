@@ -1,10 +1,12 @@
 import { Suspense } from "react";
 
+import { Metadata } from "next";
+
 import { CheatSheet, getCheatSheets } from "@/lib/mdx";
 
 import CheatSheetList from "./CheatSheetList";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Cheat Sheets | ReactStudyKit",
   description: "Browse our collection of React cheat sheets",
 };
