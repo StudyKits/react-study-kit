@@ -1,0 +1,106 @@
+---
+title: 'CSS Basics Cheat Sheet'
+description: 'Quick reference for fundamental CSS properties and concepts'
+tags: ['css', basics]
+---
+
+## Selectors
+
+- Element: `p { }`
+- Class: `.classname { }`
+- ID: `#idname { }`
+- Attribute: `[attribute="value"] { }`
+- Descendant: `div p { }`
+- Child: `div > p { }`
+- Adjacent Sibling: `h1 + p { }`
+- General Sibling: `h1 ~ p { }`
+
+## Box Model
+
+- `width`: Sets the width of an element
+- `height`: Sets the height of an element
+- `padding`: Space inside the element
+- `border`: Border around the element
+- `margin`: Space outside the element
+
+Example:
+```css
+.box {
+  width: 200px;
+  height: 100px;
+  padding: 20px;
+  border: 1px solid black;
+  margin: 10px;
+}
+```
+
+## Typography
+
+- `font-family`: Specifies the font
+- `font-size`: Sets the size of the font
+- `font-weight`: Sets the thickness of the font
+- `line-height`: Sets the height of a line of text
+- `text-align`: Aligns the text horizontally
+- `color`: Sets the color of the text
+
+Example:
+```css
+body {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+}
+```
+
+## Colors and Backgrounds
+
+- `color`: Text color
+- `background-color`: Background color
+- `background-image`: Background image
+- `opacity`: Transparency of an element
+
+Example:
+```css
+.element {
+  color: #ff0000;
+  background-color: #f0f0f0;
+  background-image: url('image.jpg');
+  opacity: 0.8;
+}
+```
+
+## Display and Positioning
+
+- `display`: Specifies how an element should be displayed
+- `position`: Specifies the positioning method
+- `top`, `right`, `bottom`, `left`: Positions the element
+
+Example:
+```css
+.container {
+  display: flex;
+  position: relative;
+}
+
+.item {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+}
+```
+
+## Responsive Design
+
+- Media Queries: Apply styles based on device characteristics
+
+Example:
+```css
+@media screen and (max-width: 600px) {
+  .container {
+    flex-direction: column;
+  }
+}
+```
+
+Remember, this is just a basic overview. CSS has many more properties and features to explore!

@@ -1,0 +1,84 @@
+---
+title: 'TypeScript Compiler Options Cheat Sheet'
+description: 'Quick reference for common TypeScript compiler options and their usage'
+tags: ['typescript', 'compiler', 'configuration']
+---
+
+## Basic Compiler Options
+
+```json
+{
+  "compilerOptions": {
+    "target": "es5",
+    "module": "commonjs",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true
+  }
+}
+```
+
+## Common Compiler Options
+
+- `target`: Specify ECMAScript target version (e.g., "es5", "es6", "es2017")
+- `module`: Specify module code generation (e.g., "commonjs", "amd", "es2015")
+- `lib`: List of library files to be included in the compilation
+- `allowJs`: Allow JavaScript files to be compiled
+- `checkJs`: Report errors in .js files
+- `jsx`: Specify JSX code generation (e.g., "preserve", "react-native", "react")
+- `declaration`: Generate corresponding .d.ts file
+- `sourceMap`: Generate corresponding .map file
+- `outDir`: Redirect output structure to the directory
+- `rootDir`: Specify the root directory of input files
+- `removeComments`: Remove all comments except copy-right header comments
+- `noEmit`: Do not emit outputs
+- `strict`: Enable all strict type-checking options
+
+## Strict Checks
+
+```json
+{
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true
+  }
+}
+```
+
+## Module Resolution
+
+```json
+{
+  "compilerOptions": {
+    "moduleResolution": "node",
+    "baseUrl": "./",
+    "paths": {
+      "*": ["node_modules/*"]
+    }
+  }
+}
+```
+
+## Advanced Options
+
+```json
+{
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "preserveConstEnums": true,
+    "declarationDir": "./types",
+    "noUnusedLocals": true,
+    "noUnusedParameters": true
+  }
+}
+```
+
+Remember, these are just a subset of available compiler options. Refer to the official TypeScript documentation for a complete list and detailed explanations.

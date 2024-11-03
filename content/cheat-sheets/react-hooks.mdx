@@ -1,0 +1,229 @@
+---
+title: "React Hooks Cheat Sheet"
+description: "A quick reference guide for React Hooks"
+tags: ["React", "Hooks", "JavaScript"]
+---
+
+## useState
+
+The `useState` hook is used for adding state to functional components.
+
+```jsx
+const [state, setState] = useState(initialState);
+```
+
+Example:
+
+```jsx
+function Counter() {
+  const [count, setCount] = useState(0);
+  
+  return (
+    <div>
+      <p>You clicked {count} times</p>
+      <button onClick={() => setCount(count + 1)}>
+        Click me
+      </button>
+    </div>
+  );
+}
+```
+
+## useEffect
+
+The `useEffect` hook is used for side effects in functional components.
+
+```jsx
+useEffect(() => {
+  // Side effect code
+  return () => {
+    // Clean up code (optional)
+  };
+}, [dependencies]);
+```
+
+Example:
+
+```jsx
+function DataFetcher({ userId }) {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const fetchUser = async () => {
+      const response = await fetch(`https://api.example.com/users/${userId}`);
+      const userData = await response.json();
+      setUser(userData);
+    };
+
+    fetchUser();
+
+    return () => {
+      // Cleanup code (if needed)
+    };
+  }, [userId]);
+
+  if (!user) return 'Loading...';
+  return <div>{user.name}</div>;
+}
+```
+
+## useContext
+
+The `useContext` hook is used to consume context in functional components.
+
+```jsx
+const value = useContext(MyContext);
+```
+
+Example:
+
+```jsx
+const ThemeContext = React.createContext('light');
+
+function ThemedButton() {
+  const theme = useContext(ThemeContext);
+  return <button className={theme}>I am styled by theme context!</button>;
+}
+```
+
+## useReducer
+
+The `useReducer` hook is used for managing more complex state logic.
+
+```jsx
+const [state, dispatch] = useReducer(reducer, initialState);
+```
+
+Example:
+
+```jsx
+const initialState = {count: 0};
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'increment':
+      return {count: state.count + 1};
+    case 'decrement':
+      return {count: state.count - 1};
+    default:
+      throw new Error();
+  }
+}
+
+function Counter() {
+  const [state, dispatch] = useReducer(reducer, initialState);
+  return (
+    <>
+      Count: {state.count}
+      <button onClick={() => dispatch({type: 'decrement'})}>-</button>
+      <button onClick={() => dispatch({type: 'increment'})}>+</button>
+    </>
+  );
+}
+```
+
+## useMemo
+
+The `useMemo` hook is used to memoize expensive computations.
+
+```jsx
+const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
+```
+
+Example:
+
+```jsx
+function ExpensiveComponent({ a, b }) {
+  const expensiveResult = useMemo(() => {
+    // Imagine this is a very costly computation
+    return a * b * Math.random() * 1000000;
+  }, [a, b]);
+
+  return <div>Result: {expensiveResult}</div>;
+}
+```
+
+## useCallback
+
+The `useCallback` hook is used to memoize callback functions.
+
+```jsx
+const memoizedCallback = useCallback(() => {
+  doSomething(a, b);
+}, [a, b]);
+```
+
+Example:
+
+```jsx
+function ParentComponent() {
+  const [count, setCount] = useState(0);
+
+  const incrementCount = useCallback(() => {
+    setCount(prevCount => prevCount + 1);
+  }, []);
+
+  return (
+    <div>
+      <ChildComponent onIncrement={incrementCount} />
+      <p>Count: {count}</p>
+    </div>
+  );
+}
+```
+
+## useRef
+
+The `useRef` hook is used to create a mutable ref object.
+
+```jsx
+const refContainer = useRef(initialValue);
+```
+
+Example:
+
+```jsx
+function TextInputWithFocusButton() {
+  const inputEl = useRef(null);
+  const onButtonClick = () => {
+    // `current` points to the mounted text input element
+    inputEl.current.focus();
+  };
+  return (
+    <>
+      <input ref={inputEl} type="text" />
+      <button onClick={onButtonClick}>Focus the input</button>
+    </>
+  );
+}
+```
+
+## Custom Hooks
+
+You can create custom hooks to reuse stateful logic between components:
+
+```jsx
+function useCustomHook(initialValue) {
+  const [value, setValue] = useState(initialValue);
+  
+  useEffect(() => {
+    // Some side effect
+  }, [value]);
+  
+  const updateValue = (newValue) => {
+    setValue(newValue);
+  };
+  
+  return [value, updateValue];
+}
+
+// Usage
+function MyComponent() {
+  const [value, updateValue] = useCustomHook('initial');
+  // ...
+}
+```
+
+Remember to always follow the [Rules of Hooks](https://reactjs.org/docs/hooks-rules.html):
+- Only call hooks at the top level of your React function
+- Only call hooks from React function components or custom hooks

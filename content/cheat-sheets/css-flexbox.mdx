@@ -1,0 +1,90 @@
+---
+title: 'CSS Flexbox Cheat Sheet'
+description: 'Quick reference for CSS Flexbox properties and usage'
+tags: ["css", "flexbox"]
+---
+
+## Flex Container Properties
+
+- `display: flex`: Creates a flex container
+- `flex-direction`: Defines the direction of flex items
+  - `row` (default), `row-reverse`, `column`, `column-reverse`
+- `flex-wrap`: Controls wrapping of flex items
+  - `nowrap` (default), `wrap`, `wrap-reverse`
+- `justify-content`: Aligns items along the main axis
+  - `flex-start`, `flex-end`, `center`, `space-between`, `space-around`, `space-evenly`
+- `align-items`: Aligns items along the cross axis
+  - `stretch`, `flex-start`, `flex-end`, `center`, `baseline`
+- `align-content`: Aligns flex lines within the container (when there's extra space in the cross-axis)
+  - `stretch`, `flex-start`, `flex-end`, `center`, `space-between`, `space-around`
+
+Example:
+```css
+.container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+```
+
+## Flex Item Properties
+
+- `flex-grow`: Defines the ability for a flex item to grow
+- `flex-shrink`: Defines the ability for a flex item to shrink
+- `flex-basis`: Defines the default size of an element before the remaining space is distributed
+- `flex`: Shorthand for `flex-grow`, `flex-shrink`, and `flex-basis`
+- `align-self`: Allows the default alignment to be overridden for individual flex items
+- `order`: Controls the order in which flex items appear in the flex container
+
+Example:
+```css
+.item {
+  flex: 1 0 auto;
+  align-self: flex-start;
+  order: 2;
+}
+```
+
+## Common Flexbox Patterns
+
+### Center Content
+
+```css
+.center-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+```
+
+### Navigation Bar
+
+```css
+.navbar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.nav-items {
+  display: flex;
+  gap: 20px;
+}
+```
+
+### Card Layout
+
+```css
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.card {
+  flex: 0 1 calc(33.333% - 20px);
+}
+```
+
+Remember, Flexbox is powerful for one-dimensional layouts. For two-dimensional layouts, consider using CSS Grid.
