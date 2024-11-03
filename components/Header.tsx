@@ -12,7 +12,6 @@ import {
 import {
   Bars3Icon,
   CommandLineIcon,
-  DocumentDuplicateIcon,
   HomeIcon,
   RectangleStackIcon,
   UserCircleIcon,
@@ -117,34 +116,6 @@ const navigation = [
     ],
   },
   { name: "Polls", href: "/polls", icon: Vote, current: false },
-  {
-    name: "Resources",
-    href: "/resources/version-control/git",
-    icon: DocumentDuplicateIcon,
-    current: false,
-    children: [
-      {
-        name: "Version Control",
-        href: "/resources/version-control/git",
-        current: false,
-      },
-      {
-        name: "Career Development",
-        href: "/resources/career-developmentl/resume",
-        current: false,
-      },
-      {
-        name: "Project Management",
-        href: "/resources/project-management/agile-vs-waterfall",
-        current: false,
-      },
-      {
-        name: "React Development",
-        href: "/resources/react-development/react",
-        current: false,
-      },
-    ],
-  },
 ];
 
 export default function Header() {
@@ -227,54 +198,6 @@ export default function Header() {
                 </ul>
               </NavigationMenuContent>
             </NavigationMenuItem>
-            <NavigationMenuItem>
-              <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
-              <NavigationMenuContent>
-                <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
-                  <li className="row-span-3">
-                    <NavigationMenuLink asChild>
-                      <a
-                        className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
-                        href="/"
-                      >
-                        <Image
-                          alt="ReactStudyKit logo"
-                          src="/logo.png"
-                          width={50}
-                          height={50}
-                        />
-                        <div className="mb-2 mt-4 text-lg font-medium">
-                          Explore Our Guides
-                        </div>
-                        <p className="text-sm leading-tight text-muted-foreground">
-                          Discover a wide range of guides covering essential
-                          topics like React, 1:1s, Git, and more!
-                        </p>
-                      </a>
-                    </NavigationMenuLink>
-                  </li>
-                  <ListItem
-                    href="/resources/version-control/git"
-                    title="Git Basics"
-                  >
-                    Essential Git commands and workflows for managing your code.
-                  </ListItem>
-                  <ListItem
-                    href="/resources/career-development/resume"
-                    title="Building a Resume"
-                  >
-                    Tips and best practices for crafting a standout resume.
-                  </ListItem>
-                  <ListItem
-                    href="/resources/react-development/react"
-                    title="What is React"
-                  >
-                    An introduction to React and its core concepts for building
-                    modern web applications.
-                  </ListItem>
-                </ul>
-              </NavigationMenuContent>
-            </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
@@ -306,7 +229,7 @@ export default function Header() {
             <AuthLoading>
               <div className="flex space-x-4">
                 <Skeleton className="h-8 w-[90px]" />
-                <Skeleton className="rounded-full h-8 w-8" />
+                <Skeleton className="h-8 w-8 rounded-full" />
               </div>
             </AuthLoading>
           </>

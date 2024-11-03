@@ -9,7 +9,6 @@ import {
   Transition,
   TransitionChild,
 } from "@headlessui/react";
-import { DocumentDuplicateIcon } from "@heroicons/react/20/solid";
 import {
   Bars3Icon,
   ChartPieIcon,
@@ -19,6 +18,7 @@ import {
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
 import {
   BugIcon,
+  ClipboardList,
   HelpCircle,
   LibraryIcon,
   PanelLeftClose,
@@ -72,32 +72,10 @@ const navigation = [
     ],
   },
   {
-    name: "Resources",
-    href: "/resources/version-control/git",
-    icon: DocumentDuplicateIcon,
+    name: "Cheat Sheets",
+    href: "/cheat-sheets",
+    icon: ClipboardList,
     current: false,
-    children: [
-      {
-        name: "Version Control",
-        href: "/resources/version-control/git",
-        current: false,
-      },
-      {
-        name: "Career Development",
-        href: "/resources/career-developmentl/resume",
-        current: false,
-      },
-      {
-        name: "Project Management",
-        href: "/resources/project-management/agile-vs-waterfall",
-        current: false,
-      },
-      {
-        name: "React Development",
-        href: "/resources/react-development/react",
-        current: false,
-      },
-    ],
   },
   { name: "Polls", href: "/polls", icon: Vote, current: false },
   {
@@ -274,7 +252,7 @@ export default function Component({ setExpandedWidth }: SidebarProps) {
         </SignInButton>
       </Unauthenticated>
       <AuthLoading>
-        <Skeleton className="rounded-full h-7 w-7" />
+        <Skeleton className="h-7 w-7 rounded-full" />
       </AuthLoading>
     </div>
   );
@@ -420,7 +398,7 @@ export default function Component({ setExpandedWidth }: SidebarProps) {
           <AuthLoading>
             <div className="flex space-x-4">
               <Skeleton className="h-8 w-[90px]" />
-              <Skeleton className="rounded-full h-7 w-7" />
+              <Skeleton className="h-7 w-7 rounded-full" />
             </div>
           </AuthLoading>
         </>

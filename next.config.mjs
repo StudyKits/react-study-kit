@@ -28,10 +28,7 @@ const nextConfig = {
     ];
   },
   skipTrailingSlashRedirect: true, // This is required to support PostHog trailing slash API requests
-  experimental: {
-    missingSuspenseWithCSRBailout: false,
-    mdxRs: true,
-  },
+  experimental: {},
   images: {
     remotePatterns: [
       { hostname: "tailwindui.com" },

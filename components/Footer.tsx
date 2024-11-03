@@ -12,18 +12,6 @@ const navigation = {
     { name: "HTML", href: "/library/html" },
     { name: "CSS", href: "/library/css" },
   ],
-  resources: [
-    { name: "Version Control", href: "/resources/version-control/git" },
-    {
-      name: "Career Development",
-      href: "/resources/career-developmentl/resume",
-    },
-    {
-      name: "Project Management",
-      href: "/resources/project-management/agile-vs-waterfall",
-    },
-    { name: "React Development", href: "/resources/react-development/react" },
-  ],
   company: [
     { name: "About", href: "/company/about" },
     { name: "Sponsors", href: "/company/sponsors" },
@@ -124,23 +112,6 @@ export default function Footer() {
                 </h3>
                 <ul role="list" className="mt-6 space-y-4">
                   {navigation.topics.map((item) => (
-                    <li key={item.name}>
-                      <a
-                        href={item.href}
-                        className="text-sm leading-6 text-gray-300 hover:text-primary"
-                      >
-                        {item.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="mt-10 md:mt-0">
-                <h3 className="text-sm font-semibold leading-6 text-white">
-                  Guides
-                </h3>
-                <ul role="list" className="mt-6 space-y-4">
-                  {navigation.resources.map((item) => (
                     <li key={item.name}>
                       <a
                         href={item.href}

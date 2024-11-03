@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { use, useEffect, useState } from "react";
 
 import { useMutation, useQuery } from "convex/react";
 
@@ -12,7 +12,10 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { api } from "../../../../convex/_generated/api";
 import { Id } from "../../../../convex/_generated/dataModel";
 
-export default function EmbeddedPoll({ params }: { params: { id: string } }) {
+type Params = Promise<{ id: string }>;
+
+export default function EmbeddedPoll(props: { params: Params }) {
+  const params = use(props.params);
   const pollId = params.id as Id<"polls">;
   const poll = useQuery(api.polls.getPoll, { id: pollId, userId: "" });
   const vote = useMutation(api.polls.vote);

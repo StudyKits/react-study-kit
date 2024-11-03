@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import dynamic from "next/dynamic";
 import { Inter } from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
@@ -8,6 +7,7 @@ import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
 import { ConvexClientProvider } from "@/providers/convex-client-provider";
 import { PHProvider } from "@/providers/posthog-client-provider";
+import PostHogWrapper from "@/providers/posthog-pageview-wrapper";
 import { ThemeProvider } from "@/providers/theme-provider";
 
 import "github-markdown-css/github-markdown-dark.css";
@@ -67,10 +67,6 @@ export const metadata: Metadata = {
   title: { default: siteConfig.name, template: `%s | ${siteConfig.name}` },
 };
 
-const PostHogPageView = dynamic(() => import("../providers/posthog-pageview"), {
-  ssr: false,
-});
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -100,7 +96,7 @@ export default function RootLayout({
               enableSystem
               disableTransitionOnChange
             >
-              <PostHogPageView />
+              <PostHogWrapper />
               <TooltipProvider>{children}</TooltipProvider>
             </ThemeProvider>
           </ConvexClientProvider>
