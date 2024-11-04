@@ -100,7 +100,7 @@ export default function LibraryPage() {
         setIsInputVisible(false);
       })
       .catch((error) => {
-        console.error("studylist 생성 실패:", error);
+        console.error("Failed to create studylist:", error);
       });
   }
 
@@ -229,7 +229,7 @@ export default function LibraryPage() {
                 <Hint description={"Create new studylist"} sideOffset={10}>
                   <Button
                     variant="ghost"
-                    onClick={() => setIsInputVisible(!isInputVisible)} // 입력창 토글
+                    onClick={() => setIsInputVisible(!isInputVisible)}
                     className="mr-2 justify-start"
                     disabled={!isAuthenticated}
                   >
