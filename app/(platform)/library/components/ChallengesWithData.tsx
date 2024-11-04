@@ -113,9 +113,6 @@ export default function ChallengesWithData({
       studylists?.find((studylist) => studylist._id === selectedstudylist)
         ?.studylistChallenges || [];
 
-    console.log("selectedstudylist:", selectedstudylist);
-    console.log("selectedstudylistChallenges:", selectedstudylistChallenges);
-
     setFilteredData(
       data.filter(
         (challenge: Challenge) =>

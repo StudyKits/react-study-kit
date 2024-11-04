@@ -71,12 +71,10 @@ export const removeFromStudylist = mutation({
       return;
     }
 
-    // 현재 studylistChallenges 배열에서 challengeId를 제거합니다.
     const updatedChallenges = (studylist.studylistChallenges ?? []).filter(
       (id: string) => id !== args.challengeId,
     );
 
-    // 변경된 studylistChallenges 배열로 업데이트합니다.
     await ctx.db.patch(args.studylistId, {
       studylistChallenges: updatedChallenges,
     });
