@@ -1,11 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  AwaitedReactNode,
+  JSXElementConstructor,
+  ReactElement,
+  ReactNode,
+  ReactPortal,
+  useState,
+} from "react";
 
+import { useMutation, useQuery } from "convex/react";
 import { Code, List, MoreHorizontal } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 
 import CustomPanel from "@/components/CustomPanel";
+import { Hint } from "@/components/Hint";
 import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,6 +32,8 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { topics } from "@/content/topics/topics";
+import { api } from "@/convex/_generated/api";
+import { Id } from "@/convex/_generated/dataModel";
 import { TopicHandle } from "@/lib/types";
 import { cn, topicRoutingMap } from "@/lib/utils";
 
@@ -32,26 +43,44 @@ export default function LibraryPage() {
   const router = useRouter();
   const { topic } = useParams<{ topic: TopicHandle }>();
 
+  const convexUser = useQuery(api.users.current);
+  const isAuthenticated = !!convexUser;
+
   const [selectedTopic, setSelectedTopic] = useState(
     topicRoutingMap[topic] || "all",
   );
+  const [selectedstudylist, setSelectedstudylist] = useState<string | null>(
+    null,
+  ); // 선택된 플레이리스트 상태 추가
+  const studylists = useQuery(api.studylist.getStudylists) || [];
+  const userstudylists = studylists.filter(
+    (studylist: { userId: string }) => studylist.userId === convexUser?._id,
+  );
+  const createStudylist = useMutation(api.studylist.createStudylist);
+  const deleteStudylist = useMutation(api.studylist.deleteStudylist);
+  const editStudylist = useMutation(api.studylist.editStudylist);
 
-  const [playlists, setPlaylists] = useState<string[]>([]);
-  const [newPlaylistName, setNewPlaylistName] = useState<string>("");
-  const [isInputVisible, setIsInputVisible] = useState<boolean>(false);
-  const [isDeleteConfirmVisible, setIsDeleteConfirmVisible] =
-    useState<boolean>(false);
-  const [playlistToDelete, setPlaylistToDelete] = useState<number | null>(null);
-
-  const [isEditingPlaylist, setIsEditingPlaylist] = useState<boolean>(false);
-  const [editingPlaylistIndex, setEditingPlaylistIndex] = useState<
-    number | null
+  const [newstudylistName, setNewstudylistName] = useState("");
+  const [isInputVisible, setIsInputVisible] = useState(false);
+  const [isEditingstudylist, setIsEditingstudylist] = useState(false);
+  const [editingstudylistIndex, setEditingstudylistIndex] = useState<
+    string | null
   >(null);
-  const [editingPlaylistName, setEditingPlaylistName] = useState<string>("");
+  const [editingstudylistName, setEditingstudylistName] = useState<string>("");
+  const [isDeleteConfirmVisible, setIsDeleteConfirmVisible] = useState(false);
+  const [studylistIdToDelete, setstudylistIdToDelete] = useState<string | null>(
+    null,
+  );
 
   function handleTopicSelection(topic: string) {
     setSelectedTopic(topic);
+    setSelectedstudylist(null); // 주제를 선택할 때 플레이리스트 초기화
     updateURLParams(topic);
+  }
+
+  function handlestudylistSelection(studylistId: string) {
+    setSelectedstudylist(studylistId); // 선택된 플레이리스트 업데이트
+    setSelectedTopic("all"); // 주제를 'studylist'로 설정
   }
 
   function updateURLParams(topic: string) {
@@ -59,59 +88,76 @@ export default function LibraryPage() {
     router.push(newPath);
   }
 
-  function handleAddPlaylist() {
-    if (newPlaylistName.trim() === "") {
-      alert("Enter playlist name.");
+  function handleAddstudylist() {
+    if (newstudylistName.trim() === "") {
+      alert("Enter studylist name.");
       return;
     }
-    setPlaylists([...playlists, newPlaylistName]);
-    setNewPlaylistName("");
-    setIsInputVisible(false);
+
+    // Convex에 studylist 저장
+    createStudylist({ studylistName: newstudylistName })
+      .then(() => {
+        // 성공적으로 저장되면 상태 업데이트
+        setNewstudylistName("");
+        setIsInputVisible(false);
+      })
+      .catch((error) => {
+        console.error("studylist 생성 실패:", error);
+      });
   }
 
-  function handleDeletePlaylist(index: number) {
-    setPlaylistToDelete(index);
+  function handledeleteStudylist(studylistId: string) {
+    setstudylistIdToDelete(studylistId);
     setIsDeleteConfirmVisible(true);
   }
 
-  function confirmDeletePlaylist() {
-    if (playlistToDelete !== null) {
-      const updatedPlaylists = playlists.filter(
-        (_, i) => i !== playlistToDelete,
-      );
-      setPlaylists(updatedPlaylists);
-    }
-    setIsDeleteConfirmVisible(false);
-    setPlaylistToDelete(null);
+  function handleeditStudylist(studylistId: string, name: string) {
+    setEditingstudylistName(name);
+    setIsEditingstudylist(true);
+    setEditingstudylistIndex(studylistId);
   }
 
-  function handleEditPlaylist(index: number, name: string) {
-    setEditingPlaylistIndex(index);
-    setEditingPlaylistName(name);
-    setIsEditingPlaylist(true);
-  }
-
-  function confirmEditPlaylist() {
-    if (editingPlaylistIndex !== null) {
-      const updatedPlaylists = [...playlists];
-      updatedPlaylists[editingPlaylistIndex] = editingPlaylistName;
-      setPlaylists(updatedPlaylists);
-      setIsEditingPlaylist(false);
-      setEditingPlaylistIndex(null);
-      setEditingPlaylistName("");
+  function confirmdeleteStudylist() {
+    if (studylistIdToDelete) {
+      deleteStudylist({ id: studylistIdToDelete as Id<"studylist"> })
+        .then(() => {
+          setIsDeleteConfirmVisible(false);
+          setstudylistIdToDelete(null);
+        })
+        .catch((error) => {
+          console.error(error);
+        });
     }
   }
 
+  function confirmeditStudylist() {
+    if (editingstudylistIndex) {
+      editStudylist({
+        id: editingstudylistIndex as Id<"studylist">,
+        studylistName: editingstudylistName,
+      })
+        .then(() => {
+          setIsEditingstudylist(false);
+          setEditingstudylistIndex(null);
+          setEditingstudylistName("");
+        })
+        .catch((error) => {
+          console.error(error);
+        });
+    }
+  }
+
+  console.log(selectedstudylist);
   return (
     <div className="flex size-full flex-col gap-4 p-2 md:flex-row md:p-4">
-      {/* Select Menu for Topics and Playlists on Mobile */}
+      {/* Select Menu for Topics and studylists on Mobile */}
       <div className="w-full md:w-1/4">
         <Select
           onValueChange={(value) => handleTopicSelection(value)}
           defaultValue={selectedTopic}
         >
           <SelectTrigger className="mb-2 mt-2 w-full md:hidden">
-            <SelectValue placeholder="Select Topic or Playlist" />
+            <SelectValue placeholder="Select Topic or studylist" />
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">
@@ -128,16 +174,16 @@ export default function LibraryPage() {
                 </div>
               </SelectItem>
             ))}
-            <SelectItem value="playlists" disabled>
-              Your Playlists (Coming soon)
+            <SelectItem value="studylists" disabled>
+              Your studylists (Coming soon)
             </SelectItem>
             <SelectItem value="community" disabled>
-              Community Playlists (Coming soon)
+              Community studylists (Coming soon)
             </SelectItem>
           </SelectContent>
         </Select>
 
-        {/* Desktop View - Topics and Playlists Panel */}
+        {/* Desktop View - Topics and studylists Panel */}
         <CustomPanel title="Library" className="hidden md:block">
           <div className="space-y-4 py-4">
             <div className="px-3 py-2">
@@ -176,105 +222,122 @@ export default function LibraryPage() {
               </div>
             </div>
 
-            {/* Playlists Section */}
+            {/* studylists Section */}
             <div className="py-2">
-              <h2 className="relative px-4 text-lg font-semibold tracking-tight">
-                Your Playlists
-              </h2>
+              <div className="flex w-full items-center">
+                <h2 className="relative mr-auto px-4 text-lg font-semibold tracking-tight">
+                  Your Studylists
+                </h2>
+                <Hint description={"Create new studylist"} sideOffset={10}>
+                  <Button
+                    variant="ghost"
+                    onClick={() => setIsInputVisible(!isInputVisible)} // 입력창 토글
+                    className="mr-2 justify-start"
+                    disabled={!isAuthenticated}
+                  >
+                    <div className="flex items-center gap-3">+</div>
+                  </Button>
+                </Hint>
+              </div>
               <div className="space-y-1 p-2">
-                <Button
-                  variant="ghost"
-                  onClick={() => setIsInputVisible(!isInputVisible)} // 입력창 토글
-                  className="w-full justify-start"
-                >
-                  + Add Playlist
-                </Button>
-
                 {isInputVisible && (
                   <div className="mt-2 flex items-center">
                     <input
                       type="text"
-                      value={newPlaylistName}
-                      onChange={(e) => setNewPlaylistName(e.target.value)}
-                      placeholder="New playlist name"
+                      value={newstudylistName}
+                      onChange={(e) => setNewstudylistName(e.target.value)}
+                      placeholder="New studylist name"
                       className="w-full rounded-md border-gray-300 p-2 text-black"
                     />
-                    <Button
-                      variant="ghost"
-                      onClick={handleAddPlaylist}
-                      className="ml-2"
-                    >
+                    <Button onClick={handleAddstudylist} className="ml-2">
                       Add
                     </Button>
                   </div>
                 )}
 
-                {playlists.map((playlist, index) => (
-                  <div key={index} className="flex items-center">
-                    {isEditingPlaylist && editingPlaylistIndex === index ? (
-                      // 이름 수정 중일 때 input 창 표시
-                      <input
-                        type="text"
-                        value={editingPlaylistName}
-                        onChange={(e) => setEditingPlaylistName(e.target.value)}
-                        className="w-full rounded-md border-gray-300 p-2 text-black"
-                      />
-                    ) : (
-                      <Button
-                        variant="ghost"
-                        className="w-full justify-start font-normal"
-                      >
-                        <List size={20} />
-                        {playlist}
-                      </Button>
-                    )}
-                    <div className="flex items-start">
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button variant="ghost">
-                            <MoreHorizontal className="h-4 w-4" />
+                <div className="studylists">
+                  {userstudylists.map(
+                    (studylist: { _id: string; studylistName: string }) => (
+                      <div key={studylist._id} className="flex items-center">
+                        {isEditingstudylist &&
+                        editingstudylistIndex === studylist._id ? (
+                          <input
+                            type="text"
+                            value={editingstudylistName}
+                            onChange={(e) =>
+                              setEditingstudylistName(e.target.value)
+                            }
+                            className="w-full rounded-md border-gray-300 p-2 text-black"
+                          />
+                        ) : (
+                          <Button
+                            key={studylist._id}
+                            variant="ghost"
+                            onClick={() =>
+                              handlestudylistSelection(studylist._id)
+                            }
+                            className="w-full justify-start font-normal"
+                          >
+                            {studylist.studylistName}
                           </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end">
-                          <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                          <DropdownMenuItem
-                            onClick={() => handleDeletePlaylist(index)}
-                            className="cursor-pointer"
-                          >
-                            Delete
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => handleEditPlaylist(index, playlist)} // 이름 변경 시작
-                            className="cursor-pointer"
-                          >
-                            Change playlist name
-                          </DropdownMenuItem>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </div>
-                  </div>
-                ))}
+                        )}
+
+                        <div className="flex items-start">
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button variant="ghost">
+                                <MoreHorizontal className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  handledeleteStudylist(studylist._id)
+                                }
+                                className="cursor-pointer"
+                              >
+                                Delete
+                              </DropdownMenuItem>
+                              <DropdownMenuItem
+                                onClick={() =>
+                                  handleeditStudylist(
+                                    studylist._id,
+                                    studylist.studylistName,
+                                  )
+                                }
+                                className="cursor-pointer"
+                              >
+                                Change studylist name
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        </div>
+                      </div>
+                    ),
+                  )}
+                </div>
               </div>
             </div>
 
-            {isEditingPlaylist && (
+            {isEditingstudylist && (
               <div className="edit-buttons flex justify-center gap-5">
-                <Button variant="outline" onClick={confirmEditPlaylist}>
+                <Button variant="outline" onClick={confirmeditStudylist}>
                   Save
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() => setIsEditingPlaylist(false)}
+                  onClick={() => setIsEditingstudylist(false)}
                 >
                   Cancel
                 </Button>
               </div>
             )}
 
-            {/* Community Playlists Section */}
+            {/* Community studylists Section */}
             <div className="py-2">
               <h2 className="relative px-4 text-lg font-semibold tracking-tight">
-                Community Playlists
+                Community Studylists
               </h2>
               <div className="space-y-1 p-2">
                 {[...Array(4)].map((_, index) => (
@@ -301,6 +364,7 @@ export default function LibraryPage() {
       >
         <ChallengesWithData
           selectedTopic={selectedTopic}
+          selectedstudylist={selectedstudylist}
           setSelectedTopic={handleTopicSelection}
         />
       </CustomPanel>
@@ -309,11 +373,11 @@ export default function LibraryPage() {
         <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
           <div className="rounded-md bg-white p-4 text-black shadow">
             <h2 className="text-lg font-semibold">Delete Confirmation</h2>
-            <p>Are you sure you want to delete this playlist?</p>
+            <p>Are you sure you want to delete this studylist?</p>
             <div className="mt-4 flex justify-end">
               <Button
                 variant="outline"
-                onClick={confirmDeletePlaylist}
+                onClick={confirmdeleteStudylist}
                 className="mr-2 text-white"
               >
                 Yes

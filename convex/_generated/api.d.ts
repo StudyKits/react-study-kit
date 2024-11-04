@@ -26,6 +26,7 @@ import type * as notes from "../notes.js";
 import type * as polls from "../polls.js";
 import type * as seed_challenges from "../seed_challenges.js";
 import type * as stripe from "../stripe.js";
+import type * as studylist from "../studylist.js";
 import type * as submissions from "../submissions.js";
 import type * as users from "../users.js";
 import type * as util from "../util.js";
@@ -51,6 +52,7 @@ declare const fullApi: ApiFromModules<{
   polls: typeof polls;
   seed_challenges: typeof seed_challenges;
   stripe: typeof stripe;
+  studylist: typeof studylist;
   submissions: typeof submissions;
   users: typeof users;
   util: typeof util;
