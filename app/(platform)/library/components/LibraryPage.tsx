@@ -51,7 +51,7 @@ export default function LibraryPage() {
   );
   const [selectedstudylist, setSelectedstudylist] = useState<string | null>(
     null,
-  ); // 선택된 플레이리스트 상태 추가
+  );
   const studylists = useQuery(api.studylist.getStudylists) || [];
   const userstudylists = studylists.filter(
     (studylist: { userId: string }) => studylist.userId === convexUser?._id,
@@ -74,13 +74,13 @@ export default function LibraryPage() {
 
   function handleTopicSelection(topic: string) {
     setSelectedTopic(topic);
-    setSelectedstudylist(null); // 주제를 선택할 때 플레이리스트 초기화
+    setSelectedstudylist(null);
     updateURLParams(topic);
   }
 
   function handlestudylistSelection(studylistId: string) {
-    setSelectedstudylist(studylistId); // 선택된 플레이리스트 업데이트
-    setSelectedTopic("all"); // 주제를 'studylist'로 설정
+    setSelectedstudylist(studylistId);
+    setSelectedTopic("all");
   }
 
   function updateURLParams(topic: string) {
@@ -94,10 +94,8 @@ export default function LibraryPage() {
       return;
     }
 
-    // Convex에 studylist 저장
     createStudylist({ studylistName: newstudylistName })
       .then(() => {
-        // 성공적으로 저장되면 상태 업데이트
         setNewstudylistName("");
         setIsInputVisible(false);
       })
