@@ -29,7 +29,7 @@ type Challenge = OriginalChallenge & {
 };
 
 interface ChallengesWithDataProps {
-  selectedTopic: string;
+  selectedTopic: string | null;
   selectedStudylist: string | null;
 }
 

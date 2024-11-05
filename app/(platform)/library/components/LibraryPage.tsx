@@ -37,15 +37,11 @@ import ChallengesWithData from "../components/ChallengesWithData";
 
 export default function LibraryPage() {
   const router = useRouter();
-  const slug = useParams()?.slug as string;
+  const topic = useParams()?.topic as string;
 
   const convexUser = useQuery(api.users.current);
   const isAuthenticated = !!convexUser;
 
-  const [selectedTopic, setSelectedTopic] = useState("all");
-  const [selectedStudylist, setSelectedStudylist] = useState<string | null>(
-    null,
-  );
   const studylists = useQuery(api.studylist.getStudylists) || [];
   const userStudylists = studylists.filter(
     (studylist: { userId: string }) => studylist.userId === convexUser?._id,
@@ -66,44 +62,38 @@ export default function LibraryPage() {
     null,
   );
 
-  // Determine if the slug represents a topic or a studylist ID
+  const [selectedTopic, setSelectedTopic] = useState("all");
+  const [selectedStudylist, setSelectedStudylist] = useState<string | null>(
+    null,
+  );
+
   useEffect(() => {
-    if (slug) {
-      if (isTopic(slug)) {
-        setSelectedTopic(slug);
+    // Run only on initial load
+    if (topic) {
+      if (isTopic(topic)) {
+        setSelectedTopic(topic);
         setSelectedStudylist(null);
       } else {
-        setSelectedStudylist(slug);
+        setSelectedStudylist(topic);
         setSelectedTopic("all");
       }
+      // Clear the URL to `/library` without any parameters
+      router.replace("/library");
     }
-  }, [slug]);
+  }, [topic, router]);
 
-  function isTopic(slug: string) {
-    return topics.some((topic) => topic.handle === slug);
+  function isTopic(topic: string) {
+    return topics.some((t) => t.handle === topic);
   }
 
-  function handleTopicSelection(topic: string) {
-    setSelectedTopic(topic);
-    setSelectedStudylist(null);
-    updateURLParams(topic);
+  function handleTopicSelection(selectedTopic: string) {
+    setSelectedTopic(selectedTopic);
+    setSelectedStudylist(null); // Clear studylist selection
   }
 
   function handleStudylistSelection(studylistId: string) {
     setSelectedStudylist(studylistId);
-    updateURLParams(selectedTopic, studylistId);
-  }
-
-  function updateURLParams(topic: string, studylistId?: string) {
-    let newPath = "/library";
-
-    if (studylistId) {
-      newPath += `/${studylistId}`;
-    } else if (topic && topic !== "all") {
-      newPath += `/${topic}`;
-    }
-
-    router.push(newPath);
+    setSelectedTopic("all"); // Clear topic selection
   }
 
   function handleAddstudylist() {
