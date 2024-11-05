@@ -30,14 +30,12 @@ type Challenge = OriginalChallenge & {
 
 interface ChallengesWithDataProps {
   selectedTopic: string;
-  setSelectedTopic: (topic: string) => void;
-  selectedstudylist: string | null;
+  selectedStudylist: string | null;
 }
 
 export default function ChallengesWithData({
   selectedTopic,
-  setSelectedTopic,
-  selectedstudylist,
+  selectedStudylist,
 }: ChallengesWithDataProps) {
   const convexUser = useQuery(api.users.current);
   const challengesData = useQuery(api.challenges.getChallenges);
@@ -93,24 +91,24 @@ export default function ChallengesWithData({
     if (selectedChallenge) {
       await addToStudylist({
         studylistId: studylistId as Id<"studylist">,
-        challengeId: selectedChallenge.id,
+        challengeHandle: selectedChallenge.handle,
       });
       closeModal();
     }
   };
 
   const handleremoveFromStudylist = async (challenge: Challenge) => {
-    if (selectedstudylist) {
+    if (selectedStudylist) {
       await removeFromStudylist({
-        studylistId: selectedstudylist as Id<"studylist">,
-        challengeId: challenge.id,
+        studylistId: selectedStudylist as Id<"studylist">,
+        challengeHandle: challenge.handle,
       });
     }
   };
 
   useEffect(() => {
-    const selectedstudylistChallenges =
-      studylists?.find((studylist) => studylist._id === selectedstudylist)
+    const selectedStudylistChallenges =
+      studylists?.find((studylist) => studylist._id === selectedStudylist)
         ?.studylistChallenges || [];
 
     setFilteredData(
@@ -122,8 +120,8 @@ export default function ChallengesWithData({
             (filterByCompletion === "completed" && challenge.isCompleted) ||
             (filterByCompletion === "notCompleted" &&
               !challenge.isCompleted)) &&
-          (!selectedstudylist ||
-            selectedstudylistChallenges.includes(challenge.id)),
+          (!selectedStudylist ||
+            selectedStudylistChallenges.includes(challenge.handle)),
       ),
     );
   }, [
@@ -131,7 +129,7 @@ export default function ChallengesWithData({
     search,
     selectedTopic,
     filterByCompletion,
-    selectedstudylist,
+    selectedStudylist,
     studylists,
   ]);
 
@@ -270,7 +268,7 @@ export default function ChallengesWithData({
                       >
                         Copy challenge link
                       </DropdownMenuItem>
-                      {selectedstudylist ? (
+                      {selectedStudylist ? (
                         <DropdownMenuItem
                           className="cursor-pointer"
                           onClick={(e) => {
@@ -278,7 +276,7 @@ export default function ChallengesWithData({
                             handleremoveFromStudylist(challenge);
                           }}
                         >
-                          Remove from my studylist
+                          Remove from my Studylist
                         </DropdownMenuItem>
                       ) : (
                         <DropdownMenuItem
@@ -288,7 +286,7 @@ export default function ChallengesWithData({
                             openModal(challenge);
                           }}
                         >
-                          Add to my studylist
+                          Add to my Studylist
                         </DropdownMenuItem>
                       )}
                     </DropdownMenuContent>

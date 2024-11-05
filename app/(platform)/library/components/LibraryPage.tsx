@@ -1,20 +1,12 @@
 "use client";
 
-import {
-  AwaitedReactNode,
-  JSXElementConstructor,
-  ReactElement,
-  ReactNode,
-  ReactPortal,
-  useState,
-} from "react";
+import { useEffect, useState } from "react";
 
 import { useMutation, useQuery } from "convex/react";
-import { Code, List, MoreHorizontal } from "lucide-react";
+import { Code, List, MoreHorizontal, PlusIcon } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 
 import CustomPanel from "@/components/CustomPanel";
-import { Hint } from "@/components/Hint";
 import SVGIcon from "@/components/SVGIcon";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,88 +23,114 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { topics } from "@/content/topics/topics";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
-import { TopicHandle } from "@/lib/types";
-import { cn, topicRoutingMap } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 
 import ChallengesWithData from "../components/ChallengesWithData";
 
 export default function LibraryPage() {
   const router = useRouter();
-  const { topic } = useParams<{ topic: TopicHandle }>();
+  const slug = useParams()?.slug as string;
 
   const convexUser = useQuery(api.users.current);
   const isAuthenticated = !!convexUser;
 
-  const [selectedTopic, setSelectedTopic] = useState(
-    topicRoutingMap[topic] || "all",
-  );
-  const [selectedstudylist, setSelectedstudylist] = useState<string | null>(
+  const [selectedTopic, setSelectedTopic] = useState("all");
+  const [selectedStudylist, setSelectedStudylist] = useState<string | null>(
     null,
   );
   const studylists = useQuery(api.studylist.getStudylists) || [];
-  const userstudylists = studylists.filter(
+  const userStudylists = studylists.filter(
     (studylist: { userId: string }) => studylist.userId === convexUser?._id,
   );
   const createStudylist = useMutation(api.studylist.createStudylist);
   const deleteStudylist = useMutation(api.studylist.deleteStudylist);
   const editStudylist = useMutation(api.studylist.editStudylist);
 
-  const [newstudylistName, setNewstudylistName] = useState("");
+  const [newStudylistName, setNewStudylistName] = useState("");
   const [isInputVisible, setIsInputVisible] = useState(false);
-  const [isEditingstudylist, setIsEditingstudylist] = useState(false);
-  const [editingstudylistIndex, setEditingstudylistIndex] = useState<
+  const [isEditingStudylist, setIsEditingStudylist] = useState(false);
+  const [editingStudylistIndex, setEditingStudylistIndex] = useState<
     string | null
   >(null);
-  const [editingstudylistName, setEditingstudylistName] = useState<string>("");
+  const [editingStudylistName, setEditStudylistName] = useState<string>("");
   const [isDeleteConfirmVisible, setIsDeleteConfirmVisible] = useState(false);
-  const [studylistIdToDelete, setstudylistIdToDelete] = useState<string | null>(
+  const [studylistIdToDelete, setStudylistIdToDelete] = useState<string | null>(
     null,
   );
 
+  // Determine if the slug represents a topic or a studylist ID
+  useEffect(() => {
+    if (slug) {
+      if (isTopic(slug)) {
+        setSelectedTopic(slug);
+        setSelectedStudylist(null);
+      } else {
+        setSelectedStudylist(slug);
+        setSelectedTopic("all");
+      }
+    }
+  }, [slug]);
+
+  function isTopic(slug: string) {
+    return topics.some((topic) => topic.handle === slug);
+  }
+
   function handleTopicSelection(topic: string) {
     setSelectedTopic(topic);
-    setSelectedstudylist(null);
+    setSelectedStudylist(null);
     updateURLParams(topic);
   }
 
-  function handlestudylistSelection(studylistId: string) {
-    setSelectedstudylist(studylistId);
-    setSelectedTopic("all");
+  function handleStudylistSelection(studylistId: string) {
+    setSelectedStudylist(studylistId);
+    updateURLParams(selectedTopic, studylistId);
   }
 
-  function updateURLParams(topic: string) {
-    const newPath = topic !== "all" ? `/library/${topic}` : "/library";
+  function updateURLParams(topic: string, studylistId?: string) {
+    let newPath = "/library";
+
+    if (studylistId) {
+      newPath += `/${studylistId}`;
+    } else if (topic && topic !== "all") {
+      newPath += `/${topic}`;
+    }
+
     router.push(newPath);
   }
 
   function handleAddstudylist() {
-    if (newstudylistName.trim() === "") {
-      alert("Enter studylist name.");
+    if (newStudylistName.trim() === "") {
+      alert("Enter Studylist name.");
       return;
     }
 
-    createStudylist({ studylistName: newstudylistName })
+    createStudylist({ studylistName: newStudylistName })
       .then(() => {
-        setNewstudylistName("");
+        setNewStudylistName("");
         setIsInputVisible(false);
       })
       .catch((error) => {
-        console.error("Failed to create studylist:", error);
+        console.error("Failed to create Studylist:", error);
       });
   }
 
-  function handledeleteStudylist(studylistId: string) {
-    setstudylistIdToDelete(studylistId);
+  function handleDeleteStudylist(studylistId: string) {
+    setStudylistIdToDelete(studylistId);
     setIsDeleteConfirmVisible(true);
   }
 
   function handleeditStudylist(studylistId: string, name: string) {
-    setEditingstudylistName(name);
-    setIsEditingstudylist(true);
-    setEditingstudylistIndex(studylistId);
+    setEditStudylistName(name);
+    setIsEditingStudylist(true);
+    setEditingStudylistIndex(studylistId);
   }
 
   function confirmdeleteStudylist() {
@@ -120,7 +138,7 @@ export default function LibraryPage() {
       deleteStudylist({ id: studylistIdToDelete as Id<"studylist"> })
         .then(() => {
           setIsDeleteConfirmVisible(false);
-          setstudylistIdToDelete(null);
+          setStudylistIdToDelete(null);
         })
         .catch((error) => {
           console.error(error);
@@ -129,15 +147,15 @@ export default function LibraryPage() {
   }
 
   function confirmeditStudylist() {
-    if (editingstudylistIndex) {
+    if (editingStudylistIndex) {
       editStudylist({
-        id: editingstudylistIndex as Id<"studylist">,
-        studylistName: editingstudylistName,
+        id: editingStudylistIndex as Id<"studylist">,
+        studylistName: editingStudylistName,
       })
         .then(() => {
-          setIsEditingstudylist(false);
-          setEditingstudylistIndex(null);
-          setEditingstudylistName("");
+          setIsEditingStudylist(false);
+          setEditingStudylistIndex(null);
+          setEditStudylistName("");
         })
         .catch((error) => {
           console.error(error);
@@ -145,7 +163,6 @@ export default function LibraryPage() {
     }
   }
 
-  console.log(selectedstudylist);
   return (
     <div className="flex size-full flex-col gap-4 p-2 md:flex-row md:p-4">
       {/* Select Menu for Topics and studylists on Mobile */}
@@ -194,6 +211,7 @@ export default function LibraryPage() {
                   className={cn(
                     "w-full justify-start gap-2",
                     selectedTopic === "all" &&
+                      selectedStudylist === null &&
                       "border border-primary text-primary",
                   )}
                   onClick={() => handleTopicSelection("all")}
@@ -226,24 +244,33 @@ export default function LibraryPage() {
                 <h2 className="relative mr-auto px-4 text-lg font-semibold tracking-tight">
                   Your Studylists
                 </h2>
-                <Hint description={"Create new studylist"} sideOffset={10}>
-                  <Button
-                    variant="ghost"
-                    onClick={() => setIsInputVisible(!isInputVisible)}
-                    className="mr-2 justify-start"
-                    disabled={!isAuthenticated}
-                  >
-                    <div className="flex items-center gap-3">+</div>
-                  </Button>
-                </Hint>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <div className="cursor-help">
+                      <Button
+                        variant="ghost"
+                        onClick={() => setIsInputVisible(!isInputVisible)}
+                        disabled={!isAuthenticated}
+                      >
+                        <PlusIcon />
+                      </Button>
+                    </div>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Create new studylist</p>
+                    {!isAuthenticated && (
+                      <p>*Must be logged in to mark complete</p>
+                    )}
+                  </TooltipContent>
+                </Tooltip>
               </div>
               <div className="space-y-1 p-2">
                 {isInputVisible && (
                   <div className="mt-2 flex items-center">
                     <input
                       type="text"
-                      value={newstudylistName}
-                      onChange={(e) => setNewstudylistName(e.target.value)}
+                      value={newStudylistName}
+                      onChange={(e) => setNewStudylistName(e.target.value)}
                       placeholder="New studylist name"
                       className="w-full rounded-md border-gray-300 p-2 text-black"
                     />
@@ -254,16 +281,16 @@ export default function LibraryPage() {
                 )}
 
                 <div className="studylists">
-                  {userstudylists.map(
+                  {userStudylists.map(
                     (studylist: { _id: string; studylistName: string }) => (
                       <div key={studylist._id} className="flex items-center">
-                        {isEditingstudylist &&
-                        editingstudylistIndex === studylist._id ? (
+                        {isEditingStudylist &&
+                        editingStudylistIndex === studylist._id ? (
                           <input
                             type="text"
-                            value={editingstudylistName}
+                            value={editingStudylistName}
                             onChange={(e) =>
-                              setEditingstudylistName(e.target.value)
+                              setEditStudylistName(e.target.value)
                             }
                             className="w-full rounded-md border-gray-300 p-2 text-black"
                           />
@@ -272,11 +299,15 @@ export default function LibraryPage() {
                             key={studylist._id}
                             variant="ghost"
                             onClick={() =>
-                              handlestudylistSelection(studylist._id)
+                              handleStudylistSelection(studylist._id)
                             }
-                            className="w-full justify-start font-normal"
+                            className={cn(
+                              "w-full justify-start gap-2",
+                              selectedStudylist === studylist._id &&
+                                "border border-primary text-primary",
+                            )}
                           >
-                            {studylist.studylistName}
+                            <List size={20} /> {studylist.studylistName}
                           </Button>
                         )}
 
@@ -291,7 +322,7 @@ export default function LibraryPage() {
                               <DropdownMenuLabel>Actions</DropdownMenuLabel>
                               <DropdownMenuItem
                                 onClick={() =>
-                                  handledeleteStudylist(studylist._id)
+                                  handleDeleteStudylist(studylist._id)
                                 }
                                 className="cursor-pointer"
                               >
@@ -318,14 +349,14 @@ export default function LibraryPage() {
               </div>
             </div>
 
-            {isEditingstudylist && (
+            {isEditingStudylist && (
               <div className="edit-buttons flex justify-center gap-5">
                 <Button variant="outline" onClick={confirmeditStudylist}>
                   Save
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() => setIsEditingstudylist(false)}
+                  onClick={() => setIsEditingStudylist(false)}
                 >
                   Cancel
                 </Button>
@@ -342,7 +373,7 @@ export default function LibraryPage() {
                   <Button
                     key={index}
                     variant="ghost"
-                    className="w-full justify-start font-normal"
+                    className="w-full justify-start gap-2 font-normal"
                     disabled
                   >
                     <List size={20} />
@@ -362,8 +393,7 @@ export default function LibraryPage() {
       >
         <ChallengesWithData
           selectedTopic={selectedTopic}
-          selectedstudylist={selectedstudylist}
-          setSelectedTopic={handleTopicSelection}
+          selectedStudylist={selectedStudylist}
         />
       </CustomPanel>
 

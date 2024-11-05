@@ -39,7 +39,7 @@ export const editStudylist = mutation({
 export const addToStudylist = mutation({
   args: {
     studylistId: v.id("studylist"),
-    challengeId: v.string(),
+    challengeHandle: v.string(),
   },
   handler: async (ctx, args) => {
     const studylist = await ctx.db.get(args.studylistId);
@@ -52,7 +52,7 @@ export const addToStudylist = mutation({
     await ctx.db.patch(args.studylistId, {
       studylistChallenges: [
         ...(studylist.studylistChallenges ?? []),
-        `${args.challengeId}`,
+        `${args.challengeHandle}`,
       ],
     });
   },
@@ -61,7 +61,7 @@ export const addToStudylist = mutation({
 export const removeFromStudylist = mutation({
   args: {
     studylistId: v.id("studylist"),
-    challengeId: v.string(),
+    challengeHandle: v.string(),
   },
   handler: async (ctx, args) => {
     const studylist = await ctx.db.get(args.studylistId);
@@ -72,7 +72,7 @@ export const removeFromStudylist = mutation({
     }
 
     const updatedChallenges = (studylist.studylistChallenges ?? []).filter(
-      (id: string) => id !== args.challengeId,
+      (id: string) => id !== args.challengeHandle,
     );
 
     await ctx.db.patch(args.studylistId, {
