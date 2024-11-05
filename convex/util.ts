@@ -1,8 +1,8 @@
+import { TableDefinition } from "convex/server";
 import { ConvexError } from "convex/values";
 
 import { api } from "./_generated/api";
 import type { ActionCtx, MutationCtx, QueryCtx } from "./_generated/server";
-import { TableDefinition } from "convex/server";
 
 export type ExtractDocument<T> =
   T extends TableDefinition<infer Document, any, any, any>

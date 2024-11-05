@@ -105,7 +105,8 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
           </div>
         </TooltipTrigger>
         <TooltipContent>
-          <p>*Ability to mark as complete or incomplete</p>
+          <p>Ability to mark as complete or incomplete</p>
+          {!isAuthenticated && <p>**Must be logged in to mark complete</p>}
         </TooltipContent>
       </Tooltip>
       <Tooltip>
@@ -122,8 +123,8 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
           </div>
         </TooltipTrigger>
         <TooltipContent>
-          <p>*Local saving is automatic</p>
-          <p>**Must be logged in to save</p>
+          <p>Save to the cloud - local saving is automatic</p>
+          {!isAuthenticated && <p>*Must be logged in to save</p>}
         </TooltipContent>
       </Tooltip>
       <SaveProgressDialog

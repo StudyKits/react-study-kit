@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 import { CheckBadgeIcon } from "@heroicons/react/24/outline";
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { MoreHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -20,6 +20,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { api } from "@/convex/_generated/api";
+import { Id } from "@/convex/_generated/dataModel";
 import { Challenge as OriginalChallenge } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
@@ -28,16 +29,17 @@ type Challenge = OriginalChallenge & {
 };
 
 interface ChallengesWithDataProps {
-  selectedTopic: string;
-  setSelectedTopic: (topic: string) => void;
+  selectedTopic: string | null;
+  selectedStudylist: string | null;
 }
 
 export default function ChallengesWithData({
   selectedTopic,
-  setSelectedTopic,
+  selectedStudylist,
 }: ChallengesWithDataProps) {
   const convexUser = useQuery(api.users.current);
   const challengesData = useQuery(api.challenges.getChallenges);
+  const studylists = useQuery(api.studylist.getStudylists);
 
   const isAuthenticated = !!convexUser;
 
@@ -68,7 +70,47 @@ export default function ChallengesWithData({
     "all" | "completed" | "notCompleted"
   >("all");
 
+  const addToStudylist = useMutation(api.studylist.addToStudylist);
+  const removeFromStudylist = useMutation(api.studylist.removeFromStudylist);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedChallenge, setSelectedChallenge] = useState<Challenge | null>(
+    null,
+  );
+
+  const openModal = (challenge: Challenge) => {
+    setSelectedChallenge(challenge);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedChallenge(null);
+  };
+
+  const handleAddToStudylist = async (studylistId: Id<"studylist">) => {
+    if (selectedChallenge) {
+      await addToStudylist({
+        studylistId: studylistId as Id<"studylist">,
+        challengeHandle: selectedChallenge.handle,
+      });
+      closeModal();
+    }
+  };
+
+  const handleremoveFromStudylist = async (challenge: Challenge) => {
+    if (selectedStudylist) {
+      await removeFromStudylist({
+        studylistId: selectedStudylist as Id<"studylist">,
+        challengeHandle: challenge.handle,
+      });
+    }
+  };
+
   useEffect(() => {
+    const selectedStudylistChallenges =
+      studylists?.find((studylist) => studylist._id === selectedStudylist)
+        ?.studylistChallenges || [];
+
     setFilteredData(
       data.filter(
         (challenge: Challenge) =>
@@ -76,10 +118,20 @@ export default function ChallengesWithData({
           (selectedTopic === "all" || challenge.topic === selectedTopic) &&
           (filterByCompletion === "all" ||
             (filterByCompletion === "completed" && challenge.isCompleted) ||
-            (filterByCompletion === "notCompleted" && !challenge.isCompleted)),
+            (filterByCompletion === "notCompleted" &&
+              !challenge.isCompleted)) &&
+          (!selectedStudylist ||
+            selectedStudylistChallenges.includes(challenge.handle)),
       ),
     );
-  }, [data, search, selectedTopic, filterByCompletion]);
+  }, [
+    data,
+    search,
+    selectedTopic,
+    filterByCompletion,
+    selectedStudylist,
+    studylists,
+  ]);
 
   function handleSearch(event: React.ChangeEvent<HTMLInputElement>) {
     setSearch(event.target.value);
@@ -91,6 +143,35 @@ export default function ChallengesWithData({
 
   return (
     <div className="flex h-full flex-col">
+      {isModalOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+          onClick={closeModal}
+        >
+          <div
+            className="relative w-96 rounded-lg bg-white p-6 shadow-lg"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 className="mb-4 text-lg font-bold text-black">
+              Select a studylist
+            </h2>
+            <div className="flex flex-col gap-2">
+              {studylists?.map((studylist) => (
+                <Button
+                  key={studylist._id}
+                  onClick={() => handleAddToStudylist(studylist._id)}
+                  className="w-full"
+                >
+                  {studylist.studylistName}
+                </Button>
+              ))}
+            </div>
+            <Button onClick={closeModal} variant="outline" className="mt-4">
+              Close
+            </Button>
+          </div>
+        </div>
+      )}
       <div className="flex flex-col gap-4 p-4">
         <div className="flex flex-col justify-between gap-4 lg:flex-row">
           <Input
@@ -187,6 +268,27 @@ export default function ChallengesWithData({
                       >
                         Copy challenge link
                       </DropdownMenuItem>
+                      {selectedStudylist ? (
+                        <DropdownMenuItem
+                          className="cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleremoveFromStudylist(challenge);
+                          }}
+                        >
+                          Remove from my Studylist
+                        </DropdownMenuItem>
+                      ) : (
+                        <DropdownMenuItem
+                          className="cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openModal(challenge);
+                          }}
+                        >
+                          Add to my Studylist
+                        </DropdownMenuItem>
+                      )}
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>

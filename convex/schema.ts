@@ -116,4 +116,9 @@ export default defineSchema({
     suggestedBy: v.string(),
     status: v.string(), // "pending", "approved", "rejected"
   }),
+  studylist: defineTable({
+    studylistName: v.string(),
+    userId: v.string(),
+    studylistChallenges: v.optional(v.any()),
+  }),
 });
