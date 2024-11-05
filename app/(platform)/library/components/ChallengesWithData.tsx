@@ -39,7 +39,7 @@ export default function ChallengesWithData({
 }: ChallengesWithDataProps) {
   const convexUser = useQuery(api.users.current);
   const challengesData = useQuery(api.challenges.getChallenges);
-  const studylists = useQuery(api.studylist.getStudylists);
+  const studylists = useQuery(api.studylist.getUsersStudylists);
 
   const isAuthenticated = !!convexUser;
 

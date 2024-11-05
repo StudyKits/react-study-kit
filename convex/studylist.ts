@@ -20,6 +20,15 @@ export const getStudylists = query(async (ctx) => {
   return studylists;
 });
 
+export const getUsersStudylists = query(async (ctx) => {
+  const user = await getConvexUser(ctx);
+  const studylists = await ctx.db
+    .query("studylist")
+    .filter((q) => q.eq(q.field("userId"), user._id))
+    .collect();
+  return studylists;
+});
+
 export const deleteStudylist = mutation({
   args: { id: v.id("studylist") },
   handler: async (ctx, args) => {
