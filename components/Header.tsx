@@ -173,6 +173,10 @@ export default function Header() {
               src="/logo.png"
               width={30}
               height={30}
+              style={{
+                maxWidth: "100%",
+                height: "auto",
+              }}
             />
           </a>
           <span className="ml-2 font-bold text-white">ReactStudyKit</span>
@@ -242,6 +246,10 @@ export default function Header() {
                           src="/logo.png"
                           width={50}
                           height={50}
+                          style={{
+                            maxWidth: "100%",
+                            height: "auto",
+                          }}
                         />
                         <div className="mb-2 mt-4 text-lg font-medium">
                           Explore Our Guides
@@ -306,13 +314,12 @@ export default function Header() {
             <AuthLoading>
               <div className="flex space-x-4">
                 <Skeleton className="h-8 w-[90px]" />
-                <Skeleton className="rounded-full h-8 w-8" />
+                <Skeleton className="h-8 w-8 rounded-full" />
               </div>
             </AuthLoading>
           </>
         </div>
       </nav>
-
       {/* Slide out menu for mobile */}
       <Transition show={mobileMenuOpen}>
         <Dialog className="relative z-50 lg:hidden" onClose={setMobileMenuOpen}>
@@ -367,6 +374,10 @@ export default function Header() {
                         alt="ReactStudyKit logo"
                         width={50}
                         height={50}
+                        style={{
+                          maxWidth: "100%",
+                          height: "auto",
+                        }}
                       />
                     </a>
                     <span className="text-white">ReactStudyKit</span>

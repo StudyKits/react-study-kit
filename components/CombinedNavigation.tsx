@@ -7,7 +7,7 @@ import { Dialog, Transition, TransitionChild } from "@headlessui/react";
 import {
   Bars3Icon,
   ChartPieIcon,
-  DocumentDuplicateIcon,
+  ClipboardDocumentListIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
@@ -52,8 +52,6 @@ import { joinDiscord, joinReddit } from "@/lib/constants";
 import { usePomodoroTimer } from "@/lib/hooks/usePomodoroTimer";
 import { cn } from "@/lib/utils";
 
-import { ThemeToggle } from "./ThemeToggle";
-
 interface NavItem {
   name: string;
   href: string;
@@ -91,32 +89,10 @@ const navigation: NavItem[] = [
     ],
   },
   {
-    name: "Resources",
-    href: "/resources/version-control/git",
-    icon: DocumentDuplicateIcon,
+    name: "Cheat Sheets",
+    href: "/cheat-sheets",
+    icon: ClipboardDocumentListIcon,
     current: false,
-    children: [
-      {
-        name: "Version Control",
-        href: "/resources/version-control/git",
-        current: false,
-      },
-      {
-        name: "Career Development",
-        href: "/resources/career-development/resume",
-        current: false,
-      },
-      {
-        name: "Project Management",
-        href: "/resources/project-management/agile-vs-waterfall",
-        current: false,
-      },
-      {
-        name: "React Development",
-        href: "/resources/react-development/react",
-        current: false,
-      },
-    ],
   },
   { name: "Polls", href: "/polls", icon: Vote, current: false },
   { name: "News", href: "/news", icon: Newspaper, current: false },
@@ -179,6 +155,24 @@ const games = [
     href: "/games/code-puzzle",
     description:
       "Drag, drop, and master React coding challenges in this addictive puzzle game for developers of all levels.",
+  },
+];
+
+const communities = [
+  {
+    title: "Reddit",
+    href: joinReddit,
+    description: "Dive into in-depth discussions",
+  },
+  {
+    title: "Discord",
+    href: joinDiscord,
+    description: "Engage in real-time conversations",
+  },
+  {
+    title: "Polls",
+    href: "/polls",
+    description: "Participate in trending polls",
   },
 ];
 
@@ -387,7 +381,7 @@ const BottomItems: React.FC<{
             </Hint>
           </div>
         </FeedbackDialog>
-        <div
+        {/* <div
           className={cn(
             "flex cursor-pointer items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
           )}
@@ -400,7 +394,7 @@ const BottomItems: React.FC<{
               )}
             </div>
           </Hint>
-        </div>
+        </div> */}
       </>
     )}
     <Authenticated>
@@ -420,7 +414,7 @@ const BottomItems: React.FC<{
       </SignInButton>
     </Unauthenticated>
     <AuthLoading>
-      <Skeleton className="rounded-full h-7 w-7" />
+      <Skeleton className="h-7 w-7 rounded-full" />
     </AuthLoading>
   </div>
 );
@@ -440,6 +434,10 @@ const MarketingHeader: React.FC<{
             src="/logo.png"
             width={30}
             height={30}
+            style={{
+              maxWidth: "100%",
+              height: "auto",
+            }}
           />
           <span className="font-bold text-white">ReactStudyKit</span>
         </a>
@@ -479,13 +477,6 @@ const MarketingHeader: React.FC<{
             </Link>
           </NavigationMenuItem>
           <NavigationMenuItem>
-            <Link href="/polls" legacyBehavior passHref>
-              <NavigationMenuLink className={navigationMenuTriggerStyle()}>
-                Polls
-              </NavigationMenuLink>
-            </Link>
-          </NavigationMenuItem>
-          <NavigationMenuItem>
             <NavigationMenuTrigger>Games</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
@@ -502,6 +493,23 @@ const MarketingHeader: React.FC<{
             </NavigationMenuContent>
           </NavigationMenuItem>
           <NavigationMenuItem>
+            <NavigationMenuTrigger>Community</NavigationMenuTrigger>
+            <NavigationMenuContent>
+              <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+                {communities.map((community) => (
+                  <ListItem
+                    key={community.title}
+                    title={community.title}
+                    href={community.href}
+                    target="_blank"
+                  >
+                    {community.description}
+                  </ListItem>
+                ))}
+              </ul>
+            </NavigationMenuContent>
+          </NavigationMenuItem>
+          <NavigationMenuItem>
             <NavigationMenuTrigger>Resources</NavigationMenuTrigger>
             <NavigationMenuContent>
               <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
@@ -509,42 +517,37 @@ const MarketingHeader: React.FC<{
                   <NavigationMenuLink asChild>
                     <a
                       className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
-                      href="/"
+                      href="/cheat-sheets"
                     >
                       <Image
                         alt="ReactStudyKit logo"
                         src="/logo.png"
                         width={50}
                         height={50}
+                        style={{
+                          maxWidth: "100%",
+                          height: "auto",
+                        }}
                       />
                       <div className="mb-2 mt-4 text-lg font-medium">
-                        Explore Our Guides
+                        Cheat Sheets
                       </div>
                       <p className="text-sm leading-tight text-muted-foreground">
-                        Discover a wide range of guides covering essential
-                        topics like React, 1:1s, Git, and more!
+                        Useful quick guides for React, CSS, and web development
+                        fundamentals.
                       </p>
                     </a>
                   </NavigationMenuLink>
                 </li>
-                <ListItem
-                  href="/resources/version-control/git"
-                  title="Git Basics"
-                >
-                  Essential Git commands and workflows for managing your code.
+                <ListItem href="/cheat-sheets/css-flexbox" title="CSS Flexbox">
+                  Quick reference for CSS Flexbox properties and usage.
                 </ListItem>
-                <ListItem
-                  href="/resources/career-development/resume"
-                  title="Building a Resume"
-                >
-                  Tips and best practices for crafting a standout resume.
+                <ListItem href="/cheat-sheets/react-hooks" title="React Hooks">
+                  A quick reference guide for React Hooks.
                 </ListItem>
-                <ListItem
-                  href="/resources/react-development/react"
-                  title="What is React"
-                >
-                  An introduction to React and its core concepts for building
-                  modern web applications.
+                <ListItem href="/cheat-sheets/zustand" title="Zustand">
+                  Quick reference for managing state in React applications using
+                  Zustand.
                 </ListItem>
               </ul>
             </NavigationMenuContent>
@@ -580,9 +583,12 @@ const Sidebar: React.FC<{
             <Image
               src="/logo.png"
               alt="ReactStudyKit logo"
-              layout="fill"
-              objectFit="cover"
-              objectPosition="center"
+              fill
+              sizes="100vw"
+              style={{
+                objectFit: "cover",
+                objectPosition: "center",
+              }}
             />
           </div>
           {isExpanded && <span>ReactStudyKit</span>}
@@ -668,6 +674,10 @@ const MobileMenu: React.FC<{
                     alt="ReactStudyKit logo"
                     width={50}
                     height={50}
+                    style={{
+                      maxWidth: "100%",
+                      height: "auto",
+                    }}
                   />
                 </a>
                 <span className="text-white">ReactStudyKit</span>

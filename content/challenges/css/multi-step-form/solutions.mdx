@@ -1,0 +1,104 @@
+Solution - Multi-Step Form
+
+**Explanation**:
+In this challenge, you built a multi-step form with CSS that highlights the active step. The form displays progress through each step, and users can navigate between steps.
+
+### Step-by-step Solution:
+
+1. **Setting up the form layout**:
+   We use flexbox to align the step indicators at the top of the form. Each step is represented by a circle that changes color when active.
+
+2. **Handling navigation between steps**:
+   We use state to keep track of the current step and dynamically update the form content based on the step.
+
+Here’s the code:
+
+```tsx
+import React, { useState } from 'react';
+import './MultiStepForm.css';
+
+const MultiStepForm: React.FC = () => {
+  const [step, setStep] = useState(1);
+
+  return (
+    <div className="form-container">
+      <div className="progress-indicator">
+        <div className={`step-indicator ${step === 1 ? 'active' : ''}`}></div>
+        <div className={`step-indicator ${step === 2 ? 'active' : ''}`}></div>
+        <div className={`step-indicator ${step === 3 ? 'active' : ''}`}></div>
+      </div>
+      
+      <div className="form-content">
+        {step === 1 && <div>Step 1: Personal Information</div>}
+        {step === 2 && <div>Step 2: Address Information</div>}
+        {step === 3 && <div>Step 3: Confirmation</div>}
+      </div>
+
+      <div className="form-navigation">
+        {step > 1 && <button onClick={() => setStep(step - 1)}>Previous</button>}
+        {step < 3 && <button onClick={() => setStep(step + 1)}>Next</button>}
+      </div>
+    </div>
+  );
+};
+
+export default MultiStepForm;
+```
+
+In the CSS file (MultiStepForm.css):
+
+```css
+/* Styles for the form container */
+.form-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+/* Progress indicator styling */
+.progress-indicator {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.step-indicator {
+  width: 30px;
+  height: 30px;
+  background-color: #ddd;
+  border-radius: 50%;
+}
+
+.active {
+  background-color: #3498db;
+}
+
+/* Basic form layout */
+.form-content {
+  margin-bottom: 20px;
+}
+
+/* Navigation buttons */
+.form-navigation button {
+  padding: 10px 20px;
+  margin: 5px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+.form-navigation button:hover {
+  background-color: #2980b9;
+}
+```
+
+**Summary**:
+
+- CSS Flexbox: We use flexbox to align the step indicators horizontally.
+- Step Highlighting: We highlight the active step using CSS classes and dynamically change the content based on the current step.
+
+That’s how you create a multi-step form with CSS highlighting the active step!

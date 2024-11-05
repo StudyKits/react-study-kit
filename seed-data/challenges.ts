@@ -37,7 +37,7 @@ export const challengesSeedData = [
   },
   {
     description: "Create a layout using CSS flexbox",
-    difficulty: "medium",
+    difficulty: "easy",
     handle: "flexbox",
     title: "Flexbox",
     topic: "css",
@@ -167,7 +167,7 @@ export const challengesSeedData = [
   },
   {
     description: "Build a basic to-do list with add and remove functionality.",
-    difficulty: "medium",
+    difficulty: "easy",
     handle: "todo-list-add-remove",
     title: "To-Do List with Add and Remove",
     topic: "react",
@@ -441,5 +441,495 @@ export const challengesSeedData = [
     topic: "typescript",
     lastUpdated: "8/12/2024",
     tags: ["typescript", "react", "utility type", "exclude"],
+  },
+  {
+    description:
+      "Build a simple accordion component that can expand and collapse sections.",
+    difficulty: "easy",
+    handle: "accordion",
+    title: "Accordion",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "accordion"],
+  },
+  {
+    description:
+      "Build a simple tabs navigation component that allows switching between content views.",
+    difficulty: "easy",
+    handle: "tabs-navigation",
+    title: "Tabs Navigation",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "tabs", "navigation"],
+  },
+  {
+    description:
+      "Build a simple modal component that opens and closes on button click.",
+    difficulty: "easy",
+    handle: "modal",
+    title: "Modal",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "modal", "ui"],
+  },
+  {
+    description:
+      "Build a dropdown menu component that allows users to select an option from a list.",
+    difficulty: "easy",
+    handle: "dropdown-menu",
+    title: "Dropdown Menu",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "dropdown", "ui"],
+  },
+  {
+    description:
+      "Build a pagination component that allows users to navigate between different pages of content.",
+    difficulty: "easy",
+    handle: "pagination",
+    title: "Pagination",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "pagination", "ui"],
+  },
+  {
+    description:
+      "Build a search bar component that filters a list of items based on user input.",
+    difficulty: "easy",
+    handle: "search-bar",
+    title: "Search Bar",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "search", "ui"],
+  },
+  {
+    description:
+      "Build a responsive card grid component that adjusts the number of columns based on the screen size.",
+    difficulty: "easy",
+    handle: "responsive-card-grid",
+    title: "Responsive Card Grid",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "responsive", "grid", "ui"],
+  },
+  {
+    description:
+      "Build a modal with a form component that opens and closes on button click and allows form submission.",
+    difficulty: "easy",
+    handle: "modal-with-form",
+    title: "Modal with Form",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "modal", "form", "ui"],
+  },
+  {
+    description:
+      "Build a collapsible sidebar navigation component that contains links to different sections and expands or collapses based on user interaction.",
+    difficulty: "easy",
+    handle: "sidebar-navigation",
+    title: "Sidebar Navigation",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "sidebar", "navigation", "ui"],
+  },
+  {
+    description:
+      "Build a file uploader component that allows users to select a file and displays the file's name and size.",
+    difficulty: "easy",
+    handle: "file-uploader",
+    title: "File Uploader",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "file-upload", "ui"],
+  },
+  {
+    description:
+      "Build a stepper component that allows users to navigate between steps and displays the current step out of the total steps.",
+    difficulty: "easy",
+    handle: "stepper",
+    title: "Stepper",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "stepper", "navigation", "ui"],
+  },
+  {
+    description:
+      "Build a searchable dropdown component that filters options based on user input.",
+    difficulty: "easy",
+    handle: "searchable-dropdown",
+    title: "Searchable Dropdown",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "dropdown", "search", "ui"],
+  },
+  {
+    description:
+      "Build a star rating component that allows users to select a rating by clicking on stars.",
+    difficulty: "easy",
+    handle: "star-rating",
+    title: "Star Rating",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "rating", "stars", "ui"],
+  },
+  {
+    description:
+      "Build a tooltip component that appears when a user hovers over or focuses on a target element.",
+    difficulty: "easy",
+    handle: "tooltip",
+    title: "Tooltip",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "tooltip", "ui"],
+  },
+  {
+    description:
+      "Build a carousel component that allows navigation through a set of items using Next and Previous buttons.",
+    difficulty: "easy",
+    handle: "carousel",
+    title: "Carousel",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "carousel", "navigation", "ui"],
+  },
+  {
+    description:
+      "Build a dynamic list component that allows users to add and remove items.",
+    difficulty: "easy",
+    handle: "dynamic-list",
+    title: "Dynamic List",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "list", "add-remove", "ui"],
+  },
+  {
+    description:
+      "Build a counter component that automatically increments every second using useState and useEffect.",
+    difficulty: "easy",
+    handle: "auto-increment-counter",
+    title: "Auto-Increment Counter",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useState", "useEffect"],
+  },
+  {
+    description:
+      "Build a counter component using useReducer to manage the state.",
+    difficulty: "easy",
+    handle: "reducer-counter",
+    title: "Reducer Counter",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useReducer", "state-management"],
+  },
+  {
+    description:
+      "Build a theme toggle component using useContext and useReducer to manage global state.",
+    difficulty: "easy",
+    handle: "theme-toggle",
+    title: "Theme Toggle",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useContext", "useReducer", "state-management"],
+  },
+  {
+    description:
+      "Build a focusable input component that uses useRef to programmatically set focus on the input field.",
+    difficulty: "easy",
+    handle: "focusable-input",
+    title: "Focusable Input",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useRef", "DOM-manipulation"],
+  },
+  {
+    description:
+      "Optimize an expensive calculation using useMemo to prevent unnecessary re-runs.",
+    difficulty: "easy",
+    handle: "memoized-calculation",
+    title: "Memoized Calculation",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useMemo", "optimization"],
+  },
+  {
+    description:
+      "Memoize event handlers using useCallback to prevent unnecessary re-renders.",
+    difficulty: "easy",
+    handle: "memoized-callback",
+    title: "Memoized Callback",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useCallback", "event-handling"],
+  },
+  {
+    description:
+      "Measure the size of a DOM element using useLayoutEffect to update the layout before rendering.",
+    difficulty: "easy",
+    handle: "measure-element",
+    title: "Measure Element",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useLayoutEffect", "DOM-manipulation"],
+  },
+  {
+    description:
+      "Expose custom methods from a child component to the parent using useImperativeHandle and control the child component via ref.",
+    difficulty: "easy",
+    handle: "imperative-handle-modal",
+    title: "Imperative Handle Modal",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useImperativeHandle", "refs", "modal"],
+  },
+  {
+    description:
+      "Generate unique IDs for form elements using useId to ensure accessibility.",
+    difficulty: "easy",
+    handle: "use-id-form",
+    title: "Unique ID Form",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "hooks", "useId", "accessibility"],
+  },
+  {
+    description:
+      "Create an input field with a character limit that displays the number of characters left as the user types.",
+    difficulty: "easy",
+    handle: "input-character-limit",
+    title: "Input with Character Limit",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "input", "character-limit"],
+  },
+  {
+    description:
+      "Create a rating component where users can give a rating by selecting a number of stars.",
+    difficulty: "easy",
+    handle: "rating-component",
+    title: "Rating Component",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "rating", "stars"],
+  },
+  {
+    description:
+      "Implement a 'Scroll to Top' button that appears when the user scrolls down and, when clicked, scrolls the page to the top.",
+    difficulty: "easy",
+    handle: "scroll-to-top",
+    title: "Scroll to Top Button",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "button", "scroll"],
+  },
+  {
+    description:
+      "Create a textarea component that tracks and displays the number of words typed.",
+    difficulty: "easy",
+    handle: "word-count",
+    title: "Word Count",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "textarea", "word-count"],
+  },
+  {
+    description:
+      "Build an accordion list where users can click on a section to expand or collapse it.",
+    difficulty: "easy",
+    handle: "accordion-list",
+    title: "Accordion List",
+    topic: "react",
+    lastUpdated: "10/19/2024",
+    tags: ["react", "accordion", "list"],
+  },
+  {
+    description:
+      "Create a button with smooth hover effects using CSS transitions. The button should change color and scale up when hovered.",
+    difficulty: "easy",
+    handle: "transition-hover-button",
+    title: "Transition Hover Button",
+    topic: "css",
+    lastUpdated: "10/19/2024",
+    tags: ["css", "transition", "hover", "button"],
+  },
+  {
+    description:
+      "Build a simple spinning loader using CSS animations. The loader should continuously spin to indicate that something is loading.",
+    difficulty: "easy",
+    handle: "spinning-loader",
+    title: "Spinning Loader",
+    topic: "css",
+    lastUpdated: "10/19/2024",
+    tags: ["css", "animation", "loader"],
+  },
+  {
+    description:
+      "Create an image hover effect where the image zooms in slightly when hovered over.",
+    difficulty: "easy",
+    handle: "image-hover-zoom",
+    title: "Image Hover Zoom",
+    topic: "css",
+    lastUpdated: "10/27/2024",
+    tags: ["css", "hover", "zoom", "image"],
+  },
+  {
+    description:
+      "Create a card component with a hover shadow effect that increases when the user hovers over the card.",
+    difficulty: "easy",
+    handle: "card-hover-shadow",
+    title: "Card Hover Shadow",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "card", "hover", "shadow"],
+  },
+  {
+    description:
+      "Create a responsive navbar that adjusts its layout based on screen size, switching between a horizontal layout on desktop and a vertical layout on mobile.",
+    difficulty: "medium",
+    handle: "responsive-navbar",
+    title: "Responsive Navbar",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "navbar", "responsive", "media queries"],
+  },
+  {
+    description:
+      "Create a responsive card layout using CSS Grid, where the number of columns adjusts based on screen size.",
+    difficulty: "medium",
+    handle: "responsive-grid-layout",
+    title: "Responsive Grid Layout",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "grid", "responsive", "layout"],
+  },
+  {
+    description:
+      "Create a multi-step form with CSS that visually highlights the active step, showing progress through the form.",
+    difficulty: "medium",
+    handle: "multi-step-form",
+    title: "Multi-Step Form",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "form", "multi-step", "progress"],
+  },
+  {
+    description:
+      "Create a dropdown menu with CSS that includes submenus, showing and hiding submenus based on hover and active states.",
+    difficulty: "medium",
+    handle: "dropdown-with-submenu",
+    title: "Dropdown with Submenu",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "dropdown", "submenu", "hover"],
+  },
+  {
+    description:
+      "Create a sticky sidebar that stays fixed as the user scrolls through the content of the page, using CSS.",
+    difficulty: "medium",
+    handle: "sticky-sidebar",
+    title: "Sticky Sidebar",
+    topic: "css",
+    lastUpdated: "10/25/2024",
+    tags: ["css", "sticky", "sidebar", "scroll"],
+  },
+  {
+    description:
+      "Create a toggle feature that shows or hides content when a button is clicked.",
+    difficulty: "easy",
+    handle: "toggle-visibility",
+    title: "Toggle Visibility",
+    topic: "javascript",
+    lastUpdated: "10/28/2024",
+    tags: ["javascript", "toggle", "visibility"],
+  },
+  {
+    description:
+      "Create a function that filters a list of items based on a search input.",
+    difficulty: "easy",
+    handle: "filter-list",
+    title: "Filter List by Input",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "filter", "list", "input"],
+  },
+  {
+    description:
+      "Create a function that implements a debounced search input, delaying the search function call until the user stops typing.",
+    difficulty: "medium",
+    handle: "debounced-search",
+    title: "Debounced Search",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "debounce", "search", "input"],
+  },
+  {
+    description:
+      "Create a form validation function that checks if input fields are filled and if an email address is valid.",
+    difficulty: "medium",
+    handle: "form-validation",
+    title: "Form Validation",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "form", "validation"],
+  },
+  {
+    description:
+      "Build an accordion component where only one section is expanded at a time.",
+    difficulty: "medium",
+    handle: "accordion-component",
+    title: "Accordion Component",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "accordion", "component"],
+  },
+  {
+    description:
+      "Create a step progress bar that visually indicates which step a user is on in a multi-step process.",
+    difficulty: "easy",
+    handle: "step-progress-bar",
+    title: "Step Progress Bar",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "progress", "steps", "ui"],
+  },
+  {
+    description:
+      "Create a function that sorts an array of objects based on a specific property.",
+    difficulty: "medium",
+    handle: "sort-by-property",
+    title: "Sort by Property",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "sort", "array", "objects"],
+  },
+  {
+    description:
+      "Create a pagination function that divides an array of items into pages of a specified size.",
+    difficulty: "medium",
+    handle: "pagination-function",
+    title: "Pagination Function",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "pagination", "array", "data"],
+  },
+  {
+    description:
+      "Create a function that generates a unique random ID consisting of alphanumeric characters.",
+    difficulty: "medium",
+    handle: "random-id-generator",
+    title: "Random ID Generator",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "random", "id", "generator"],
+  },
+  {
+    description:
+      "Create a countdown timer that counts down from a specified number of seconds and displays the remaining time in minutes and seconds.",
+    difficulty: "medium",
+    handle: "countdown-timer",
+    title: "Countdown Timer",
+    topic: "javascript",
+    lastUpdated: "10/25/2024",
+    tags: ["javascript", "timer", "countdown", "setInterval"],
   },
 ];

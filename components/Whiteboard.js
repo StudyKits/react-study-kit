@@ -27,8 +27,7 @@ export default function Whiteboard() {
       {Excalidraw ? (
         <div className="size-full">
           <Excalidraw
-            className="bg-inherit"
-            theme={"dark"}
+            className="bg-primary"
             UIOptions={UIOptions}
             excalidrawAPI={(api) => setExcalidrawAPI(api)}
             // renderTopRightUI={() => {

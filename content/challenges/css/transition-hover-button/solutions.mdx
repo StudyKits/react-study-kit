@@ -1,0 +1,35 @@
+Solution - Transition Hover Button
+
+**Explanation**:
+In this challenge, you built a button with a smooth hover effect using CSS transitions. The button changes its background color and scales up slightly when hovered, providing a smooth and engaging effect.
+
+### Step-by-step Solution:
+
+1. **Setting up the button**:
+   We create a button element and apply some basic styles using Tailwind CSS.
+
+2. **Adding CSS transitions**:
+   We add a smooth transition to the button's background color and size, using the `transition` property. The button's background color and size change when the user hovers over it.
+
+Here’s the code:
+
+```tsx
+import React from 'react';
+
+const TransitionHoverButton: React.FC = () => {
+  return (
+    <button className="bg-blue-500 text-white px-4 py-2 rounded transition duration-300 ease-in-out transform hover:bg-blue-700 hover:scale-105">
+      Hover me!
+    </button>
+  );
+};
+
+export default TransitionHoverButton;
+```
+
+**Summary**:
+
+- CSS Transitions: We use the transition property to smoothly transition the button’s background color and scale when hovered.
+- Hover Effects: The button scales up and changes color when hovered, creating an engaging user interaction.
+
+That’s how you create a button with smooth hover effects using CSS transitions!

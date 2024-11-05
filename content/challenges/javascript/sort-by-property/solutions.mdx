@@ -1,0 +1,47 @@
+Solution - Sort by Property 🔀
+
+**Explanation**:
+In this challenge, you created a **sortByProperty** function that sorts an array of objects based on a specific property. This is useful for tasks like sorting lists of products, users, or other dynamic content.
+
+### Step-by-step Solution:
+
+1. **Using the `sort` method**:
+   The `sort` method allows you to compare objects in the array by their property values. If you want to sort by a numeric value, you need to subtract one value from another. If sorting by a string, you can compare them alphabetically.
+
+2. **Handling edge cases**:
+   If the array is empty or the property is invalid, the function should return the original array. This ensures the function is robust and doesn't break on edge cases.
+
+```js 
+export default function sortByProperty(arr, property) {
+  if (!arr.length || !arr[0].hasOwnProperty(property)) {
+    return arr;
+  }
+
+  return arr.sort((a, b) => {
+    if (typeof a[property] === 'string') {
+      return a[property].localeCompare(b[property]);
+    }
+    return a[property] - b[property];
+  });
+}
+
+// Sample array of objects for testing
+const items = [
+  { name: 'Apple', price: 10 },
+  { name: 'Banana', price: 5 },
+  { name: 'Cherry', price: 15 },
+];
+
+// Descriptive console log for testing the function
+console.log("Sort by price (ascending):", sortByProperty(items, 'price')); 
+console.log("Sort by name (alphabetical):", sortByProperty(items, 'name'));
+
+```
+
+**Why It’s Useful**:
+Sorting data is fundamental in many applications, from e-commerce to user management systems. Sorting arrays of objects based on a specific property helps organize data for users and makes it easier to navigate through large datasets.
+
+**Pro Tip**:
+Sorting by strings can be tricky when dealing with special characters or different languages. You can use `localeCompare` to ensure consistent sorting in various languages.
+
+Great work! Sorting is a key tool in any developer’s toolbox! 💪

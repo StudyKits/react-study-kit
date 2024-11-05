@@ -1,0 +1,301 @@
+---
+title: "HTML Cheat Sheet"
+description: "A quick reference guide for all things HTML"
+tags: ["HTML", "formatting", "html"]
+---
+
+## Basic Structure
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Title</title>
+</head>
+<body>
+    <!-- Content goes here -->
+</body>
+</html>
+```
+
+## Text Formatting
+
+- `<h1>` to `<h6>`: Headings
+- `<p>`: Paragraph
+- `<br>`: Line break
+- `<hr>`: Horizontal rule
+- `<strong>` or `<b>`: Bold text
+- `<em>` or `<i>`: Italic text
+- `<u>`: Underlined text
+- `<sub>`: Subscript
+- `<sup>`: Superscript
+- `<pre>`: Preformatted text
+- `<code>`: Code snippet
+- `<blockquote>`: Long quotation
+- `<q>`: Short quotation
+- `<abbr>`: Abbreviation
+- `<mark>`: Highlighted text
+
+## Lists
+
+### Unordered List
+
+```html
+<ul>
+    <li>Item 1</li>
+    <li>Item 2</li>
+    <li>Item 3</li>
+</ul>
+```
+
+### Ordered List
+
+```html
+<ol>
+    <li>First item</li>
+    <li>Second item</li>
+    <li>Third item</li>
+</ol>
+```
+
+### Definition List
+
+```html
+<dl>
+    <dt>Term 1</dt>
+    <dd>Definition 1</dd>
+    <dt>Term 2</dt>
+    <dd>Definition 2</dd>
+</dl>
+```
+
+### List Attributes
+
+- `<ol type="a">`: Ordered list with letters
+- `<ol type="i">`: Ordered list with Roman numerals
+- `<ul type="square">`: Unordered list with square bullets
+
+## Links
+
+```html
+<a href="https://example.com">Link Text</a>
+<a href="mailto:email@example.com">Email Link</a>
+<a href="tel:+1234567890">Phone Link</a>
+```
+
+## Images
+
+```html
+<img src="image.jpg" alt="Description of image">
+```
+
+## Tables
+
+```html
+<table>
+    <caption>Table Caption</caption>
+    <colgroup>
+        <col span="2" style="background-color: #f1f1f1">
+    </colgroup>
+    <thead>
+        <tr>
+            <th>Header 1</th>
+            <th>Header 2</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Row 1, Cell 1</td>
+            <td>Row 1, Cell 2</td>
+        </tr>
+        <tr>
+            <td>Row 2, Cell 1</td>
+            <td>Row 2, Cell 2</td>
+        </tr>
+    </tbody>
+</table>
+```
+
+## Forms
+
+```html
+<form action="/submit" method="post">
+    <fieldset>
+        <legend>Personal Information</legend>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" min="18" max="100">
+
+        <label>Gender:</label>
+        <input type="radio" id="male" name="gender" value="male">
+        <label for="male">Male</label>
+        <input type="radio" id="female" name="gender" value="female">
+        <label for="female">Female</label>
+
+        <label for="interests">Interests:</label>
+        <select id="interests" name="interests" multiple>
+            <optgroup label="Tech">
+                <option value="programming">Programming</option>
+                <option value="design">Design</option>
+            </optgroup>
+            <optgroup label="Arts">
+                <option value="music">Music</option>
+                <option value="painting">Painting</option>
+            </optgroup>
+        </select>
+
+        <label for="subscribe">Subscribe to newsletter:</label>
+        <input type="checkbox" id="subscribe" name="subscribe" value="yes">
+
+        <label for="message">Message:</label>
+        <textarea id="message" name="message"></textarea>
+
+        <input type="submit" value="Submit">
+        <input type="reset" value="Reset">
+    </fieldset>
+</form>
+```
+
+### Common Input Types
+
+- `text`: Single-line text input
+- `password`: Password input
+- `email`: Email input
+- `number`: Numeric input
+- `checkbox`: Checkbox
+- `radio`: Radio button
+- `file`: File upload
+- `submit`: Submit button
+- `reset`: Reset button
+- `date`: Date picker
+- `time`: Time picker
+- `color`: Color picker
+- `range`: Range slider
+
+## Semantic Elements
+
+- `<header>`: Page or section header
+- `<nav>`: Navigation links
+- `<main>`: Main content of the page
+- `<article>`: Self-contained content
+- `<section>`: Thematic grouping of content
+- `<aside>`: Sidebar or tangentially related content
+- `<footer>`: Page or section footer
+- `<figure>`: Self-contained content (images, diagrams, etc.)
+- `<figcaption>`: Caption for figure element
+- `<time>`: Date/time
+- `<details>`: Additional details
+- `<summary>`: Summary/caption for details element
+
+## Multimedia
+
+### Audio
+
+```html
+<audio controls>
+    <source src="audio.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+```
+
+### Video
+
+```html
+<video width="320" height="240" controls>
+    <source src="video.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+```
+
+## Metadata
+
+```html
+<head>
+    <meta name="description" content="Page description">
+    <meta name="keywords" content="HTML, CSS, JavaScript">
+    <meta name="author" content="John Doe">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <base href="https://www.example.com/">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Internal CSS */
+        body {
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+```
+
+## Character Entities
+
+- `&lt;`: `<`
+- `&gt;`: `>`
+- `&amp;`: `&`
+- `&quot;`: `"`
+- `&apos;`: `'`
+- `&copy;`: `©`
+- `&reg;`: `®`
+- `&trade;`: `™`
+- `&nbsp;`: Non-breaking space
+
+## Comments
+
+```html
+<!-- This is a comment -->
+```
+
+## Additional Elements and Attributes
+
+### Div and Span
+
+- `<div>`: Block-level container
+- `<span>`: Inline container
+
+### Scripting
+
+```html
+<script>
+    // JavaScript code
+    function greet() {
+        alert('Hello, World!');
+    }
+</script>
+<script src="external-script.js"></script>
+<noscript>Your browser does not support JavaScript!</noscript>
+```
+
+### Accessibility
+
+- `aria-*` attributes: Accessibility information
+- `role` attribute: Semantic meaning of an element
+
+Example:
+
+```html
+<button aria-label="Close" role="button" onclick="closeModal()">X</button>
+```
+
+## Best Practices
+
+1. Use semantic HTML elements whenever possible
+2. Ensure proper nesting of elements
+3. Use descriptive and meaningful `alt` text for images
+4. Create accessible forms with proper labels and field associations
+5. Use heading levels (`<h1>` to `<h6>`) correctly and in order
+6. Validate your HTML using W3C Validator
+7. Use responsive design techniques for better mobile experience
+8. Optimize images and multimedia for web performance
+9. Include proper metadata for SEO and social sharing
+10. Test your HTML across different browsers and devices
+
+_Remember to keep your HTML clean, well-structured, and accessible for the best user experience and SEO performance._

@@ -1,0 +1,22 @@
+Challenge - Measure DOM Element Size Using useLayoutEffect
+
+In this challenge, you'll create a component that measures the size of a DOM element using React's `useLayoutEffect` hook. This will allow you to handle layout-dependent tasks before the browser repaints.
+
+**Requirements**:
+- Use `useLayoutEffect` to measure the size of a DOM element.
+- Display the width and height of the element on the screen.
+- Adjust the element’s layout or styling based on its size.
+- Use Tailwind CSS to style the element and size display.
+
+**TypeScript Types**:
+- Define types for the element’s size (width and height).
+- Ensure that TypeScript enforces the correct types for measuring the element and updating the layout.
+
+**Functionality**:
+- The element’s size should be measured before the browser repaints.
+- Use `useLayoutEffect` to access the element’s size and update the layout accordingly.
+
+<details>
+<summary>Hints</summary>
+- Use `useRef` to create a reference to the DOM element, and `getBoundingClientRect` to measure its size inside `useLayoutEffect`. [React Docs: useLayoutEffect](https://reactjs.org/docs/hooks-reference.html#uselayouteffect)
+</details>

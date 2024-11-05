@@ -1,0 +1,30 @@
+Solution - Toggle Visibility 🌟
+
+**Explanation**:
+In this challenge, you created a function that toggles between `true` and `false`. This function can be used in scenarios where you need to show or hide content based on user interaction.
+
+### Step-by-step Solution:
+
+1. **Creating the function**:
+   The `toggleVisibility` function accepts a boolean parameter `isVisible` and returns the opposite value using the logical NOT (`!`) operator.
+
+2. **Toggling logic**:
+   If the input is `true`, the function returns `false`. If the input is `false`, the function returns `true`.
+
+```js
+export default function toggleVisibility(isVisible) {
+  return !isVisible;
+}
+
+// A helpful console log to test your function
+console.log(toggleVisibility(true)); // Expected output: false
+console.log(toggleVisibility(false)); // Expected output: true
+```
+
+**Why It’s Useful**:
+Think about how often you need to toggle things on and off in a user interface. From dropdowns to sidebars, this function is the backbone of many interactive components in modern web apps. Plus, this pattern is commonly used in React components for conditional rendering.
+
+**Pro Tip**:
+Want to make it even cooler? You could use this function with a button to toggle content in your app! Next time you create a modal, dropdown, or any hidden content, remember this little trick! 🌟
+
+Awesome job! You're one step closer to becoming a JavaScript wizard 🧙‍♂️.

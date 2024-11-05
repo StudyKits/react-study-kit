@@ -274,7 +274,7 @@ export default function Component({ setExpandedWidth }: SidebarProps) {
         </SignInButton>
       </Unauthenticated>
       <AuthLoading>
-        <Skeleton className="rounded-full h-7 w-7" />
+        <Skeleton className="h-7 w-7 rounded-full" />
       </AuthLoading>
     </div>
   );
@@ -332,6 +332,10 @@ export default function Component({ setExpandedWidth }: SidebarProps) {
                         alt="ReactStudyKit logo"
                         width={50}
                         height={50}
+                        style={{
+                          maxWidth: "100%",
+                          height: "auto",
+                        }}
                       />
                     </a>
                     <span className="text-white">ReactStudyKit</span>
@@ -360,9 +364,12 @@ export default function Component({ setExpandedWidth }: SidebarProps) {
                 <Image
                   src="/logo.png"
                   alt="ReactStudyKit logo"
-                  layout="fill"
-                  objectFit="cover"
-                  objectPosition="center"
+                  fill
+                  sizes="100vw"
+                  style={{
+                    objectFit: "cover",
+                    objectPosition: "center",
+                  }}
                 />
               </div>
               {isExpanded && <span className="">ReactStudyKit</span>}
@@ -420,7 +427,7 @@ export default function Component({ setExpandedWidth }: SidebarProps) {
           <AuthLoading>
             <div className="flex space-x-4">
               <Skeleton className="h-8 w-[90px]" />
-              <Skeleton className="rounded-full h-7 w-7" />
+              <Skeleton className="h-7 w-7 rounded-full" />
             </div>
           </AuthLoading>
         </>
