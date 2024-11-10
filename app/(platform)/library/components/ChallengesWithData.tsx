@@ -1,6 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import {
+  AwaitedReactNode,
+  JSXElementConstructor,
+  Key,
+  ReactElement,
+  ReactNode,
+  ReactPortal,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
 
 import { CheckBadgeIcon } from "@heroicons/react/24/outline";
 import { useMutation, useQuery } from "convex/react";
@@ -28,38 +38,44 @@ type Challenge = OriginalChallenge & {
   isCompleted?: boolean;
 };
 
+type Studylist = {
+  studylistName: string;
+  userId: string;
+  studylistChallenges: [];
+};
+
 interface ChallengesWithDataProps {
   selectedTopic: string | null;
   selectedStudylist: string | null;
+  studylists: any[];
 }
 
-export default function ChallengesWithData({
-  selectedTopic,
-  selectedStudylist,
-}: ChallengesWithDataProps) {
+export default function ChallengesWithData(
+  { selectedTopic, selectedStudylist, studylists }: ChallengesWithDataProps = {
+    selectedTopic: null,
+    selectedStudylist: null,
+    studylists: [],
+  },
+) {
   const convexUser = useQuery(api.users.current);
-  const challengesData = useQuery(api.challenges.getChallenges);
-  const studylists = useQuery(api.studylist.getUsersStudylists);
-
   const isAuthenticated = !!convexUser;
+
+  const challengesData = useQuery(api.challenges.getChallenges);
 
   const data: Challenge[] = useMemo(
     () =>
-      challengesData?.map<Challenge>((challenge) => {
-        const isCompleted =
+      challengesData?.map<Challenge>((challenge) => ({
+        id: challenge._id,
+        description: challenge.description,
+        difficulty: challenge.difficulty,
+        handle: challenge.handle,
+        title: challenge.title,
+        topic: challenge.topic,
+        isCompleted:
           convexUser?.completedChallenges?.[
             `${challenge.topic}/${challenge.handle}`
-          ];
-        return {
-          id: challenge._id,
-          description: challenge.description,
-          difficulty: challenge.difficulty,
-          handle: challenge.handle,
-          title: challenge.title,
-          topic: challenge.topic,
-          isCompleted,
-        };
-      }) || [],
+          ] || false,
+      })) || [],
     [challengesData, convexUser],
   );
 
@@ -78,6 +94,10 @@ export default function ChallengesWithData({
   );
 
   const openModal = (challenge: Challenge) => {
+    if (!isAuthenticated) {
+      alert("Please log in to add challenges to your study list.");
+      return;
+    }
     setSelectedChallenge(challenge);
     setIsModalOpen(true);
   };
@@ -88,17 +108,17 @@ export default function ChallengesWithData({
   };
 
   const handleAddToStudylist = async (studylistId: Id<"studylist">) => {
-    if (selectedChallenge) {
+    if (selectedChallenge && isAuthenticated) {
       await addToStudylist({
-        studylistId: studylistId as Id<"studylist">,
+        studylistId: studylistId,
         challengeHandle: selectedChallenge.handle,
       });
       closeModal();
     }
   };
 
-  const handleremoveFromStudylist = async (challenge: Challenge) => {
-    if (selectedStudylist) {
+  const handleRemoveFromStudylist = async (challenge: Challenge) => {
+    if (selectedStudylist && isAuthenticated) {
       await removeFromStudylist({
         studylistId: selectedStudylist as Id<"studylist">,
         challengeHandle: challenge.handle,
@@ -141,6 +161,10 @@ export default function ChallengesWithData({
     setFilterByCompletion((prev) => (prev === value ? "all" : value));
   }
 
+  if (convexUser === undefined) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div className="flex h-full flex-col">
       {isModalOpen && (
@@ -156,15 +180,30 @@ export default function ChallengesWithData({
               Select a studylist
             </h2>
             <div className="flex flex-col gap-2">
-              {studylists?.map((studylist) => (
-                <Button
-                  key={studylist._id}
-                  onClick={() => handleAddToStudylist(studylist._id)}
-                  className="w-full"
-                >
-                  {studylist.studylistName}
-                </Button>
-              ))}
+              {studylists?.map(
+                (studylist: {
+                  _id: Key | null | undefined;
+                  studylistName:
+                    | string
+                    | number
+                    | bigint
+                    | boolean
+                    | ReactElement<any, string | JSXElementConstructor<any>>
+                    | Iterable<ReactNode>
+                    | ReactPortal
+                    | Promise<AwaitedReactNode>
+                    | null
+                    | undefined;
+                }) => (
+                  <Button
+                    key={studylist._id}
+                    onClick={() => handleAddToStudylist(studylist._id as any)}
+                    className="w-full"
+                  >
+                    {studylist.studylistName}
+                  </Button>
+                ),
+              )}
             </div>
             <Button onClick={closeModal} variant="outline" className="mt-4">
               Close
@@ -273,7 +312,7 @@ export default function ChallengesWithData({
                           className="cursor-pointer"
                           onClick={(e) => {
                             e.stopPropagation();
-                            handleremoveFromStudylist(challenge);
+                            handleRemoveFromStudylist(challenge);
                           }}
                         >
                           Remove from my Studylist

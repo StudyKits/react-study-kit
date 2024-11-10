@@ -229,115 +229,117 @@ export default function LibraryPage() {
             </div>
 
             {/* studylists Section */}
-            <div className="py-2">
-              <div className="flex w-full items-center">
-                <h2 className="relative mr-auto px-4 text-lg font-semibold tracking-tight">
-                  Your Studylists
-                </h2>
-                <Tooltip>
-                  <TooltipTrigger asChild>
-                    <div className="cursor-help">
-                      <Button
-                        variant="ghost"
-                        onClick={() => setIsInputVisible(!isInputVisible)}
-                        disabled={!isAuthenticated}
-                      >
-                        <PlusIcon />
+            {isAuthenticated && (
+              <div className="py-2">
+                <div className="flex w-full items-center">
+                  <h2 className="relative mr-auto px-4 text-lg font-semibold tracking-tight">
+                    Your Studylists
+                  </h2>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <div className="cursor-help">
+                        <Button
+                          variant="ghost"
+                          onClick={() => setIsInputVisible(!isInputVisible)}
+                          disabled={!isAuthenticated}
+                        >
+                          <PlusIcon />
+                        </Button>
+                      </div>
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p>Create new studylist</p>
+                      {!isAuthenticated && (
+                        <p>*Must be logged in to mark complete</p>
+                      )}
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+                <div className="space-y-1 p-2">
+                  {isInputVisible && (
+                    <div className="mt-2 flex items-center">
+                      <input
+                        type="text"
+                        value={newStudylistName}
+                        onChange={(e) => setNewStudylistName(e.target.value)}
+                        placeholder="New studylist name"
+                        className="w-full rounded-md border-gray-300 p-2 text-black"
+                      />
+                      <Button onClick={handleAddstudylist} className="ml-2">
+                        Add
                       </Button>
                     </div>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>Create new studylist</p>
-                    {!isAuthenticated && (
-                      <p>*Must be logged in to mark complete</p>
-                    )}
-                  </TooltipContent>
-                </Tooltip>
-              </div>
-              <div className="space-y-1 p-2">
-                {isInputVisible && (
-                  <div className="mt-2 flex items-center">
-                    <input
-                      type="text"
-                      value={newStudylistName}
-                      onChange={(e) => setNewStudylistName(e.target.value)}
-                      placeholder="New studylist name"
-                      className="w-full rounded-md border-gray-300 p-2 text-black"
-                    />
-                    <Button onClick={handleAddstudylist} className="ml-2">
-                      Add
-                    </Button>
-                  </div>
-                )}
-
-                <div className="studylists">
-                  {userStudylists.map(
-                    (studylist: { _id: string; studylistName: string }) => (
-                      <div key={studylist._id} className="flex items-center">
-                        {isEditingStudylist &&
-                        editingStudylistIndex === studylist._id ? (
-                          <input
-                            type="text"
-                            value={editingStudylistName}
-                            onChange={(e) =>
-                              setEditStudylistName(e.target.value)
-                            }
-                            className="w-full rounded-md border-gray-300 p-2 text-black"
-                          />
-                        ) : (
-                          <Button
-                            key={studylist._id}
-                            variant="ghost"
-                            onClick={() =>
-                              handleStudylistSelection(studylist._id)
-                            }
-                            className={cn(
-                              "w-full justify-start gap-2",
-                              selectedStudylist === studylist._id &&
-                                "border border-primary text-primary",
-                            )}
-                          >
-                            <List size={20} /> {studylist.studylistName}
-                          </Button>
-                        )}
-
-                        <div className="flex items-start">
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button variant="ghost">
-                                <MoreHorizontal className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                              <DropdownMenuItem
-                                onClick={() =>
-                                  handleDeleteStudylist(studylist._id)
-                                }
-                                className="cursor-pointer"
-                              >
-                                Delete
-                              </DropdownMenuItem>
-                              <DropdownMenuItem
-                                onClick={() =>
-                                  handleeditStudylist(
-                                    studylist._id,
-                                    studylist.studylistName,
-                                  )
-                                }
-                                className="cursor-pointer"
-                              >
-                                Change studylist name
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        </div>
-                      </div>
-                    ),
                   )}
+
+                  <div className="studylists">
+                    {userStudylists.map(
+                      (studylist: { _id: string; studylistName: string }) => (
+                        <div key={studylist._id} className="flex items-center">
+                          {isEditingStudylist &&
+                          editingStudylistIndex === studylist._id ? (
+                            <input
+                              type="text"
+                              value={editingStudylistName}
+                              onChange={(e) =>
+                                setEditStudylistName(e.target.value)
+                              }
+                              className="w-full rounded-md border-gray-300 p-2 text-black"
+                            />
+                          ) : (
+                            <Button
+                              key={studylist._id}
+                              variant="ghost"
+                              onClick={() =>
+                                handleStudylistSelection(studylist._id)
+                              }
+                              className={cn(
+                                "w-full justify-start gap-2",
+                                selectedStudylist === studylist._id &&
+                                  "border border-primary text-primary",
+                              )}
+                            >
+                              <List size={20} /> {studylist.studylistName}
+                            </Button>
+                          )}
+
+                          <div className="flex items-start">
+                            <DropdownMenu>
+                              <DropdownMenuTrigger asChild>
+                                <Button variant="ghost">
+                                  <MoreHorizontal className="h-4 w-4" />
+                                </Button>
+                              </DropdownMenuTrigger>
+                              <DropdownMenuContent align="end">
+                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                <DropdownMenuItem
+                                  onClick={() =>
+                                    handleDeleteStudylist(studylist._id)
+                                  }
+                                  className="cursor-pointer"
+                                >
+                                  Delete
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                  onClick={() =>
+                                    handleeditStudylist(
+                                      studylist._id,
+                                      studylist.studylistName,
+                                    )
+                                  }
+                                  className="cursor-pointer"
+                                >
+                                  Change studylist name
+                                </DropdownMenuItem>
+                              </DropdownMenuContent>
+                            </DropdownMenu>
+                          </div>
+                        </div>
+                      ),
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {isEditingStudylist && (
               <div className="edit-buttons flex justify-center gap-5">
@@ -384,6 +386,7 @@ export default function LibraryPage() {
         <ChallengesWithData
           selectedTopic={selectedTopic}
           selectedStudylist={selectedStudylist}
+          studylists={studylists}
         />
       </CustomPanel>
 
