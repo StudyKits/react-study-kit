@@ -26,7 +26,8 @@ export const getUsersStudylists = query(async (ctx) => {
     .query("studylist")
     .filter((q) => q.eq(q.field("userId"), user._id))
     .collect();
-  return studylists;
+
+  return studylists.length === 0 ? [] : studylists;
 });
 
 export const deleteStudylist = mutation({
