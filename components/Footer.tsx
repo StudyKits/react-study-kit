@@ -1,6 +1,7 @@
 import { JSX, SVGProps } from "react";
 
 import Image from "next/image";
+import Link from "next/link";
 
 import { joinDiscord } from "@/lib/constants";
 
@@ -89,7 +90,7 @@ export default function Footer() {
         <div className="xl:grid xl:grid-cols-3 xl:gap-8">
           <div className="space-y-8">
             <div className="flex items-center align-middle lg:flex-1">
-              <a href="/" className="">
+              <Link href="/" className="">
                 <Image
                   alt="ReactStudyKit logo"
                   src="/logo.png"
@@ -100,7 +101,7 @@ export default function Footer() {
                     height: "auto",
                   }}
                 />
-              </a>
+              </Link>
               <span className="ml-2 font-bold text-white">ReactStudyKit</span>
             </div>
             <p className="text-sm leading-6 text-gray-300">
