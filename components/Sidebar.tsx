@@ -326,7 +326,7 @@ export default function Component({ setExpandedWidth }: SidebarProps) {
                 </TransitionChild>
                 <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black px-6 pb-2 ring-1 ring-white/10">
                   <div className="flex h-16 shrink-0 items-center gap-1">
-                    <a href="/">
+                    <Link href="/">
                       <Image
                         src="/logo.png"
                         alt="ReactStudyKit logo"
@@ -337,7 +337,7 @@ export default function Component({ setExpandedWidth }: SidebarProps) {
                           height: "auto",
                         }}
                       />
-                    </a>
+                    </Link>
                     <span className="text-white">ReactStudyKit</span>
                   </div>
                   <nav className="flex flex-1 flex-col">
@@ -359,7 +359,7 @@ export default function Component({ setExpandedWidth }: SidebarProps) {
       >
         <nav className={cn("flex h-full flex-col")} aria-label="Sidebar">
           <div className={cn("flex flex-col items-start space-y-4 px-4 py-4")}>
-            <a href="/" className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-3">
               <div className="relative h-7 w-7">
                 <Image
                   src="/logo.png"
@@ -373,7 +373,7 @@ export default function Component({ setExpandedWidth }: SidebarProps) {
                 />
               </div>
               {isExpanded && <span className="">ReactStudyKit</span>}
-            </a>
+            </Link>
           </div>
           <div className="flex flex-1 flex-col justify-between">
             {renderNavItems()}

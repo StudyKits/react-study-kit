@@ -428,7 +428,7 @@ const MarketingHeader: React.FC<{
       aria-label="Global"
     >
       <div className="flex lg:flex-1">
-        <a href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-center gap-2">
           <Image
             alt="ReactStudyKit logo"
             src="/logo.png"
@@ -440,7 +440,7 @@ const MarketingHeader: React.FC<{
             }}
           />
           <span className="font-bold text-white">ReactStudyKit</span>
-        </a>
+        </Link>
       </div>
       <div className="flex lg:hidden">
         <button
@@ -515,7 +515,7 @@ const MarketingHeader: React.FC<{
               <ul className="grid gap-3 p-6 md:w-[400px] lg:w-[500px] lg:grid-cols-[.75fr_1fr]">
                 <li className="row-span-3">
                   <NavigationMenuLink asChild>
-                    <a
+                    <Link
                       className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted p-6 no-underline outline-none focus:shadow-md"
                       href="/cheat-sheets"
                     >
@@ -536,7 +536,7 @@ const MarketingHeader: React.FC<{
                         Useful quick guides for React, CSS, and web development
                         fundamentals.
                       </p>
-                    </a>
+                    </Link>
                   </NavigationMenuLink>
                 </li>
                 <ListItem href="/cheat-sheets/css-flexbox" title="CSS Flexbox">
@@ -578,7 +578,7 @@ const Sidebar: React.FC<{
   >
     <nav className={cn("flex h-full flex-col")} aria-label="Sidebar">
       <div className={cn("flex flex-col items-start space-y-4 px-4 py-4")}>
-        <a href="/" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <div className="relative h-7 w-7">
             <Image
               src="/logo.png"
@@ -592,7 +592,7 @@ const Sidebar: React.FC<{
             />
           </div>
           {isExpanded && <span>ReactStudyKit</span>}
-        </a>
+        </Link>
       </div>
       <div className="flex flex-1 flex-col justify-between">
         <NavItems
@@ -668,7 +668,7 @@ const MobileMenu: React.FC<{
             </div>
             <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-black px-6 pb-2 ring-1 ring-white/10">
               <div className="flex h-16 shrink-0 items-center gap-1">
-                <a href="/">
+                <Link href="/">
                   <Image
                     src="/logo.png"
                     alt="ReactStudyKit logo"
@@ -679,7 +679,7 @@ const MobileMenu: React.FC<{
                       height: "auto",
                     }}
                   />
-                </a>
+                </Link>
                 <span className="text-white">ReactStudyKit</span>
               </div>
               <nav className="flex flex-1 flex-col">
