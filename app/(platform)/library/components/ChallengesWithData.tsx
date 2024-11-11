@@ -38,26 +38,21 @@ type Challenge = OriginalChallenge & {
   isCompleted?: boolean;
 };
 
-type Studylist = {
-  studylistName: string;
-  userId: string;
-  studylistChallenges: [];
-};
-
 interface ChallengesWithDataProps {
   selectedTopic: string | null;
   selectedStudylist: string | null;
+  studylists: any[];
 }
 
 export default function ChallengesWithData(
-  { selectedTopic, selectedStudylist }: ChallengesWithDataProps = {
+  { selectedTopic, selectedStudylist, studylists }: ChallengesWithDataProps = {
     selectedTopic: null,
     selectedStudylist: null,
+    studylists: [],
   },
 ) {
   const convexUser = useQuery(api.users.current);
   const isAuthenticated = !!convexUser;
-  const studylists = useQuery(api.studylist.getUsersStudylists);
 
   const challengesData = useQuery(api.challenges.getChallenges);
 

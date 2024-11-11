@@ -154,7 +154,7 @@ export default function LibraryPage() {
   }
 
   return (
-    <div className="flex size-full flex-col gap-4 p-2 md:flex-row md:p-4">
+    <div className="flex size-full flex-col gap-2 md:flex-row md:p-2">
       {/* Select Menu for Topics and studylists on Mobile */}
       <div className="w-full md:w-1/4">
         <Select
@@ -386,6 +386,7 @@ export default function LibraryPage() {
         <ChallengesWithData
           selectedTopic={selectedTopic}
           selectedStudylist={selectedStudylist}
+          studylists={studylists}
         />
       </CustomPanel>
 

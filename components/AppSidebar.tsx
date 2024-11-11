@@ -25,6 +25,7 @@ import {
   Puzzle,
   Send,
   Sparkles,
+  UserX,
 } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -128,7 +129,7 @@ export function AppSidebar() {
 
   return (
     <>
-      <Sidebar collapsible="icon">
+      <Sidebar variant="inset" collapsible="icon">
         <SidebarHeader>
           <SidebarMenuButton
             onClick={() => router.push("/")}
@@ -160,7 +161,7 @@ export function AppSidebar() {
               <SidebarMenu>
                 {platformItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild>
+                    <SidebarMenuButton asChild tooltip={item.title}>
                       <a href={item.url}>
                         <item.icon />
                         <span>{item.title}</span>
@@ -177,7 +178,7 @@ export function AppSidebar() {
               <SidebarMenu>
                 {communityItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild>
+                    <SidebarMenuButton asChild tooltip={item.title}>
                       <a href={item.url}>
                         <item.icon />
                         <span>{item.title}</span>
@@ -194,7 +195,7 @@ export function AppSidebar() {
               <SidebarMenu>
                 {gamesItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild>
+                    <SidebarMenuButton asChild tooltip={item.title}>
                       <a href={item.url}>
                         <item.icon />
                         <span>{item.title}</span>
@@ -211,7 +212,7 @@ export function AppSidebar() {
               <SidebarMenu>
                 {resourcesItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild>
+                    <SidebarMenuButton asChild tooltip={item.title}>
                       <a href={item.url}>
                         <item.icon />
                         <span>{item.title}</span>
@@ -227,7 +228,7 @@ export function AppSidebar() {
               <SidebarMenu>
                 {quickItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild size="sm">
+                    <SidebarMenuButton asChild size="sm" tooltip={item.title}>
                       <a href={item.url}>
                         <item.icon />
                         <span>{item.title}</span>
@@ -237,7 +238,7 @@ export function AppSidebar() {
                 ))}
                 <FeedbackDialog>
                   <SidebarMenuItem key={"feedback"}>
-                    <SidebarMenuButton size="sm">
+                    <SidebarMenuButton size="sm" tooltip={"Feedback"}>
                       <Send />
                       <span>Feedback</span>
                     </SidebarMenuButton>
@@ -337,7 +338,12 @@ export function AppSidebar() {
             </SidebarMenu>
           </SignedIn>
           <SignedOut>
-            <SignInButton />
+            <SignInButton mode="modal">
+              <SidebarMenuButton tooltip={"Sign in"}>
+                <UserX />
+                <span>Sign In</span>
+              </SidebarMenuButton>
+            </SignInButton>
           </SignedOut>
         </SidebarFooter>
         <SidebarRail />
