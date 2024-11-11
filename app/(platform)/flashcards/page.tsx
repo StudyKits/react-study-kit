@@ -807,7 +807,7 @@ export default function FlashcardsPage() {
   }
 
   return (
-    <div className="flex size-full flex-col gap-4 p-4">
+    <div className="flex size-full flex-col gap-2 p-2">
       <ResizablePanelGroup direction="horizontal" className="flex-grow">
         <ResizablePanel
           defaultSize={25}
