@@ -1,0 +1,370 @@
+"use client";
+
+import { useState } from "react";
+
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  useClerk,
+  UserProfile,
+  useUser,
+} from "@clerk/nextjs";
+import { DiscordLogoIcon } from "@radix-ui/react-icons";
+import {
+  BadgeCheck,
+  BarChart2,
+  Bug,
+  ChevronsUpDown,
+  CreditCard,
+  Gamepad,
+  GraduationCap,
+  Home,
+  Inbox,
+  LogOut,
+  Puzzle,
+  Send,
+  Sparkles,
+} from "lucide-react";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarRail,
+  useSidebar,
+} from "@/components/ui/sidebar";
+import { joinDiscord } from "@/lib/constants";
+
+import { FeedbackDialog } from "./FeedbackDialog";
+
+const platformItems = [
+  {
+    title: "Dashboard",
+    url: "/dashboard",
+    icon: Home,
+  },
+  {
+    title: "Library",
+    url: "/library",
+    icon: Inbox,
+  },
+  {
+    title: "Flashcards",
+    url: "/flashcards",
+    icon: GraduationCap,
+  },
+];
+
+const communityItems = [
+  {
+    title: "Polls",
+    url: "/polls",
+    icon: BarChart2,
+  },
+];
+
+const gamesItems = [
+  {
+    title: "Find the bug",
+    url: "/games/find-the-bug",
+    icon: Bug,
+  },
+  {
+    title: "Code Puzzle",
+    url: "/games/code-puzzle",
+    icon: Puzzle,
+  },
+];
+
+const resourcesItems = [
+  {
+    title: "Cheat Sheets",
+    url: "/cheat-sheets",
+    icon: Gamepad,
+  },
+];
+
+const quickItems = [
+  {
+    title: "Discord",
+    url: joinDiscord,
+    icon: DiscordLogoIcon,
+  },
+];
+
+export function AppSidebar() {
+  const router = useRouter();
+  const { isMobile } = useSidebar();
+  const { user } = useUser();
+  const { signOut } = useClerk();
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
+
+  return (
+    <>
+      <Sidebar collapsible="icon">
+        <SidebarHeader>
+          <SidebarMenuButton
+            onClick={() => router.push("/")}
+            size="lg"
+            className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+          >
+            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-secondary text-sidebar-primary-foreground">
+              <Image
+                alt="ReactStudyKit logo"
+                src="/logo.png"
+                width={30}
+                height={30}
+                style={{
+                  maxWidth: "100%",
+                  height: "auto",
+                }}
+              />
+            </div>
+            <div className="grid flex-1 text-left text-sm leading-tight">
+              <span className="truncate font-semibold">ReactStudyKit</span>
+              <span className="truncate text-xs">Render Your Future</span>
+            </div>
+          </SidebarMenuButton>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarGroupLabel>Platform</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {platformItems.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild>
+                      <a href={item.url}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+          <SidebarGroup>
+            <SidebarGroupLabel>Community</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {communityItems.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild>
+                      <a href={item.url}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+          <SidebarGroup>
+            <SidebarGroupLabel>Games</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {gamesItems.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild>
+                      <a href={item.url}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+          <SidebarGroup>
+            <SidebarGroupLabel>Resources</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {resourcesItems.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild>
+                      <a href={item.url}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+          <SidebarGroup className="mt-auto">
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {quickItems.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild size="sm">
+                      <a href={item.url}>
+                        <item.icon />
+                        <span>{item.title}</span>
+                      </a>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                ))}
+                <FeedbackDialog>
+                  <SidebarMenuItem key={"feedback"}>
+                    <SidebarMenuButton size="sm">
+                      <Send />
+                      <span>Feedback</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                </FeedbackDialog>
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        </SidebarContent>
+        <SidebarFooter>
+          <SignedIn>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <SidebarMenuButton
+                      size="lg"
+                      className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+                    >
+                      <Avatar className="h-8 w-8 rounded-lg">
+                        <AvatarImage
+                          src={user?.imageUrl}
+                          alt={user?.firstName || ""}
+                        />
+                        <AvatarFallback className="rounded-lg">
+                          {user?.firstName?.[0]?.toUpperCase() || "U"}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="grid flex-1 text-left text-sm leading-tight">
+                        <span className="truncate font-semibold">
+                          {user?.firstName || "User"}
+                        </span>
+                        <span className="truncate text-xs">
+                          {user?.primaryEmailAddress?.emailAddress ||
+                            "No email"}
+                        </span>
+                      </div>
+                      <ChevronsUpDown className="ml-auto size-4" />
+                    </SidebarMenuButton>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent
+                    className="w-[--radix-dropdown-menu-trigger-width] min-w-56 rounded-lg"
+                    side={isMobile ? "bottom" : "right"}
+                    align="end"
+                    sideOffset={4}
+                  >
+                    <DropdownMenuLabel className="p-0 font-normal">
+                      <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
+                        <Avatar className="h-8 w-8 rounded-lg">
+                          <AvatarImage
+                            src={user?.imageUrl}
+                            alt={user?.firstName || ""}
+                          />
+                          <AvatarFallback className="rounded-lg">
+                            {user?.firstName?.[0]?.toUpperCase() || "U"}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="grid flex-1 text-left text-sm leading-tight">
+                          <span className="truncate font-semibold">
+                            {user?.firstName || "User"}
+                          </span>
+                          <span className="truncate text-xs">
+                            {user?.primaryEmailAddress?.emailAddress ||
+                              "No email"}
+                          </span>
+                        </div>
+                      </div>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem disabled>
+                        <Sparkles className="mr-2 h-4 w-4" />
+                        Subscribe (coming soon)
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem onSelect={() => setIsProfileOpen(true)}>
+                        <BadgeCheck className="mr-2 h-4 w-4" />
+                        <span>Account</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuGroup>
+                      <DropdownMenuItem disabled>
+                        <CreditCard className="mr-2 h-4 w-4" />
+                        <span>Billing (coming soon)</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuGroup>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onSelect={() => signOut()}>
+                      <LogOut className="mr-2 h-4 w-4" />
+                      <span>Log out</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SignedIn>
+          <SignedOut>
+            <SignInButton />
+          </SignedOut>
+        </SidebarFooter>
+        <SidebarRail />
+      </Sidebar>
+      <Dialog
+        open={isProfileOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            setIsProfileOpen(false);
+          }
+        }}
+      >
+        <DialogContent
+          className="max-h-[90vh] w-[100vw] overflow-y-auto sm:max-w-[95vw] md:max-w-[90vw] lg:max-w-[80vw] xl:max-w-[70vw]"
+          onInteractOutside={(e) => {
+            e.preventDefault();
+          }}
+        >
+          <DialogHeader>
+            <DialogTitle>Account</DialogTitle>
+            <DialogDescription>
+              Manage your account settings here.
+            </DialogDescription>
+          </DialogHeader>
+          <UserProfile />
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
