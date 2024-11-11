@@ -386,7 +386,6 @@ export default function LibraryPage() {
         <ChallengesWithData
           selectedTopic={selectedTopic}
           selectedStudylist={selectedStudylist}
-          studylists={studylists}
         />
       </CustomPanel>
 

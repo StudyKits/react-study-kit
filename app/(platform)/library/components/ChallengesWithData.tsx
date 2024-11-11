@@ -47,14 +47,12 @@ type Studylist = {
 interface ChallengesWithDataProps {
   selectedTopic: string | null;
   selectedStudylist: string | null;
-  studylists: any[];
 }
 
 export default function ChallengesWithData(
-  { selectedTopic, selectedStudylist, studylists }: ChallengesWithDataProps = {
+  { selectedTopic, selectedStudylist }: ChallengesWithDataProps = {
     selectedTopic: null,
     selectedStudylist: null,
-    studylists: [],
   },
 ) {
   const convexUser = useQuery(api.users.current);
