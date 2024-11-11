@@ -59,6 +59,7 @@ export default function ChallengesWithData(
 ) {
   const convexUser = useQuery(api.users.current);
   const isAuthenticated = !!convexUser;
+  const studylists = useQuery(api.studylist.getUsersStudylists);
 
   const challengesData = useQuery(api.challenges.getChallenges);
 
@@ -244,6 +245,10 @@ export default function ChallengesWithData(
             Log in to track your progress and see completed challenges!
           </p>
         )}
+      </div>
+
+      <div className="p-4 text-lg font-semibold">
+        {filteredData.length} topics found
       </div>
 
       <div className="flex-grow overflow-auto p-4">
