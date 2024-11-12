@@ -174,30 +174,32 @@ export default function ChallengesWithData(
               Select a studylist
             </h2>
             <div className="flex flex-col gap-2">
-              {studylists?.map(
-                (studylist: {
-                  _id: Key | null | undefined;
-                  studylistName:
-                    | string
-                    | number
-                    | bigint
-                    | boolean
-                    | ReactElement<any, string | JSXElementConstructor<any>>
-                    | Iterable<ReactNode>
-                    | ReactPortal
-                    | Promise<AwaitedReactNode>
-                    | null
-                    | undefined;
-                }) => (
-                  <Button
-                    key={studylist._id}
-                    onClick={() => handleAddToStudylist(studylist._id as any)}
-                    className="w-full"
-                  >
-                    {studylist.studylistName}
-                  </Button>
-                ),
-              )}
+              {studylists
+                ?.filter((studylist) => studylist.userId === convexUser?._id)
+                .map(
+                  (studylist: {
+                    _id: Key | null | undefined;
+                    studylistName:
+                      | string
+                      | number
+                      | bigint
+                      | boolean
+                      | ReactElement<any, string | JSXElementConstructor<any>>
+                      | Iterable<ReactNode>
+                      | ReactPortal
+                      | Promise<AwaitedReactNode>
+                      | null
+                      | undefined;
+                  }) => (
+                    <Button
+                      key={studylist._id}
+                      onClick={() => handleAddToStudylist(studylist._id as any)}
+                      className="w-full"
+                    >
+                      {studylist.studylistName}
+                    </Button>
+                  ),
+                )}
             </div>
             <Button onClick={closeModal} variant="outline" className="mt-4">
               Close
