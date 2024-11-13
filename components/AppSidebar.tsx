@@ -17,10 +17,10 @@ import {
   Bug,
   ChevronsUpDown,
   CreditCard,
-  Gamepad,
   GraduationCap,
   Home,
   Inbox,
+  ListCheck,
   LogOut,
   Puzzle,
   Send,
@@ -108,7 +108,7 @@ const resourcesItems = [
   {
     title: "Cheat Sheets",
     url: "/cheat-sheets",
-    icon: Gamepad,
+    icon: ListCheck,
   },
 ];
 

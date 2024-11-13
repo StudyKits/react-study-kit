@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import { Search, X } from "lucide-react";
+import { Search, X, ChevronDown, ChevronUp } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
@@ -34,12 +34,15 @@ export default function CheatSheetList({
 }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [showAllTags, setShowAllTags] = useState(false);
 
   const allTags = useMemo(() => {
     return Array.from(
       new Set(initialCheatSheets.flatMap((sheet) => sheet.frontmatter.tags)),
     );
   }, [initialCheatSheets]);
+
+  const visibleTags = showAllTags ? allTags : allTags.slice(0, 10);
 
   const filteredCheatSheets = useMemo(() => {
     return initialCheatSheets.filter((sheet) => {
@@ -96,7 +99,7 @@ export default function CheatSheetList({
           </div>
 
           <div className="flex flex-wrap justify-center gap-2">
-            {allTags.map((tag) => (
+            {visibleTags.map((tag) => (
               <Badge
                 key={tag}
                 variant={selectedTags.includes(tag) ? "default" : "outline"}
@@ -107,6 +110,25 @@ export default function CheatSheetList({
               </Badge>
             ))}
           </div>
+
+          {allTags.length > 10 && (
+            <div className="flex justify-center">
+              <Button
+                variant="ghost"
+                onClick={() => setShowAllTags(!showAllTags)}
+              >
+                {showAllTags ? (
+                  <>
+                    Show Less <ChevronUp className="ml-2 h-4 w-4" />
+                  </>
+                ) : (
+                  <>
+                    Show More <ChevronDown className="ml-2 h-4 w-4" />
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
 
           {(searchQuery || selectedTags.length > 0) && (
             <div className="flex justify-center">
