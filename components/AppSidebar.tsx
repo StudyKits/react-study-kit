@@ -127,7 +127,7 @@ export function AppSidebar() {
   const { signOut } = useClerk();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const pathname = usePathname();
-  const isActive = (url: string) => pathname === url;
+  const isActive = (url: string) => pathname.startsWith(url);
 
   return (
     <>
