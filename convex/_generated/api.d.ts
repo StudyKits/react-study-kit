@@ -15,7 +15,6 @@ import type {
   FunctionReference,
 } from "convex/server";
 import type * as activities from "../activities.js";
-import type * as challenges from "../challenges.js";
 import type * as clerk from "../clerk.js";
 import type * as decks from "../decks.js";
 import type * as discord from "../discord.js";
@@ -24,7 +23,6 @@ import type * as flashcards from "../flashcards.js";
 import type * as http from "../http.js";
 import type * as notes from "../notes.js";
 import type * as polls from "../polls.js";
-import type * as seed_challenges from "../seed_challenges.js";
 import type * as stripe from "../stripe.js";
 import type * as studylist from "../studylist.js";
 import type * as submissions from "../submissions.js";
@@ -41,7 +39,6 @@ import type * as util from "../util.js";
  */
 declare const fullApi: ApiFromModules<{
   activities: typeof activities;
-  challenges: typeof challenges;
   clerk: typeof clerk;
   decks: typeof decks;
   discord: typeof discord;
@@ -50,7 +47,6 @@ declare const fullApi: ApiFromModules<{
   http: typeof http;
   notes: typeof notes;
   polls: typeof polls;
-  seed_challenges: typeof seed_challenges;
   stripe: typeof stripe;
   studylist: typeof studylist;
   submissions: typeof submissions;
