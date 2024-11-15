@@ -19,9 +19,6 @@ export default function NotFound() {
             >
               Go back home
             </Link>
-            {/* <a href="#" className="text-sm font-semibold text-primary">
-              Contact support <span aria-hidden="true">&rarr;</span>
-            </a> */}
           </div>
         </div>
       </main>
