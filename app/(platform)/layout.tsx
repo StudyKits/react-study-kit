@@ -30,9 +30,7 @@ export default async function PlatformLayout({
           </div>
           <AppTimer />
         </header>
-        <div className="h-[calc(100vh-48px)] w-full overflow-auto">
-          {children}
-        </div>
+        {children}
       </SidebarInset>
     </SidebarProvider>
   );
