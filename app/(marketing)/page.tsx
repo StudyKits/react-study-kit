@@ -20,8 +20,6 @@ import { useRouter } from "next/navigation";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import Banner from "@/components/Banner";
-import CombinedNavigation from "@/components/CombinedNavigation";
-import Community from "@/components/Community";
 import Footer from "@/components/Footer";
 import SparklesText from "@/components/magicui/sparkles-text";
 import Pricing from "@/components/Pricing";
@@ -38,6 +36,7 @@ import {
 } from "@/components/ui/card";
 import { buyMeACoffee, joinDiscord } from "@/lib/constants";
 
+import MarketingNavigation from "./components/MarketingNavigation";
 const primaryFeatures = [
   {
     name: "Interactive Code Editor",
@@ -125,7 +124,7 @@ export default function MarketingPage() {
         dismissible={false}
         timer={10000}
       />
-      <CombinedNavigation isMarketingPage={true} />
+      <MarketingNavigation />
       {/* Main content */}
       <main className="pb-24">
         {/* Hero section */}
@@ -361,8 +360,6 @@ export default function MarketingPage() {
             </dl>
           </div>
         </div>
-
-        <Community />
 
         {/* Coffee-themed Pricing Section */}
         <div className="py-24 sm:py-32">

@@ -37,7 +37,8 @@ import ChallengesWithData from "../components/ChallengesWithData";
 
 export default function LibraryPage() {
   const router = useRouter();
-  const topic = useParams()?.topic as string;
+  const params = useParams();
+  const topic = params?.topic as string;
 
   const convexUser = useQuery(api.users.current);
   const isAuthenticated = !!convexUser;
@@ -68,7 +69,6 @@ export default function LibraryPage() {
   );
 
   useEffect(() => {
-    // Run only on initial load
     if (topic) {
       if (isTopic(topic)) {
         setSelectedTopic(topic);
@@ -77,10 +77,8 @@ export default function LibraryPage() {
         setSelectedStudylist(topic);
         setSelectedTopic("all");
       }
-      // Clear the URL to `/library` without any parameters
-      router.replace("/library");
     }
-  }, [topic, router]);
+  }, [topic]);
 
   function isTopic(topic: string) {
     return topics.some((t) => t.handle === topic);
@@ -88,12 +86,14 @@ export default function LibraryPage() {
 
   function handleTopicSelection(selectedTopic: string) {
     setSelectedTopic(selectedTopic);
-    setSelectedStudylist(null); // Clear studylist selection
+    setSelectedStudylist(null);
+    router.push(`/library/${selectedTopic}`);
   }
 
   function handleStudylistSelection(studylistId: string) {
     setSelectedStudylist(studylistId);
-    setSelectedTopic("all"); // Clear topic selection
+    setSelectedTopic("all");
+    router.push(`/library/${studylistId}`);
   }
 
   function handleAddstudylist() {
@@ -155,11 +155,10 @@ export default function LibraryPage() {
 
   return (
     <div className="flex size-full flex-col gap-2 md:flex-row md:p-2">
-      {/* Select Menu for Topics and studylists on Mobile */}
       <div className="w-full md:w-1/4">
         <Select
           onValueChange={(value) => handleTopicSelection(value)}
-          defaultValue={selectedTopic}
+          value={selectedTopic}
         >
           <SelectTrigger className="mb-2 mt-2 w-full md:hidden">
             <SelectValue placeholder="Select Topic or studylist" />
@@ -182,13 +181,9 @@ export default function LibraryPage() {
             <SelectItem value="studylists" disabled>
               Your studylists (Coming soon)
             </SelectItem>
-            <SelectItem value="community" disabled>
-              Community studylists (Coming soon)
-            </SelectItem>
           </SelectContent>
         </Select>
 
-        {/* Desktop View - Topics and studylists Panel */}
         <CustomPanel title="Library" className="hidden md:block">
           <div className="space-y-4 py-4">
             <div className="px-3 py-2">
@@ -204,7 +199,7 @@ export default function LibraryPage() {
                       selectedStudylist === null &&
                       "border border-primary text-primary",
                   )}
-                  onClick={() => handleTopicSelection("all")}
+                  onClick={() => handleTopicSelection("")}
                 >
                   <Code size={20} />
                   All
@@ -228,7 +223,6 @@ export default function LibraryPage() {
               </div>
             </div>
 
-            {/* studylists Section */}
             {isAuthenticated && (
               <div className="py-2">
                 <div className="flex w-full items-center">
@@ -310,7 +304,9 @@ export default function LibraryPage() {
                                 </Button>
                               </DropdownMenuTrigger>
                               <DropdownMenuContent align="end">
-                                <DropdownMenuLabel>Actions</DropdownMenuLabel>
+                                <DropdownMenuLabel className="border-b">
+                                  Actions
+                                </DropdownMenuLabel>
                                 <DropdownMenuItem
                                   onClick={() =>
                                     handleDeleteStudylist(studylist._id)
@@ -328,7 +324,7 @@ export default function LibraryPage() {
                                   }
                                   className="cursor-pointer"
                                 >
-                                  Change studylist name
+                                  Rename
                                 </DropdownMenuItem>
                               </DropdownMenuContent>
                             </DropdownMenu>
@@ -354,31 +350,10 @@ export default function LibraryPage() {
                 </Button>
               </div>
             )}
-
-            {/* Community studylists Section */}
-            <div className="py-2">
-              <h2 className="relative px-4 text-lg font-semibold tracking-tight">
-                Community Studylists
-              </h2>
-              <div className="space-y-1 p-2">
-                {[...Array(4)].map((_, index) => (
-                  <Button
-                    key={index}
-                    variant="ghost"
-                    className="w-full justify-start gap-2 font-normal"
-                    disabled
-                  >
-                    <List size={20} />
-                    Coming soon
-                  </Button>
-                ))}
-              </div>
-            </div>
           </div>
         </CustomPanel>
       </div>
 
-      {/* Challenges Panel */}
       <CustomPanel
         title="Challenges"
         className="w-full overflow-hidden md:w-3/4"

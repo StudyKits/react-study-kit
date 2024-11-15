@@ -29,21 +29,16 @@ export type Deck = {
 };
 
 export type Challenge = {
-  id: string;
+  id: number;
   description: string;
-  difficulty:
-    | "easy"
-    | "medium"
-    | "hard"
-    | "default"
-    | "outline"
-    | "secondary"
-    | "destructive"
-    | null
-    | undefined;
+  difficulty: string;
   handle: string;
   title: string;
   topic: string;
+  lastUpdated: string;
+  tags: string[];
+  accessLevel: string;
+  status: string;
 };
 
 export type TopicHandle =

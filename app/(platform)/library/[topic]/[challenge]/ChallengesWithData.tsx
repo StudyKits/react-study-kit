@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useMemo, useState } from "react";
 
 import { CheckBadgeIcon } from "@heroicons/react/24/outline";
@@ -16,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import { challengesList } from "@/content/challenges/challengesList";
 import { topics } from "@/content/topics/topics";
 import { api } from "@/convex/_generated/api";
 import { Challenge as OriginalChallenge, TopicHandle } from "@/lib/types";
@@ -28,25 +31,28 @@ type Challenge = OriginalChallenge & {
 
 export default function ChallengesWithData() {
   const convexUser = useQuery(api.users.current);
-  const challengesData = useQuery(api.challenges.getChallenges);
   const data: Challenge[] = useMemo(
     () =>
-      challengesData?.map<Challenge>((challenge) => {
+      challengesList?.map<Challenge>((challenge) => {
         const isCompleted =
           convexUser?.completedChallenges?.[
             `${challenge.topic}/${challenge.handle}`
           ];
         return {
-          id: challenge._id,
+          id: challenge.id,
           description: challenge.description,
           difficulty: challenge.difficulty,
           handle: challenge.handle,
           title: challenge.title,
           topic: challenge.topic,
+          lastUpdated: challenge.lastUpdated,
+          tags: challenge.tags,
+          accessLevel: challenge.accessLevel,
+          status: challenge.status,
           isCompleted,
         };
       }) || [],
-    [challengesData, convexUser],
+    [challengesList, convexUser],
   );
 
   const { topic } = useParams<{ topic: TopicHandle }>();
@@ -58,8 +64,11 @@ export default function ChallengesWithData() {
   useEffect(() => {
     setFilteredData(
       data.filter(
-        (challenge: any) =>
-          challenge.title.toLowerCase().includes(search.toLowerCase()) &&
+        (challenge: Challenge) =>
+          (challenge.title.toLowerCase().includes(search.toLowerCase()) ||
+            challenge.tags?.some((tag) =>
+              tag.toLowerCase().includes(search.toLowerCase()),
+            )) &&
           (!selectedTopic || challenge.topic === selectedTopic),
       ),
     );
@@ -83,7 +92,7 @@ export default function ChallengesWithData() {
       <h1 className="text-xl font-bold">Challenges by Topic</h1>
       <div className="flex w-full flex-col justify-center gap-4 sm:mx-0 sm:justify-between lg:flex-row">
         <Input
-          placeholder="Search by challenge title..."
+          placeholder="Search by challenge title or tag..."
           value={search}
           onChange={handleSearch}
           className="max-w-sm bg-transparent"
@@ -120,7 +129,7 @@ export default function ChallengesWithData() {
 
       <div className="grid grid-cols-1 gap-2 overflow-auto">
         {filteredData.length ? (
-          filteredData.map((challenge: any) => (
+          filteredData.map((challenge: Challenge) => (
             <div
               key={challenge.id}
               onClick={() =>
@@ -145,11 +154,17 @@ export default function ChallengesWithData() {
                 <div className="mt-2 flex items-center gap-4">
                   <SVGIcon name={challenge.topic} size={20} />
                   <Badge
-                    variant={challenge.difficulty}
+                    variant={challenge.difficulty as any}
                     className={cn("capitalize")}
                   >
                     {challenge.difficulty}
                   </Badge>
+                  {challenge.tags &&
+                    challenge.tags.map((tag, index) => (
+                      <Badge key={index} variant="outline" className="text-xs">
+                        {tag}
+                      </Badge>
+                    ))}
                 </div>
               </div>
               <div className="flex items-center">

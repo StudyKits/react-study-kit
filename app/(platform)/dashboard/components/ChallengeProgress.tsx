@@ -6,9 +6,10 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
 import { topics } from "@/content/topics/topics";
 import { api } from "@/convex/_generated/api";
+import { getTopicsMetadata } from "@/lib/utils";
 
 export default function ChallengeProgress() {
-  const topicsMetadata = useQuery(api.challenges.getTopicsMetadata);
+  const topicsMetadata = getTopicsMetadata();
   const user = useQuery(api.users.current);
 
   if (!topicsMetadata) {

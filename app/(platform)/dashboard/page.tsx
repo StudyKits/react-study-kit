@@ -6,6 +6,7 @@ import { useQuery } from "convex/react";
 import { ActivityList } from "@/components/ActivityList";
 import DashboardChallengesTable from "@/components/dashboardChallengesTable";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { challengesList } from "@/content/challenges/challengesList";
 import { api } from "@/convex/_generated/api";
 import { Challenge } from "@/lib/types";
 
@@ -16,20 +17,22 @@ export default function DashboardPage() {
   const { user } = useClerk();
   const convexUser = useQuery(api.users.current);
 
-  const challengesData = useQuery(api.challenges.getChallenges);
-
-  const challenges = challengesData?.map<Challenge>((challenge) => {
+  const challenges = challengesList?.map<Challenge>((challenge) => {
     const isCompleted =
       convexUser?.completedChallenges?.[
         `${challenge.topic}/${challenge.handle}`
       ];
     return {
-      id: challenge._id,
+      id: challenge.id,
       description: challenge.description,
       difficulty: challenge.difficulty,
       handle: challenge.handle,
       title: challenge.title,
       topic: challenge.topic,
+      lastUpdated: challenge.lastUpdated,
+      tags: challenge.tags,
+      accessLevel: challenge.accessLevel,
+      status: challenge.status,
       isCompleted,
     };
   });

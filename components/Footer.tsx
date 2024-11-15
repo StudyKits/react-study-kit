@@ -13,17 +13,18 @@ const navigation = {
     { name: "HTML", href: "/library/html" },
     { name: "CSS", href: "/library/css" },
   ],
-  resources: [
-    { name: "Version Control", href: "/resources/version-control/git" },
+  cheatsheets: [
+    { name: "CSS Basics", href: "/cheat-sheets/css-basics" },
     {
-      name: "Career Development",
-      href: "/resources/career-developmentl/resume",
+      name: "HTML Basics",
+      href: "/cheat-sheets/html",
     },
     {
-      name: "Project Management",
-      href: "/resources/project-management/agile-vs-waterfall",
+      name: "React Hooks",
+      href: "/cheat-sheets/react-hooks",
     },
-    { name: "React Development", href: "/resources/react-development/react" },
+    { name: "JavaScript Basics", href: "/cheat-sheets/javascript-es6-plus" },
+    { name: "TypeScript Basics", href: "/cheat-sheets/typescript-basics" },
   ],
   company: [
     { name: "About", href: "/company/about" },
@@ -125,7 +126,7 @@ export default function Footer() {
             <div className="md:grid md:grid-cols-2 md:gap-8">
               <div>
                 <h3 className="text-sm font-semibold leading-6 text-white">
-                  Solutions
+                  Topics
                 </h3>
                 <ul role="list" className="mt-6 space-y-4">
                   {navigation.topics.map((item) => (
@@ -142,10 +143,10 @@ export default function Footer() {
               </div>
               <div className="mt-10 md:mt-0">
                 <h3 className="text-sm font-semibold leading-6 text-white">
-                  Guides
+                  Cheat Sheets
                 </h3>
                 <ul role="list" className="mt-6 space-y-4">
-                  {navigation.resources.map((item) => (
+                  {navigation.cheatsheets.map((item) => (
                     <li key={item.name}>
                       <a
                         href={item.href}

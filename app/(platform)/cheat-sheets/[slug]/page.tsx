@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCheatSheetBySlug, getCheatSheets } from "@/lib/mdx";
 
-import DownloadButton from "./DownloadButton";
 import TableOfContents from "./TableOfContents";
 
 export async function generateStaticParams() {
@@ -59,10 +58,10 @@ export default async function CheatSheetPage({
               Back to Cheat Sheets
             </Link>
           </Button>
-          <DownloadButton
+          {/* <DownloadButton
             content={JSON.stringify(cheatSheet)}
             filename={`${params.slug}.json`}
-          />
+          /> */}
         </div>
         <Card>
           <CardHeader>
