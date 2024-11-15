@@ -386,7 +386,7 @@ export function AppSidebar() {
               Manage your account settings here.
             </DialogDescription>
           </DialogHeader>
-          <UserProfile />
+          <UserProfile routing="hash" />
         </DialogContent>
       </Dialog>
     </>
