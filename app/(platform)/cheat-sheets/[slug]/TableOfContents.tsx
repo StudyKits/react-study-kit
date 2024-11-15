@@ -14,7 +14,7 @@ export default function TableOfContents() {
   const [toc, setToc] = useState<TOCItem[]>([]);
 
   useEffect(() => {
-    const headings = document.querySelectorAll("h2, h3, h4");
+    const headings = document.querySelectorAll("h1, h2, h3, h4");
     const tocItems: TOCItem[] = Array.from(headings).map((heading, index) => ({
       id: heading.id || `heading-${index}`,
       text: heading.textContent || "",
@@ -41,7 +41,7 @@ export default function TableOfContents() {
         Table of Contents
       </h2>
       <ul className="space-y-2">
-        {toc.map((item, index) => (
+        {toc.slice(1).map((item, index) => (
           <li
             key={`${item.id}-${index}`}
             className={`pl-${(item.level - 2) * 4} text-sm`}

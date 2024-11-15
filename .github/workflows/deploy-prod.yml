@@ -36,9 +36,3 @@ jobs:
 
       - name: Deploy Project Artifacts to Vercel
         run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
-
-      - name: Seed Convex Database Challenges Table
-        env:
-          CONVEX_DEPLOY_KEY: ${{ secrets.CONVEX_DEPLOY_KEY }}
-          CONVEX_URL: ${{ secrets.CONVEX_DEPLOYMENT_URL }}
-        run: npm run convex:seed-challenges-prod

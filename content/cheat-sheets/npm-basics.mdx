@@ -1,0 +1,227 @@
+---
+title: 'npm basics'
+description: 'Quick reference for common npm commands and usage'
+tags: ['npm', 'node', 'javascript', 'package-manager']
+---
+
+## Installation
+
+npm comes pre-installed with Node.js. To check if you have npm installed:
+
+```bash
+npm -v
+
+```
+
+To update npm to the latest version:
+
+```shellscript
+ npm install -g npm@latestnpm install -g npm@latest
+
+```
+
+## Initializing a Project
+
+```shellscript
+ npm initnpm init
+
+```
+
+For a quick start with default values:
+
+```shellscript
+ npm init -ynpm init -y
+
+```
+
+## Installing Packages
+
+### Install a package and add to dependencies
+
+```shellscript
+ npm install package-namenpm install package-name
+# or
+npm i package-name
+
+```
+
+### Install a package and add to devDependencies
+
+```shellscript
+ npm install package-name --save-devnpm install package-name --save-dev
+# or
+npm i package-name -D
+
+```
+
+### Install a specific version of a package
+
+```shellscript
+ npm install package-name@versionnpm install package-name@version
+
+```
+
+### Install packages globally
+
+```shellscript
+ npm install -g package-namenpm install -g package-name
+
+```
+
+## Uninstalling Packages
+
+```shellscript
+ npm uninstall package-namenpm uninstall package-name
+
+```
+
+To remove from devDependencies:
+
+```shellscript
+ npm uninstall package-name --save-devnpm uninstall package-name --save-dev
+
+```
+
+To uninstall a global package:
+
+```shellscript
+ npm uninstall -g package-namenpm uninstall -g package-name
+
+```
+
+## Updating Packages
+
+To update all packages in package.json:
+
+```shellscript
+ npm updatenpm update
+
+```
+
+To update a specific package:
+
+```shellscript
+ npm update package-namenpm update package-name
+
+```
+
+## Listing Packages
+
+List installed packages:
+
+```shellscript
+ npm listnpm list
+
+```
+
+List global packages:
+
+```shellscript
+ npm list -g --depth 0npm list -g --depth 0
+
+```
+
+## Running Scripts
+
+Run a script defined in package.json:
+
+```shellscript
+ npm run script-namenpm run script-name
+
+```
+
+Common built-in scripts:
+
+```shellscript
+ npm startnpm start
+npm test
+npm run build
+
+```
+
+## Managing the package.json File
+
+View package.json contents:
+
+```shellscript
+ npm config listnpm config list
+
+```
+
+Set a config option:
+
+```shellscript
+ npm config set key valuenpm config set key value
+
+```
+
+Get a config option:
+
+```shellscript
+ npm config get keynpm config get key
+
+```
+
+## Publishing Packages
+
+Login to npm:
+
+```shellscript
+ npm loginnpm login
+
+```
+
+Publish a package:
+
+```shellscript
+ npm publishnpm publish
+
+```
+
+## Versioning
+
+Increment version and create a git tag:
+
+```shellscript
+ npm version patch  # 1.0.0 -> 1.0.1npm version patch  # 1.0.0 -> 1.0.1
+npm version minor  # 1.0.0 -> 1.1.0
+npm version major  # 1.0.0 -> 2.0.0
+
+```
+
+## Auditing for Vulnerabilities
+
+```shellscript
+ npm auditnpm audit
+
+```
+
+To automatically fix vulnerabilities:
+
+```shellscript
+ npm audit fixnpm audit fix
+
+```
+
+## Clearing npm Cache
+
+```shellscript
+ npm cache clean --forcenpm cache clean --force
+
+```
+
+## Viewing Package Information
+
+```shellscript
+ npm view package-namenpm view package-name
+
+```
+
+To view all versions of a package:
+
+```shellscript
+ npm view package-name versionsnpm view package-name versions
+
+```
+
+Remember to always keep your npm and Node.js versions up to date, and regularly audit your projects for potential security vulnerabilities. The npm ecosystem is vast and constantly evolving, so staying informed about best practices and new features is crucial for efficient package management.
