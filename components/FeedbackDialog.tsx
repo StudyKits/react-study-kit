@@ -2,15 +2,15 @@ import { PropsWithChildren, useState } from "react";
 
 import { useClerk } from "@clerk/nextjs";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation, useQuery } from "convex/react";
+import { useMutation } from "convex/react";
 import { usePathname } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { SiDiscord, SiReddit } from "react-icons/si";
+import { SiDiscord } from "react-icons/si";
 import { toast } from "sonner";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
-import { joinDiscord, joinReddit } from "@/lib/constants";
+import { joinDiscord } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
 import { Hint } from "./Hint";
@@ -147,19 +147,6 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
                   <Hint description={"Discord Community"} sideOffset={15}>
                     <div className="flex items-center gap-3">
                       <SiDiscord className="h-7 w-7" />
-                    </div>
-                  </Hint>
-                </a>
-                <a
-                  href={joinReddit}
-                  target="_blank"
-                  className={cn(
-                    "flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
-                  )}
-                >
-                  <Hint description={"Reddit Community"} sideOffset={15}>
-                    <div className="flex items-center gap-3">
-                      <SiReddit className="h-7 w-7" />
                     </div>
                   </Hint>
                 </a>
