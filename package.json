@@ -64,7 +64,7 @@
     "@tiptap/extension-underline": "^2.6.6",
     "@tiptap/pm": "^2.5.7",
     "@tiptap/react": "^2.4.0",
-    "@tiptap/starter-kit": "^2.6.6",
+    "@tiptap/starter-kit": "^2.9.1",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "console-feed": "^3.6.0",
