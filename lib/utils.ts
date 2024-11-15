@@ -3,7 +3,9 @@ import { parse } from "rss-to-json";
 import { twMerge } from "tailwind-merge";
 import { z } from "zod";
 
-import { challengesSeedData } from "@/seed-data/challenges";
+import { challengesList } from "@/content/challenges/challengesList";
+import { topics } from "@/content/topics/topics";
+import { TopicMetadata } from "@/lib/types";
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
@@ -63,7 +65,7 @@ export const formattedSubmissionDateTime = (date: Date) =>
   });
 
 export const getTitleByHandle = (handle: string) => {
-  const challenge = challengesSeedData.find(
+  const challenge = challengesList.find(
     (challenge) => challenge.handle === handle,
   );
   return challenge ? challenge.title : "Handle not found";
@@ -104,3 +106,19 @@ export async function fetchRSS(url: string) {
     return [];
   }
 }
+
+export const getTopicsMetadata = () => {
+  const metadata = topics.reduce(
+    (acc, topic) => ({
+      ...acc,
+      [topic.handle]: {
+        challengesCount: challengesList.filter(
+          (challenge) => challenge.topic === topic.handle,
+        ).length,
+      },
+    }),
+    {} as Record<string, TopicMetadata>,
+  );
+
+  return metadata;
+};

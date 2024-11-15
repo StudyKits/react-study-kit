@@ -17,9 +17,9 @@ import {
   Bug,
   ChevronsUpDown,
   CreditCard,
-  GraduationCap,
+  FileStack,
   Home,
-  Inbox,
+  Library,
   ListCheck,
   LogOut,
   Puzzle,
@@ -28,7 +28,7 @@ import {
   UserX,
 } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -74,12 +74,12 @@ const platformItems = [
   {
     title: "Library",
     url: "/library",
-    icon: Inbox,
+    icon: Library,
   },
   {
     title: "Flashcards",
     url: "/flashcards",
-    icon: GraduationCap,
+    icon: FileStack,
   },
 ];
 
@@ -126,6 +126,8 @@ export function AppSidebar() {
   const { user } = useUser();
   const { signOut } = useClerk();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (url: string) => pathname === url;
 
   return (
     <>
@@ -136,12 +138,12 @@ export function AppSidebar() {
             size="lg"
             className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
           >
-            <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-secondary text-sidebar-primary-foreground">
+            <div className="flex aspect-square size-8 items-center justify-center rounded-lg text-sidebar-primary-foreground">
               <Image
                 alt="ReactStudyKit logo"
                 src="/logo.png"
-                width={30}
-                height={30}
+                width={50}
+                height={50}
                 style={{
                   maxWidth: "100%",
                   height: "auto",
@@ -161,7 +163,11 @@ export function AppSidebar() {
               <SidebarMenu>
                 {platformItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild tooltip={item.title}>
+                    <SidebarMenuButton
+                      asChild
+                      tooltip={item.title}
+                      className={isActive(item.url) ? "text-primary" : ""}
+                    >
                       <a href={item.url}>
                         <item.icon />
                         <span>{item.title}</span>
@@ -178,7 +184,11 @@ export function AppSidebar() {
               <SidebarMenu>
                 {communityItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild tooltip={item.title}>
+                    <SidebarMenuButton
+                      asChild
+                      tooltip={item.title}
+                      className={isActive(item.url) ? "text-primary" : ""}
+                    >
                       <a href={item.url}>
                         <item.icon />
                         <span>{item.title}</span>
@@ -195,7 +205,11 @@ export function AppSidebar() {
               <SidebarMenu>
                 {gamesItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild tooltip={item.title}>
+                    <SidebarMenuButton
+                      asChild
+                      tooltip={item.title}
+                      className={isActive(item.url) ? "text-primary" : ""}
+                    >
                       <a href={item.url}>
                         <item.icon />
                         <span>{item.title}</span>
@@ -212,7 +226,11 @@ export function AppSidebar() {
               <SidebarMenu>
                 {resourcesItems.map((item) => (
                   <SidebarMenuItem key={item.title}>
-                    <SidebarMenuButton asChild tooltip={item.title}>
+                    <SidebarMenuButton
+                      asChild
+                      tooltip={item.title}
+                      className={isActive(item.url) ? "text-primary" : ""}
+                    >
                       <a href={item.url}>
                         <item.icon />
                         <span>{item.title}</span>

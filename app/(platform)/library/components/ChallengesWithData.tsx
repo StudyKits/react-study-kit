@@ -29,6 +29,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import { challengesList } from "@/content/challenges/challengesList";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
 import { Challenge as OriginalChallenge } from "@/lib/types";
@@ -54,23 +55,25 @@ export default function ChallengesWithData(
   const convexUser = useQuery(api.users.current);
   const isAuthenticated = !!convexUser;
 
-  const challengesData = useQuery(api.challenges.getChallenges);
-
   const data: Challenge[] = useMemo(
     () =>
-      challengesData?.map<Challenge>((challenge) => ({
-        id: challenge._id,
+      challengesList?.map<Challenge>((challenge) => ({
+        id: challenge.id,
         description: challenge.description,
         difficulty: challenge.difficulty,
         handle: challenge.handle,
         title: challenge.title,
         topic: challenge.topic,
+        lastUpdated: challenge.lastUpdated,
+        tags: challenge.tags,
+        accessLevel: challenge.accessLevel,
+        status: challenge.status,
         isCompleted:
           convexUser?.completedChallenges?.[
             `${challenge.topic}/${challenge.handle}`
           ] || false,
       })) || [],
-    [challengesData, convexUser],
+    [challengesList, convexUser],
   );
 
   const router = useRouter();
@@ -128,7 +131,10 @@ export default function ChallengesWithData(
     setFilteredData(
       data.filter(
         (challenge: Challenge) =>
-          challenge.title.toLowerCase().includes(search.toLowerCase()) &&
+          (challenge.title.toLowerCase().includes(search.toLowerCase()) ||
+            challenge.tags?.some((tag) =>
+              tag.toLowerCase().includes(search.toLowerCase()),
+            )) &&
           (selectedTopic === "all" || challenge.topic === selectedTopic) &&
           (filterByCompletion === "all" ||
             (filterByCompletion === "completed" && challenge.isCompleted) ||
@@ -210,7 +216,7 @@ export default function ChallengesWithData(
       <div className="flex flex-col gap-4 p-4">
         <div className="flex flex-col justify-between gap-4 lg:flex-row">
           <Input
-            placeholder="Search by challenge title..."
+            placeholder="Search by challenge title or tag..."
             value={search}
             onChange={handleSearch}
             className="max-w-sm bg-transparent"
@@ -243,7 +249,7 @@ export default function ChallengesWithData(
       </div>
 
       <div className="p-4 text-lg font-semibold">
-        {filteredData.length} topics found
+        {filteredData.length} challenges found
       </div>
 
       <div className="flex-grow overflow-auto p-4">
@@ -280,11 +286,21 @@ export default function ChallengesWithData(
                   <div className="flex items-center gap-4">
                     <SVGIcon name={challenge.topic} size={20} />
                     <Badge
-                      variant={challenge.difficulty}
+                      variant={challenge.difficulty as any}
                       className={cn("capitalize")}
                     >
                       {challenge.difficulty}
                     </Badge>
+                    {challenge.tags &&
+                      challenge.tags.map((tag, index) => (
+                        <Badge
+                          key={index}
+                          variant="outline"
+                          className="text-xs"
+                        >
+                          {tag}
+                        </Badge>
+                      ))}
                   </div>
                 </div>
                 <div className="flex items-start">

@@ -1,6 +1,6 @@
 "use client";
 
-import CombinedNavigation from "@/components/CombinedNavigation";
+import MarketingNavigation from "../components/MarketingNavigation";
 
 export default function CompanyLayout({
   children,
@@ -9,7 +9,7 @@ export default function CompanyLayout({
 }) {
   return (
     <div>
-      <CombinedNavigation />
+      <MarketingNavigation />
       <main className="h-[calc(100vh-56px)] lg:h-screen">{children}</main>
     </div>
   );

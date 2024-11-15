@@ -13,7 +13,15 @@ import {
 
 const breadcrumbNameMap: { [key: string]: string } = {
   "/cheat-sheets": "Cheat Sheets",
+  "/library": "Library",
+  "/library/html": "HTML",
+  "/library/css": "CSS",
+  "/library/javascript": "JavaScript",
+  "/library/typescript": "TypeScript",
+  "/library/react": "React",
 };
+
+const libraryTopics = ["html", "css", "javascript", "typescript", "react"];
 
 function capitalizeFirstLetter(string: string) {
   return string.charAt(0).toUpperCase() + string.slice(1);
@@ -36,7 +44,24 @@ export default function AppBreadcrumbs() {
         {pathSegments.map((segment, index) => {
           const href = `/${pathSegments.slice(0, index + 1).join("/")}`;
           const isLast = index === pathSegments.length - 1;
-          const displayName = breadcrumbNameMap[href] || toTitleCase(segment);
+
+          let displayName;
+          if (breadcrumbNameMap[href]) {
+            displayName = breadcrumbNameMap[href];
+          } else if (
+            href.startsWith("/library/") &&
+            libraryTopics.includes(pathSegments[1])
+          ) {
+            if (index === 1) {
+              displayName =
+                breadcrumbNameMap[`/library/${pathSegments[1]}`] ||
+                toTitleCase(pathSegments[1]);
+            } else {
+              displayName = toTitleCase(segment);
+            }
+          } else {
+            displayName = toTitleCase(segment);
+          }
 
           return (
             <BreadcrumbItem key={href}>
