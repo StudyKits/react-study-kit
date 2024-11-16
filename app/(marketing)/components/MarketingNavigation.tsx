@@ -1,8 +1,10 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 
 import { SignInButton, UserButton } from "@clerk/nextjs";
-import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { AuthLoading, Authenticated, Unauthenticated } from "convex/react";
+import { Menu } from "lucide-react";
 import Link from "next/link";
 
 import { LogoIcon } from "@/components/LogoIcon";
@@ -16,6 +18,13 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
@@ -102,32 +111,81 @@ const ListItem = React.forwardRef<
 ListItem.displayName = "ListItem";
 
 export default function MarketingNavigation() {
-  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
 
   return (
-    <header className="bg-background">
-      <nav
-        className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8"
-        aria-label="Global"
-      >
+    <header className="sticky top-0 z-50 bg-background">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 lg:px-8">
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 flex items-center p-1.5">
-            <span className="sr-only">ReactStudyKit</span>
             <LogoIcon size={100} />
-            <span className="text-lg font-semibold">ReactStudyKit</span>
+            <span className="ml-2 text-lg font-semibold text-foreground">
+              ReactStudyKit
+            </span>
           </Link>
         </div>
         <div className="flex lg:hidden">
-          <button
-            type="button"
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
-            onClick={() => setMobileMenuOpen(true)}
-          >
-            <span className="sr-only">Open main menu</span>
-            <Bars3Icon className="h-6 w-6" aria-hidden="true" />
-          </button>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button
+                variant="ghost"
+                size="icon"
+                className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700"
+              >
+                <Menu className="h-6 w-6" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent
+              side="left"
+              className="flex w-[300px] flex-col sm:w-[400px]"
+            >
+              <SheetHeader>
+                <SheetTitle>
+                  <Link
+                    href="/"
+                    className="flex items-center"
+                    onClick={() => setOpen(false)}
+                  >
+                    <LogoIcon size={100} />
+                    <span className="ml-2 text-lg font-semibold text-foreground">
+                      ReactStudyKit
+                    </span>
+                  </Link>
+                </SheetTitle>
+              </SheetHeader>
+              <div className="mt-6 flex-grow overflow-y-auto">
+                <div className="space-y-2">
+                  {[...topics, ...games, ...communities].map((item) => (
+                    <Link
+                      key={item.title}
+                      href={item.href}
+                      className="block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-foreground hover:bg-accent hover:text-accent-foreground"
+                      onClick={() => setOpen(false)}
+                    >
+                      {item.title}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+              <div className="mt-auto py-6">
+                <Authenticated>
+                  <UserButton afterSignOutUrl="/" />
+                </Authenticated>
+                <Unauthenticated>
+                  <SignInButton mode="modal">
+                    <Button variant="outline" className="w-full">
+                      Sign in
+                    </Button>
+                  </SignInButton>
+                </Unauthenticated>
+                <AuthLoading>
+                  <Skeleton className="h-10 w-full" />
+                </AuthLoading>
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
-        <NavigationMenu className="hidden lg:flex lg:gap-x-12">
+        <NavigationMenu className="hidden lg:flex">
           <NavigationMenuList>
             <NavigationMenuItem>
               <NavigationMenuTrigger>Topics</NavigationMenuTrigger>
@@ -200,72 +258,6 @@ export default function MarketingNavigation() {
           </AuthLoading>
         </div>
       </nav>
-      <div
-        className={`lg:hidden ${mobileMenuOpen ? "block" : "hidden"}`}
-        role="dialog"
-        aria-modal="true"
-      >
-        <div className="fixed inset-0 z-50" />
-        <div className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-background px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
-          <div className="flex items-center justify-between">
-            <Link href="/" className="-m-1.5 p-1.5">
-              <span className="sr-only">ReactStudyKit</span>
-              <LogoIcon size={32} className="h-8 w-auto" />
-            </Link>
-            <button
-              type="button"
-              className="-m-2.5 rounded-md p-2.5 text-gray-700"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <span className="sr-only">Close menu</span>
-              <XMarkIcon className="h-6 w-6" aria-hidden="true" />
-            </button>
-          </div>
-          <div className="mt-6 flow-root">
-            <div className="-my-6 divide-y divide-gray-500/10">
-              <div className="space-y-2 py-6">
-                <Link
-                  href="/topics"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                >
-                  Topics
-                </Link>
-                <Link
-                  href="/flashcards"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                >
-                  Flashcards
-                </Link>
-                <Link
-                  href="/games"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                >
-                  Games
-                </Link>
-                <Link
-                  href="/community"
-                  className="-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
-                >
-                  Community
-                </Link>
-              </div>
-              <div className="py-6">
-                <Authenticated>
-                  <UserButton afterSignOutUrl="/" />
-                </Authenticated>
-                <Unauthenticated>
-                  <SignInButton mode="modal">
-                    <Button variant="ghost">Sign in</Button>
-                  </SignInButton>
-                </Unauthenticated>
-                <AuthLoading>
-                  <Skeleton className="h-10 w-10 rounded-full" />
-                </AuthLoading>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
     </header>
   );
 }
