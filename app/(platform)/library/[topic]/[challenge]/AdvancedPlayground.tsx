@@ -34,12 +34,16 @@ import {
 } from "@/components/ui/tooltip";
 
 import { useLayout } from "./LayoutContext";
+import Challenges from "./Panels/Challenges";
 import CodeEditor from "./Panels/CodeEditor";
 import ConsoleFeed from "./Panels/ConsoleFeed";
 import Description from "./Panels/Description";
+import FileExplorer from "./Panels/FileExplorer";
 import Notes from "./Panels/Notes";
 import Preview from "./Panels/Preview";
+import SavedCode from "./Panels/SavedCode";
 import Solutions from "./Panels/Solutions";
+import Tests from "./Panels/Tests";
 import Whiteboard from "./Panels/Whiteboard";
 
 // Types
@@ -51,7 +55,11 @@ type TabContentType =
   | "whiteboard"
   | "description"
   | "solutions"
-  | "notes";
+  | "notes"
+  | "challenges"
+  | "file-explorer"
+  | "saved-code"
+  | "tests";
 type EditorLanguage = "javascript" | "typescript" | "html" | "css" | "react";
 type EditorTheme = "vs-dark" | "vs-light";
 export type LayoutPreset =
@@ -72,7 +80,7 @@ interface Panel {
   id: string;
   type: PanelType;
   children: (Panel | Tab)[];
-  activeTab?: string;
+  activeTab?: string | null;
 }
 
 interface WorkspaceState {
@@ -85,7 +93,10 @@ type Action =
   | { type: "ADD_TAB"; payload: { panelId: string; tab: Tab } }
   | { type: "OPEN_TAB"; payload: { panelId: string; tab: Tab } }
   | { type: "CLOSE_TAB"; payload: { panelId: string; tabId: string } }
-  | { type: "SET_ACTIVE_TAB"; payload: { panelId: string; tabId: string } }
+  | {
+      type: "SET_ACTIVE_TAB";
+      payload: { panelId: string; tabId: string | null };
+    }
   | { type: "SPLIT_PANEL"; payload: { panelId: string; direction: PanelType } }
   | { type: "CLOSE_PANEL"; payload: { panelId: string } }
   | {
@@ -231,7 +242,11 @@ function closeTab(layout: Panel, panelId: string, tabId: string): Panel {
   };
 }
 
-function setActiveTab(layout: Panel, panelId: string, tabId: string): Panel {
+function setActiveTab(
+  layout: Panel,
+  panelId: string,
+  tabId: string | null,
+): Panel {
   if (layout.id === panelId) {
     return { ...layout, activeTab: tabId };
   }
@@ -414,17 +429,36 @@ function PanelComponent({ panel }: { panel: Panel }) {
     setShowAddTabPanel(false);
   };
 
+  const handleShowAddTabPanel = () => {
+    setShowAddTabPanel(true);
+    dispatch({
+      type: "SET_ACTIVE_TAB",
+      payload: { panelId: panel.id, tabId: null },
+    });
+  };
+
+  const handleTabChange = (value: string) => {
+    if (value === "add-tab-panel") {
+      handleShowAddTabPanel();
+    } else {
+      dispatch({
+        type: "SET_ACTIVE_TAB",
+        payload: { panelId: panel.id, tabId: value },
+      });
+      setShowAddTabPanel(false);
+    }
+  };
+
+  const activeTabValue = showAddTabPanel
+    ? "add-tab-panel"
+    : panel.activeTab || "";
+
   return (
     <div ref={drop as any} className="flex size-full flex-col">
       <Tabs
-        value={panel.activeTab}
+        value={activeTabValue}
         className="m-0 flex size-full flex-col"
-        onValueChange={(value) =>
-          dispatch({
-            type: "SET_ACTIVE_TAB",
-            payload: { panelId: panel.id, tabId: value },
-          })
-        }
+        onValueChange={handleTabChange}
       >
         <div className="flex w-full bg-card">
           <div className="flex-shrink-0">
@@ -433,7 +467,7 @@ function PanelComponent({ panel }: { panel: Panel }) {
                 <Button
                   variant="ghost"
                   size="icon"
-                  onClick={() => setShowAddTabPanel(true)}
+                  onClick={handleShowAddTabPanel}
                 >
                   <Plus className="h-4 w-4" />
                 </Button>
@@ -493,10 +527,10 @@ function PanelComponent({ panel }: { panel: Panel }) {
         </div>
 
         {showAddTabPanel || panel.children.length === 0 ? (
-          <div className="flex-grow overflow-auto">
+          <div className="flex-grow overflow-auto rounded-b-lg border">
             <div className="flex h-full flex-col items-center gap-4 p-4">
               <h2 className="text-lg font-semibold">Add a new tab</h2>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
                 <Button onClick={() => handleAddTab("editor")}>Editor</Button>
                 <Button onClick={() => handleAddTab("preview")}>Preview</Button>
                 <Button onClick={() => handleAddTab("console")}>Console</Button>
@@ -509,6 +543,17 @@ function PanelComponent({ panel }: { panel: Panel }) {
                 <Button onClick={() => handleAddTab("solutions")}>
                   Solutions
                 </Button>
+                <Button onClick={() => handleAddTab("challenges")}>
+                  Challenges
+                </Button>
+                <Button onClick={() => handleAddTab("file-explorer")}>
+                  File Explorer
+                </Button>
+                <Button onClick={() => handleAddTab("notes")}>Notes</Button>
+                <Button onClick={() => handleAddTab("saved-code")}>
+                  Saved Code
+                </Button>
+                <Button onClick={() => handleAddTab("tests")}>Tests</Button>
               </div>
             </div>
           </div>
@@ -548,7 +593,14 @@ function DraggableTab({ tab, panelId }: { tab: Tab; panelId: string }) {
       className={`cursor-move ${isDragging ? "opacity-50" : ""}`}
     >
       <TabsTrigger value={tab.id} className="flex items-center gap-2">
-        <GripVertical className="h-4 w-4" />
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <GripVertical className="h-4 w-4" />
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Draggable Tab</p>
+          </TooltipContent>
+        </Tooltip>
         {tab.title}
         <Button
           variant="ghost"
@@ -589,6 +641,14 @@ function TabContent({ tabId }: { tabId: string }) {
       return <Notes />;
     case "solutions":
       return <Solutions />;
+    case "challenges":
+      return <Challenges />;
+    case "file-explorer":
+      return <FileExplorer />;
+    case "saved-code":
+      return <SavedCode />;
+    case "tests":
+      return <Tests />;
     default:
       return <div className="p-4">{content}</div>;
   }

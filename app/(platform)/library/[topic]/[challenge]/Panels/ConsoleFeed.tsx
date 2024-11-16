@@ -47,6 +47,8 @@ const ConsoleFeed: React.FC<ConsoleFeedProps> = () => {
   const [searchKeyword, setSearchKeyword] = useState<string>("");
   const [filterType, setFilterType] = useState<Methods>("all");
 
+  console.log(logs);
+
   // Filter out logs that contain any of the excluded error messages
   const filteredLogs = logs.filter((log: any) =>
     log.data.every(
@@ -57,7 +59,7 @@ const ConsoleFeed: React.FC<ConsoleFeedProps> = () => {
 
   return (
     <Card className="flex h-full flex-col rounded-none">
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 p-1">
         <Tooltip>
           <TooltipTrigger asChild>
             <Button variant="ghost" size="xs" onClick={reset}>
@@ -87,7 +89,7 @@ const ConsoleFeed: React.FC<ConsoleFeedProps> = () => {
           </SelectContent>
         </Select>
       </div>
-      <div className="h-full overflow-auto">
+      <div className="h-full overflow-auto border-primary p-2">
         <Console
           filter={filterType !== "all" ? [filterType] : undefined}
           searchKeywords={searchKeyword}
@@ -95,6 +97,7 @@ const ConsoleFeed: React.FC<ConsoleFeedProps> = () => {
           variant="dark"
         />
       </div>
+      <div>Bottom</div>
     </Card>
   );
 };
