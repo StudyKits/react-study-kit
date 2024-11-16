@@ -6,7 +6,7 @@ interface ConsoleProps {}
 
 const Console = ({}: ConsoleProps) => {
   return (
-    <Card className="flex h-full items-center justify-center">
+    <Card className="flex h-full items-center justify-center rounded-none">
       <SandpackConsole
         className="h-full w-full"
         showHeader={true}

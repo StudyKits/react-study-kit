@@ -166,7 +166,7 @@ export default function ChallengesWithData(
   }
 
   return (
-    <div className="flex h-full flex-col">
+    <div className="flex size-full flex-col">
       {isModalOpen && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
