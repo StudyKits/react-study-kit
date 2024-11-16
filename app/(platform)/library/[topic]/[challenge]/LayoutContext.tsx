@@ -8,21 +8,25 @@ import {
 
 import { useMediaQuery } from "usehooks-ts";
 
+import { LayoutPreset } from "./AdvancedPlayground";
+
 interface LayoutContextType {
-  layout: string;
-  setLayout: (layout: string) => void;
+  layout: LayoutPreset;
+  setLayout: (layout: LayoutPreset) => void;
 }
 
 const LayoutContext = createContext<LayoutContextType | undefined>(undefined);
 
 export const LayoutProvider = ({ children }: { children: ReactNode }) => {
   const isMobile = useMediaQuery("(max-width: 639px)");
-  const [layout, setLayout] = useState<string>("");
+  const [layout, setLayout] = useState<LayoutPreset>("2x2-grid");
 
   useEffect(() => {
     // Initialize layout from localStorage or default to "2x2-grid"
     if (typeof window !== "undefined") {
-      const savedLayout = localStorage.getItem("code-playground-layout");
+      const savedLayout = localStorage.getItem(
+        "code-playground-layout",
+      ) as LayoutPreset;
 
       if (isMobile) {
         setLayout("mobile");
