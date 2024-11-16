@@ -1,0 +1,61 @@
+---
+title: 'JavaScript DOM Manipulation Cheat Sheet'
+description: 'Comprehensive guide to DOM manipulation with JavaScript, including advanced topics.'
+tags: ['javascript', 'dom', 'manipulation', 'events']
+---
+
+## Selecting Elements
+
+```javascript
+document.querySelector('.class');
+document.querySelectorAll('.class');
+```
+
+## Modifying Elements
+
+```javascript
+const element = document.getElementById('example');
+element.innerHTML = '<b>Updated Content</b>';
+element.style.color = 'red';
+```
+
+## Event Listeners
+
+- Attach multiple event handlers.
+
+```javascript
+const button = document.querySelector('button');
+
+button.addEventListener('click', () => console.log('Clicked!'));
+button.addEventListener('mouseover', () => console.log('Hovered!'));
+```
+
+## DOM Traversal
+
+```javascript
+const parent = document.querySelector('.parent');
+const children = parent.children;
+console.log(children);
+```
+
+## Creating and Appending Elements
+
+```javascript
+const newDiv = document.createElement('div');
+newDiv.textContent = 'Hello, World!';
+document.body.appendChild(newDiv);
+```
+
+## Advanced Manipulation
+
+- Delegated Events.
+
+```javascript
+document.querySelector('#list').addEventListener('click', event => {
+  if (event.target.tagName === 'LI') {
+    console.log(`Item ${event.target.textContent} clicked.`);
+  }
+});
+```
+
+---
