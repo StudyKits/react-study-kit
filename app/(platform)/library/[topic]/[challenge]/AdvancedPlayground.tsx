@@ -11,6 +11,7 @@ import React, {
 
 import {
   GripVertical,
+  Plus,
   SquareSplitHorizontal,
   SquareSplitVertical,
   SquareX,
@@ -26,6 +27,11 @@ import {
   ResizablePanelGroup,
 } from "@/components/ui/resizable";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 import { useLayout } from "./LayoutContext";
 import CodeEditor from "./Panels/CodeEditor";
@@ -409,13 +415,10 @@ function PanelComponent({ panel }: { panel: Panel }) {
   };
 
   return (
-    <div
-      ref={drop as any}
-      className="flex h-full flex-col overflow-hidden bg-accent"
-    >
+    <div ref={drop as any} className="flex size-full flex-col">
       <Tabs
         value={panel.activeTab}
-        className="flex flex-grow flex-col overflow-hidden"
+        className="m-0 flex size-full flex-col"
         onValueChange={(value) =>
           dispatch({
             type: "SET_ACTIVE_TAB",
@@ -423,42 +426,77 @@ function PanelComponent({ panel }: { panel: Panel }) {
           })
         }
       >
-        <div className="flex flex-shrink-0 justify-between bg-accent pt-1">
-          <div className="flex items-center overflow-auto">
-            <TabsList className="flex-1 overflow-x-auto overflow-y-hidden">
-              {panel.children.map((child) =>
-                "title" in child ? (
-                  <DraggableTab key={child.id} tab={child} panelId={panel.id} />
-                ) : null,
-              )}
-            </TabsList>
+        <div className="flex w-full bg-card">
+          <div className="flex-shrink-0">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => setShowAddTabPanel(true)}
+                >
+                  <Plus className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Add a new tab</p>
+              </TooltipContent>
+            </Tooltip>
           </div>
-          <div className="flex justify-end">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => handleSplitPanel("vertical")}
-            >
-              <SquareSplitVertical className="h-4 w-4" />
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => handleSplitPanel("horizontal")}
-            >
-              <SquareSplitHorizontal className="h-4 w-4" />
-            </Button>
-            <Button variant="ghost" size="icon" onClick={handleClosePanel}>
-              <SquareX className="h-4 w-4" />
-            </Button>
+          <TabsList className="min-w-0 flex-shrink flex-grow justify-start overflow-x-auto overflow-y-hidden whitespace-nowrap bg-inherit">
+            {panel.children.map((child) =>
+              "title" in child ? (
+                <DraggableTab key={child.id} tab={child} panelId={panel.id} />
+              ) : null,
+            )}
+          </TabsList>
+          <div className="flex-shrink-0">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => handleSplitPanel("vertical")}
+                >
+                  <SquareSplitVertical className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Split panel vertically</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => handleSplitPanel("horizontal")}
+                >
+                  <SquareSplitHorizontal className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Split panel horizontally</p>
+              </TooltipContent>
+            </Tooltip>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" size="icon" onClick={handleClosePanel}>
+                  <SquareX className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Close panel</p>
+              </TooltipContent>
+            </Tooltip>
           </div>
         </div>
 
         {showAddTabPanel || panel.children.length === 0 ? (
           <div className="flex-grow overflow-auto">
-            <div className="flex h-full flex-col items-center justify-center gap-4 p-4">
+            <div className="flex h-full flex-col items-center gap-4 p-4">
               <h2 className="text-lg font-semibold">Add a new tab</h2>
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-4">
                 <Button onClick={() => handleAddTab("editor")}>Editor</Button>
                 <Button onClick={() => handleAddTab("preview")}>Preview</Button>
                 <Button onClick={() => handleAddTab("console")}>Console</Button>
@@ -478,7 +516,11 @@ function PanelComponent({ panel }: { panel: Panel }) {
           <div className="flex-grow overflow-auto">
             {panel.children.map((child) =>
               "title" in child ? (
-                <TabsContent key={child.id} value={child.id} className="h-full">
+                <TabsContent
+                  key={child.id}
+                  value={child.id}
+                  className="size-full"
+                >
                   <TabContent tabId={child.id} />
                 </TabsContent>
               ) : null,

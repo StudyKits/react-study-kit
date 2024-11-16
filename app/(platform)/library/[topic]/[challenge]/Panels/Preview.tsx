@@ -9,7 +9,7 @@ interface PreviewProps {}
 
 const Preview = ({}: PreviewProps) => {
   return (
-    <Card className="flex h-full items-center justify-center rounded-lg">
+    <Card className="flex size-full items-center justify-center rounded-none">
       <SandpackPreview
         actionsChildren={
           <FeedbackDialog>
@@ -22,11 +22,11 @@ const Preview = ({}: PreviewProps) => {
             </div>
           </FeedbackDialog>
         }
-        className="h-full w-full"
+        className="size-full"
         showOpenNewtab={true}
         showNavigator={true}
         showOpenInCodeSandbox={false}
-        showRefreshButton={false}
+        showRefreshButton={true}
       />
     </Card>
   );

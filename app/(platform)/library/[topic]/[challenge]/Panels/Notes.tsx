@@ -51,7 +51,7 @@ export default function Notes({}: NotesProps) {
   );
 
   return (
-    <Card className="flex size-full items-center justify-center rounded-lg">
+    <Card className="flex size-full items-center justify-center rounded-none">
       {isAuthenticated ? (
         <TextEditor
           content={userNote}

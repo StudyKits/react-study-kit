@@ -23,7 +23,7 @@ const Description = ({}: DescriptionProps) => {
   );
 
   return (
-    <Card className="flex h-full items-center justify-center overflow-auto">
+    <Card className="flex h-full items-center justify-center overflow-auto rounded-none">
       <MDXProvider>
         <div className="markdown-body size-full bg-inherit p-4">
           <MDXComponent />

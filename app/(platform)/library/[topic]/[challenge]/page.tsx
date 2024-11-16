@@ -9,8 +9,7 @@ export default function Playground() {
   return (
     <LayoutProvider>
       <SandpackProviderWrapper>
-        <div className="flex size-full flex-col gap-2 p-2">
-          {/* <Header /> */}
+        <div className="flex size-full flex-col gap-2 p-1">
           {/* <ResizablePlayground /> */}
           <AdvancedPlayground />
           <Footer />

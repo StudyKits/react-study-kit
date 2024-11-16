@@ -15,11 +15,12 @@ interface SandpackProviderWrapperProps {
 }
 
 const sandpackClassnameOverrides = {
-  "sp-code-editor": "!bg-secondary !h-full",
-  "sp-wrapper": "!h-full sm:!h-100vh",
-  "sp-layout": "!bg-inherit !border-none size-full",
-  "sp-navigator": "!h-10 !border-b-green",
+  "sp-code-editor": "!bg-secondary !size-full",
+  "sp-wrapper": "!size-full sm:!h-100vh",
+  "sp-layout": "!bg-inherit !border-none !size-full",
+  "sp-navigator": "!h-10",
   "sp-input": "!h-6 !rounded",
+  "sp-preview": "!size-full",
 };
 
 const SandpackProviderWrapper = ({

@@ -56,8 +56,8 @@ const ConsoleFeed: React.FC<ConsoleFeedProps> = () => {
   );
 
   return (
-    <Card className="flex h-full flex-col rounded-lg">
-      <div className="flex items-center gap-2 border border-b-secondary">
+    <Card className="flex h-full flex-col rounded-none">
+      <div className="flex items-center gap-2">
         <Tooltip>
           <TooltipTrigger asChild>
             <Button variant="ghost" size="xs" onClick={reset}>

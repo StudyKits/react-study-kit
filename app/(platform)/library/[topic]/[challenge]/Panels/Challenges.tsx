@@ -6,7 +6,7 @@ interface ChallengesProps {}
 
 export default function Challenges({}: ChallengesProps) {
   return (
-    <Card className="flex h-full items-center justify-center rounded-lg">
+    <Card className="flex h-full items-center justify-center rounded-none">
       <ChallengesWithData />
     </Card>
   );

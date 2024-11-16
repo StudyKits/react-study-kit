@@ -22,12 +22,12 @@ export default function LayoutsButtonGroup({
       className={cn("hidden items-center gap-1 text-white sm:flex", className)}
     >
       <ToggleGroup
+        size="sm"
         type="single"
         value={layout !== "mobile" ? layout : "2x2-grid"} // Avoid "mobile" layout in ToggleGroup
         onValueChange={(value) => {
           if (value && value !== "mobile") setLayout(value as LayoutPreset);
         }}
-        className="h-5"
       >
         <ToggleGroupItem value="2-column">
           <Columns2 className="h-4 w-4" />
