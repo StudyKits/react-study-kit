@@ -11,6 +11,7 @@ interface TimerState {
   pomodoroTime: number;
   countdownTime: number;
   isTimerVisible: boolean;
+  completed: boolean;
 }
 
 type TimerAction =
@@ -18,7 +19,8 @@ type TimerAction =
   | { type: "RESET" }
   | { type: "SET_MODE"; payload: TimerMode }
   | { type: "SET_COUNTDOWN_PRESET"; payload: number }
-  | { type: "TICK" };
+  | { type: "TICK" }
+  | { type: "DISMISS_COMPLETED" };
 
 const initialState: TimerState = {
   time: 0,
@@ -27,6 +29,7 @@ const initialState: TimerState = {
   pomodoroTime: 25 * 60,
   countdownTime: 0,
   isTimerVisible: false,
+  completed: false,
 };
 
 function timerReducer(state: TimerState, action: TimerAction): TimerState {
@@ -49,14 +52,16 @@ function timerReducer(state: TimerState, action: TimerAction): TimerState {
         time: 0,
         isRunning: false,
         isTimerVisible: false,
+        completed: false,
       };
       break;
     case "SET_MODE":
       newState = {
         ...state,
         mode: action.payload,
-        time: action.payload === "pomodoro" ? state.pomodoroTime : 0,
+        time: 0,
         isTimerVisible: true,
+        completed: false,
       };
       break;
     case "SET_COUNTDOWN_PRESET":
@@ -67,13 +72,15 @@ function timerReducer(state: TimerState, action: TimerAction): TimerState {
         time: action.payload * 60,
         isTimerVisible: true,
         isRunning: false,
+        completed: false,
       };
       break;
     case "TICK":
-      if (state.mode === "pomodoro" && state.time >= state.pomodoroTime) {
-        newState = { ...state, isRunning: false, time: 0 };
-      } else if (state.mode === "countdown" && state.time <= 0) {
-        newState = { ...state, isRunning: false, time: 0 };
+      if (
+        (state.mode === "pomodoro" && state.time >= state.pomodoroTime) ||
+        (state.mode === "countdown" && state.time <= 0)
+      ) {
+        return { ...state, isRunning: false, completed: true };
       } else {
         newState = {
           ...state,
@@ -81,6 +88,8 @@ function timerReducer(state: TimerState, action: TimerAction): TimerState {
         };
       }
       break;
+    case "DISMISS_COMPLETED":
+      return { ...state, completed: false, isTimerVisible: false };
     default:
       return state;
   }
@@ -100,7 +109,15 @@ export function TimerProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(timerReducer, initialState, () => {
     if (typeof window !== "undefined") {
       const savedState = localStorage.getItem("timerState");
-      return savedState ? JSON.parse(savedState) : initialState;
+      if (savedState) {
+        const parsedState = JSON.parse(savedState);
+        return {
+          ...parsedState,
+          isRunning: false,
+          completed: false,
+        };
+      }
+      return initialState;
     }
     return initialState;
   });

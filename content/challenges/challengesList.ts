@@ -1221,4 +1221,17 @@ export const challengesList = [
     accessLevel: "premium",
     status: "active",
   },
+  {
+    id: 97,
+    description:
+      "This is a test challenge to test the file explorer component.",
+    difficulty: "medium",
+    handle: "test-file-explorer",
+    title: "Test File Explorer",
+    topic: "react",
+    lastUpdated: "11/17/2024",
+    tags: ["react", "test", "file explorer", "component"],
+    accessLevel: "premium",
+    status: "active",
+  },
 ];

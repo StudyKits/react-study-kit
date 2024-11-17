@@ -9,15 +9,17 @@ export const createSubmission = mutation({
   args: {
     title: v.string(),
     files: v.any(),
+    template: v.string(),
     topic: v.string(),
     challengeName: v.string(),
   },
   handler: async (ctx, args) => {
     const user = await getConvexUser(ctx);
-    const { title, files, topic, challengeName } = args;
+    const { title, files, template, topic, challengeName } = args;
     const newSubmissionId = await ctx.db.insert("submissions", {
       title: title,
       files: files,
+      template: template,
       topic: topic,
       challengeName: challengeName,
       userId: user._id,

@@ -82,14 +82,16 @@ export default function RootLayout({
               closeButton
               richColors
               position="bottom-right"
-              toastOptions={{
-                unstyled: false,
-                classNames: {
-                  description: "text-red-400",
-                  actionButton: "bg-zinc-400",
-                  cancelButton: "bg-orange-400",
-                },
-              }}
+              toastOptions={
+                {
+                  //  unstyled: false,
+                  // classNames: {
+                  //   description: "text-secondary",
+                  //   actionButton: "bg-zinc-400",
+                  //   cancelButton: "bg-orange-400",
+                  // },
+                }
+              }
             />
             <ThemeProvider
               attribute="class"

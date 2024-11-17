@@ -9,14 +9,7 @@ import React, {
   useState,
 } from "react";
 
-import {
-  GripVertical,
-  Plus,
-  SquareSplitHorizontal,
-  SquareSplitVertical,
-  SquareX,
-  X,
-} from "lucide-react";
+import { Columns2, GripVertical, Plus, Rows2, SquareX, X } from "lucide-react";
 import { DndProvider, useDrag, useDrop } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 
@@ -35,10 +28,10 @@ import {
 
 import { useLayout } from "./LayoutContext";
 import Challenges from "./Panels/Challenges";
-import CodeEditor from "./Panels/CodeEditor";
 import ConsoleFeed from "./Panels/ConsoleFeed";
 import Description from "./Panels/Description";
 import FileExplorer from "./Panels/FileExplorer";
+import MonacoEditor from "./Panels/MonacoEditor";
 import Notes from "./Panels/Notes";
 import Preview from "./Panels/Preview";
 import SavedCode from "./Panels/SavedCode";
@@ -492,7 +485,7 @@ function PanelComponent({ panel }: { panel: Panel }) {
                   size="icon"
                   onClick={() => handleSplitPanel("vertical")}
                 >
-                  <SquareSplitVertical className="h-4 w-4" />
+                  <Rows2 className="h-4 w-4" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
@@ -506,7 +499,7 @@ function PanelComponent({ panel }: { panel: Panel }) {
                   size="icon"
                   onClick={() => handleSplitPanel("horizontal")}
                 >
-                  <SquareSplitHorizontal className="h-4 w-4" />
+                  <Columns2 className="h-4 w-4" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
@@ -628,7 +621,7 @@ function TabContent({ tabId }: { tabId: string }) {
 
   switch (tab?.contentType) {
     case "editor":
-      return <CodeEditor />;
+      return <MonacoEditor />;
     case "preview":
       return <Preview />;
     case "console":
@@ -691,27 +684,33 @@ function findTabById(layout: Panel, tabId: string): Tab | null {
 
 export function AdvancedPlayground() {
   const { layout } = useLayout();
-  const [state, dispatch] = useReducer(workspaceReducer, {
-    layout: createPresetLayout(layout),
-    tabContents: new Map(),
-    editorTheme: "vs-dark",
-  });
-  const contextValue = useMemo(() => ({ state, dispatch }), [state]);
 
-  useEffect(() => {
+  // Initialize state by checking localStorage first
+  const initialState = useMemo(() => {
     const savedState = localStorage.getItem("workspaceState");
     if (savedState) {
-      const parsedState = JSON.parse(savedState);
-      dispatch({
-        type: "LOAD_WORKSPACE",
-        payload: {
+      try {
+        const parsedState = JSON.parse(savedState);
+        return {
           ...parsedState,
           tabContents: new Map(Object.entries(parsedState.tabContents)),
-        },
-      });
+        };
+      } catch (error) {
+        console.error("Error loading workspace state:", error);
+      }
     }
-  }, []);
+    // Fall back to default state if no saved state exists
+    return {
+      layout: createPresetLayout(layout),
+      tabContents: new Map(),
+      editorTheme: "vs-dark",
+    };
+  }, []); // Empty dependency array as this should only run once
 
+  const [state, dispatch] = useReducer(workspaceReducer, initialState);
+  const contextValue = useMemo(() => ({ state, dispatch }), [state]);
+
+  // Save state changes to localStorage
   useEffect(() => {
     localStorage.setItem(
       "workspaceState",
@@ -722,11 +721,15 @@ export function AdvancedPlayground() {
     );
   }, [state]);
 
+  // Only update layout when preset changes and no saved state exists
   useEffect(() => {
-    dispatch({
-      type: "SET_LAYOUT",
-      payload: { layout: createPresetLayout(layout) },
-    });
+    const savedState = localStorage.getItem("workspaceState");
+    if (!savedState) {
+      dispatch({
+        type: "SET_LAYOUT",
+        payload: { layout: createPresetLayout(layout) },
+      });
+    }
   }, [layout]);
 
   return (

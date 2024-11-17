@@ -75,6 +75,7 @@ export const SaveProgressDialog = ({
         title: values.title.trim(),
         files: files,
         topic: topic,
+        template: "react",
         challengeName: challenge,
       });
 
