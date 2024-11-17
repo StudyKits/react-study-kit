@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
+import { TimerProvider } from "@/components/AppTimerContext";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { siteConfig } from "@/config/site";
@@ -96,7 +97,9 @@ export default function RootLayout({
               enableSystem
               disableTransitionOnChange
             >
-              <TooltipProvider>{children}</TooltipProvider>
+              <TooltipProvider>
+                <TimerProvider>{children}</TimerProvider>
+              </TooltipProvider>
             </ThemeProvider>
           </ConvexClientProvider>
         </body>

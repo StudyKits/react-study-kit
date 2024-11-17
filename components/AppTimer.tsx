@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { Clock, Pause, Play, Timer as TimerIcon } from "lucide-react";
+import { Clock, Pause, Play } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -12,92 +12,96 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 
-type TimerMode = "simple" | "pomodoro";
-
+import { useTimer } from "./AppTimerContext";
 export function AppTimer() {
-  const [time, setTime] = useState(0);
-  const [isRunning, setIsRunning] = useState(false);
-  const [mode, setMode] = useState<TimerMode>("simple");
-  const [pomodoroTime, setPomodoroTime] = useState(25 * 60); // 25 minutes
+  const { state, dispatch } = useTimer();
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    let interval: NodeJS.Timeout;
-
-    if (isRunning) {
-      interval = setInterval(() => {
-        setTime((prevTime) => {
-          if (mode === "pomodoro" && prevTime >= pomodoroTime) {
-            setIsRunning(false);
-            return 0;
-          }
-          return prevTime + 1;
-        });
-      }, 1000);
-    }
-
-    return () => clearInterval(interval);
-  }, [isRunning, mode, pomodoroTime]);
+    setIsClient(true);
+  }, []);
 
   const handleStartStop = () => {
-    setIsRunning(!isRunning);
+    dispatch({ type: "START_STOP" });
   };
 
   const handleReset = () => {
-    setTime(0);
-    setIsRunning(false);
+    dispatch({ type: "RESET" });
   };
 
   const formatTime = (seconds: number) => {
-    const minutes = Math.floor(seconds / 60);
-    const remainingSeconds = seconds % 60;
+    const minutes = Math.floor(Math.abs(seconds) / 60);
+    const remainingSeconds = Math.abs(seconds) % 60;
     return `${minutes.toString().padStart(2, "0")}:${remainingSeconds.toString().padStart(2, "0")}`;
+  };
+
+  const setCountdownPreset = (minutes: number) => {
+    dispatch({ type: "SET_COUNTDOWN_PRESET", payload: minutes });
   };
 
   return (
     <div className="flex items-center space-x-2">
-      <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon" className="relative">
-            {mode === "simple" ? (
+      <div className="flex w-[150px] items-center space-x-2">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" size="icon" className="relative">
               <Clock className="h-4 w-4" />
-            ) : (
-              <TimerIcon className="h-4 w-4" />
-            )}
-            {isRunning && (
-              <span className="absolute right-0 top-0 h-2 w-2 rounded-full bg-green-500" />
-            )}
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => setMode("simple")}>
-            Simple Timer
-          </DropdownMenuItem>
-          <DropdownMenuItem
-            onClick={() => {
-              setMode("pomodoro");
-              setTime(0);
-            }}
-          >
-            Pomodoro Timer (25min)
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={handleReset}>Reset Timer</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-      <div className="text-sm font-medium tabular-nums">
-        {formatTime(mode === "pomodoro" ? pomodoroTime - time : time)}
-      </div>
-      <Button
-        variant="ghost"
-        size="icon"
-        onClick={handleStartStop}
-        aria-label={isRunning ? "Pause timer" : "Start timer"}
-      >
-        {isRunning ? (
-          <Pause className="h-4 w-4" />
-        ) : (
-          <Play className="h-4 w-4" />
+              {isClient && state.isRunning && (
+                <span className="absolute right-0 top-0 h-2 w-2 rounded-full bg-green-500" />
+              )}
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem
+              onClick={() => dispatch({ type: "SET_MODE", payload: "simple" })}
+            >
+              Simple Timer
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setCountdownPreset(5)}>
+              5 min Countdown
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setCountdownPreset(10)}>
+              10 min Countdown
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => setCountdownPreset(15)}>
+              15 min Countdown
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={handleReset}>
+              Reset Timer
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() =>
+                dispatch({ type: "SET_MODE", payload: "pomodoro" })
+              }
+            >
+              Pomodoro Timer (25min)
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+        {isClient && (state.isTimerVisible || state.isRunning) && (
+          <>
+            <div className="text-sm font-medium tabular-nums">
+              {formatTime(
+                state.mode === "pomodoro"
+                  ? state.pomodoroTime - state.time
+                  : state.time,
+              )}
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleStartStop}
+              aria-label={state.isRunning ? "Pause timer" : "Start timer"}
+            >
+              {state.isRunning ? (
+                <Pause className="h-4 w-4" />
+              ) : (
+                <Play className="h-4 w-4" />
+              )}
+            </Button>
+          </>
         )}
-      </Button>
+      </div>
     </div>
   );
 }
