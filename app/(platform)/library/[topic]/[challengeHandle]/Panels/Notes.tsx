@@ -16,9 +16,9 @@ import TextEditor from "../TextEditor";
 interface NotesProps {}
 
 export default function Notes({}: NotesProps) {
-  const { topic, challenge } = useParams<{
+  const { topic, challengeHandle } = useParams<{
     topic: TopicHandle;
-    challenge: string;
+    challengeHandle: string;
   }>();
   const { isAuthenticated } = useConvexAuth();
 
@@ -40,7 +40,7 @@ export default function Notes({}: NotesProps) {
     if (getNotes && getNotes.length > 0) {
       updateNote({ id: getNotes[0]._id, text: value });
     } else {
-      createNote({ text: value, challengeName: challenge });
+      createNote({ text: value, challengeName: challengeHandle });
     }
   };
 

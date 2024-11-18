@@ -94,7 +94,7 @@ export default config;
 
 export const Description = () => {
   return (
-    <div className="prose max-w-none">
+    <div>
       <h1>React Counter Challenge</h1>
       <p>
         Complete the Counter component by implementing the following
@@ -122,7 +122,7 @@ export const Description = () => {
 
 export const Solutions = () => {
   return (
-    <div className="prose max-w-none">
+    <div>
       <h3>Solution</h3>
       <pre>
         <code className="language-typescript">

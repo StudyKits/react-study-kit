@@ -21,9 +21,9 @@ import { SaveProgressDialog } from "./SaveProgress";
 interface ChallengeActionsProps {}
 
 export default function ChallengeActions({}: ChallengeActionsProps) {
-  const { topic: challengeTopic, challenge: challengeHandle } = useParams<{
+  const { topic: challengeTopic, challengeHandle } = useParams<{
     topic: TopicHandle;
-    challenge: string;
+    challengeHandle: string;
   }>();
   const [, setValue] = useLocalStorage<SandpackBundlerFiles>(
     `${challengeTopic}:${challengeHandle}`,

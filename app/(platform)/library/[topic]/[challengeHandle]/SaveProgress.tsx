@@ -50,9 +50,9 @@ export const SaveProgressDialog = ({
   open,
   onOpenChange,
 }: SaveProgressProps) => {
-  const { topic, challenge } = useParams<{
+  const { topic, challengeHandle } = useParams<{
     topic: TopicHandle;
-    challenge: string;
+    challengeHandle: string;
   }>();
   const saveProgress = useMutation(api.submissions.createSubmission);
 
@@ -76,7 +76,7 @@ export const SaveProgressDialog = ({
         files: files,
         topic: topic,
         template: "react",
-        challengeName: challenge,
+        challengeName: challengeHandle,
       });
 
       form.reset();

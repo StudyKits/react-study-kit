@@ -43,9 +43,9 @@ const sandpackClassnameOverrides = {
 interface SavedCodeProps {}
 
 export default function SavedCode({}: SavedCodeProps) {
-  const { topic, challenge } = useParams<{
+  const { topic, challengeHandle } = useParams<{
     topic: TopicHandle;
-    challenge: string;
+    challengeHandle: string;
   }>();
   const { isAuthenticated } = useConvexAuth();
   const { sandpack } = useSandpack();
@@ -77,7 +77,8 @@ export default function SavedCode({}: SavedCodeProps) {
                 <div className="flex-1 overflow-auto">
                   {userSubmissions
                     ?.filter(
-                      (submission) => submission.challengeName === challenge,
+                      (submission) =>
+                        submission.challengeName === challengeHandle,
                     )
                     .map((submission) => {
                       const date = formattedSubmissionDateTime(

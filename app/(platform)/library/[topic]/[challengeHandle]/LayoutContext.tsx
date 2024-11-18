@@ -21,8 +21,8 @@ export const LayoutProvider = ({ children }: { children: ReactNode }) => {
   const isMobile = useMediaQuery("(max-width: 639px)");
   const [layout, setLayout] = useState<LayoutPreset>("2x2-grid");
 
+  // Load initial layout
   useEffect(() => {
-    // Initialize layout from localStorage or default to "2x2-grid"
     if (typeof window !== "undefined") {
       const savedLayout = localStorage.getItem(
         "code-playground-layout",
@@ -30,14 +30,30 @@ export const LayoutProvider = ({ children }: { children: ReactNode }) => {
 
       if (isMobile) {
         setLayout("mobile");
-      } else {
-        setLayout(savedLayout || "2x2-grid");
+      } else if (savedLayout) {
+        // Only set if savedLayout exists
+        setLayout(savedLayout);
+      }
+    }
+  }, []); // Remove isMobile from dependencies
+
+  // Handle mobile changes separately
+  useEffect(() => {
+    if (isMobile) {
+      setLayout("mobile");
+    } else {
+      // When switching back from mobile, restore the saved layout
+      const savedLayout = localStorage.getItem(
+        "code-playground-layout",
+      ) as LayoutPreset;
+      if (savedLayout) {
+        setLayout(savedLayout);
       }
     }
   }, [isMobile]);
 
+  // Save layout changes
   useEffect(() => {
-    // Update localStorage whenever layout changes, but avoid updating for "mobile"
     if (typeof window !== "undefined" && layout && layout !== "mobile") {
       localStorage.setItem("code-playground-layout", layout);
     }

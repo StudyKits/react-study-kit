@@ -19,9 +19,9 @@ import { cn } from "@/lib/utils";
 interface CodeEditorProps {}
 
 const CodeEditor = ({}: CodeEditorProps) => {
-  const { topic, challenge } = useParams<{
+  const { topic, challengeHandle } = useParams<{
     topic: TopicHandle;
-    challenge: string;
+    challengeHandle: string;
   }>();
   const [prettierError, setPrettierError] = useState(false);
   const [prettierSuccess, setPrettierSuccess] = useState(false);
@@ -29,7 +29,7 @@ const CodeEditor = ({}: CodeEditorProps) => {
   const { setActiveFile, activeFile, files, visibleFiles, runSandpack } =
     sandpack;
   const [, setValue] = useLocalStorage<SandpackBundlerFiles>(
-    `${topic}:${challenge}`,
+    `${topic}:${challengeHandle}`,
     {},
   );
   // Update local storage with latest files

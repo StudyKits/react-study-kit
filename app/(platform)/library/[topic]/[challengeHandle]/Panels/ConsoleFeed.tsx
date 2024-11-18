@@ -97,7 +97,6 @@ const ConsoleFeed: React.FC<ConsoleFeedProps> = () => {
           variant="dark"
         />
       </div>
-      <div>Bottom</div>
     </Card>
   );
 };

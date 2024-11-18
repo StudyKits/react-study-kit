@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   FileTabs,
@@ -7,7 +7,11 @@ import {
   useSandpack,
 } from "@codesandbox/sandpack-react";
 import MonacoEditorComponent from "@monaco-editor/react";
+import { PlayIcon } from "lucide-react";
+import { useParams } from "next/navigation";
+import { useLocalStorage } from "usehooks-ts";
 
+import { Button } from "@/components/ui/button";
 import {
   Select,
   SelectContent,
@@ -15,17 +19,31 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { SandpackBundlerFiles, TopicHandle } from "@/lib/types";
 
 function MonacoEditor() {
+  const { topic, challengeHandle } = useParams<{
+    topic: TopicHandle;
+    challengeHandle: string;
+  }>();
   const { code, updateCode } = useActiveCode();
   const { sandpack } = useSandpack();
   const [theme, setTheme] = useState("vs-dark");
+  const [, setValue] = useLocalStorage<SandpackBundlerFiles>(
+    `${topic}:${challengeHandle}`,
+    {},
+  );
+
+  useEffect(() => {
+    setValue(sandpack.files);
+  }, [sandpack.files, setValue]);
 
   const monacoOptions = {
     minimap: { enabled: false },
     automaticLayout: true,
     formatOnPaste: true,
     formatOnType: true,
+    quickSuggestions: true,
   };
 
   const themes = [
@@ -165,23 +183,26 @@ function MonacoEditor() {
   };
 
   return (
-    <SandpackStack style={{ height: "100vh", margin: 0 }}>
+    <SandpackStack style={{ height: "100%", margin: 0, position: "relative" }}>
       <div className="flex items-center justify-between border-b p-2">
         <FileTabs />
-        <Select value={theme} onValueChange={setTheme}>
-          <SelectTrigger className="w-[180px]">
-            <SelectValue placeholder="Select theme" />
-          </SelectTrigger>
-          <SelectContent>
-            {themes.map((themeOption) => (
-              <SelectItem key={themeOption.value} value={themeOption.value}>
-                {themeOption.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <div className="flex items-center gap-2">
+          <Select value={theme} onValueChange={setTheme}>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Select theme" />
+            </SelectTrigger>
+            <SelectContent>
+              {themes.map((themeOption) => (
+                <SelectItem key={themeOption.value} value={themeOption.value}>
+                  {themeOption.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
-      <div style={{ flex: 1, paddingTop: 8, background: "#1e1e1e" }}>
+
+      <div className="relative flex-1">
         <MonacoEditorComponent
           width="100%"
           height="100%"
@@ -189,10 +210,20 @@ function MonacoEditor() {
           theme={theme}
           key={sandpack.activeFile}
           value={code}
-          onChange={(value) => updateCode(value || "")}
+          onChange={(value) => updateCode(value || "", false)}
           options={monacoOptions}
           beforeMount={beforeMount}
         />
+
+        <Button
+          variant="default"
+          size="sm"
+          onClick={() => sandpack.runSandpack()}
+          className="absolute bottom-6 right-6 z-[9999]"
+        >
+          <PlayIcon className="mr-2 h-4 w-4" />
+          Run
+        </Button>
       </div>
     </SandpackStack>
   );

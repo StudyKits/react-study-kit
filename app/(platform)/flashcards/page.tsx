@@ -48,7 +48,7 @@ import { Id } from "@/convex/_generated/dataModel";
 import { Deck, Flashcard } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-import Whiteboard from "../library/[topic]/[challenge]/Panels/Whiteboard";
+import Whiteboard from "../library/[topic]/[challengeHandle]/Panels/Whiteboard";
 import Loading from "../loading";
 
 const flashcardFlipMessage = [
