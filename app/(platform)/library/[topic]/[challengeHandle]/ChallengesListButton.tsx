@@ -35,14 +35,14 @@ export default function ChallengesListButton({
           <List className="mr-2 h-4 w-4" /> Challenge list
         </Button>
       </DrawerTrigger>
-      <DrawerContent className="h-4/5 p-2">
-        <div className="mx-auto w-full overflow-auto">
-          <div className="flex h-3/4 items-center justify-center">
+      <DrawerContent className="h-4/5">
+        <div className="flex h-full flex-col">
+          <div className="flex-1 overflow-y-auto p-2">
             <ChallengesWithData />
           </div>
-          <DrawerFooter className="flex w-full items-center justify-center pb-0 pt-4">
+          <DrawerFooter className="flex items-center justify-center p-4">
             <DrawerClose asChild>
-              <Button variant="outline" size={"sm"} className="w-1/2">
+              <Button variant="outline" size={"sm"} className="mx-auto w-1/2">
                 Close
               </Button>
             </DrawerClose>
