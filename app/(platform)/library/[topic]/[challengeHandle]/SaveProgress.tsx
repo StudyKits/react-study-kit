@@ -97,7 +97,7 @@ export const SaveProgressDialog = ({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="z-[101] sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Save Progress</DialogTitle>
           <DialogDescription>

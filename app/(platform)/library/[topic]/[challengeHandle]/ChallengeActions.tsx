@@ -87,60 +87,72 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
     <div className="hidden gap-4 sm:flex">
       <Tooltip>
         <TooltipTrigger asChild>
-          <div className="cursor-help">
-            <Button
-              variant={"outline"}
-              size={"xs"}
-              onClick={handleReset}
-              disabled={sandpack?.status === "idle"}
-            >
-              <Undo2 className="mr-2 h-4 w-4" /> Reset
-            </Button>
-          </div>
+          <Button
+            variant={"outline"}
+            size={"xs"}
+            onClick={handleReset}
+            disabled={sandpack?.status === "idle"}
+            className="hover:bg-destructive/10"
+          >
+            <Undo2 className="mr-2 h-4 w-4" /> Reset
+          </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>*Resets all challenge files</p>
+          <p>Reset all challenge files to their initial state</p>
         </TooltipContent>
       </Tooltip>
+
       <Tooltip>
         <TooltipTrigger asChild>
-          <div className="cursor-help">
-            <Button
-              variant={"outline"}
-              size={"xs"}
-              disabled={!isAuthenticated}
-              onClick={handleMarkAsCompletedClick}
-            >
-              {isCompleted ? (
-                <XCircle className="mr-2 h-4 w-4 text-red-500" />
-              ) : (
-                <CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />
-              )}
-              {isCompleted ? "Mark as Incomplete" : "Mark as Completed"}
-            </Button>
-          </div>
+          <Button
+            variant={"outline"}
+            size={"xs"}
+            disabled={!isAuthenticated}
+            onClick={handleMarkAsCompletedClick}
+            className={
+              isCompleted ? "hover:bg-destructive/10" : "hover:bg-green-500/10"
+            }
+          >
+            {isCompleted ? (
+              <XCircle className="mr-2 h-4 w-4 text-red-500" />
+            ) : (
+              <CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />
+            )}
+            {isCompleted ? "Remove from Progress" : "Add to Progress"}
+          </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Mark challenge as complete or incomplete</p>
-          {!isAuthenticated && <p>**Must be logged in</p>}
+          <p>
+            {isCompleted
+              ? "Remove this challenge from your progress"
+              : "Mark this challenge as completed"}
+          </p>
+          {!isAuthenticated && (
+            <p className="text-sm text-yellow-500">*Must be logged in</p>
+          )}
         </TooltipContent>
       </Tooltip>
+
       <Tooltip>
         <TooltipTrigger asChild>
-          <div className="cursor-help">
-            <Button
-              variant={"outline"}
-              size={"xs"}
-              onClick={() => setIsSaveProgressDialogOpen(true)}
-              disabled={!isAuthenticated}
-            >
-              <Save className="mr-2 h-4 w-4" /> Save to cloud
-            </Button>
-          </div>
+          <Button
+            variant={"outline"}
+            size={"xs"}
+            onClick={() => setIsSaveProgressDialogOpen(true)}
+            disabled={!isAuthenticated}
+            className="hover:bg-blue-500/10"
+          >
+            <Save className="mr-2 h-4 w-4" /> Save to cloud
+          </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Save to the cloud - local saving is automatic</p>
-          {!isAuthenticated && <p>*Must be logged in to save</p>}
+          <p>Save your current progress to the cloud</p>
+          <p className="text-xs text-muted-foreground">
+            Local changes are saved automatically
+          </p>
+          {!isAuthenticated && (
+            <p className="text-sm text-yellow-500">*Must be logged in</p>
+          )}
         </TooltipContent>
       </Tooltip>
       <SaveProgressDialog
