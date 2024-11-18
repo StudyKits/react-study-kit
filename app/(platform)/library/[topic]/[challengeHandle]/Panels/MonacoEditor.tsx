@@ -219,7 +219,7 @@ function MonacoEditor() {
           variant="default"
           size="sm"
           onClick={() => sandpack.runSandpack()}
-          className="absolute bottom-6 right-6 z-[9999]"
+          className="absolute bottom-6 right-6 z-[100]"
         >
           <PlayIcon className="mr-2 h-4 w-4" />
           Run

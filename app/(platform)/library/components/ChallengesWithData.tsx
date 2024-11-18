@@ -12,7 +12,7 @@ import {
   useState,
 } from "react";
 
-import { CheckBadgeIcon } from "@heroicons/react/24/outline";
+import { CheckBadgeIcon, LockClosedIcon } from "@heroicons/react/24/outline";
 import { useMutation, useQuery } from "convex/react";
 import { MoreHorizontal } from "lucide-react";
 import { useRouter } from "next/navigation";
@@ -258,11 +258,38 @@ export default function ChallengesWithData(
             filteredData.map((challenge: Challenge) => (
               <div
                 key={challenge.id}
-                onClick={() =>
-                  router.push(`/library/${challenge.topic}/${challenge.handle}`)
-                }
-                className="flex h-32 cursor-pointer rounded-lg border bg-transparent p-4 hover:bg-secondary"
+                onClick={(e) => {
+                  if (challenge.accessLevel === "premium" && !isAuthenticated) {
+                    e.preventDefault();
+                    return;
+                  }
+                  router.push(
+                    `/library/${challenge.topic}/${challenge.handle}`,
+                  );
+                }}
+                className={cn(
+                  "relative flex h-32 cursor-pointer rounded-lg border bg-transparent p-4 hover:bg-secondary",
+                  challenge.accessLevel === "premium" &&
+                    !isAuthenticated &&
+                    "opacity-75",
+                  challenge.accessLevel === "premium" &&
+                    !isAuthenticated &&
+                    "cursor-not-allowed",
+                )}
               >
+                {challenge.accessLevel === "premium" && !isAuthenticated && (
+                  <div
+                    className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-background/80 backdrop-blur-[1px]"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="flex flex-col items-center gap-2">
+                      <LockClosedIcon className="h-6 w-6 text-primary" />
+                      <span className="text-sm font-semibold text-primary">
+                        Premium Challenge
+                      </span>
+                    </div>
+                  </div>
+                )}
                 <div className="flex w-12 items-start pt-1">
                   {challenge.isCompleted ? (
                     <CheckBadgeIcon

@@ -35,7 +35,7 @@ export default function ChallengesListButton({
           <List className="mr-2 h-4 w-4" /> Challenge list
         </Button>
       </DrawerTrigger>
-      <DrawerContent className="h-4/5">
+      <DrawerContent className="z-[101] h-4/5">
         <div className="flex h-full flex-col">
           <div className="flex-1 overflow-y-auto p-2">
             <ChallengesWithData />

@@ -3,6 +3,7 @@ import { memo } from "react";
 import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
 
+import SVGIcon from "@/components/SVGIcon";
 import { Badge } from "@/components/ui/badge";
 import {
   Card,
@@ -47,7 +48,10 @@ const Description = ({}: DescriptionProps) => {
   return (
     <Card className="flex size-full flex-col overflow-auto rounded-none">
       <CardHeader className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center gap-4">
+          <div className="flex items-center justify-center">
+            <SVGIcon name={topic} size={40} />
+          </div>
           <div>
             <CardTitle className="mb-2 flex items-center gap-2">
               {challengeData?.title}
