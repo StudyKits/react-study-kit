@@ -195,12 +195,7 @@ export const challengeConfiguration: ChallengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: [
-      "/Counter.tsx",
-      "/App.tsx",
-      "/App.test.tsx",
-      "/tailwind-config.ts",
-    ],
+    visibleFiles: ["/Counter.tsx"],
     activeFile: "/Counter.tsx",
     externalResources: ["https://cdn.tailwindcss.com"],
   },
