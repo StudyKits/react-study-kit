@@ -127,7 +127,7 @@
     "lint-staged": "^15.2.10",
     "postcss": "^8",
     "prettier": "^3.2.5",
-    "prettier-plugin-tailwindcss": "^0.6.6",
+    "prettier-plugin-tailwindcss": "^0.6.8",
     "rehype-external-links": "^3.0.0",
     "rehype-highlight": "^7.0.0",
     "remark-gfm": "^4.0.0",
