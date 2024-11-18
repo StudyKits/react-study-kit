@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import { useSandpack } from "@codesandbox/sandpack-react";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
-import { BookCheck, Save, Undo2 } from "lucide-react";
+import { CheckCircle2, Save, Undo2, XCircle } from "lucide-react";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 import { useLocalStorage } from "usehooks-ts";
@@ -13,6 +13,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { challengesList } from "@/content/challenges/challengesList";
 import { api } from "@/convex/_generated/api";
 import { SandpackBundlerFiles, TopicHandle } from "@/lib/types";
 
@@ -62,13 +63,24 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
   };
 
   const handleReset = async () => {
-    const configModule = await import(
-      `../../../../../content/challenges/${challengeTopic}/${challengeHandle}/starterCode`
+    const challengeData = challengesList.find(
+      (c) => c.handle === challengeHandle,
     );
-    const defaultConfig = configModule.default;
+
+    if (!challengeData?.fileName) {
+      throw new Error(
+        `Challenge ${challengeHandle} not found or missing fileName`,
+      );
+    }
+
+    const challengeModule = await import(
+      `../../../../../content/challenges/${challengeData.fileName}`
+    );
+    const defaultConfig = challengeModule.challengeConfiguration;
 
     sandpack.updateFile(defaultConfig.files);
-    toast.success(`Code playground reset to default`);
+    setValue({}); // Reset local storage as well
+    toast.success(`Code playground reset`);
   };
 
   return (
@@ -99,14 +111,18 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
               disabled={!isAuthenticated}
               onClick={handleMarkAsCompletedClick}
             >
-              <BookCheck className="mr-2 h-4 w-4" />{" "}
+              {isCompleted ? (
+                <XCircle className="mr-2 h-4 w-4 text-red-500" />
+              ) : (
+                <CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />
+              )}
               {isCompleted ? "Mark as Incomplete" : "Mark as Completed"}
             </Button>
           </div>
         </TooltipTrigger>
         <TooltipContent>
-          <p>Ability to mark as complete or incomplete</p>
-          {!isAuthenticated && <p>**Must be logged in to mark complete</p>}
+          <p>Mark challenge as complete or incomplete</p>
+          {!isAuthenticated && <p>**Must be logged in</p>}
         </TooltipContent>
       </Tooltip>
       <Tooltip>
