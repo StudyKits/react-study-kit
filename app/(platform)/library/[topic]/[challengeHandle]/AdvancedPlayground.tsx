@@ -6,14 +6,16 @@ import React, {
   useEffect,
   useMemo,
   useReducer,
+  useRef,
   useState,
 } from "react";
 
 import {
+  Columns2,
   GripVertical,
+  MoreVertical,
   Plus,
-  SquareSplitHorizontal,
-  SquareSplitVertical,
+  Rows2,
   SquareX,
   X,
 } from "lucide-react";
@@ -21,6 +23,12 @@ import { DndProvider, useDrag, useDrop } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   ResizableHandle,
   ResizablePanel,
@@ -35,10 +43,10 @@ import {
 
 import { useLayout } from "./LayoutContext";
 import Challenges from "./Panels/Challenges";
-import CodeEditor from "./Panels/CodeEditor";
 import ConsoleFeed from "./Panels/ConsoleFeed";
 import Description from "./Panels/Description";
 import FileExplorer from "./Panels/FileExplorer";
+import MonacoEditor from "./Panels/MonacoEditor";
 import Notes from "./Panels/Notes";
 import Preview from "./Panels/Preview";
 import SavedCode from "./Panels/SavedCode";
@@ -388,6 +396,25 @@ function updateTabLanguage(
   };
 }
 
+function useElementWidth(ref: React.RefObject<HTMLElement>) {
+  const [width, setWidth] = useState(0);
+
+  useEffect(() => {
+    if (!ref.current) return;
+
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        setWidth(entry.contentRect.width);
+      }
+    });
+
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return width;
+}
+
 function PanelComponent({ panel }: { panel: Panel }) {
   const { dispatch } = useContext(WorkspaceContext)!;
   const [showAddTabPanel, setShowAddTabPanel] = useState(false);
@@ -406,6 +433,9 @@ function PanelComponent({ panel }: { panel: Panel }) {
       }
     },
   });
+
+  const containerRef = useRef<HTMLDivElement>(null);
+  const containerWidth = useElementWidth(containerRef);
 
   const handleSplitPanel = (direction: PanelType) => {
     dispatch({
@@ -460,7 +490,7 @@ function PanelComponent({ panel }: { panel: Panel }) {
         className="m-0 flex size-full flex-col"
         onValueChange={handleTabChange}
       >
-        <div className="flex w-full bg-card">
+        <div ref={containerRef} className="flex w-full bg-card">
           <div className="flex-shrink-0">
             <Tooltip>
               <TooltipTrigger asChild>
@@ -485,44 +515,78 @@ function PanelComponent({ panel }: { panel: Panel }) {
             )}
           </TabsList>
           <div className="flex-shrink-0">
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => handleSplitPanel("vertical")}
-                >
-                  <SquareSplitVertical className="h-4 w-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Split panel vertically</p>
-              </TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  onClick={() => handleSplitPanel("horizontal")}
-                >
-                  <SquareSplitHorizontal className="h-4 w-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Split panel horizontally</p>
-              </TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="ghost" size="icon" onClick={handleClosePanel}>
-                  <SquareX className="h-4 w-4" />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                <p>Close panel</p>
-              </TooltipContent>
-            </Tooltip>
+            {containerWidth > 200 ? (
+              <div className="flex">
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleSplitPanel("vertical")}
+                    >
+                      <Rows2 className="h-4 w-4" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Split panel vertically</p>
+                  </TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleSplitPanel("horizontal")}
+                    >
+                      <Columns2 className="h-4 w-4" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Split panel horizontally</p>
+                  </TooltipContent>
+                </Tooltip>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={handleClosePanel}
+                    >
+                      <SquareX className="h-4 w-4" />
+                    </Button>
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Close panel</p>
+                  </TooltipContent>
+                </Tooltip>
+              </div>
+            ) : (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <MoreVertical className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem
+                    onClick={() => handleSplitPanel("vertical")}
+                  >
+                    <Rows2 className="mr-2 h-4 w-4" />
+                    Split Vertically
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => handleSplitPanel("horizontal")}
+                  >
+                    <Columns2 className="mr-2 h-4 w-4" />
+                    Split Horizontally
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleClosePanel}>
+                    <SquareX className="mr-2 h-4 w-4" />
+                    Close Panel
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            )}
           </div>
         </div>
 
@@ -530,31 +594,119 @@ function PanelComponent({ panel }: { panel: Panel }) {
           <div className="flex-grow overflow-auto rounded-b-lg border">
             <div className="flex h-full flex-col items-center gap-4 p-4">
               <h2 className="text-lg font-semibold">Add a new tab</h2>
-              <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-                <Button onClick={() => handleAddTab("editor")}>Editor</Button>
-                <Button onClick={() => handleAddTab("preview")}>Preview</Button>
-                <Button onClick={() => handleAddTab("console")}>Console</Button>
-                <Button onClick={() => handleAddTab("whiteboard")}>
-                  Whiteboard
-                </Button>
-                <Button onClick={() => handleAddTab("description")}>
-                  Description
-                </Button>
-                <Button onClick={() => handleAddTab("solutions")}>
-                  Solutions
-                </Button>
-                <Button onClick={() => handleAddTab("challenges")}>
-                  Challenges
-                </Button>
-                <Button onClick={() => handleAddTab("file-explorer")}>
-                  File Explorer
-                </Button>
-                <Button onClick={() => handleAddTab("notes")}>Notes</Button>
-                <Button onClick={() => handleAddTab("saved-code")}>
-                  Saved Code
-                </Button>
-                <Button onClick={() => handleAddTab("tests")}>Tests</Button>
-              </div>
+              {containerWidth < 400 ? (
+                // Compact list view for small screens
+                <div className="w-full space-y-2">
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("editor")}
+                  >
+                    Editor
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("preview")}
+                  >
+                    Preview
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("console")}
+                  >
+                    Console
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("whiteboard")}
+                  >
+                    Whiteboard
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("description")}
+                  >
+                    Description
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("solutions")}
+                  >
+                    Solutions
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("challenges")}
+                  >
+                    Challenges
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("file-explorer")}
+                  >
+                    File Explorer
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("notes")}
+                  >
+                    Notes
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("saved-code")}
+                  >
+                    Saved Code
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full justify-start"
+                    onClick={() => handleAddTab("tests")}
+                  >
+                    Tests
+                  </Button>
+                </div>
+              ) : (
+                // Original grid view for larger screens
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+                  <Button onClick={() => handleAddTab("editor")}>Editor</Button>
+                  <Button onClick={() => handleAddTab("preview")}>
+                    Preview
+                  </Button>
+                  <Button onClick={() => handleAddTab("console")}>
+                    Console
+                  </Button>
+                  <Button onClick={() => handleAddTab("whiteboard")}>
+                    Whiteboard
+                  </Button>
+                  <Button onClick={() => handleAddTab("description")}>
+                    Description
+                  </Button>
+                  <Button onClick={() => handleAddTab("solutions")}>
+                    Solutions
+                  </Button>
+                  <Button onClick={() => handleAddTab("challenges")}>
+                    Challenges
+                  </Button>
+                  <Button onClick={() => handleAddTab("file-explorer")}>
+                    File Explorer
+                  </Button>
+                  <Button onClick={() => handleAddTab("notes")}>Notes</Button>
+                  <Button onClick={() => handleAddTab("saved-code")}>
+                    Saved Code
+                  </Button>
+                  <Button onClick={() => handleAddTab("tests")}>Tests</Button>
+                </div>
+              )}
             </div>
           </div>
         ) : (
@@ -628,7 +780,7 @@ function TabContent({ tabId }: { tabId: string }) {
 
   switch (tab?.contentType) {
     case "editor":
-      return <CodeEditor />;
+      return <MonacoEditor />;
     case "preview":
       return <Preview />;
     case "console":
@@ -660,10 +812,14 @@ function renderLayout(layout: Panel): React.ReactNode {
   }
 
   return (
-    <ResizablePanelGroup direction={layout.type}>
+    <ResizablePanelGroup direction={layout.type} className="min-h-0">
       {layout.children.map((child, index) => (
         <React.Fragment key={child.id}>
-          <ResizablePanel className={"rounded-lg"}>
+          <ResizablePanel
+            className="rounded-lg"
+            minSize={15}
+            defaultSize={100 / layout.children.length}
+          >
             {renderLayout(child as Panel)}
           </ResizablePanel>
           {index < layout.children.length - 1 && (
@@ -691,27 +847,33 @@ function findTabById(layout: Panel, tabId: string): Tab | null {
 
 export function AdvancedPlayground() {
   const { layout } = useLayout();
-  const [state, dispatch] = useReducer(workspaceReducer, {
-    layout: createPresetLayout(layout),
-    tabContents: new Map(),
-    editorTheme: "vs-dark",
-  });
-  const contextValue = useMemo(() => ({ state, dispatch }), [state]);
 
-  useEffect(() => {
+  // Initialize state by checking localStorage first
+  const initialState = useMemo(() => {
     const savedState = localStorage.getItem("workspaceState");
     if (savedState) {
-      const parsedState = JSON.parse(savedState);
-      dispatch({
-        type: "LOAD_WORKSPACE",
-        payload: {
+      try {
+        const parsedState = JSON.parse(savedState);
+        return {
           ...parsedState,
           tabContents: new Map(Object.entries(parsedState.tabContents)),
-        },
-      });
+        };
+      } catch (error) {
+        console.error("Error loading workspace state:", error);
+      }
     }
-  }, []);
+    // Fall back to default state if no saved state exists
+    return {
+      layout: createPresetLayout(layout),
+      tabContents: new Map(),
+      editorTheme: "vs-dark",
+    };
+  }, []); // Empty dependency array as this should only run once
 
+  const [state, dispatch] = useReducer(workspaceReducer, initialState);
+  const contextValue = useMemo(() => ({ state, dispatch }), [state]);
+
+  // Save state changes to localStorage
   useEffect(() => {
     localStorage.setItem(
       "workspaceState",
@@ -722,18 +884,24 @@ export function AdvancedPlayground() {
     );
   }, [state]);
 
+  // Only update layout when preset changes and no saved state exists
   useEffect(() => {
-    dispatch({
-      type: "SET_LAYOUT",
-      payload: { layout: createPresetLayout(layout) },
-    });
+    const savedState = localStorage.getItem("workspaceState");
+    if (!savedState) {
+      dispatch({
+        type: "SET_LAYOUT",
+        payload: { layout: createPresetLayout(layout) },
+      });
+    }
   }, [layout]);
 
   return (
     <DndProvider backend={HTML5Backend}>
       <WorkspaceContext.Provider value={contextValue}>
-        <div className="flex h-full w-full flex-col bg-background text-foreground">
-          <div className="flex-grow gap-2">{renderLayout(state.layout)}</div>
+        <div className="flex h-full w-full flex-col overflow-hidden bg-background text-foreground">
+          <div className="flex-grow overflow-hidden">
+            {renderLayout(state.layout)}
+          </div>
         </div>
       </WorkspaceContext.Provider>
     </DndProvider>

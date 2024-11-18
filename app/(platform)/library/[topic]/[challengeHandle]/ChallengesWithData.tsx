@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 
-import { CheckBadgeIcon } from "@heroicons/react/24/outline";
+import { CheckBadgeIcon, LockClosedIcon } from "@heroicons/react/24/outline";
 import { useQuery } from "convex/react";
 import { MoreHorizontal } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
@@ -132,11 +132,36 @@ export default function ChallengesWithData() {
           filteredData.map((challenge: Challenge) => (
             <div
               key={challenge.id}
-              onClick={() =>
-                router.push(`/library/${challenge.topic}/${challenge.handle}`)
-              }
-              className="flex cursor-pointer rounded-lg border bg-transparent p-2 hover:bg-secondary"
+              onClick={(e) => {
+                if (challenge.accessLevel === "premium" && !convexUser) {
+                  e.preventDefault();
+                  return;
+                }
+                router.push(`/library/${challenge.topic}/${challenge.handle}`);
+              }}
+              className={cn(
+                "group relative flex cursor-pointer rounded-lg border bg-transparent p-2 hover:bg-secondary",
+                challenge.accessLevel === "premium" &&
+                  !convexUser &&
+                  "opacity-75",
+                challenge.accessLevel === "premium" &&
+                  !convexUser &&
+                  "cursor-not-allowed",
+              )}
             >
+              {challenge.accessLevel === "premium" && !convexUser && (
+                <div
+                  className="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-background/80 backdrop-blur-[1px]"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex flex-col items-center gap-2">
+                    <LockClosedIcon className="h-6 w-6 text-primary" />
+                    <span className="text-sm font-semibold text-primary">
+                      Premium Challenge
+                    </span>
+                  </div>
+                </div>
+              )}
               <div className="flex w-12 items-center">
                 {challenge.isCompleted ? (
                   <CheckBadgeIcon
@@ -149,7 +174,9 @@ export default function ChallengesWithData() {
                 )}
               </div>
               <div className="flex-1 flex-col">
-                <div className="text-lg font-bold">{challenge.title}</div>
+                <div className="flex items-center gap-2">
+                  <span className="text-lg font-bold">{challenge.title}</span>
+                </div>
                 <p className="text-sm text-gray-400">{challenge.description}</p>
                 <div className="mt-2 flex items-center gap-4">
                   <SVGIcon name={challenge.topic} size={20} />

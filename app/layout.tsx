@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
+import { TimerProvider } from "@/components/AppTimerContext";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { siteConfig } from "@/config/site";
@@ -81,14 +82,16 @@ export default function RootLayout({
               closeButton
               richColors
               position="bottom-right"
-              toastOptions={{
-                unstyled: false,
-                classNames: {
-                  description: "text-red-400",
-                  actionButton: "bg-zinc-400",
-                  cancelButton: "bg-orange-400",
-                },
-              }}
+              toastOptions={
+                {
+                  //  unstyled: false,
+                  // classNames: {
+                  //   description: "text-secondary",
+                  //   actionButton: "bg-zinc-400",
+                  //   cancelButton: "bg-orange-400",
+                  // },
+                }
+              }
             />
             <ThemeProvider
               attribute="class"
@@ -96,7 +99,9 @@ export default function RootLayout({
               enableSystem
               disableTransitionOnChange
             >
-              <TooltipProvider>{children}</TooltipProvider>
+              <TooltipProvider>
+                <TimerProvider>{children}</TimerProvider>
+              </TooltipProvider>
             </ThemeProvider>
           </ConvexClientProvider>
         </body>

@@ -5,6 +5,7 @@ import { sandpackDark } from "@codesandbox/sandpack-themes";
 import { useParams } from "next/navigation";
 import { toast } from "sonner";
 
+import { challengesList } from "@/content/challenges/challengesList";
 import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
 import { isEmptyObject } from "@/lib/utils";
 
@@ -26,9 +27,9 @@ const sandpackClassnameOverrides = {
 const SandpackProviderWrapper = ({
   children,
 }: SandpackProviderWrapperProps) => {
-  const { topic, challenge } = useParams<{
+  const { topic, challengeHandle } = useParams<{
     topic: TopicHandle;
-    challenge: string;
+    challengeHandle: string;
   }>();
   const [defaultConfig, setDefaultConfig] =
     useState<ChallengeConfiguration | null>(null);
@@ -38,9 +39,17 @@ const SandpackProviderWrapper = ({
   useEffect(() => {
     async function fetchChallengeConfig() {
       try {
+        const challengeData = challengesList.find(
+          (c) => c.handle === challengeHandle,
+        );
+        if (!challengeData || !challengeData.fileName) {
+          throw new Error(
+            `Challenge ${challengeHandle} not found or missing fileName`,
+          );
+        }
+
         const autosavedCodeData =
-          localStorage.getItem(`${topic}:${challenge}`) ?? "";
-        ``;
+          localStorage.getItem(`${topic}:${challengeHandle}`) ?? "";
 
         // Check if empty so not to load empty config
         const checkAutoSavedCodeData =
@@ -51,9 +60,9 @@ const SandpackProviderWrapper = ({
           : undefined;
 
         const configModule = await import(
-          `../../../../../content/challenges/${topic}/${challenge}/starterCode`
+          `../../../../../content/challenges/${challengeData.fileName}`
         );
-        const defaultConfig = configModule.default;
+        const defaultConfig = configModule.challengeConfiguration;
 
         setDefaultConfig(defaultConfig);
 
@@ -71,9 +80,9 @@ const SandpackProviderWrapper = ({
     }
 
     fetchChallengeConfig();
-  }, [challenge, topic]);
+  }, [challengeHandle, topic]);
 
-  const loading = !(defaultConfig && challenge && topic);
+  const loading = !(defaultConfig && challengeHandle && topic);
   if (loading) {
     return <Loading title="code playground" />;
   }

@@ -21,12 +21,12 @@ import { getTitleByHandle, topicFormattedNameMap } from "@/lib/utils";
 interface BreadcrumbsProps {}
 
 export function Breadcrumbs({}: BreadcrumbsProps) {
-  const { topic, challenge } = useParams<{
+  const { topic, challengeHandle } = useParams<{
     topic: TopicHandle;
-    challenge: string;
+    challengeHandle: string;
   }>();
 
-  const challengeTitle = getTitleByHandle(challenge);
+  const challengeTitle = getTitleByHandle(challengeHandle);
 
   return (
     <Breadcrumb>

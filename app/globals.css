@@ -107,3 +107,7 @@
 canvas.react-confetti {
   @apply h-full w-full; /* Ensure it covers the full viewport */
 }
+
+.excalidraw .sidebar-trigger {
+  display: none !important;
+}

@@ -52,9 +52,9 @@ interface CustomProps {
 }
 
 export default function Custom({ defaultTabs = [] }: CustomProps) {
-  const { topic, challenge } = useParams<{
+  const { topic, challengeHandle } = useParams<{
     topic: TopicHandle;
-    challenge: string;
+    challengeHandle: string;
   }>();
 
   const tabsList: Tab[] = [

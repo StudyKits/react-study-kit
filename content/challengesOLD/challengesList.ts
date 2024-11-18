@@ -1,0 +1,58 @@
+export const challengesList = [
+  {
+    id: 1,
+    description:
+      "This is a easy dificulty test challenge to test the file explorer component.",
+    difficulty: "easy",
+    handle: "test-file-easy",
+    fileName: "react-test-file-easy",
+    title: "Test File Easy",
+    topic: "react",
+    lastUpdated: "11/17/2024",
+    tags: ["react", "test", "file", "component"],
+    accessLevel: "free",
+    status: "active",
+  },
+  {
+    id: 2,
+    description:
+      "This is a medium difficulty test challenge to test the file explorer component.",
+    difficulty: "medium",
+    handle: "test-file-medium",
+    fileName: "react-test-file-medium",
+    title: "Test File Medium",
+    topic: "react",
+    lastUpdated: "11/17/2024",
+    tags: ["react", "test", "file", "component"],
+    accessLevel: "premium",
+    status: "active",
+  },
+  {
+    id: 3,
+    description:
+      "This is a hard difficulty test challenge to test the file explorer component.",
+    difficulty: "hard",
+    handle: "test-file-hard",
+    fileName: "react-test-file-hard",
+    title: "Test File Hard",
+    topic: "react",
+    lastUpdated: "11/17/2024",
+    tags: ["react", "test", "file", "component"],
+    accessLevel: "premium",
+    status: "active",
+  },
+  {
+    id: 4,
+    description:
+      "This is an acrhived test challenge to test the file explorer component.",
+    difficulty: "medium",
+    handle: "test-file-archived",
+    fileName: "react-test-file-archived",
+    title: "Test File Archived",
+    topic: "react",
+    lastUpdated: "11/17/2024",
+    tags: ["react", "test", "file", "component"],
+    accessLevel: "premium",
+    status: "active",
+  },
+];
