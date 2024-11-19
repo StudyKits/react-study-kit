@@ -12,6 +12,7 @@ export const challengesList = [
     tags: ["react", "counter", "buttons", "component"],
     accessLevel: "free",
     status: "active",
+    points: 5,
   },
   {
     id: 2,
@@ -26,6 +27,7 @@ export const challengesList = [
     tags: ["react", "toggle", "switch", "state"],
     accessLevel: "premium",
     status: "active",
+    points: 10,
   },
   {
     id: 3,
@@ -40,6 +42,7 @@ export const challengesList = [
     tags: ["javascript", "string", "reverse", "console"],
     accessLevel: "free",
     status: "active",
+    points: 5,
   },
   {
     id: 4,
@@ -54,6 +57,7 @@ export const challengesList = [
     tags: ["javascript", "api", "fetch", "data"],
     accessLevel: "premium",
     status: "active",
+    points: 10,
   },
   {
     id: 5,
@@ -68,6 +72,7 @@ export const challengesList = [
     tags: ["typescript", "interface", "user", "profile"],
     accessLevel: "free",
     status: "active",
+    points: 5,
   },
   {
     id: 6,
@@ -82,6 +87,7 @@ export const challengesList = [
     tags: ["typescript", "utility", "optional", "properties"],
     accessLevel: "premium",
     status: "active",
+    points: 10,
   },
   {
     id: 7,
@@ -95,6 +101,7 @@ export const challengesList = [
     tags: ["css", "flexbox", "navbar", "responsive"],
     accessLevel: "free",
     status: "active",
+    points: 5,
   },
   {
     id: 8,
@@ -108,6 +115,7 @@ export const challengesList = [
     tags: ["css", "grid", "gallery", "responsive"],
     accessLevel: "premium",
     status: "active",
+    points: 10,
   },
   {
     id: 9,
@@ -121,6 +129,7 @@ export const challengesList = [
     tags: ["html", "form", "contact", "semantic"],
     accessLevel: "free",
     status: "inactive",
+    points: 5,
   },
   {
     id: 10,
@@ -134,6 +143,7 @@ export const challengesList = [
     tags: ["html", "layout", "blog", "semantic"],
     accessLevel: "premium",
     status: "inactive",
+    points: 10,
   },
   {
     id: 11,
@@ -148,6 +158,7 @@ export const challengesList = [
     tags: ["react", "table", "dynamic", "data"],
     accessLevel: "premium",
     status: "active",
+    points: 15,
   },
   {
     id: 12,
@@ -162,5 +173,6 @@ export const challengesList = [
     tags: ["javascript", "debounce", "search", "input"],
     accessLevel: "premium",
     status: "active",
+    points: 15,
   },
 ];

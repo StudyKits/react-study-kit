@@ -48,7 +48,7 @@ const Solutions = ({}: SolutionsProps) => {
   });
 
   return (
-    <Card className="flex size-full flex-col overflow-auto rounded-none">
+    <Card className="flex size-full flex-col overflow-auto rounded-none border-none bg-card">
       <CardHeader>
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between">

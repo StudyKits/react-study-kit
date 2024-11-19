@@ -58,7 +58,7 @@ const ConsoleFeed: React.FC<ConsoleFeedProps> = () => {
   );
 
   return (
-    <Card className="flex h-full flex-col rounded-none">
+    <Card className="flex h-full flex-col rounded-none border-none bg-card">
       <div className="flex items-center gap-2 p-1">
         <Tooltip>
           <TooltipTrigger asChild>

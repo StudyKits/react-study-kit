@@ -137,3 +137,16 @@ export interface FindTheBugQuestion {
 export type TopicColors = {
   [key: string]: string;
 };
+
+export type TabContentType =
+  | "editor"
+  | "preview"
+  | "console"
+  | "whiteboard"
+  | "description"
+  | "solutions"
+  | "notes"
+  | "challenges"
+  | "file-explorer"
+  | "saved-code"
+  | "tests";

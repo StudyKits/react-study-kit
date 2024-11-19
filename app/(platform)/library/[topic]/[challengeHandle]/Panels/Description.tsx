@@ -49,13 +49,13 @@ const Description = ({}: DescriptionProps) => {
   });
 
   return (
-    <Card className="flex size-full flex-col overflow-auto rounded-none">
+    <Card className="flex size-full flex-col overflow-auto rounded-none border-none">
       <CardHeader>
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-4">
-              <div className="flex items-center justify-center">
-                <SVGIcon name={topic} size={40} />
+              <div className="flex items-center justify-center align-middle">
+                <SVGIcon name={topic} size={70} />
               </div>
               <div>
                 <CardTitle className="mb-2 flex items-center gap-2">
@@ -101,7 +101,7 @@ const Description = ({}: DescriptionProps) => {
           </div>
         </div>
       </CardHeader>
-      <CardContent className="flex size-full">
+      <CardContent className="flex size-full flex-col space-y-6">
         <DescriptionComponent />
       </CardContent>
     </Card>
