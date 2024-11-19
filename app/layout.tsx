@@ -10,8 +10,6 @@ import { ConvexClientProvider } from "@/providers/convex-client-provider";
 import { PHProvider } from "@/providers/posthog-client-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 
-import "github-markdown-css/github-markdown-dark.css";
-import "highlight.js/styles/github-dark.css";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -95,7 +93,6 @@ export default function RootLayout({
             <ThemeProvider
               attribute="class"
               defaultTheme="dark"
-              enableSystem
               disableTransitionOnChange
             >
               <TooltipProvider>

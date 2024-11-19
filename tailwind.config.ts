@@ -143,6 +143,7 @@ const config = {
     require("@tailwindcss/forms"),
     require("@tailwindcss/typography"),
   ],
+  safelist: ["dark"],
 } satisfies Config;
 
 export default config;
