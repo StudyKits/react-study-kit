@@ -84,7 +84,7 @@ const CodeEditor = ({}: CodeEditorProps) => {
   };
 
   return (
-    <Card className="flex size-full flex-col rounded-none">
+    <Card className="flex size-full flex-col rounded-none border-none bg-card">
       <div className="flex justify-between space-x-2 border-b-2">
         <div className="flex overflow-x-auto">
           {Object.keys(files)

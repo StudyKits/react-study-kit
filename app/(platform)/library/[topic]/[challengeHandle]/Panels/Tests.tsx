@@ -8,9 +8,9 @@ interface TestsProps {}
 
 const Tests = ({}: TestsProps) => {
   return (
-    <Card className="flex h-full items-center justify-center rounded-none">
+    <Card className="flex h-full items-center justify-center rounded-none border-none bg-card">
       <SandpackTests
-        className="h-full w-full"
+        className="h-full w-full bg-card"
         hideTestsAndSupressLogs={false}
         verbose={true}
         watchMode={false}

@@ -19,9 +19,9 @@ const sandpackClassnameOverrides = {
   "sp-code-editor": "!bg-secondary !size-full",
   "sp-wrapper": "!size-full sm:!h-100vh",
   "sp-layout": "!bg-inherit !border-none !size-full",
-  "sp-navigator": "!h-10",
+  "sp-navigator": "!h-10 bg-card",
   "sp-input": "!h-6 !rounded",
-  "sp-preview": "!size-full",
+  "sp-preview": "!size-full bg-card",
 };
 
 const SandpackProviderWrapper = ({

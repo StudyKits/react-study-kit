@@ -41,6 +41,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
+import { AddTabPanel } from "./components/AddTabPanel";
 import { useLayout } from "./LayoutContext";
 import Challenges from "./Panels/Challenges";
 import ConsoleFeed from "./Panels/ConsoleFeed";
@@ -592,122 +593,10 @@ function PanelComponent({ panel }: { panel: Panel }) {
 
         {showAddTabPanel || panel.children.length === 0 ? (
           <div className="flex-grow overflow-auto rounded-b-lg border">
-            <div className="flex h-full flex-col items-center gap-4 p-4">
-              <h2 className="text-lg font-semibold">Add a new tab</h2>
-              {containerWidth < 400 ? (
-                // Compact list view for small screens
-                <div className="w-full space-y-2">
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("editor")}
-                  >
-                    Editor
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("preview")}
-                  >
-                    Preview
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("console")}
-                  >
-                    Console
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("whiteboard")}
-                  >
-                    Whiteboard
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("description")}
-                  >
-                    Description
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("solutions")}
-                  >
-                    Solutions
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("challenges")}
-                  >
-                    Challenges
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("file-explorer")}
-                  >
-                    File Explorer
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("notes")}
-                  >
-                    Notes
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("saved-code")}
-                  >
-                    Saved Code
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="w-full justify-start"
-                    onClick={() => handleAddTab("tests")}
-                  >
-                    Tests
-                  </Button>
-                </div>
-              ) : (
-                // Original grid view for larger screens
-                <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-                  <Button onClick={() => handleAddTab("editor")}>Editor</Button>
-                  <Button onClick={() => handleAddTab("preview")}>
-                    Preview
-                  </Button>
-                  <Button onClick={() => handleAddTab("console")}>
-                    Console
-                  </Button>
-                  <Button onClick={() => handleAddTab("whiteboard")}>
-                    Whiteboard
-                  </Button>
-                  <Button onClick={() => handleAddTab("description")}>
-                    Description
-                  </Button>
-                  <Button onClick={() => handleAddTab("solutions")}>
-                    Solutions
-                  </Button>
-                  <Button onClick={() => handleAddTab("challenges")}>
-                    Challenges
-                  </Button>
-                  <Button onClick={() => handleAddTab("file-explorer")}>
-                    File Explorer
-                  </Button>
-                  <Button onClick={() => handleAddTab("notes")}>Notes</Button>
-                  <Button onClick={() => handleAddTab("saved-code")}>
-                    Saved Code
-                  </Button>
-                  <Button onClick={() => handleAddTab("tests")}>Tests</Button>
-                </div>
-              )}
-            </div>
+            <AddTabPanel
+              containerWidth={containerWidth}
+              onAddTab={handleAddTab}
+            />
           </div>
         ) : (
           <div className="flex-grow overflow-auto">

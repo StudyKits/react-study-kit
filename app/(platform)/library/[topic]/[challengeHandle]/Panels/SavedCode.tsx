@@ -69,7 +69,7 @@ export default function SavedCode({}: SavedCodeProps) {
 
   return (
     <>
-      <Card className="flex size-full items-center justify-center rounded-none">
+      <Card className="flex size-full items-center justify-center rounded-none border-none bg-card">
         {isAuthenticated ? (
           <div className="flex size-full gap-4">
             {userSubmissions.length > 0 ? (
@@ -136,7 +136,9 @@ export default function SavedCode({}: SavedCodeProps) {
                 </div>
               </div>
             ) : (
-              <div className="flex-1 text-center">No saved code found</div>
+              <div className="flex flex-1 items-center justify-center text-lg">
+                No saved code found
+              </div>
             )}
           </div>
         ) : (
