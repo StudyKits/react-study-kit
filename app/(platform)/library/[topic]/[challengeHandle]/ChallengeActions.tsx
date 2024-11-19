@@ -118,14 +118,14 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
             ) : (
               <CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />
             )}
-            {isCompleted ? "Remove from Progress" : "Add to Progress"}
+            {isCompleted ? "Mark as Incomplete" : "Mark as Complete"}
           </Button>
         </TooltipTrigger>
         <TooltipContent>
           <p>
             {isCompleted
-              ? "Remove this challenge from your progress"
-              : "Mark this challenge as completed"}
+              ? "Mark this challenge as incomplete"
+              : "Mark this challenge as complete"}
           </p>
           {!isAuthenticated && (
             <p className="text-sm text-yellow-500">*Must be logged in</p>

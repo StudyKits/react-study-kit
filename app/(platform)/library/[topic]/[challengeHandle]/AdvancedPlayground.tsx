@@ -592,7 +592,7 @@ function PanelComponent({ panel }: { panel: Panel }) {
         </div>
 
         {showAddTabPanel || panel.children.length === 0 ? (
-          <div className="flex-grow overflow-auto rounded-b-lg border">
+          <div className="flex-grow overflow-auto rounded-lg border-none bg-card">
             <AddTabPanel
               containerWidth={containerWidth}
               onAddTab={handleAddTab}
