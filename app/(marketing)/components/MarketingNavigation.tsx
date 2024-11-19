@@ -8,6 +8,7 @@ import { Menu } from "lucide-react";
 import Link from "next/link";
 
 import { LogoIcon } from "@/components/LogoIcon";
+import { ModeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -251,9 +252,10 @@ export default function MarketingNavigation() {
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
+        <div className="hidden gap-2 lg:flex lg:flex-1 lg:justify-end">
+          <ModeToggle />
           <Authenticated>
-            <UserButton afterSignOutUrl="/" />
+            <UserButton />
           </Authenticated>
           <Unauthenticated>
             <SignInButton mode="modal">

@@ -103,9 +103,9 @@ export default function Footer() {
                   }}
                 />
               </Link>
-              <span className="ml-2 font-bold text-white">ReactStudyKit</span>
+              <span className="ml-2 font-bold">ReactStudyKit</span>
             </div>
-            <p className="text-sm leading-6 text-gray-300">
+            <p className="text-sm leading-6">
               A collection of flashcards, challenges, and resources to stay
               sharp with React.
             </p>
@@ -114,7 +114,7 @@ export default function Footer() {
                 <a
                   key={item.name}
                   href={item.href}
-                  className="text-gray-500 hover:text-primary"
+                  className="hover:text-primary"
                 >
                   <span className="sr-only">{item.name}</span>
                   <item.icon aria-hidden="true" className="h-6 w-6" />
@@ -133,7 +133,7 @@ export default function Footer() {
                     <li key={item.name}>
                       <a
                         href={item.href}
-                        className="text-sm leading-6 text-gray-300 hover:text-primary"
+                        className="text-sm leading-6 hover:text-primary"
                       >
                         {item.name}
                       </a>
@@ -150,7 +150,7 @@ export default function Footer() {
                     <li key={item.name}>
                       <a
                         href={item.href}
-                        className="text-sm leading-6 text-gray-300 hover:text-primary"
+                        className="text-sm leading-6 hover:text-primary"
                       >
                         {item.name}
                       </a>
@@ -169,7 +169,7 @@ export default function Footer() {
                     <li key={item.name}>
                       <a
                         href={item.href}
-                        className="text-sm leading-6 text-gray-300 hover:text-primary"
+                        className="text-sm leading-6 hover:text-primary"
                       >
                         {item.name}
                       </a>
@@ -186,7 +186,7 @@ export default function Footer() {
                     <li key={item.name}>
                       <a
                         href={item.href}
-                        className="text-sm leading-6 text-gray-300 hover:text-primary"
+                        className="text-sm leading-6 hover:text-primary"
                       >
                         {item.name}
                       </a>
@@ -198,7 +198,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-16 border-t border-white/10 pt-8 sm:mt-20 lg:mt-24">
-          <p className="text-xs leading-5 text-gray-400">
+          <p className="text-xs leading-5">
             &copy; 2024 Study Kits LLC. All rights reserved.
           </p>
         </div>
