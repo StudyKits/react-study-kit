@@ -41,8 +41,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 
-import { AddTabPanel } from "./components/AddTabPanel";
 import { useLayout } from "./LayoutContext";
+import { AddTabPanel } from "./Panels/AddTab";
 import Challenges from "./Panels/Challenges";
 import ConsoleFeed from "./Panels/ConsoleFeed";
 import Description from "./Panels/Description";
