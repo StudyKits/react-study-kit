@@ -64,6 +64,8 @@
     "@tiptap/pm": "^2.5.7",
     "@tiptap/react": "^2.4.0",
     "@tiptap/starter-kit": "^2.9.1",
+    "@types/canvas-confetti": "^1.6.4",
+    "canvas-confetti": "^1.9.3",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.1.1",
     "console-feed": "^3.6.0",

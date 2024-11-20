@@ -16,6 +16,7 @@ import {
 import { challengesList } from "@/content/challenges/challengesList";
 import { api } from "@/convex/_generated/api";
 import { SandpackBundlerFiles, TopicHandle } from "@/lib/types";
+import { sideCannons } from "@/lib/utils";
 
 import { SaveProgressDialog } from "./SaveProgress";
 
@@ -51,7 +52,7 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
 
     if (isCompleted) {
       await markAsIncomplete({ challengeHandle, challengeTopic });
-      toast.success("Challenge marked as incomplete");
+      toast.error("Challenge marked as incomplete");
       return;
     }
 
@@ -59,6 +60,7 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
       challengeHandle,
       challengeTopic,
     });
+    sideCannons();
     toast.success("Challenge marked as complete");
   };
 
