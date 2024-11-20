@@ -3,7 +3,6 @@
 import { useCallback, useMemo, useState } from "react";
 
 import { BookOpen, HelpCircle, Trophy } from "lucide-react";
-import Confetti from "react-confetti";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -39,7 +38,6 @@ export default function Component() {
   const [score, setScore] = useState(0);
   const [selectedTopic, setSelectedTopic] = useState<string>("all");
   const [userAnswers, setUserAnswers] = useState<string[]>([]);
-  const [showConfetti, setShowConfetti] = useState(false);
   const [isReviewMode, setIsReviewMode] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isGameComplete, setIsGameComplete] = useState(false);
@@ -60,10 +58,6 @@ export default function Component() {
     setUserAnswers([...userAnswers, selectedAnswer]);
     if (selectedAnswer === currentQuestion.correctAnswer) {
       setScore(score + 1);
-      if (userAnswers.length === currentQuestionIndex) {
-        setShowConfetti(true);
-        setTimeout(() => setShowConfetti(false), 3000);
-      }
     }
     setIsModalOpen(true);
   }, [
@@ -115,15 +109,6 @@ export default function Component() {
   return (
     <div className="flex h-full items-center justify-center bg-background p-4">
       <Card className="w-full max-w-2xl overflow-hidden bg-card">
-        {showConfetti && (
-          <Confetti
-            width={window.innerWidth}
-            height={window.innerHeight}
-            recycle={false}
-            numberOfPieces={200}
-            gravity={0.1}
-          />
-        )}
         <CardHeader className="flex flex-col gap-2 p-4">
           <CardTitle className="text-center text-lg font-bold sm:text-xl">
             Find the Bug Game
