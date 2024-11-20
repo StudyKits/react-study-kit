@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 
-import { Icons } from "@/components/icons";
 import HeroVideoDialog from "@/components/magicui/hero-video";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -97,14 +96,13 @@ function HeroCTA() {
         transition={{ delay: 0.8, duration: 0.8, ease }}
       >
         <Link
-          href="/signup"
+          href="/library"
           className={cn(
             buttonVariants({ variant: "default" }),
             "flex w-full gap-2 text-background sm:w-auto",
           )}
         >
-          <Icons.logo className="h-6 w-6" />
-          Get started for free
+          Take me to the challenges!
         </Link>
       </motion.div>
       <motion.p

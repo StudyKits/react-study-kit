@@ -14,6 +14,7 @@ import { DiscordLogoIcon } from "@radix-ui/react-icons";
 import {
   BadgeCheck,
   BarChart2,
+  BookImage,
   Bug,
   ChevronsUpDown,
   CreditCard,
@@ -108,8 +109,13 @@ const gamesItems = [
 const resourcesItems = [
   {
     title: "Cheat Sheets",
-    url: "/cheat-sheets",
+    url: "/resources/cheat-sheets",
     icon: ListCheck,
+  },
+  {
+    title: "Guides",
+    url: "/resources/guides",
+    icon: BookImage,
   },
 ];
 

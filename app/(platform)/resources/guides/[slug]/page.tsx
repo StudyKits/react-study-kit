@@ -5,14 +5,14 @@ import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { getCheatSheetBySlug, getCheatSheets } from "@/lib/mdx";
+import { getGuideBySlug, getGuides } from "@/lib/mdx";
 
 import TableOfContents from "./TableOfContents";
 
 export async function generateStaticParams() {
-  const cheatSheets = await getCheatSheets();
-  return cheatSheets.map((cheatSheet) => ({
-    slug: cheatSheet.slug,
+  const guides = await getGuides();
+  return guides.map((guide) => ({
+    slug: guide.slug,
   }));
 }
 
@@ -21,47 +21,43 @@ export async function generateMetadata({
 }: {
   params: { slug: string };
 }) {
-  const cheatSheet = await getCheatSheetBySlug(params.slug);
+  const guide = await getGuideBySlug(params.slug);
 
-  if (!cheatSheet) {
+  if (!guide) {
     return {
       title: "Cheat Sheet Not Found",
     };
   }
 
   return {
-    title: `${cheatSheet.frontmatter.title} | ReactStudyKit Cheat Sheets`,
-    description: cheatSheet.frontmatter.description,
+    title: `${guide.frontmatter.title} | ReactStudyKit Cheat Sheets`,
+    description: guide.frontmatter.description,
   };
 }
 
-export default async function CheatSheetPage({
+export default async function GuidePage({
   params,
 }: {
   params: { slug: string };
 }) {
-  const cheatSheet = await getCheatSheetBySlug(params.slug);
+  const guide = await getGuideBySlug(params.slug);
 
-  if (!cheatSheet) {
+  if (!guide) {
     notFound();
   }
 
-  const { frontmatter, content } = cheatSheet;
+  const { frontmatter, content } = guide;
 
   return (
     <div className="min-h-screen bg-background px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex items-center justify-between">
           <Button variant="ghost" asChild>
-            <Link href="/cheat-sheets" className="inline-flex items-center">
+            <Link href="/resources/guides" className="inline-flex items-center">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to Cheat Sheets
+              Back to Guides
             </Link>
           </Button>
-          {/* <DownloadButton
-            content={JSON.stringify(cheatSheet)}
-            filename={`${params.slug}.json`}
-          /> */}
         </div>
         <Card>
           <CardHeader>

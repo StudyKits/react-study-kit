@@ -12,7 +12,8 @@ import {
 } from "@/components/ui/breadcrumb";
 
 const breadcrumbNameMap: { [key: string]: string } = {
-  "/cheat-sheets": "Cheat Sheets",
+  "/resources/cheat-sheets": "Cheat Sheets",
+  "/resources/guides": "Guides",
   "/library": "Library",
   "/library/html": "HTML",
   "/library/css": "CSS",

@@ -212,7 +212,7 @@ export default function MarketingNavigation() {
               </Link>
             </NavigationMenuItem>
             <NavigationMenuItem>
-              <Link href="/cheat-sheets" legacyBehavior passHref>
+              <Link href="/resources/cheat-sheets" legacyBehavior passHref>
                 <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                   Cheat Sheets
                 </NavigationMenuLink>

@@ -14,17 +14,23 @@ const navigation = {
     { name: "CSS", href: "/library/css" },
   ],
   cheatsheets: [
-    { name: "CSS Basics", href: "/cheat-sheets/css-basics" },
+    { name: "CSS Basics", href: "/resources/cheat-sheets/css-basics" },
     {
       name: "HTML Basics",
-      href: "/cheat-sheets/html",
+      href: "/resources/cheat-sheets/html",
     },
     {
       name: "React Hooks",
-      href: "/cheat-sheets/react-hooks",
+      href: "/resources/cheat-sheets/react-hooks",
     },
-    { name: "JavaScript Basics", href: "/cheat-sheets/javascript-es6-plus" },
-    { name: "TypeScript Basics", href: "/cheat-sheets/typescript-basics" },
+    {
+      name: "JavaScript Basics",
+      href: "/resources/cheat-sheets/javascript-es6-plus",
+    },
+    {
+      name: "TypeScript Basics",
+      href: "/resources/cheat-sheets/typescript-basics",
+    },
   ],
   company: [
     { name: "About", href: "/company/about" },

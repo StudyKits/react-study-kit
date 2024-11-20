@@ -92,7 +92,7 @@ const secondaryFeatures = [
 
 const bannerMessages = [
   { text: "Practice with flashcards!", url: "/flashcards" },
-  { text: "Check out our Cheat Sheets!", url: "/cheat-sheets" },
+  { text: "Check out our Cheat Sheets!", url: "/resources/cheat-sheets" },
   { text: "Join a growing Discord community!", url: joinDiscord },
 ];
 
