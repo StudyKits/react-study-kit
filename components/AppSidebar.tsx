@@ -64,6 +64,7 @@ import {
 import { joinDiscord } from "@/lib/constants";
 
 import { FeedbackDialog } from "./FeedbackDialog";
+import { ThemeToggle } from "./ThemeToggle";
 
 const platformItems = [
   {
@@ -154,6 +155,7 @@ export function AppSidebar() {
               <span className="truncate font-semibold">ReactStudyKit</span>
               <span className="truncate text-xs">Render Your Future</span>
             </div>
+            <ThemeToggle />
           </SidebarMenuButton>
         </SidebarHeader>
         <SidebarContent>

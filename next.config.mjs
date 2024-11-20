@@ -36,6 +36,7 @@ const nextConfig = {
     remotePatterns: [
       { hostname: "tailwindui.com" },
       { hostname: "images.unsplash.com" },
+      { hostname: "randomuser.me" },
     ],
   },
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],

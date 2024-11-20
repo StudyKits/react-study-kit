@@ -12,7 +12,6 @@ import {
   Trophy,
   Zap,
 } from "lucide-react";
-import Confetti from "react-confetti";
 import { DndProvider, useDrag, useDrop } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import { useWindowSize } from "react-use";
@@ -85,7 +84,7 @@ const CodeBlock: React.FC<CodeBlockProps> = ({
   return (
     <div
       ref={ref}
-      className={`rounded mb-2 cursor-move bg-secondary p-2 text-secondary-foreground ${
+      className={`mb-2 cursor-move rounded bg-secondary p-2 text-secondary-foreground ${
         isDragging ? "opacity-50" : ""
       } transition-all duration-200 hover:shadow-md`}
     >
@@ -303,7 +302,6 @@ export default function CodePuzzle() {
   const [codePieces, setCodePieces] = useState<CodePiece[]>([]);
   const [isStarted, setIsStarted] = useState(false);
   const [attempts, setAttempts] = useState(3);
-  const [showConfetti, setShowConfetti] = useState(false);
   const [streak, setStreak] = useState(0);
   const [score, setScore] = useState(0);
   const { width, height } = useWindowSize();
@@ -375,8 +373,7 @@ export default function CodePuzzle() {
         ),
       }));
       setIsStarted(false);
-      setShowConfetti(true);
-      setTimeout(() => setShowConfetti(false), 5000);
+
       setStreak((prevStreak) => prevStreak + 1);
       setScore(newScore);
 
@@ -573,9 +570,6 @@ export default function CodePuzzle() {
         </Card>
       </div>
       <Toaster />
-      {showConfetti && (
-        <Confetti width={width} height={height} recycle={false} />
-      )}
     </DndProvider>
   );
 }

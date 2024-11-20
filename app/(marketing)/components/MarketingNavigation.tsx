@@ -8,7 +8,7 @@ import { Menu } from "lucide-react";
 import Link from "next/link";
 
 import { LogoIcon } from "@/components/LogoIcon";
-import { ModeToggle } from "@/components/ThemeToggle";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import {
   NavigationMenu,
@@ -119,7 +119,7 @@ export default function MarketingNavigation() {
       <nav className="mx-auto flex max-w-7xl items-center justify-between p-4 lg:px-8">
         <div className="flex lg:flex-1">
           <Link href="/" className="-m-1.5 flex items-center p-1.5">
-            <LogoIcon size={100} />
+            <LogoIcon size={50} />
             <span className="ml-2 text-lg font-semibold text-foreground">
               ReactStudyKit
             </span>
@@ -253,7 +253,7 @@ export default function MarketingNavigation() {
           </NavigationMenuList>
         </NavigationMenu>
         <div className="hidden gap-2 lg:flex lg:flex-1 lg:justify-end">
-          <ModeToggle />
+          <ThemeToggle />
           <Authenticated>
             <UserButton />
           </Authenticated>
