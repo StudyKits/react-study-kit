@@ -75,32 +75,78 @@ export const siteConfig = {
           {
             title: "HTML",
             href: "/resources/cheat-sheets/html",
-            description: "A cheatsheet for HTML.",
+            description:
+              "Essential HTML elements, semantic markup, and document structure.",
           },
           {
             title: "CSS Flexbox",
             href: "/resources/cheat-sheets/css-flexbox",
-            description: "A cheatsheet for CSS Flexbox  .",
+            description:
+              "Complete guide to Flexbox layout properties and patterns.",
           },
           {
-            title: "JavaScript loops and conditionals",
-            href: "/resources/cheat-sheets/javascript-loops-conditionals",
-            description: "A cheatsheet for JavaScript loops and conditionals.",
+            title: "Tailwind CSS",
+            href: "/resources/cheat-sheets/tailwind-css-basics",
+            description:
+              "Core Tailwind utility classes for layout, spacing, and typography.",
           },
           {
             title: "TypeScript Basics",
             href: "/resources/cheat-sheets/typescript-basics",
-            description: "A cheatsheet for TypeScript basics.",
+            description:
+              "Fundamental TypeScript types, interfaces, and functions.",
           },
           {
-            title: "React hooks",
+            title: "React Hooks",
             href: "/resources/cheat-sheets/react-hooks",
-            description: "A cheatsheet for React hooks.",
+            description:
+              "Quick reference for built-in React hooks and custom hooks.",
+          },
+          {
+            title: "TypeScript Compiler",
+            href: "/resources/cheat-sheets/typescript-compiler-options",
+            description:
+              "Common TypeScript compiler options and configurations.",
+          },
+        ],
+      },
+    },
+    {
+      trigger: "Guides",
+      content: {
+        items: [
+          {
+            title: "JavaScript ES6",
+            href: "/resources/guides/javascript-es6-features",
+            description:
+              "Modern JavaScript features including destructuring, promises, and classes.",
+          },
+          {
+            title: "React Router",
+            href: "/resources/guides/react-router",
+            description: "Complete guide to routing in React applications.",
+          },
+          {
+            title: "React Redux",
+            href: "/resources/guides/react-redux",
+            description:
+              "State management patterns with Redux and React-Redux.",
+          },
+          {
+            title: "React Testing",
+            href: "/resources/guides/react-testing",
+            description:
+              "Testing React components with Jest and Testing Library.",
           },
           {
             title: "Next.js",
-            href: "/resources/cheat-sheets/nextjs",
-            description: "A cheatsheet for Next.js.",
+            href: "/resources/guides/nextjs",
+            description: "Building full-stack React applications with Next.js.",
+          },
+          {
+            title: "TypeScript React",
+            href: "/resources/guides/typescript-react",
+            description: "Using TypeScript with React components and hooks.",
           },
         ],
       },
