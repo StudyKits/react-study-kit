@@ -151,8 +151,6 @@ export default function FlashcardsPage() {
     }
   });
 
-  // TODO: Consider enabling TypeScript's `noUncheckedIndexedAccess` to enforce stricter type
-  // checks. If we do enable this, we can safely remove this cast.
   const currentCard = filteredCards[
     Math.min(currentIndex, filteredCards.length - 1)
   ] as Flashcard | undefined;
@@ -807,10 +805,10 @@ export default function FlashcardsPage() {
   }
 
   return (
-    <div className="flex size-full flex-col gap-2 p-2">
-      <ResizablePanelGroup direction="horizontal" className="flex-grow">
+    <div className="flex max-h-[calc(100vh-64px)] flex-col gap-2 p-2">
+      <ResizablePanelGroup direction="horizontal">
         <ResizablePanel
-          defaultSize={25}
+          defaultSize={20}
           minSize={20}
           className="flex flex-col overflow-hidden"
         >
@@ -818,20 +816,20 @@ export default function FlashcardsPage() {
         </ResizablePanel>
         <ResizableHandle className="w-2" />
         <ResizablePanel
-          defaultSize={75}
+          defaultSize={80}
           minSize={50}
           className="flex flex-col overflow-hidden"
         >
           <ResizablePanelGroup direction="vertical">
             <ResizablePanel
-              defaultSize={50}
-              minSize={40}
+              defaultSize={40}
+              minSize={25}
               className="flex flex-col overflow-hidden"
             >
               {renderFlashcardViewer()}
             </ResizablePanel>
             <ResizableHandle className="my-1 h-2" />
-            <ResizablePanel defaultSize={50} minSize={20}>
+            <ResizablePanel defaultSize={40} minSize={25}>
               <Whiteboard header />
             </ResizablePanel>
           </ResizablePanelGroup>

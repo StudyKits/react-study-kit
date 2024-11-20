@@ -69,7 +69,6 @@ export default function Header() {
                   "flex w-full gap-2 text-background sm:w-auto",
                 )}
               >
-                <Icons.logo className="h-6 w-6" />
                 Get Started for Free
               </Link>
             </div>

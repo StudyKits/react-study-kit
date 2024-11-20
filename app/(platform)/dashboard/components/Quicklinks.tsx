@@ -25,7 +25,7 @@ const quickLinks: QuickLink[] = [
     title: "Cheat Sheets",
     description:
       "Access an extensive collection of resources including documentation, best practices, and cutting-edge tools. Elevate your development workflow and stay updated with the latest in web technologies.",
-    path: "/cheat-sheets",
+    path: "resources/cheat-sheets",
   },
 ];
 

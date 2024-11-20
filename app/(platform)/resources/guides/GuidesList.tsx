@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import { Search, X, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, Search, X } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
@@ -15,22 +15,23 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import SparklesText from "@/components/ui/sparkles-text";
 
-interface CheatSheetFrontmatter {
+interface GuidesFrontmatter {
   title: string;
   description: string;
   tags: string[];
 }
 
-interface CheatSheet {
+interface Guides {
   slug: string;
-  frontmatter: CheatSheetFrontmatter;
+  frontmatter: GuidesFrontmatter;
 }
 
-export default function CheatSheetList({
-  initialCheatSheets,
+export default function GuidesList({
+  initialGuides,
 }: {
-  initialCheatSheets: CheatSheet[];
+  initialGuides: Guides[];
 }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -38,14 +39,14 @@ export default function CheatSheetList({
 
   const allTags = useMemo(() => {
     return Array.from(
-      new Set(initialCheatSheets.flatMap((sheet) => sheet.frontmatter.tags)),
+      new Set(initialGuides.flatMap((sheet) => sheet.frontmatter.tags)),
     );
-  }, [initialCheatSheets]);
+  }, [initialGuides]);
 
   const visibleTags = showAllTags ? allTags : allTags.slice(0, 10);
 
-  const filteredCheatSheets = useMemo(() => {
-    return initialCheatSheets.filter((sheet) => {
+  const filteredGuides = useMemo(() => {
+    return initialGuides.filter((sheet) => {
       const matchesSearch =
         sheet.frontmatter.title
           .toLowerCase()
@@ -58,7 +59,7 @@ export default function CheatSheetList({
         selectedTags.every((tag) => sheet.frontmatter.tags.includes(tag));
       return matchesSearch && matchesTags;
     });
-  }, [initialCheatSheets, searchQuery, selectedTags]);
+  }, [initialGuides, searchQuery, selectedTags]);
 
   const toggleTag = (tag: string) => {
     setSelectedTags((prev) =>
@@ -75,23 +76,27 @@ export default function CheatSheetList({
     <div className="min-h-screen px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <h1 className="mb-8 text-center text-4xl font-extrabold text-gray-900 dark:text-white">
-          Cheat Sheets
+          <SparklesText text="Guides" sparklesCount={10} />
         </h1>
 
         <div className="mb-8 space-y-4">
           <div className="relative mx-auto max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 transform text-gray-400" />
+            <Search
+              className="absolute left-3 top-1/2 -translate-y-1/2 transform text-muted-foreground"
+              size={18}
+            />
             <Input
               type="search"
-              placeholder="Search cheat sheets..."
-              className="border-gray-300 bg-white pl-10 pr-10 dark:border-gray-700 dark:bg-gray-800"
+              placeholder="Search guides..."
+              className="border-input bg-background pl-10 pr-10 transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 transform text-gray-400 hover:text-gray-600"
+                className="absolute right-3 top-1/2 -translate-y-1/2 transform text-muted-foreground transition-colors hover:text-foreground"
+                aria-label="Clear search"
               >
                 <X size={18} />
               </button>
@@ -139,16 +144,16 @@ export default function CheatSheetList({
           )}
         </div>
 
-        {filteredCheatSheets.length === 0 ? (
+        {filteredGuides.length === 0 ? (
           <p className="text-center text-gray-500 dark:text-gray-400">
-            No cheat sheets found. Try adjusting your search or filters.
+            No guides found. Try adjusting your search or filters.
           </p>
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredCheatSheets.map((sheet) => (
+            {filteredGuides.map((sheet) => (
               <Link
                 key={sheet.slug}
-                href={`/cheat-sheets/${sheet.slug}`}
+                href={`/resources/guides/${sheet.slug}`}
                 className="block"
               >
                 <Card className="h-full transition-shadow duration-200 hover:shadow-lg">

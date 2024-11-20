@@ -12,7 +12,7 @@ export default function BlogCard({
   priority?: boolean;
 }) {
   return (
-    <Link href={`/blog/${data.slug}`} className="block">
+    <Link href={`/trends/${data.slug}`} className="block">
       <div className="mb-4 rounded-lg border bg-background p-4 transition-shadow duration-200 hover:shadow-sm">
         {data.image && (
           <Image

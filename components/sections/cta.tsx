@@ -1,6 +1,5 @@
 import Link from "next/link";
 
-import { Icons } from "@/components/icons";
 import Section from "@/components/section";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -15,14 +14,13 @@ export default function CtaSection() {
     >
       <div className="flex w-full flex-col items-center justify-center space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
         <Link
-          href="/signup"
+          href="/library/react/simple-counter"
           className={cn(
             buttonVariants({ variant: "default" }),
             "flex w-full gap-2 text-background sm:w-auto",
           )}
         >
-          <Icons.logo className="h-6 w-6" />
-          Get started for free
+          Challenge Accepted!
         </Link>
       </div>
     </Section>

@@ -33,7 +33,7 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime,
-      url: `${siteConfig.url}/blog/${post.slug}`,
+      url: `${siteConfig.url}/trends/${post.slug}`,
       images: [
         {
           url: image,
@@ -75,8 +75,8 @@ export default async function Blog({
             description: post.metadata.summary,
             image: post.metadata.image
               ? `${siteConfig.url}${post.metadata.image}`
-              : `${siteConfig.url}/blog/${post.slug}/opengraph-image`,
-            url: `${siteConfig.url}/blog/${post.slug}`,
+              : `${siteConfig.url}/trends/${post.slug}/opengraph-image`,
+            url: `${siteConfig.url}/trends/${post.slug}`,
             author: {
               "@type": "Person",
               name: siteConfig.name,

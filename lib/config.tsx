@@ -32,7 +32,7 @@ export const siteConfig = {
     "Web developer",
   ],
   links: {
-    email: "team@reactstudykit.com",
+    email: "support@reactstudykit.com",
     twitter: "https://twitter.com/reactstudykit",
     discord: "https://discord.gg/AHDhwdawz5",
   },
@@ -74,32 +74,32 @@ export const siteConfig = {
         items: [
           {
             title: "HTML",
-            href: "/cheat-sheets/html",
+            href: "/resources/cheat-sheets/html",
             description: "A cheatsheet for HTML.",
           },
           {
             title: "CSS Flexbox",
-            href: "/cheat-sheets/css-flexbox",
+            href: "/resources/cheat-sheets/css-flexbox",
             description: "A cheatsheet for CSS Flexbox  .",
           },
           {
             title: "JavaScript loops and conditionals",
-            href: "/cheat-sheets/javascript-loops-conditionals",
+            href: "/resources/cheat-sheets/javascript-loops-conditionals",
             description: "A cheatsheet for JavaScript loops and conditionals.",
           },
           {
             title: "TypeScript Basics",
-            href: "/cheat-sheets/typescript-basics",
+            href: "/resources/cheat-sheets/typescript-basics",
             description: "A cheatsheet for TypeScript basics.",
           },
           {
             title: "React hooks",
-            href: "/cheat-sheets/react-hooks",
+            href: "/resources/cheat-sheets/react-hooks",
             description: "A cheatsheet for React hooks.",
           },
           {
             title: "Next.js",
-            href: "/cheat-sheets/nextjs",
+            href: "/resources/cheat-sheets/nextjs",
             description: "A cheatsheet for Next.js.",
           },
         ],
@@ -165,54 +165,70 @@ export const siteConfig = {
   ],
   faqs: [
     {
-      question: "What is acme.ai?",
+      question: "What is ReactStudyKit?",
       answer: (
         <span>
-          acme.ai is a platform that helps you build and manage your AI-powered
-          applications. It provides tools and services to streamline the
-          development and deployment of AI solutions.
+          ReactStudyKit is a comprehensive learning platform designed for React
+          developers of all skill levels. We provide practical, real-world
+          challenges through interactive tools including flashcards, custom
+          decks, an interactive playground, and engaging bug-finding games.
         </span>
       ),
     },
     {
-      question: "How can I get started with acme.ai?",
+      question: "How is ReactStudyKit different from other learning platforms?",
       answer: (
         <span>
-          You can get started with acme.ai by signing up for an account on our
-          website, creating a new project, and following our quick-start guide.
-          We also offer tutorials and documentation to help you along the way.
+          ReactStudyKit focuses on practical, hands-on learning with real-world
+          scenarios that developers encounter in their daily work. Our unique
+          features include customizable flashcard decks, an interactive code
+          playground, and coding games. We emphasize building features that
+          you&apos;ll actually use in professional development roles.
         </span>
       ),
     },
     {
-      question: "What types of AI models does acme.ai support?",
+      question:
+        "Do I need to be an experienced developer to use ReactStudyKit?",
       answer: (
         <span>
-          acme.ai supports a wide range of AI models, including but not limited
-          to natural language processing, computer vision, and predictive
-          analytics. We continuously update our platform to support the latest
-          AI technologies.
+          Not at all! ReactStudyKit caters to all skill levels - from beginners
+          to advanced developers. Our free tier includes sample challenges to
+          help you get started, and our self-paced learning approach allows you
+          to progress at your own comfort level while focusing on practical
+          skills.
         </span>
       ),
     },
     {
-      question: "Is acme.ai suitable for beginners in AI development?",
+      question: "How much time do I need to commit to see progress?",
       answer: (
         <span>
-          Yes, acme.ai is designed to be user-friendly for both beginners and
-          experienced developers. We offer intuitive interfaces, pre-built
-          templates, and extensive learning resources to help users of all skill
-          levels create AI-powered applications.
+          Just 30 minutes a day is enough to make meaningful progress! Our
+          platform is designed for busy professionals and students, with
+          bite-sized learning modules and practical challenges that can fit into
+          your daily routine.
         </span>
       ),
     },
     {
-      question: "What kind of support does acme.ai provide?",
+      question: "What community support is available?",
       answer: (
         <span>
-          acme.ai provides comprehensive support including documentation, video
-          tutorials, a community forum, and dedicated customer support. We also
-          offer premium support plans for enterprises with more complex needs.
+          We have an active Discord community where you can connect with fellow
+          learners, share experiences, and get help when you need it. Join our
+          community to discuss React development and grow together!
+        </span>
+      ),
+    },
+    {
+      question: "What's included in the free tier?",
+      answer: (
+        <span>
+          The free tier gives you access to sample challenges to help you get a
+          feel for the platform. To access our full library of real-world
+          challenges, custom flashcard features, and advanced tools, you&apos;ll
+          need to upgrade to a paid subscription.
         </span>
       ),
     },

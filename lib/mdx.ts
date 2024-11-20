@@ -5,19 +5,34 @@ import matter from "gray-matter";
 import { compileMDX } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
 
-const cheatSheetsDirectory = path.join(process.cwd(), "content/cheat-sheets");
+const cheatSheetsDirectory = path.join(
+  process.cwd(),
+  "content/resources/cheat-sheets",
+);
 
-export interface CheatSheetFrontmatter {
+const guidesDirectory = path.join(process.cwd(), "content/resources/guides");
+
+// Generic interface for both types
+interface BaseFrontmatter {
   title: string;
   description: string;
   tags: string[];
 }
 
-export interface CheatSheet {
+// Specific interfaces now extend the base
+export interface CheatSheetFrontmatter extends BaseFrontmatter {}
+export interface GuideFrontmatter extends BaseFrontmatter {}
+
+// Generic content type
+interface ContentItem<T extends BaseFrontmatter> {
   slug: string;
-  frontmatter: CheatSheetFrontmatter;
+  frontmatter: T;
   content: React.ReactElement;
 }
+
+// Type aliases for cleaner usage
+export type CheatSheet = ContentItem<CheatSheetFrontmatter>;
+export type Guide = ContentItem<GuideFrontmatter>;
 
 const rehypePrettyCodeOptions = {
   theme: "github-dark",
@@ -34,11 +49,13 @@ const rehypePrettyCodeOptions = {
   },
 };
 
-export async function getCheatSheetBySlug(
+// Generic fetch function
+async function getContentBySlug<T extends BaseFrontmatter>(
   slug: string,
-): Promise<CheatSheet | null> {
+  directory: string,
+): Promise<ContentItem<T> | null> {
   try {
-    const fullPath = path.join(cheatSheetsDirectory, `${slug}.mdx`);
+    const fullPath = path.join(directory, `${slug}.mdx`);
     const fileContents = fs.readFileSync(fullPath, "utf8");
     const { data, content } = matter(fileContents);
 
@@ -58,31 +75,54 @@ export async function getCheatSheetBySlug(
         title: data.title || frontmatter.title || "",
         description: data.description || frontmatter.description || "",
         tags: data.tags || frontmatter.tags || [],
-      },
+      } as T,
       content: mdxContent,
     };
   } catch (error) {
-    console.error(`Error loading cheat sheet ${slug}:`, error);
+    console.error(`Error loading content ${slug}:`, error);
     return null;
   }
 }
 
-export async function getCheatSheets(): Promise<CheatSheet[]> {
-  const fileNames = fs.readdirSync(cheatSheetsDirectory);
-  const allCheatSheetsData = await Promise.all(
+// Specific functions now use the generic one
+export async function getCheatSheetBySlug(
+  slug: string,
+): Promise<CheatSheet | null> {
+  return getContentBySlug<CheatSheetFrontmatter>(slug, cheatSheetsDirectory);
+}
+
+export async function getGuideBySlug(slug: string): Promise<Guide | null> {
+  return getContentBySlug<GuideFrontmatter>(slug, guidesDirectory);
+}
+
+// Generic get all function
+async function getAllContent<T extends BaseFrontmatter>(
+  directory: string,
+  getBySlug: (slug: string) => Promise<ContentItem<T> | null>,
+): Promise<ContentItem<T>[]> {
+  const fileNames = fs.readdirSync(directory);
+  const allContent = await Promise.all(
     fileNames
       .filter((fileName) => fileName.endsWith(".mdx"))
       .map(async (fileName) => {
         const slug = fileName.replace(/\.mdx$/, "");
-        return getCheatSheetBySlug(slug);
+        return getBySlug(slug);
       }),
   );
 
-  return allCheatSheetsData
-    .filter((cheatSheet): cheatSheet is CheatSheet => cheatSheet !== null)
+  return allContent
+    .filter((item): item is ContentItem<T> => item !== null)
     .sort((a, b) => {
       if (a.frontmatter.title < b.frontmatter.title) return -1;
       if (a.frontmatter.title > b.frontmatter.title) return 1;
       return 0;
     });
+}
+
+export async function getCheatSheets(): Promise<CheatSheet[]> {
+  return getAllContent(cheatSheetsDirectory, getCheatSheetBySlug);
+}
+
+export async function getGuides(): Promise<Guide[]> {
+  return getAllContent(guidesDirectory, getGuideBySlug);
 }
