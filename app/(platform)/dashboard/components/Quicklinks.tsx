@@ -1,3 +1,10 @@
+import {
+  ArrowRight,
+  BookMarked,
+  BookOpen,
+  FileCode,
+  FlaskConical,
+} from "lucide-react";
 import Link from "next/link";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -5,51 +12,65 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 interface QuickLink {
   path: string;
   title: string;
-  description?: string;
+  description: string;
+  icon: React.ReactNode;
 }
 
 const quickLinks: QuickLink[] = [
   {
     title: "Library",
     description:
-      "Dive into a wide range of topics from CSS to TypeScript. Explore tutorials, challenges, and in-depth articles tailored to all levels. Perfect your skills, one topic at a time.",
+      "Dive into a wide range of topics from CSS to TypeScript. Perfect your skills, one topic at a time.",
     path: "/library",
+    icon: <BookOpen className="h-6 w-6" />,
   },
   {
     title: "Flashcards",
     description:
-      "Boost your memory and reinforce learning with our interactive flashcards. Covering key concepts across all topics, they're your go-to tool for quick revisions and mastering the fundamentals.",
+      "Boost your memory with interactive flashcards covering key concepts across all topics.",
     path: "/flashcards",
+    icon: <FlaskConical className="h-6 w-6" />,
   },
   {
     title: "Cheat Sheets",
     description:
-      "Access an extensive collection of resources including documentation, best practices, and cutting-edge tools. Elevate your development workflow and stay updated with the latest in web technologies.",
-    path: "resources/cheat-sheets",
+      "Quick reference guides for documentation, best practices, and cutting-edge tools.",
+    path: "/resources/cheat-sheets",
+    icon: <FileCode className="h-6 w-6" />,
+  },
+  {
+    title: "Guides",
+    description:
+      "Step-by-step tutorials from beginner basics to advanced techniques.",
+    path: "/guides",
+    icon: <BookMarked className="h-6 w-6" />,
   },
 ];
 
 export default function QuickLinks() {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {quickLinks.map(({ path, title, description }) => (
-        <Card key={title} className="flex flex-col">
-          <CardHeader>
-            <CardTitle>{title}</CardTitle>
-          </CardHeader>
-          <CardContent className="flex-grow">
-            <p className="text-sm text-muted-foreground">{description}</p>
-          </CardContent>
-          <CardContent className="pt-0">
-            <Link
-              href={path}
-              className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground ring-offset-background transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-            >
-              Learn More
-            </Link>
-          </CardContent>
-        </Card>
+    <>
+      {quickLinks.map((link) => (
+        <Link href={link.path} key={link.title}>
+          <Card className="group h-full transition-all hover:bg-accent/50 hover:shadow-md">
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-xl font-semibold">
+                {link.title}
+              </CardTitle>
+              {link.icon}
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground">
+                {link.description}
+              </p>
+              <div className="mt-4 flex items-center text-sm text-primary">
+                Learn more
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </div>
+            </CardContent>
+          </Card>
+        </Link>
       ))}
-    </div>
+    </>
   );
 }

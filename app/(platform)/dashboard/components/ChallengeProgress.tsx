@@ -17,7 +17,7 @@ export default function ChallengeProgress() {
   }
 
   return (
-    <Card className="w-full p-4">
+    <Card className="size-fullp-4">
       <CardHeader>
         <CardTitle>Challenge Progress</CardTitle>
       </CardHeader>

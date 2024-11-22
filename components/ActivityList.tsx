@@ -2,7 +2,6 @@ import { usePaginatedQuery } from "convex/react";
 import { format } from "date-fns";
 
 import { api } from "@/convex/_generated/api";
-import { cn } from "@/lib/utils";
 
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
@@ -23,23 +22,27 @@ export const ActivityList = () => {
   };
 
   return (
-    <div className={cn(activities.length > 3 && "size-full overflow-auto")}>
-      {activities?.map((activity) => {
-        const date = new Date(activity._creationTime);
+    <div className="size-full overflow-auto">
+      {activities?.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No activity yet</p>
+      ) : (
+        activities?.map((activity) => {
+          const date = new Date(activity._creationTime);
 
-        return (
-          <Card className="my-4 w-[310px] p-4 pt-3" key={activity._id}>
-            <div>
-              <span className="text-xs text-muted-foreground">
-                {format(date, "MMM d, h:mm a")}
-              </span>
-            </div>
-            <div>
-              <span className="text-sm">{activity.details}</span>
-            </div>
-          </Card>
-        );
-      })}
+          return (
+            <Card className="my-4 size-full p-4 pt-3" key={activity._id}>
+              <div>
+                <span className="text-xs text-muted-foreground">
+                  {format(date, "MMM d, h:mm a")}
+                </span>
+              </div>
+              <div>
+                <span className="text-sm">{activity.details}</span>
+              </div>
+            </Card>
+          );
+        })
+      )}
 
       {status === "CanLoadMore" && (
         <Button onClick={handleLoadMoreClick} variant="outline">
