@@ -37,43 +37,48 @@ export default function DashboardPage() {
     };
   });
 
-  const description = "Let's dive deeper into your learning adventure!";
-
   return (
-    <div className="m-4 flex h-full flex-col gap-4">
-      <div className="size-full">
-        <h1 className="mb-2 text-3xl font-bold tracking-tight">
-          {user?.firstName ? `Welcome back, ${user.firstName}!` : "Welcome!"}
-        </h1>
-        <p className="text-muted-foreground">{description}</p>
+    <div className="container mx-auto h-[calc(100vh-65px)] space-y-6 overflow-hidden p-2">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">
+            {user?.firstName ? `Welcome back, ${user.firstName}!` : "Welcome!"}
+          </h1>
+          <p className="mt-1 text-muted-foreground">
+            Let&apos;s dive deeper into your learning adventure!
+          </p>
+        </div>
       </div>
 
-      <ChallengeProgress />
+      <div className="rounded-xl bg-card p-2">
+        <ChallengeProgress />
+      </div>
 
-      {/* <div className="flex flex-col gap-4 md:flex-row">
-        <TopicDistribution />
-        <DifficultyBreakdown />
-      </div> */}
+      <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-4">
+        <QuickLinks />
+      </div>
 
-      <QuickLinks />
-
-      <div className="flex flex-col gap-4 md:flex-row">
-        <Card>
-          <CardHeader>
-            <CardTitle>Challenges</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {challenges && <DashboardChallengesTable data={challenges} />}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Activity</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <ActivityList />
-          </CardContent>
-        </Card>
+      <div className="grid grid-cols-1 gap-2 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <Card className="h-full">
+            <CardHeader>
+              <CardTitle>Challenges</CardTitle>
+            </CardHeader>
+            <CardContent className="max-h-[600px] overflow-auto">
+              {challenges && <DashboardChallengesTable data={challenges} />}
+            </CardContent>
+          </Card>
+        </div>
+        <div>
+          <Card className="h-full">
+            <CardHeader>
+              <CardTitle>Recent Activity</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ActivityList />
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </div>
   );

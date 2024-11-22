@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import Drawer from "@/components/drawer";
 import { Icons } from "@/components/icons";
@@ -21,6 +22,7 @@ export default function Header() {
   const [addBorder, setAddBorder] = useState(false);
   const isSubscribed = useIsSubscribed();
   const { isAuthenticated } = useCurrentUser();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -77,7 +79,17 @@ export default function Header() {
                   >
                     See Plans
                   </PulsatingButton>
-                ) : null}
+                ) : (
+                  <Button
+                    variant={"outline"}
+                    className=""
+                    onClick={() => {
+                      router.push("/dashboard");
+                    }}
+                  >
+                    Dashboard
+                  </Button>
+                )}
               </SignedIn>
               <SignedOut>
                 <SignInButton mode="modal">

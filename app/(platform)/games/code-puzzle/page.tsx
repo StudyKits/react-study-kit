@@ -8,7 +8,6 @@ import {
   Clock,
   RotateCcw,
   Shuffle,
-  Star,
   Trophy,
   Zap,
 } from "lucide-react";
@@ -516,12 +515,7 @@ export default function CodePuzzle() {
             <p className="mb-4 text-sm text-muted-foreground md:text-base">
               {currentPuzzle.description}
             </p>
-            {currentPuzzle.completed && (
-              <p className="mb-4 flex items-center text-green-600">
-                <Star className="mr-2 h-5 w-5 text-yellow-400" />
-                Best Time: {formatTime(currentPuzzle.bestTime!)}
-              </p>
-            )}
+
             {!isStarted ? (
               <Button
                 onClick={startPuzzle}
