@@ -55,14 +55,13 @@ export default function drawerDemo() {
             Login
           </Link>
           <Link
-            href="/signup"
+            href="/library"
             className={cn(
               buttonVariants({ variant: "default" }),
               "flex w-full gap-2 text-background sm:w-auto",
             )}
           >
-            <Icons.logo className="h-6 w-6" />
-            Get Started for Free
+            Try out a challenge
           </Link>
         </DrawerFooter>
       </DrawerContent>

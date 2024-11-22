@@ -1,39 +1,44 @@
 "use client";
 
-import { useState } from "react";
-
+import { useAction } from "convex/react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FaStar } from "react-icons/fa";
 
 import Section from "@/components/section";
-import { buttonVariants } from "@/components/ui/button";
-import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { api } from "@/convex/_generated/api";
 import { siteConfig } from "@/lib/config";
 import useWindowSize from "@/lib/hooks/use-window-size";
+import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
+import { useUserPriceId } from "@/lib/hooks/useUserPriceId";
 import { cn } from "@/lib/utils";
 
 export default function PricingSection() {
-  const [isMonthly, setIsMonthly] = useState(true);
   const { isDesktop } = useWindowSize();
+  const pay = useAction(api.stripe.pay);
+  const createBillingPortalSession = useAction(api.stripe.createPortalLink);
+  const router = useRouter();
+  const isSubscribed = useIsSubscribed();
+  const userPriceId = useUserPriceId();
 
-  const handleToggle = () => {
-    setIsMonthly(!isMonthly);
-  };
+  async function handleSubscribeClick(priceId: string) {
+    const url = await pay({ priceId });
+    router.push(url);
+  }
+
+  async function handleManagePlan() {
+    const url = await createBillingPortalSession();
+    router.push(url);
+  }
 
   return (
-    <Section title="Pricing" subtitle="Choose the plan that's right for you">
-      <div className="mb-10 flex justify-center">
-        <span className="mr-2 font-semibold">Monthly</span>
-        <label className="relative inline-flex cursor-pointer items-center">
-          <Label>
-            <Switch checked={!isMonthly} onCheckedChange={handleToggle} />
-          </Label>
-        </label>
-        <span className="ml-2 font-semibold">Yearly</span>
-      </div>
+    <Section
+      id="pricing"
+      title="Pricing"
+      subtitle="Choose the plan that's right for you"
+    >
       <div className="sm:2 grid grid-cols-1 gap-4 md:grid-cols-3">
         {siteConfig.pricing.map((plan, index) => (
           <motion.div
@@ -90,7 +95,7 @@ export default function PricingSection() {
               </p>
               <p className="mt-6 flex items-center justify-center gap-x-2">
                 <span className="text-5xl font-bold tracking-tight text-foreground">
-                  {isMonthly ? plan.price : plan.yearlyPrice}
+                  {plan.price}
                 </span>
                 {plan.period !== "Next 3 months" && (
                   <span className="text-sm font-semibold leading-6 tracking-wide text-muted-foreground">
@@ -100,7 +105,7 @@ export default function PricingSection() {
               </p>
 
               <p className="text-xs leading-5 text-muted-foreground">
-                {isMonthly ? "billed monthly" : "billed annually"}
+                {plan.billed}
               </p>
 
               <ul className="mt-5 flex flex-col gap-2">
@@ -114,8 +119,7 @@ export default function PricingSection() {
 
               <hr className="my-4 w-full" />
 
-              <Link
-                href={plan.href}
+              <Button
                 className={cn(
                   buttonVariants({
                     variant: "outline",
@@ -125,16 +129,62 @@ export default function PricingSection() {
                   plan.isPopular
                     ? "bg-primary text-white"
                     : "bg-white text-black",
+                  (isSubscribed ?? false) && userPriceId !== plan.devPriceId
+                    ? "cursor-not-allowed opacity-50 hover:bg-white hover:text-black hover:ring-0"
+                    : "",
                 )}
+                disabled={
+                  (isSubscribed ?? false) && userPriceId !== plan.devPriceId
+                }
+                onClick={() =>
+                  userPriceId === plan.devPriceId
+                    ? handleManagePlan()
+                    : handleSubscribeClick(plan.devPriceId)
+                }
               >
-                {plan.buttonText}
-              </Link>
+                {userPriceId === plan.devPriceId
+                  ? "Manage Plan"
+                  : plan.buttonText}
+              </Button>
               <p className="mt-6 text-xs leading-5 text-muted-foreground">
                 {plan.description}
               </p>
             </div>
           </motion.div>
         ))}
+      </div>
+
+      {/* Add pricing tips and notes */}
+      <div className="mt-8 space-y-3 text-sm text-muted-foreground">
+        <div className="mx-auto max-w-2xl space-y-3">
+          <p className="flex items-center justify-center gap-2">
+            <span className="text-primary">💡</span>
+            Many developers successfully expense ReactStudyKit through their
+            company&apos;s learning and development budget.
+          </p>
+
+          <p className="flex items-center justify-center gap-2">
+            <span className="text-primary">⏰</span>
+            Current pricing reflects our early access period. Rates will most
+            likely increase as we add more content and features.
+          </p>
+
+          <p className="flex items-center justify-center gap-2">
+            <span className="text-primary">ℹ️</span>
+            To switch plans or cancel your subscription, you&apos;ll need to
+            first cancel your current plan through the Stripe customer portal.
+          </p>
+
+          <div className="mt-6 text-center text-xs">
+            <p>Prices shown in USD. VAT may apply in certain regions.</p>
+            <p className="mt-2">
+              By subscribing, you agree to our{" "}
+              <a href="/terms" className="underline hover:text-primary">
+                Terms of Service
+              </a>
+            </p>
+          </div>
+        </div>
       </div>
     </Section>
   );

@@ -52,6 +52,8 @@ export default defineSchema({
     email: v.string(),
     subscriptionEnd: v.optional(v.number()),
     subscriptionId: v.optional(v.string()),
+    priceId: v.optional(v.string()),
+    stripeCustomerId: v.optional(v.string()),
     // this the Clerk ID, stored in the subject JWT field
     externalId: v.string(),
   })

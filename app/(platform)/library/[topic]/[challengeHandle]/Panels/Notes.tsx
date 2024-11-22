@@ -61,7 +61,7 @@ export default function Notes({}: NotesProps) {
         <div className="flex items-center gap-2">
           <Lock />
           Please
-          <SignInButton>
+          <SignInButton mode="modal">
             <Button
               variant={"ghost"}
               className="p-0 text-sm font-bold text-primary"

@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 
 import { api } from "@/convex/_generated/api";
 
-import { Button } from "./ui/button";
+import PulsatingButton from "./ui/pulsating-button";
 
 interface SubscribeButtonProps {
   text?: string;
@@ -12,7 +12,7 @@ interface SubscribeButtonProps {
 }
 
 export default function SubscribeButton({
-  text = "Subscribe now",
+  text = "Upgrade",
   className,
   size,
 }: SubscribeButtonProps) {
@@ -20,12 +20,19 @@ export default function SubscribeButton({
   const router = useRouter();
 
   async function handleUpgradeClick() {
-    const url = await pay();
+    const url = await pay({ priceId: process.env.PRICE_ID_MONTHLY! });
     router.push(url);
   }
   return (
-    <Button className={className} onClick={handleUpgradeClick} size={size}>
+    // <Button className={className} onClick={handleUpgradeClick} size={size}>
+    //   {text}
+    // </Button>
+    <PulsatingButton
+      className={className}
+      onClick={handleUpgradeClick}
+      pulseColor="rgb(53, 186, 93)"
+    >
       {text}
-    </Button>
+    </PulsatingButton>
   );
 }
