@@ -2,19 +2,25 @@
 
 import { useEffect, useState } from "react";
 
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 
 import Drawer from "@/components/drawer";
 import { Icons } from "@/components/icons";
 import Menu from "@/components/menu";
-import { buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
+import { useCurrentUser } from "@/lib/hooks/useCurrentUser";
+import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 import { cn } from "@/lib/utils";
 
 import { ThemeToggle } from "../ThemeToggle";
+import PulsatingButton from "../ui/pulsating-button";
 
 export default function Header() {
   const [addBorder, setAddBorder] = useState(false);
+  const isSubscribed = useIsSubscribed();
+  const { isAuthenticated } = useCurrentUser();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -54,23 +60,32 @@ export default function Header() {
               <Menu />
             </nav>
 
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <ThemeToggle />
-              <Link
-                href="/login"
-                className={buttonVariants({ variant: "outline" })}
-              >
-                Login
-              </Link>
-              <Link
-                href="/signup"
-                className={cn(
-                  buttonVariants({ variant: "default" }),
-                  "flex w-full gap-2 text-background sm:w-auto",
-                )}
-              >
-                Get Started for Free
-              </Link>
+              <SignedIn>
+                <UserButton userProfileMode="modal" />
+                {!isSubscribed && isAuthenticated ? (
+                  <PulsatingButton
+                    className=""
+                    onClick={() => {
+                      document.getElementById("pricing")?.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                      });
+                    }}
+                    pulseColor="rgb(53, 186, 93)"
+                  >
+                    See Plans
+                  </PulsatingButton>
+                ) : null}
+              </SignedIn>
+              <SignedOut>
+                <SignInButton mode="modal">
+                  <Button variant={"outline"} className="">
+                    Login
+                  </Button>
+                </SignInButton>
+              </SignedOut>
             </div>
           </div>
         </div>

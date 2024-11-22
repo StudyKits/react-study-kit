@@ -170,7 +170,7 @@ export default function MarketingNavigation() {
               </div>
               <div className="mt-auto py-6">
                 <Authenticated>
-                  <UserButton afterSignOutUrl="/" />
+                  <UserButton />
                 </Authenticated>
                 <Unauthenticated>
                   <SignInButton mode="modal">

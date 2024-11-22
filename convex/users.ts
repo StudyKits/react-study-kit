@@ -1,5 +1,5 @@
 import { UserJSON } from "@clerk/backend";
-import { v, Validator } from "convex/values";
+import { v, type Validator } from "convex/values";
 
 import {
   internalMutation,
@@ -7,7 +7,20 @@ import {
   query,
   type QueryCtx,
 } from "./_generated/server";
-import { getConvexUser } from "./util";
+import { getConvexUser, getFullUser, getUserId } from "./util";
+
+export const getUser = query({
+  args: {},
+  handler: async (ctx, args) => {
+    const userId = await getUserId(ctx);
+
+    if (!userId) {
+      return undefined;
+    }
+
+    return getFullUser(ctx, userId);
+  },
+});
 
 export const addCompletedChallenge = mutation({
   args: {
@@ -43,15 +56,24 @@ export const removeCompletedChallenge = mutation({
 
 export const updateSubscription = internalMutation({
   args: {
-    subscriptionId: v.string(),
     userId: v.string(),
+    priceId: v.string(),
     subscriptionEnd: v.number(),
+    subscriptionId: v.string(),
+    stripeCustomerId: v.string(),
   },
   handler: async (ctx, args) => {
-    const user = await getConvexUser(ctx);
+    const user = await getFullUser(ctx, args.userId);
+
+    if (!user) {
+      throw new Error("no user found with that user id");
+    }
+
     await ctx.db.patch(user._id, {
       subscriptionId: args.subscriptionId,
       subscriptionEnd: args.subscriptionEnd,
+      stripeCustomerId: args.stripeCustomerId,
+      priceId: args.priceId,
     });
   },
 });
@@ -67,7 +89,9 @@ export const updateSubscriptionBySubId = internalMutation({
       .first();
 
     if (!user) {
-      throw new Error("no user found with that user id");
+      throw new Error(
+        `no user found with subscription id ${args.subscriptionId} ending on ${args.subscriptionEnd} - convex users updateSubscriptionBySubId`,
+      );
     }
 
     await ctx.db.patch(user._id, {

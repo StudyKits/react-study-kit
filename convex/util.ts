@@ -30,14 +30,14 @@ export const getConvexUser = async (
   const userId = await getUserId(ctx);
 
   if (!userId) {
-    throw new ConvexError("User is not logged in.");
+    throw new ConvexError("User is not logged in. -1");
   }
 
   if ("db" in ctx) {
     const user = await getFullUser(ctx, userId);
 
     if (!user) {
-      throw new ConvexError("User is not logged in.");
+      throw new ConvexError("User is not logged in. -2");
     }
 
     return user;
@@ -47,7 +47,7 @@ export const getConvexUser = async (
     >;
 
     if (!user) {
-      throw new ConvexError("User is not logged in.");
+      throw new ConvexError("User is not logged in. -3");
     }
 
     return user;
