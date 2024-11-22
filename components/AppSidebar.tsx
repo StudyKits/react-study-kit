@@ -354,7 +354,9 @@ export function AppSidebar() {
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem onSelect={() => signOut()}>
+                    <DropdownMenuItem
+                      onSelect={() => signOut({ redirectUrl: "/" })}
+                    >
                       <LogOut className="mr-2 h-4 w-4" />
                       <span>Log out</span>
                     </DropdownMenuItem>
