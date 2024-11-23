@@ -50,9 +50,11 @@ import { cn } from "@/lib/utils";
 export default function ChallengesWithData() {
   const router = useRouter();
   const convexUser = useQuery(api.users.current);
-  const studylists = useQuery(api.studylist.getUsersStudylists);
   const isAuthenticated = !!convexUser;
-
+  const rawStudylists = useQuery(api.studylist.getStudylists) || [];
+  const studylists = rawStudylists.filter(
+    (studylist: { userId: string }) => studylist.userId === convexUser?._id,
+  );
   // State
   const [search, setSearch] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);

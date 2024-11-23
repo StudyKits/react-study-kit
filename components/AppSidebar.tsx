@@ -27,6 +27,7 @@ import {
   Target,
   User,
   UserX,
+  Webhook,
 } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -84,6 +85,11 @@ const platformItems = [
     title: "Flashcards",
     url: "/flashcards",
     icon: FlaskConical,
+  },
+  {
+    title: "React Hooks",
+    url: "/react-hooks",
+    icon: Webhook,
   },
 ];
 
@@ -377,12 +383,16 @@ export function AppSidebar() {
             </SidebarMenu>
           </SignedIn>
           <SignedOut>
-            <SignInButton mode="modal">
-              <SidebarMenuButton tooltip={"Sign in"} size="lg">
-                <UserX />
-                <span>Sign In</span>
-              </SidebarMenuButton>
-            </SignInButton>
+            <SidebarMenu>
+              <SidebarMenuItem key={"signin"}>
+                <SignInButton mode="modal">
+                  <SidebarMenuButton tooltip={"Sign in"} size="sm">
+                    <UserX />
+                    <span>Sign In</span>
+                  </SidebarMenuButton>
+                </SignInButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
           </SignedOut>
         </SidebarFooter>
         <SidebarRail />
