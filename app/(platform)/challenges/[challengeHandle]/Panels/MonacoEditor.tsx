@@ -19,18 +19,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { SandpackBundlerFiles, TopicHandle } from "@/lib/types";
+import { SandpackBundlerFiles } from "@/lib/types";
 
 function MonacoEditor() {
-  const { topic, challengeHandle } = useParams<{
-    topic: TopicHandle;
+  const { challengeHandle } = useParams<{
     challengeHandle: string;
   }>();
   const { code, updateCode } = useActiveCode();
   const { sandpack } = useSandpack();
   const [theme, setTheme] = useState("vs-dark");
   const [, setValue] = useLocalStorage<SandpackBundlerFiles>(
-    `${topic}:${challengeHandle}`,
+    `${challengeHandle}`,
     {},
   );
 

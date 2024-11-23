@@ -8,7 +8,6 @@ import { useParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { api } from "@/convex/_generated/api";
-import { TopicHandle } from "@/lib/types";
 import { debounce } from "@/lib/utils";
 
 import TextEditor from "../TextEditor";
@@ -16,8 +15,7 @@ import TextEditor from "../TextEditor";
 interface NotesProps {}
 
 export default function Notes({}: NotesProps) {
-  const { topic, challengeHandle } = useParams<{
-    topic: TopicHandle;
+  const { challengeHandle } = useParams<{
     challengeHandle: string;
   }>();
   const { isAuthenticated } = useConvexAuth();

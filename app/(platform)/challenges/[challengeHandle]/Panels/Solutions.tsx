@@ -16,9 +16,8 @@ import {
 } from "@/components/ui/card";
 import { challengesList } from "@/content/challenges/challengesList";
 import { joinDiscord } from "@/lib/constants";
-import { TopicHandle } from "@/lib/types";
 
-interface DescriptionProps {}
+interface SolutionsProps {}
 
 const difficultyColors = {
   easy: "text-green-500",
@@ -26,16 +25,14 @@ const difficultyColors = {
   hard: "text-red-500",
 };
 
-const Description = ({}: DescriptionProps) => {
-  const { topic, challengeHandle } = useParams<{
-    topic: TopicHandle;
+const Solutions = ({}: SolutionsProps) => {
+  const { challengeHandle } = useParams<{
     challengeHandle: string;
   }>();
   const challengeData = challengesList.find(
     (c) => c.handle === challengeHandle,
   );
-
-  const DescriptionComponent = dynamic(async () => {
+  const SolutionsComponent = dynamic(async () => {
     if (!challengeData?.fileName) {
       throw new Error(
         `Challenge ${challengeHandle} not found or missing fileName`,
@@ -43,23 +40,23 @@ const Description = ({}: DescriptionProps) => {
     }
 
     const challengeModule = await import(
-      `../../../../../../content/challenges/${challengeData.fileName}`
+      `@/content/challenges/${challengeData.fileName}`
     );
-    return challengeModule.Description;
+    return challengeModule.Solutions;
   });
 
   return (
-    <Card className="flex size-full flex-col overflow-auto rounded-none border-none">
-      <CardHeader>
+    <Card className="flex h-full flex-col rounded-none border-none bg-card">
+      <CardHeader className="flex-shrink-0">
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-4">
-              <div className="flex items-center justify-center align-middle">
-                <SVGIcon name={topic} size={70} />
+              <div className="flex items-center justify-center">
+                <SVGIcon name={"react"} size={40} />
               </div>
               <div>
                 <CardTitle className="mb-2 flex items-center gap-2">
-                  {challengeData?.title}
+                  {challengeData?.title} Solutions
                 </CardTitle>
                 <CardDescription className="flex items-center gap-4">
                   <span className="capitalize">
@@ -82,30 +79,31 @@ const Description = ({}: DescriptionProps) => {
               </div>
             </div>
 
-            <div className="flex flex-col items-end gap-2">
-              <div className="text-sm text-muted-foreground">
-                Stuck or have questions about the challenge?
+            {/* Discord Section */}
+            <div className="flex-shrink-0">
+              <div className="text-xs text-muted-foreground">
+                Need help with your solution?
               </div>
               <Button
                 variant="outline"
-                size="default"
-                className="group gap-2 border-[#5865F2]/30 bg-[#5865F2]/10 text-[#5865F2] transition-all hover:border-[#5865F2]/50 hover:bg-[#5865F2]/20"
+                size="sm"
+                className="group mt-2 gap-2 border-[#5865F2]/30 bg-[#5865F2]/10 text-[#5865F2] transition-all hover:border-[#5865F2]/50 hover:bg-[#5865F2]/20"
                 asChild
               >
                 <a href={joinDiscord} target="_blank" rel="noopener noreferrer">
                   <DiscordLogoIcon className="h-5 w-5 transition-transform group-hover:scale-110" />
-                  <span>Join our Discord Community</span>
+                  <span>Discuss in Discord</span>
                 </a>
               </Button>
             </div>
           </div>
         </div>
       </CardHeader>
-      <CardContent className="flex size-full flex-col space-y-6">
-        <DescriptionComponent />
+      <CardContent className="min-h-0 flex-1 overflow-auto">
+        <SolutionsComponent />
       </CardContent>
     </Card>
   );
 };
 
-export default memo(Description);
+export default memo(Solutions);

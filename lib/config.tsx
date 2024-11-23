@@ -48,7 +48,7 @@ export const siteConfig = {
         },
         items: [
           {
-            href: "/library",
+            href: "/challenges",
             title: "Interactive Code Editor",
             description:
               "Practice React with immediate feedback on your solutions.",

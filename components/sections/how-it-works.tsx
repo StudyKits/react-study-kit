@@ -6,7 +6,7 @@ import Section from "@/components/section";
 const data = [
   {
     id: 1,
-    title: "1. Browse the Library",
+    title: "1. Browse Challenges",
     content:
       "Explore our curated collection of web development topics. Filter by HTML, CSS, React, TypeScript, or JavaScript to find exactly what you want to practice.",
     image: "/dashboard.png",

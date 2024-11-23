@@ -25,14 +25,13 @@ export const getUser = query({
 export const addCompletedChallenge = mutation({
   args: {
     challengeHandle: v.string(),
-    challengeTopic: v.string(),
   },
   handler: async (ctx, args) => {
     const user = await getConvexUser(ctx);
     await ctx.db.patch(user._id, {
       completedChallenges: {
         ...((user.completedChallenges ?? {}) as Record<string, boolean>),
-        [`${args.challengeTopic}/${args.challengeHandle}`]: true,
+        [`${args.challengeHandle}`]: true,
       },
     });
   },
@@ -41,13 +40,10 @@ export const addCompletedChallenge = mutation({
 export const removeCompletedChallenge = mutation({
   args: {
     challengeHandle: v.string(),
-    challengeTopic: v.string(),
   },
   handler: async (ctx, args) => {
     const user = await getConvexUser(ctx);
-    delete user.completedChallenges[
-      `${args.challengeTopic}/${args.challengeHandle}`
-    ];
+    delete user.completedChallenges[`${args.challengeHandle}`];
     await ctx.db.patch(user._id, {
       completedChallenges: user.completedChallenges,
     });

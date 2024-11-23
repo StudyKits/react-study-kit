@@ -101,7 +101,7 @@ export const columns: ColumnDef<Challenge>[] = [
     enableHiding: false,
     cell: ({ row }) => {
       const challenge = row.original;
-      const challengeLink = `/library/${challenge.topic}/${challenge.handle}`;
+      const challengeLink = `/challenges}/${challenge.handle}`;
       return (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
@@ -227,9 +227,7 @@ export default function DashboardChallengesTable({
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
                   onClick={() =>
-                    router.push(
-                      `/library/${row.original.topic}/${row.original.handle}`,
-                    )
+                    router.push(`/challenges/${row.original.handle}`)
                   }
                   className="cursor-pointer"
                 >

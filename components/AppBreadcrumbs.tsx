@@ -20,6 +20,7 @@ const breadcrumbNameMap: { [key: string]: string } = {
   "/library/javascript": "JavaScript",
   "/library/typescript": "TypeScript",
   "/library/react": "React",
+  "/challenges": "Challenges",
 };
 
 const libraryTopics = ["html", "css", "javascript", "typescript", "react"];

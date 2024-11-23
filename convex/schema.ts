@@ -63,7 +63,6 @@ export default defineSchema({
     title: v.string(),
     files: v.any(),
     template: v.string(),
-    topic: v.string(),
     challengeName: v.string(),
     userId: v.id("users"),
   }).index("by_userId", ["userId"]),

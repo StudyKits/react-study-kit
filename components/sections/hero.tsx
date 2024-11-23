@@ -96,7 +96,7 @@ function HeroCTA() {
         transition={{ delay: 0.8, duration: 0.8, ease }}
       >
         <Link
-          href="/library"
+          href="/challenges"
           className={cn(
             buttonVariants({ variant: "default" }),
             "flex w-full gap-2 text-background sm:w-auto",

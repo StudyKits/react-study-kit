@@ -14,7 +14,6 @@ import { DiscordLogoIcon } from "@radix-ui/react-icons";
 import {
   BarChart2,
   BookMarked,
-  BookOpen,
   Bug,
   ChevronsUpDown,
   CreditCard,
@@ -25,6 +24,7 @@ import {
   Puzzle,
   Send,
   Sparkles,
+  Target,
   User,
   UserX,
 } from "lucide-react";
@@ -76,9 +76,9 @@ const platformItems = [
     icon: Home,
   },
   {
-    title: "Library",
-    url: "/library",
-    icon: BookOpen,
+    title: "Challenges",
+    url: "/challenges",
+    icon: Target,
   },
   {
     title: "Flashcards",

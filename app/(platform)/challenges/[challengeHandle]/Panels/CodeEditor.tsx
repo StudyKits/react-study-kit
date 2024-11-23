@@ -13,14 +13,13 @@ import { useLocalStorage } from "usehooks-ts";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SandpackBundlerFiles, TopicHandle } from "@/lib/types";
+import { SandpackBundlerFiles } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 interface CodeEditorProps {}
 
 const CodeEditor = ({}: CodeEditorProps) => {
-  const { topic, challengeHandle } = useParams<{
-    topic: TopicHandle;
+  const { challengeHandle } = useParams<{
     challengeHandle: string;
   }>();
   const [prettierError, setPrettierError] = useState(false);
@@ -29,7 +28,7 @@ const CodeEditor = ({}: CodeEditorProps) => {
   const { setActiveFile, activeFile, files, visibleFiles, runSandpack } =
     sandpack;
   const [, setValue] = useLocalStorage<SandpackBundlerFiles>(
-    `${topic}:${challengeHandle}`,
+    `${challengeHandle}`,
     {},
   );
   // Update local storage with latest files
