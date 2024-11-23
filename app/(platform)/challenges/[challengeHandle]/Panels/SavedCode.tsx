@@ -28,7 +28,6 @@ import {
 } from "@/components/ui/dialog";
 import { api } from "@/convex/_generated/api";
 import { Doc } from "@/convex/_generated/dataModel";
-import { TopicHandle } from "@/lib/types";
 import { formattedSubmissionDateTime } from "@/lib/utils";
 
 const sandpackClassnameOverrides = {
@@ -43,8 +42,7 @@ const sandpackClassnameOverrides = {
 interface SavedCodeProps {}
 
 export default function SavedCode({}: SavedCodeProps) {
-  const { topic, challengeHandle } = useParams<{
-    topic: TopicHandle;
+  const { challengeHandle } = useParams<{
     challengeHandle: string;
   }>();
   const { isAuthenticated } = useConvexAuth();

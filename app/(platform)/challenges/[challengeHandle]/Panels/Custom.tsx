@@ -14,7 +14,6 @@ import {
   TestTube,
   X,
 } from "lucide-react";
-import { useParams } from "next/navigation";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -24,7 +23,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { TopicHandle } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 import Challenges from "./Challenges";
@@ -52,11 +50,6 @@ interface CustomProps {
 }
 
 export default function Custom({ defaultTabs = [] }: CustomProps) {
-  const { topic, challengeHandle } = useParams<{
-    topic: TopicHandle;
-    challengeHandle: string;
-  }>();
-
   const tabsList: Tab[] = [
     {
       enabled: true,

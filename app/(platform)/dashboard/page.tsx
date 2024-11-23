@@ -19,16 +19,13 @@ export default function DashboardPage() {
 
   const challenges = challengesList?.map<Challenge>((challenge) => {
     const isCompleted =
-      convexUser?.completedChallenges?.[
-        `${challenge.topic}/${challenge.handle}`
-      ];
+      convexUser?.completedChallenges?.[`${challenge.handle}`];
     return {
       id: challenge.id,
       description: challenge.description,
       difficulty: challenge.difficulty,
       handle: challenge.handle,
       title: challenge.title,
-      topic: challenge.topic,
       lastUpdated: challenge.lastUpdated,
       tags: challenge.tags,
       accessLevel: challenge.accessLevel,

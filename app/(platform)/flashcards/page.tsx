@@ -48,7 +48,7 @@ import { Id } from "@/convex/_generated/dataModel";
 import { Deck, Flashcard } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
-import Whiteboard from "../library/[topic]/[challengeHandle]/Panels/Whiteboard";
+import WhiteboardPanel from "../challenges/[challengeHandle]/Panels/Whiteboard";
 import Loading from "../loading";
 
 const flashcardFlipMessage = [
@@ -830,7 +830,7 @@ export default function FlashcardsPage() {
             </ResizablePanel>
             <ResizableHandle className="my-1 h-2" />
             <ResizablePanel defaultSize={40} minSize={25}>
-              <Whiteboard header />
+              <WhiteboardPanel />
             </ResizablePanel>
           </ResizablePanelGroup>
         </ResizablePanel>

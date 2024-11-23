@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { api } from "@/convex/_generated/api";
-import { SandpackBundlerFiles, TopicHandle } from "@/lib/types";
+import { SandpackBundlerFiles } from "@/lib/types";
 import { validateData } from "@/lib/utils";
 
 interface SaveProgressProps {
@@ -50,8 +50,7 @@ export const SaveProgressDialog = ({
   open,
   onOpenChange,
 }: SaveProgressProps) => {
-  const { topic, challengeHandle } = useParams<{
-    topic: TopicHandle;
+  const { challengeHandle } = useParams<{
     challengeHandle: string;
   }>();
   const saveProgress = useMutation(api.submissions.createSubmission);
@@ -74,7 +73,6 @@ export const SaveProgressDialog = ({
       await saveProgress({
         title: values.title.trim(),
         files: files,
-        topic: topic,
         template: "react",
         challengeName: challengeHandle,
       });

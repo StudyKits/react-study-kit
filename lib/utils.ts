@@ -115,8 +115,8 @@ export const getTopicsMetadata = () => {
     (acc, topic) => ({
       ...acc,
       [topic.handle]: {
-        challengesCount: challengesList.filter(
-          (challenge) => challenge.topic === topic.handle,
+        challengesCount: challengesList.filter((challenge) =>
+          challenge.tags.includes(topic.handle),
         ).length,
       },
     }),

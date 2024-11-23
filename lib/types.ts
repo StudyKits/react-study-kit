@@ -34,7 +34,6 @@ export type Challenge = {
   difficulty: string;
   handle: string;
   title: string;
-  topic: string;
   lastUpdated: string;
   tags: string[];
   accessLevel: string;

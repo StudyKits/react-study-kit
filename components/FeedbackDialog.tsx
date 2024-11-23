@@ -2,35 +2,26 @@ import { PropsWithChildren, useState } from "react";
 
 import { useClerk } from "@clerk/nextjs";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { DiscordLogoIcon } from "@radix-ui/react-icons";
 import { useMutation } from "convex/react";
+import { Send } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { SiDiscord } from "react-icons/si";
 import { toast } from "sonner";
 import { z } from "zod";
 
 import { api } from "@/convex/_generated/api";
 import { joinDiscord } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 
-import { Hint } from "./Hint";
 import { Button } from "./ui/button";
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogFooter,
   DialogTitle,
   DialogTrigger,
 } from "./ui/dialog";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "./ui/form";
+import { Form, FormControl, FormField, FormItem, FormMessage } from "./ui/form";
 import { Textarea } from "./ui/textarea";
 
 const feedbackFormSchema = z.object({
@@ -106,27 +97,27 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent>
-        <DialogTitle>We’d love to hear from you!</DialogTitle>
-        <DialogDescription>
-          Your thoughts fuel our progress! Share what you think, the good, the
-          bad, and the awesome!
+      <DialogContent className="z-[102] sm:max-w-[500px]">
+        <DialogTitle>Share Your Feedback</DialogTitle>
+        <DialogDescription className="mb-4">
+          Help us make ReactStudyKit better for you! Whether it&apos;s a bug,
+          suggestion, or something you love - we&apos;re all ears.
         </DialogDescription>
         <Form {...form}>
           <form
             onChange={handleChange}
             onSubmit={form.handleSubmit(handleFeedbackSubmit)}
+            className="space-y-4"
           >
             <FormField
               control={form.control}
               name="message"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>What&apos;s on your mind? 🤔</FormLabel>
                   <FormControl>
                     <Textarea
-                      className="min-h-[200px]"
-                      placeholder="I'm having a hard time finding the feedback button. Where is it?"
+                      className="min-h-[150px] resize-none"
+                      placeholder="Tell us what's working well or what we could improve..."
                       {...field}
                     />
                   </FormControl>
@@ -134,27 +125,23 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
                 </FormItem>
               )}
             />
-            <DialogFooter className="mt-4 items-baseline sm:justify-between">
-              <div className="flex gap-4">
-                <p>You can also roast 🔥 us on: </p>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <DiscordLogoIcon className="h-5 w-5 text-[#5865F2]" />
                 <a
                   href={joinDiscord}
                   target="_blank"
-                  className={cn(
-                    "flex items-center gap-3 text-sm font-semibold text-gray-400 hover:text-primary hover:no-underline",
-                  )}
+                  rel="noopener noreferrer"
+                  className="text-sm hover:underline"
                 >
-                  <Hint description={"Discord Community"} sideOffset={15}>
-                    <div className="flex items-center gap-3">
-                      <SiDiscord className="h-7 w-7" />
-                    </div>
-                  </Hint>
+                  Join our community
                 </a>
               </div>
-              <Button disabled={isError} type="submit">
-                {isError ? "Error!" : "Send It! 🚀"}
+              <Button type="submit">
+                Send Feedback
+                <Send className="ml-2 h-4 w-4" />
               </Button>
-            </DialogFooter>
+            </div>
           </form>
         </Form>
       </DialogContent>

@@ -80,7 +80,6 @@ export const SaveProgressDialog = ({
         title: values.title.trim(),
         files: files,
         template: "react",
-        topic: topic,
         challengeName: challengeName,
       });
 

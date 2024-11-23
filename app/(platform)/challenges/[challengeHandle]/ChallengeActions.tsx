@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/tooltip";
 import { challengesList } from "@/content/challenges/challengesList";
 import { api } from "@/convex/_generated/api";
-import { SandpackBundlerFiles, TopicHandle } from "@/lib/types";
+import { SandpackBundlerFiles } from "@/lib/types";
 import { sideCannons } from "@/lib/utils";
 
 import { SaveProgressDialog } from "./SaveProgress";
@@ -23,12 +23,11 @@ import { SaveProgressDialog } from "./SaveProgress";
 interface ChallengeActionsProps {}
 
 export default function ChallengeActions({}: ChallengeActionsProps) {
-  const { topic: challengeTopic, challengeHandle } = useParams<{
-    topic: TopicHandle;
+  const { challengeHandle } = useParams<{
     challengeHandle: string;
   }>();
   const [, setValue] = useLocalStorage<SandpackBundlerFiles>(
-    `${challengeTopic}:${challengeHandle}`,
+    `${challengeHandle}`,
     {},
   );
   const [isSaveProgressDialogOpen, setIsSaveProgressDialogOpen] =
@@ -42,23 +41,21 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
   const markAsIncomplete = useMutation(api.users.removeCompletedChallenge);
   const user = useQuery(api.users.current);
 
-  const isCompleted =
-    user?.completedChallenges?.[`${challengeTopic}/${challengeHandle}`];
+  const isCompleted = user?.completedChallenges?.[`${challengeHandle}`];
 
   const handleMarkAsCompletedClick = async () => {
-    if (!challengeHandle || !challengeTopic) {
+    if (!challengeHandle) {
       return;
     }
 
     if (isCompleted) {
-      await markAsIncomplete({ challengeHandle, challengeTopic });
+      await markAsIncomplete({ challengeHandle });
       toast.error("Challenge marked as incomplete");
       return;
     }
 
     await markAsCompleted({
       challengeHandle,
-      challengeTopic,
     });
     sideCannons();
     toast.success("Challenge marked as complete");
@@ -76,7 +73,7 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
     }
 
     const challengeModule = await import(
-      `../../../../../content/challenges/${challengeData.fileName}`
+      `@/content/challenges/${challengeData.fileName}`
     );
     const defaultConfig = challengeModule.challengeConfiguration;
 

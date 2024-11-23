@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { toast } from "sonner";
 
 import { challengesList } from "@/content/challenges/challengesList";
-import { ChallengeConfiguration, TopicHandle } from "@/lib/types";
+import { ChallengeConfiguration } from "@/lib/types";
 import { isEmptyObject } from "@/lib/utils";
 
 import Loading from "./Loading";
@@ -27,8 +27,7 @@ const sandpackClassnameOverrides = {
 const SandpackProviderWrapper = ({
   children,
 }: SandpackProviderWrapperProps) => {
-  const { topic, challengeHandle } = useParams<{
-    topic: TopicHandle;
+  const { challengeHandle } = useParams<{
     challengeHandle: string;
   }>();
   const [defaultConfig, setDefaultConfig] =
@@ -49,7 +48,7 @@ const SandpackProviderWrapper = ({
         }
 
         const autosavedCodeData =
-          localStorage.getItem(`${topic}:${challengeHandle}`) ?? "";
+          localStorage.getItem(`${challengeHandle}`) ?? "";
 
         // Check if empty so not to load empty config
         const checkAutoSavedCodeData =
@@ -60,7 +59,7 @@ const SandpackProviderWrapper = ({
           : undefined;
 
         const configModule = await import(
-          `../../../../../content/challenges/${challengeData.fileName}`
+          `@/content/challenges/${challengeData.fileName}`
         );
         const defaultConfig = configModule.challengeConfiguration;
 
@@ -80,9 +79,9 @@ const SandpackProviderWrapper = ({
     }
 
     fetchChallengeConfig();
-  }, [challengeHandle, topic]);
+  }, [challengeHandle]);
 
-  const loading = !(defaultConfig && challengeHandle && topic);
+  const loading = !(defaultConfig && challengeHandle);
   if (loading) {
     return <Loading title="code playground" />;
   }

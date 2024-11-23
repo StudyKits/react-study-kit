@@ -1,9 +1,9 @@
 import {
   ArrowRight,
   BookMarked,
-  BookOpen,
   FileCode,
   FlaskConical,
+  Target,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -18,11 +18,11 @@ interface QuickLink {
 
 const quickLinks: QuickLink[] = [
   {
-    title: "Library",
+    title: "Challenges",
     description:
       "Dive into a wide range of topics from CSS to TypeScript. Perfect your skills, one topic at a time.",
-    path: "/library",
-    icon: <BookOpen className="h-6 w-6" />,
+    path: "/challenges",
+    icon: <Target className="h-6 w-6" />,
   },
   {
     title: "Flashcards",
