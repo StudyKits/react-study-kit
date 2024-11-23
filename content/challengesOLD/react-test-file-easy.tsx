@@ -173,7 +173,7 @@ export const Solutions: React.FC = () => {
         makes sense. Here&apos;s the completed Counter component:
       </p>
 
-      <pre className="rounded-lg border bg-muted p-4">
+      <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-lg border bg-muted p-4">
         <code className="font-mono text-sm">
           {`import React, { useState } from 'react';
 

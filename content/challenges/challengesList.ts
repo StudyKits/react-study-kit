@@ -60,21 +60,6 @@ export const challengesList = [
     points: 10,
   },
   {
-    id: 5,
-    description:
-      "Define an interface for a user profile and use it in a TypeScript function.",
-    difficulty: "easy",
-    handle: "user-interface",
-    fileName: "typescript-user-interface",
-    title: "User Interface",
-    topic: "typescript",
-    lastUpdated: "11/17/2024",
-    tags: ["typescript", "interface", "user", "profile"],
-    accessLevel: "free",
-    status: "active",
-    points: 5,
-  },
-  {
     id: 6,
     description:
       "Create a utility type that makes all object properties optional.",

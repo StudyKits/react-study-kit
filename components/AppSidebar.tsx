@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import {
   SignedIn,
@@ -12,20 +12,20 @@ import {
 } from "@clerk/nextjs";
 import { DiscordLogoIcon } from "@radix-ui/react-icons";
 import {
-  BadgeCheck,
   BarChart2,
-  BookImage,
+  BookMarked,
+  BookOpen,
   Bug,
   ChevronsUpDown,
   CreditCard,
-  FileStack,
+  FileCode,
+  FlaskConical,
   Home,
-  Library,
-  ListCheck,
   LogOut,
   Puzzle,
   Send,
   Sparkles,
+  User,
   UserX,
 } from "lucide-react";
 import Image from "next/image";
@@ -63,6 +63,8 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { joinDiscord } from "@/lib/constants";
+import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
+import { useManagePlan } from "@/lib/hooks/useManagePlan";
 
 import { FeedbackDialog } from "./FeedbackDialog";
 import { ThemeToggle } from "./ThemeToggle";
@@ -76,12 +78,12 @@ const platformItems = [
   {
     title: "Library",
     url: "/library",
-    icon: Library,
+    icon: BookOpen,
   },
   {
     title: "Flashcards",
     url: "/flashcards",
-    icon: FileStack,
+    icon: FlaskConical,
   },
 ];
 
@@ -110,12 +112,12 @@ const resourcesItems = [
   {
     title: "Cheat Sheets",
     url: "/resources/cheat-sheets",
-    icon: ListCheck,
+    icon: FileCode,
   },
   {
     title: "Guides",
     url: "/resources/guides",
-    icon: BookImage,
+    icon: BookMarked,
   },
 ];
 
@@ -135,6 +137,13 @@ export function AppSidebar() {
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (url: string) => pathname.startsWith(url);
+  const { isSubscribed } = useIsSubscribed();
+  const handleManagePlan = useManagePlan();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <>
@@ -161,7 +170,7 @@ export function AppSidebar() {
               <span className="truncate font-semibold">ReactStudyKit</span>
               <span className="truncate text-xs">Render Your Future</span>
             </div>
-            <ThemeToggle />
+            {mounted && <ThemeToggle />}
           </SidebarMenuButton>
         </SidebarHeader>
         <SidebarContent>
@@ -335,22 +344,24 @@ export function AppSidebar() {
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
-                      <DropdownMenuItem disabled>
-                        <Sparkles className="mr-2 h-4 w-4" />
-                        Subscribe (coming soon)
-                      </DropdownMenuItem>
+                      {isSubscribed ? (
+                        <DropdownMenuItem onSelect={handleManagePlan}>
+                          <CreditCard className="mr-2 h-4 w-4" />
+                          <span>Manage Subscription</span>
+                        </DropdownMenuItem>
+                      ) : (
+                        <DropdownMenuItem
+                          onSelect={() => router.push("/#pricing")}
+                        >
+                          <Sparkles className="mr-2 h-4 w-4" />
+                          <span>See Plans</span>
+                        </DropdownMenuItem>
+                      )}
                     </DropdownMenuGroup>
                     <DropdownMenuGroup>
                       <DropdownMenuItem onSelect={() => setIsProfileOpen(true)}>
-                        <BadgeCheck className="mr-2 h-4 w-4" />
+                        <User className="mr-2 h-4 w-4" />
                         <span>Account</span>
-                      </DropdownMenuItem>
-                    </DropdownMenuGroup>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuGroup>
-                      <DropdownMenuItem disabled>
-                        <CreditCard className="mr-2 h-4 w-4" />
-                        <span>Billing (coming soon)</span>
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
@@ -367,7 +378,7 @@ export function AppSidebar() {
           </SignedIn>
           <SignedOut>
             <SignInButton mode="modal">
-              <SidebarMenuButton tooltip={"Sign in"}>
+              <SidebarMenuButton tooltip={"Sign in"} size="lg">
                 <UserX />
                 <span>Sign In</span>
               </SidebarMenuButton>

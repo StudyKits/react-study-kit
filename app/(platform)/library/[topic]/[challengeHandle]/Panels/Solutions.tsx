@@ -48,8 +48,8 @@ const Solutions = ({}: SolutionsProps) => {
   });
 
   return (
-    <Card className="flex size-full flex-col overflow-auto rounded-none border-none bg-card">
-      <CardHeader>
+    <Card className="flex h-full flex-col rounded-none border-none bg-card">
+      <CardHeader className="flex-shrink-0">
         <div className="flex flex-col gap-4">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-4">
@@ -100,7 +100,7 @@ const Solutions = ({}: SolutionsProps) => {
           </div>
         </div>
       </CardHeader>
-      <CardContent className="flex size-full">
+      <CardContent className="min-h-0 flex-1 overflow-auto">
         <SolutionsComponent />
       </CardContent>
     </Card>

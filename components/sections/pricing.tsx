@@ -12,24 +12,20 @@ import { api } from "@/convex/_generated/api";
 import { siteConfig } from "@/lib/config";
 import useWindowSize from "@/lib/hooks/use-window-size";
 import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
+import { useManagePlan } from "@/lib/hooks/useManagePlan";
 import { useUserPriceId } from "@/lib/hooks/useUserPriceId";
 import { cn } from "@/lib/utils";
 
 export default function PricingSection() {
   const { isDesktop } = useWindowSize();
   const pay = useAction(api.stripe.pay);
-  const createBillingPortalSession = useAction(api.stripe.createPortalLink);
+  const handleManagePlan = useManagePlan();
   const router = useRouter();
-  const isSubscribed = useIsSubscribed();
+  const { isSubscribed } = useIsSubscribed();
   const userPriceId = useUserPriceId();
 
   async function handleSubscribeClick(priceId: string) {
     const url = await pay({ priceId });
-    router.push(url);
-  }
-
-  async function handleManagePlan() {
-    const url = await createBillingPortalSession();
     router.push(url);
   }
 
@@ -129,13 +125,11 @@ export default function PricingSection() {
                   plan.isPopular
                     ? "bg-primary text-white"
                     : "bg-white text-black",
-                  (isSubscribed ?? false) && userPriceId !== plan.devPriceId
+                  isSubscribed && userPriceId !== plan.devPriceId
                     ? "cursor-not-allowed opacity-50 hover:bg-white hover:text-black hover:ring-0"
                     : "",
                 )}
-                disabled={
-                  (isSubscribed ?? false) && userPriceId !== plan.devPriceId
-                }
+                disabled={isSubscribed && userPriceId !== plan.devPriceId}
                 onClick={() =>
                   userPriceId === plan.devPriceId
                     ? handleManagePlan()
