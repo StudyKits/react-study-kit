@@ -162,7 +162,7 @@ export const Solutions: React.FC = () => {
         This pattern ensures the search function only runs when the user pauses
         typing, reducing unnecessary computations.
       </p>
-      <pre className="rounded-lg border bg-muted p-4">
+      <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-lg border bg-muted p-4">
         <code className="font-mono text-sm">{solutionCode}</code>
       </pre>
     </div>

@@ -42,7 +42,7 @@ const quickLinks: QuickLink[] = [
     title: "Guides",
     description:
       "Step-by-step tutorials from beginner basics to advanced techniques.",
-    path: "/guides",
+    path: "/resources/guides",
     icon: <BookMarked className="h-6 w-6" />,
   },
 ];

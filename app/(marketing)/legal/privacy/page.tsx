@@ -1,66 +1,128 @@
-const Privacy = () => (
-  <div className="min-h-screen py-12 text-white">
-    <div className="container mx-auto px-4">
-      <h1 className="mb-4 text-4xl font-bold text-primary">Privacy Policy</h1>
-      <p className="mb-6 text-lg">
-        Welcome to ReactStudyKit. Your privacy is important to us. This privacy
-        policy explains how we collect, use, and protect your personal
-        information.
-      </p>
-      <h2 className="mb-2 text-2xl font-bold text-primary">
-        Information We Collect
-      </h2>
-      <p className="mb-6 text-lg">
-        We collect information such as your name, email address, and usage data
-        to provide and improve our services.
-      </p>
-      <h2 className="mb-2 text-2xl font-bold text-primary">
-        How We Use Your Information
-      </h2>
-      <p className="mb-6 text-lg">
-        We use your information to provide and improve our services, communicate
-        with you, and ensure the security of our platform. We may also use your
-        information for research and analytics purposes.
-      </p>
-      <h2 className="mb-2 text-2xl font-bold text-primary">
-        Sharing Your Information
-      </h2>
-      <p className="mb-6 text-lg">
-        We do not share your personal information with third parties except as
-        necessary to provide our services or comply with legal obligations.
-      </p>
-      <h2 className="mb-2 text-2xl font-bold text-primary">Security</h2>
-      <p className="mb-6 text-lg">
-        We take reasonable measures to protect your information from
-        unauthorized access, use, or disclosure.
-      </p>
-      <h2 className="mb-2 text-2xl font-bold text-primary">Cookies</h2>
-      <p className="mb-6 text-lg">
-        We use cookies to enhance your experience on our website. You can
-        control the use of cookies through your browser settings.
-      </p>
-      <h2 className="mb-2 text-2xl font-bold text-primary">
-        Changes to this Privacy Policy
-      </h2>
-      <p className="mb-6 text-lg">
-        We may update this privacy policy from time to time. Your continued use
-        of our services after any changes indicates your acceptance of the new
-        terms.
-      </p>
-      <h2 className="mb-2 text-2xl font-bold text-primary">Contact Us</h2>
-      <p className="mb-6 text-lg">
-        If you have any questions about this privacy policy, please contact us
-        at{" "}
-        <a
-          className="text-green-400 hover:underline"
-          href="mailto:team@reactstudykit.com"
-        >
-          team@reactstudykit.com
-        </a>
-        .
-      </p>
-    </div>
-  </div>
-);
+"use client";
 
-export default Privacy;
+import { motion } from "framer-motion";
+import { Cookie, Eye, FileText, Lock, Mail, Shield, Users } from "lucide-react";
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+const privacyContent = [
+  {
+    icon: Users,
+    title: "Information We Collect",
+    description: "Understanding your data",
+    content:
+      "We collect information such as your name, email address, and usage data to provide and improve our services.",
+  },
+  {
+    icon: Eye,
+    title: "How We Use Your Information",
+    description: "Putting your data to work",
+    content:
+      "We use your information to provide and improve our services, communicate with you, and ensure the security of our platform. We may also use your information for research and analytics purposes.",
+  },
+  {
+    icon: Shield,
+    title: "Sharing Your Information",
+    description: "Your data privacy matters",
+    content:
+      "We do not share your personal information with third parties except as necessary to provide our services or comply with legal obligations.",
+  },
+  {
+    icon: Lock,
+    title: "Security",
+    description: "Keeping your data safe",
+    content:
+      "We take reasonable measures to protect your information from unauthorized access, use, or disclosure.",
+  },
+  {
+    icon: Cookie,
+    title: "Cookies",
+    description: "Enhancing your experience",
+    content:
+      "We use cookies to enhance your experience on our website. You can control the use of cookies through your browser settings.",
+  },
+  {
+    icon: FileText,
+    title: "Changes to Policy",
+    description: "Staying up to date",
+    content:
+      "We may update this privacy policy from time to time. Your continued use of our services after any changes indicates your acceptance of the new terms.",
+  },
+];
+
+export default function PrivacyPage() {
+  return (
+    <div className="px-2.5 py-20 lg:px-20">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mx-auto max-w-3xl text-center"
+      >
+        <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl">
+          Privacy Policy
+        </h1>
+        <p className="mt-4 text-muted-foreground md:text-lg">
+          Your privacy is important to us. This privacy policy explains how we
+          collect, use, and protect your personal information.
+        </p>
+      </motion.div>
+
+      <div className="mt-16 grid gap-6 md:grid-cols-2">
+        {privacyContent.map((section, index) => (
+          <motion.div
+            key={section.title}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.1 }}
+          >
+            <Card className="h-full">
+              <CardHeader>
+                <section.icon className="h-8 w-8 text-primary" />
+                <CardTitle className="text-xl">{section.title}</CardTitle>
+                <CardDescription>{section.description}</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <p className="text-sm text-muted-foreground">
+                  {section.content}
+                </p>
+              </CardContent>
+            </Card>
+          </motion.div>
+        ))}
+      </div>
+
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.4 }}
+        className="mt-12"
+      >
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-2xl">Contact Us</CardTitle>
+            <CardDescription>
+              Questions about our privacy policy?
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="flex items-center gap-2">
+            <Mail className="h-5 w-5 text-muted-foreground" />
+            <a
+              href="mailto:team@reactstudykit.com"
+              className="text-primary hover:underline"
+            >
+              team@reactstudykit.com
+            </a>
+          </CardContent>
+        </Card>
+      </motion.div>
+    </div>
+  );
+}

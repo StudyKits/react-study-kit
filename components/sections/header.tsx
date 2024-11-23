@@ -11,7 +11,6 @@ import { Icons } from "@/components/icons";
 import Menu from "@/components/menu";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/config";
-import { useCurrentUser } from "@/lib/hooks/useCurrentUser";
 import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 import { cn } from "@/lib/utils";
 
@@ -20,8 +19,7 @@ import PulsatingButton from "../ui/pulsating-button";
 
 export default function Header() {
   const [addBorder, setAddBorder] = useState(false);
-  const isSubscribed = useIsSubscribed();
-  const { isAuthenticated } = useCurrentUser();
+  const { isSubscribed, isLoading } = useIsSubscribed();
   const router = useRouter();
 
   useEffect(() => {
@@ -66,31 +64,35 @@ export default function Header() {
               <ThemeToggle />
               <SignedIn>
                 <UserButton userProfileMode="modal" />
-                {!isSubscribed && isAuthenticated ? (
-                  <PulsatingButton
-                    className=""
-                    onClick={() => {
-                      document.getElementById("pricing")?.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start",
-                      });
-                    }}
-                    pulseColor="rgb(53, 186, 93)"
-                  >
-                    See Plans
-                  </PulsatingButton>
-                ) : (
-                  <Button
-                    variant={"outline"}
-                    className=""
-                    onClick={() => {
-                      router.push("/dashboard");
-                    }}
-                  >
-                    Dashboard
-                  </Button>
-                )}
               </SignedIn>
+              {isLoading ? (
+                <Button variant="outline" className="w-[100px]" disabled>
+                  <div className="h-4 w-full animate-pulse rounded-md bg-muted" />
+                </Button>
+              ) : !isSubscribed ? (
+                <PulsatingButton
+                  className=""
+                  onClick={() => {
+                    document.getElementById("pricing")?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    });
+                  }}
+                  pulseColor="rgb(53, 186, 93)"
+                >
+                  See Plans
+                </PulsatingButton>
+              ) : (
+                <Button
+                  variant={"outline"}
+                  className=""
+                  onClick={() => {
+                    router.push("/dashboard");
+                  }}
+                >
+                  Dashboard
+                </Button>
+              )}
               <SignedOut>
                 <SignInButton mode="modal">
                   <Button variant={"outline"} className="">

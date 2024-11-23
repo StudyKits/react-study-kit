@@ -48,12 +48,20 @@ export default function Footer() {
           </span>
           <ul className="flex justify-start text-sm tracking-tight text-foreground md:justify-end">
             <li className="mr-3 md:mx-4">
-              <Link href="#" target="_blank" rel="noopener noreferrer">
+              <Link
+                href="/legal/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Privacy Policy
               </Link>
             </li>
             <li className="mr-3 md:mx-4">
-              <Link href="#" target="_blank" rel="noopener noreferrer">
+              <Link
+                href="/legal/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Terms of Service
               </Link>
             </li>

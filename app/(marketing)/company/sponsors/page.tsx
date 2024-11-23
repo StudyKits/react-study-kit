@@ -1,6 +1,14 @@
 "use client";
 
-import { ArrowRight, CheckCircle, Mail } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  CheckCircle,
+  Mail,
+  Rocket,
+  Target,
+  Users,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -12,141 +20,161 @@ import {
 } from "@/components/ui/card";
 
 const sponsorBenefits = [
-  "Support a growing community of React enthusiasts",
-  "Gain visibility for your brand within the tech community",
-  "Help us keep the platform accessible to all users",
-  "Contribute to the development of cutting-edge learning resources",
-  "Connect with a network of skilled developers and potential hires",
+  {
+    icon: Users,
+    title: "Community Impact",
+    benefits: [
+      "Support a growing community of React enthusiasts",
+      "Connect with skilled developers and potential hires",
+      "Help keep the platform accessible to all users",
+    ],
+  },
+  {
+    icon: Target,
+    title: "Brand Visibility",
+    benefits: [
+      "Gain visibility within the tech community",
+      "Featured placement on our platform",
+      "Co-branded content opportunities",
+    ],
+  },
+  {
+    icon: Rocket,
+    title: "Innovation",
+    benefits: [
+      "Contribute to cutting-edge learning resources",
+      "Shape the future of developer education",
+      "Access to platform insights and feedback",
+    ],
+  },
 ];
 
-export default function Sponsors() {
+const partnershipOptions = [
+  "Co-created content or challenges",
+  "Sponsored learning paths",
+  "Exclusive webinars or workshops",
+  "Featured job postings",
+  "Customized branding opportunities",
+  "Collaborative community events",
+];
+
+export default function SponsorsPage() {
   return (
-    <div className="min-h-screen bg-background py-12">
-      <div className="container mx-auto px-4">
-        <div className="mb-12 text-center">
-          <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            Partner with ReactStudyKit
-          </h1>
-          <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Help us build and grow ReactStudyKit while reaching a dedicated
-            community of software engineers and developers.
-          </p>
-        </div>
+    <div className="px-2.5 py-20 lg:px-20">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="mx-auto max-w-3xl text-center"
+      >
+        <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl">
+          Partner with ReactStudyKit
+        </h1>
+        <p className="mt-4 text-muted-foreground md:text-lg">
+          Help us build and grow while reaching a dedicated community of
+          software engineers and developers.
+        </p>
+      </motion.div>
 
-        <div className="mx-auto max-w-4xl">
-          <Card className="mb-8">
-            <CardHeader>
-              <CardTitle className="text-2xl">Why Partner With Us?</CardTitle>
-              <CardDescription>
-                Your support enables us to provide high-quality resources and
-                tools to our users
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ul className="grid gap-2 sm:grid-cols-2 sm:gap-4">
-                {sponsorBenefits.map((benefit, index) => (
-                  <li key={index} className="flex items-center gap-2">
-                    <CheckCircle className="h-5 w-5 flex-shrink-0 text-green-500" />
-                    <span className="text-sm sm:text-base">{benefit}</span>
-                  </li>
-                ))}
-              </ul>
-            </CardContent>
-          </Card>
+      <div className="mt-16 space-y-12">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+        >
+          <div className="grid gap-6 md:grid-cols-3">
+            {sponsorBenefits.map((section, index) => (
+              <Card key={index} className="relative overflow-hidden">
+                <CardHeader>
+                  <section.icon className="h-8 w-8 text-primary" />
+                  <CardTitle className="text-xl">{section.title}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ul className="space-y-3">
+                    {section.benefits.map((benefit, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <CheckCircle className="mt-1 h-4 w-4 flex-shrink-0 text-primary" />
+                        <span className="text-sm text-muted-foreground">
+                          {benefit}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </motion.div>
 
-          <Card className="mb-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.3 }}
+        >
+          <Card>
             <CardHeader>
               <CardTitle className="text-2xl">
                 Flexible Sponsorship Options
               </CardTitle>
               <CardDescription>
-                We&apos;re open to creative partnership ideas that benefit both
-                parties
+                Creative partnership opportunities that benefit both parties
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <p className="mb-4 text-sm sm:text-base">
-                As a new platform, we&apos;re excited to explore various
-                sponsorship models that align with your goals and our mission.
-                Some possibilities include:
-              </p>
-              <ul className="grid gap-2 sm:grid-cols-2 sm:gap-4">
-                {[
-                  "Co-created content or challenges",
-                  "Sponsored learning paths",
-                  "Exclusive webinars or workshops",
-                  "Featured job postings",
-                  "Customized branding opportunities",
-                  "Collaborative community events",
-                ].map((option, index) => (
-                  <li key={index} className="flex items-center gap-2">
-                    <CheckCircle className="h-5 w-5 flex-shrink-0 text-blue-500" />
-                    <span className="text-sm sm:text-base">{option}</span>
-                  </li>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {partnershipOptions.map((option, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center gap-2 rounded-lg border p-4"
+                  >
+                    <CheckCircle className="h-5 w-5 flex-shrink-0 text-primary" />
+                    <span className="text-sm">{option}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </CardContent>
           </Card>
+        </motion.div>
 
-          <Card>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4 }}
+        >
+          <Card className="">
             <CardHeader>
               <CardTitle className="text-2xl">
                 Let&apos;s Discuss Your Ideas
               </CardTitle>
-              <CardDescription>
-                We&apos;re open to your unique sponsorship proposals
+              <CardDescription className="">
+                We&apos;re excited to explore creative sponsorship arrangements
+                that align with your goals
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <p className="mb-4 text-sm sm:text-base">
+            <CardContent className="space-y-6">
+              <p className="">
                 We believe in creating mutually beneficial partnerships. If you
                 have ideas about how we can work together to support the React
                 community while achieving your goals, we&apos;d love to hear
-                from you. Our team is ready to explore creative sponsorship
-                arrangements that align with your needs and our platform&apos;s
-                mission.
+                from you.
               </p>
-              <div className="flex flex-col gap-4 sm:flex-row">
-                <Button
-                  className="w-full sm:w-auto"
-                  onClick={() =>
-                    (window.location.href = "mailto:team@reactstudykit.com")
-                  }
-                >
-                  <Mail className="mr-2 h-4 w-4" />
-                  Email Us
-                </Button>
-                {/* <Button
-                  className="w-full sm:w-auto"
-                  variant="outline"
-                  onClick={() =>
-                    (window.location.href =
-                      "https://calendly.com/reactstudykit/sponsor-chat")
-                  }
-                >
-                  <MessageSquare className="mr-2 h-4 w-4" />
-                  Schedule a Call
-                </Button> */}
-              </div>
+              <Button
+                variant="default"
+                size="lg"
+                className="w-full sm:w-auto"
+                onClick={() =>
+                  (window.location.href = "mailto:team@reactstudykit.com")
+                }
+              >
+                <Mail className="mr-2 h-4 w-4" />
+                Start the Conversation
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
             </CardContent>
           </Card>
-
-          <div className="mt-12 text-center">
-            <h2 className="mb-4 text-xl font-bold sm:text-2xl">
-              Ready to make an impact together?
-            </h2>
-            <Button
-              size="lg"
-              className="px-8 py-6 text-lg"
-              onClick={() =>
-                (window.location.href = "mailto:team@reactstudykit.com")
-              }
-            >
-              Start the Conversation
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-          </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

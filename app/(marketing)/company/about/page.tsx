@@ -1,8 +1,8 @@
 "use client";
 
+import { motion } from "framer-motion";
 import { AlertCircle, CheckCircle, Coffee, Users } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -10,144 +10,127 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-export default function About() {
+const features = [
+  {
+    title: "Our Mission",
+    description: "Empowering React developers at all levels",
+    content: [
+      "At ReactStudyKit, we're passionate about sharing knowledge and helping engineers at all levels stay sharp with React. Whether you're just starting out or you're a seasoned pro, we have something for you.",
+      "Our collection of flashcards, challenges, and resources is designed to keep you engaged, motivated, and constantly improving. We believe in practical learning that directly ties to real-life work scenarios.",
+    ],
+  },
+  {
+    title: "Our Goals",
+    description: "What drives us forward",
+    content: [
+      "Create a product for all software engineers",
+      "Share knowledge and keep skills sharp",
+      "Enable collaboration in studying",
+      "Keep engineers motivated to learn",
+      "Provide relevant, real-life challenges",
+      "Design an intuitive learning experience",
+    ],
+  },
+];
+
+const teamValues = [
+  {
+    title: "Diverse Backgrounds",
+    description: "Bringing varied perspectives",
+    icon: Users,
+  },
+  {
+    title: "Practical Experience",
+    description: "Real-world expertise",
+    icon: AlertCircle,
+  },
+  {
+    title: "Passion for Learning",
+    description: "Continuous improvement",
+    icon: Coffee,
+  },
+];
+
+export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-background py-12">
-      <div className="container mx-auto px-4">
-        <div className="mb-12 text-center">
-          <h1 className="mb-4 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            About ReactStudyKit
-          </h1>
-          <p className="mx-auto max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Your go-to resource for all things React, designed to keep you
-            engaged, motivated, and constantly improving.
-          </p>
-        </div>
+    <div className="px-2.5 py-20 lg:px-20">
+      <div className="mx-auto max-w-3xl text-center">
+        <h1 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl">
+          About ReactStudyKit
+        </h1>
+        <p className="mt-4 text-muted-foreground md:text-lg">
+          Your go-to resource for all things React, designed to keep you
+          engaged, motivated, and constantly improving.
+        </p>
+      </div>
 
-        <Tabs defaultValue="mission" className="mx-auto max-w-4xl">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="mission">Our Mission</TabsTrigger>
-            <TabsTrigger value="goals">Our Goals</TabsTrigger>
-            <TabsTrigger value="team">Our Team</TabsTrigger>
-          </TabsList>
-          <TabsContent value="mission">
-            <Card className="h-full">
+      <div className="mt-16 space-y-20">
+        {features.map((feature, index) => (
+          <motion.div
+            key={feature.title}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: index * 0.2 }}
+          >
+            <Card>
               <CardHeader>
-                <CardTitle className="text-2xl">Our Mission</CardTitle>
-                <CardDescription>
-                  Empowering React developers at all levels
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm sm:text-base">
-                  At ReactStudyKit, we&apos;re passionate about sharing
-                  knowledge and helping engineers at all levels stay sharp with
-                  React. Whether you&apos;re just starting out or you&apos;re a
-                  seasoned pro, we have something for you.
-                </p>
-                <p className="text-sm sm:text-base">
-                  Our collection of flashcards, challenges, and resources is
-                  designed to keep you engaged, motivated, and constantly
-                  improving. We believe in practical learning that directly ties
-                  to real-life work scenarios.
-                </p>
-              </CardContent>
-            </Card>
-          </TabsContent>
-          <TabsContent value="goals">
-            <Card className="h-full">
-              <CardHeader>
-                <CardTitle className="text-2xl">Our Goals</CardTitle>
-                <CardDescription>What we strive to achieve</CardDescription>
+                <CardTitle className="text-2xl">{feature.title}</CardTitle>
+                <CardDescription>{feature.description}</CardDescription>
               </CardHeader>
               <CardContent>
-                <ul className="grid gap-2 text-sm sm:grid-cols-2 sm:gap-4 sm:text-base">
-                  {[
-                    "Create a product for all software engineers",
-                    "Share knowledge and keep skills sharp",
-                    "Enable collaboration in studying and learning",
-                    "Keep engineers motivated to learn",
-                    "Provide relevant, real-life challenges",
-                    "Offer practical experience for CS grads",
-                    "Design an easy-to-use UI",
-                    "Gamify the learning experience",
-                    "Provide building blocks for real-life experience",
-                    "Offer interview guides and advice",
-                    "Focus on system design for front-end engineers",
-                    "Align challenges with real company work",
-                    "Fill gaps between different workplaces",
-                  ].map((goal, index) => (
-                    <li key={index} className="flex items-center gap-2">
-                      <CheckCircle className="h-4 w-4 flex-shrink-0 text-green-500 sm:h-5 sm:w-5" />
-                      <span>{goal}</span>
-                    </li>
-                  ))}
-                </ul>
+                {Array.isArray(feature.content) ? (
+                  <ul className="grid gap-3 sm:grid-cols-2">
+                    {feature.content.map((item, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <CheckCircle className="mt-1 h-4 w-4 flex-shrink-0 text-primary" />
+                        <span className="text-sm text-muted-foreground">
+                          {item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="text-muted-foreground">{feature.content}</p>
+                )}
               </CardContent>
             </Card>
-          </TabsContent>
-          <TabsContent value="team">
-            <Card className="h-full">
-              <CardHeader>
-                <CardTitle className="text-2xl">Our Team</CardTitle>
-                <CardDescription>
-                  The minds behind ReactStudyKit
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <p className="text-sm sm:text-base">
-                  We are a diverse team of passionate individuals from both
-                  traditional and non-traditional backgrounds. Our experiences
-                  range from working in non-FAANG companies to various other
-                  sectors, all united by a common goal: to help you stay
-                  relevant in the ever-evolving tech landscape.
-                </p>
-                <div className="grid gap-4 sm:grid-cols-3">
-                  {[
-                    {
-                      title: "Diverse Backgrounds",
-                      icon: Users,
-                    },
-                    {
-                      title: "Practical Experience",
-                      icon: AlertCircle,
-                    },
-                    {
-                      title: "Passion for Learning",
-                      icon: Coffee,
-                    },
-                  ].map((item, index) => (
-                    <Card key={index} className="flex flex-col">
-                      <CardHeader className="flex-grow">
-                        <CardTitle className="text-center text-base sm:text-lg">
-                          {item.title}
-                        </CardTitle>
-                      </CardHeader>
-                      <CardContent className="flex items-center justify-center pb-6">
-                        <item.icon className="h-10 w-10 text-primary sm:h-12 sm:w-12" />
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-        </Tabs>
+          </motion.div>
+        ))}
 
-        <div className="mt-12 text-center">
-          <h2 className="mb-4 text-xl font-bold sm:text-2xl">
-            Ready to level up your React skills?
-          </h2>
-          <Button
-            size="lg"
-            className="px-8 py-6 text-lg"
-            onClick={() => (window.location.href = "/sign-up")}
-          >
-            Join ReactStudyKit Today
-          </Button>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4 }}
+        >
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-2xl">Our Team</CardTitle>
+              <CardDescription>The minds behind ReactStudyKit</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <p className="mb-8 text-muted-foreground">
+                We are a diverse team of passionate individuals from both
+                traditional and non-traditional backgrounds, united by our
+                mission to help you stay relevant in the ever-evolving tech
+                landscape.
+              </p>
+              <div className="grid gap-4 sm:grid-cols-3">
+                {teamValues.map((value, index) => (
+                  <Card key={index} className="border-0 bg-muted/50">
+                    <CardHeader>
+                      <value.icon className="h-8 w-8 text-primary" />
+                      <CardTitle className="text-lg">{value.title}</CardTitle>
+                      <CardDescription>{value.description}</CardDescription>
+                    </CardHeader>
+                  </Card>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
       </div>
     </div>
   );

@@ -364,7 +364,7 @@ export const Solutions: React.FC = () => {
       <div className="space-y-3">
         <h4 className="font-medium">🎨 Complete Solution</h4>
         <div className="ml-4">
-          <pre className="rounded-lg border bg-muted p-4">
+          <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-lg border bg-muted p-4">
             <code className="text-sm">{solutionCode}</code>
           </pre>
         </div>

@@ -154,7 +154,7 @@ export const Solutions: React.FC = () => {
       <h3 className="scroll-m-20 text-2xl font-semibold tracking-tight">
         🎯 Solution Time! 🛠️
       </h3>
-      <pre className="rounded-lg border bg-muted p-4">
+      <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-lg border bg-muted p-4">
         <code className="font-mono text-sm">{solutionCode}</code>
       </pre>
     </div>
