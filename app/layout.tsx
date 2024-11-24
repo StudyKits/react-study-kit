@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import dynamic from "next/dynamic";
 
 import { TimerProvider } from "@/components/AppTimerContext";
 import { Toaster } from "@/components/ui/sonner";
@@ -20,6 +21,10 @@ export const viewport: Viewport = {
   ],
 };
 
+const PostHogPageView = dynamic(() => import("@/providers/posthog-pageview"), {
+  ssr: false,
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -33,6 +38,7 @@ export default function RootLayout({
             "mx-auto min-h-screen w-full scroll-smooth bg-background antialiased",
           )}
         >
+          <PostHogPageView />
           <ConvexClientProvider>
             <Toaster closeButton richColors position="bottom-right" />
             <ThemeProvider
