@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default async function ChallengesPage() {
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container relative mx-auto h-[calc(100vh-100px)] overflow-hidden px-4 py-8">
       <Suspense fallback={<div>Loading challenges...</div>}>
         <ChallengesWithData />
       </Suspense>

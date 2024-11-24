@@ -12,6 +12,7 @@ export const challengesList = [
     accessLevel: "free",
     status: "active",
     points: 5,
+    circuit: { id: "fundamentals-circuit", order: 1 },
   },
   {
     id: 2,
@@ -26,6 +27,7 @@ export const challengesList = [
     accessLevel: "premium",
     status: "active",
     points: 10,
+    circuit: { id: "fundamentals-circuit", order: 2 },
   },
   {
     id: 3,
@@ -40,6 +42,7 @@ export const challengesList = [
     accessLevel: "free",
     status: "active",
     points: 5,
+    circuit: { id: "fundamentals-circuit", order: 3 },
   },
   {
     id: 4,
@@ -54,6 +57,7 @@ export const challengesList = [
     accessLevel: "premium",
     status: "active",
     points: 10,
+    circuit: { id: "fundamentals-circuit", order: 4 },
   },
   {
     id: 6,
@@ -68,6 +72,7 @@ export const challengesList = [
     accessLevel: "premium",
     status: "active",
     points: 10,
+    circuit: { id: "fundamentals-circuit", order: 5 },
   },
   {
     id: 7,
@@ -81,6 +86,7 @@ export const challengesList = [
     accessLevel: "free",
     status: "active",
     points: 5,
+    circuit: { id: "fundamentals-circuit", order: 6 },
   },
   {
     id: 8,
@@ -94,6 +100,7 @@ export const challengesList = [
     accessLevel: "premium",
     status: "active",
     points: 10,
+    circuit: { id: "fundamentals-circuit", order: 7 },
   },
   {
     id: 9,
@@ -107,6 +114,7 @@ export const challengesList = [
     accessLevel: "free",
     status: "inactive",
     points: 5,
+    circuit: { id: "fundamentals-circuit", order: 8 },
   },
   {
     id: 10,
@@ -120,6 +128,7 @@ export const challengesList = [
     accessLevel: "premium",
     status: "inactive",
     points: 10,
+    circuit: { id: "fundamentals-circuit", order: 9 },
   },
   {
     id: 11,
@@ -134,6 +143,7 @@ export const challengesList = [
     accessLevel: "premium",
     status: "active",
     points: 15,
+    circuit: { id: "fundamentals-circuit", order: 10 },
   },
   {
     id: 12,
@@ -148,5 +158,6 @@ export const challengesList = [
     accessLevel: "premium",
     status: "active",
     points: 15,
+    circuit: { id: "fundamentals-circuit", order: 11 },
   },
 ];

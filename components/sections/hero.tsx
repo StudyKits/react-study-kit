@@ -54,7 +54,7 @@ function HeroTitles() {
           staggerChildren: 0.2,
         }}
       >
-        {["Complete", "React", "Learning", "Suite"].map((text, index) => (
+        {["Keep", "Your", "React", "Skills", "Sharp"].map((text, index) => (
           <motion.span
             key={index}
             className="inline-block text-balance px-1 font-semibold md:px-2"
@@ -80,7 +80,7 @@ function HeroTitles() {
           ease,
         }}
       >
-        All the tools you need to excel in React development.
+        Practical exercises and challenges for the modern React dev.
       </motion.p>
     </div>
   );
@@ -102,7 +102,7 @@ function HeroCTA() {
             "flex w-full gap-2 text-background sm:w-auto",
           )}
         >
-          Take me to the challenges!
+          Get Started
         </Link>
       </motion.div>
       <motion.p
@@ -143,7 +143,7 @@ export default function Hero2() {
         <HeroPill />
         <HeroTitles />
         <HeroCTA />
-        {/* <HeroImage /> */}
+        <HeroImage />
         <div className="pointer-events-none absolute inset-x-0 -bottom-12 h-1/3 bg-gradient-to-t from-background via-background to-transparent lg:h-1/4"></div>
       </div>
     </section>

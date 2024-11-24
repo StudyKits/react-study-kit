@@ -16,6 +16,7 @@ import {
   BookMarked,
   Bug,
   ChevronsUpDown,
+  CircuitBoard,
   CreditCard,
   FileCode,
   FlaskConical,
@@ -80,6 +81,11 @@ const platformItems = [
     title: "Challenges",
     url: "/challenges",
     icon: Target,
+  },
+  {
+    title: "Circuits",
+    url: "/circuits",
+    icon: CircuitBoard,
   },
   {
     title: "Flashcards",

@@ -56,7 +56,7 @@ export default function PricingSection() {
                         ? 0.94
                         : 1.0,
                   }
-                : {}
+                : { y: 0, opacity: 1 }
             }
             viewport={{ once: true }}
             transition={{
@@ -70,11 +70,14 @@ export default function PricingSection() {
             className={cn(
               `relative rounded-2xl border-[1px] bg-background p-6 text-center lg:flex lg:flex-col lg:justify-center`,
               plan.isPopular ? "border-[2px] border-primary" : "border-border",
-              index === 0 || index === siteConfig.pricing.length - 1
+              isDesktop &&
+                (index === 0 || index === siteConfig.pricing.length - 1)
                 ? "-translate-z-[50px] rotate-y-[10deg] z-0 translate-x-0 translate-y-0 transform"
                 : "z-10",
-              index === 0 && "origin-right",
-              index === siteConfig.pricing.length - 1 && "origin-left",
+              index === 0 && isDesktop && "origin-right",
+              index === siteConfig.pricing.length - 1 &&
+                isDesktop &&
+                "origin-left",
             )}
           >
             {plan.isPopular && (
