@@ -6,7 +6,6 @@ import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-import Drawer from "@/components/drawer";
 import { Icons } from "@/components/icons";
 import Menu from "@/components/menu";
 import { Button } from "@/components/ui/button";
@@ -14,6 +13,7 @@ import { siteConfig } from "@/lib/config";
 import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 import { cn } from "@/lib/utils";
 
+import DrawerMenu from "../drawer";
 import { ThemeToggle } from "../ThemeToggle";
 import PulsatingButton from "../ui/pulsating-button";
 
@@ -104,7 +104,7 @@ export default function Header() {
           </div>
         </div>
         <div className="mt-2 block cursor-pointer lg:hidden">
-          <Drawer />
+          <DrawerMenu />
         </div>
       </div>
       <hr

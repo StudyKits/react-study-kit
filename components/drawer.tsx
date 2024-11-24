@@ -2,6 +2,12 @@ import Link from "next/link";
 import { IoMenuSharp } from "react-icons/io5";
 
 import { Icons } from "@/components/icons";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Drawer,
@@ -13,7 +19,7 @@ import {
 import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
-export default function drawerDemo() {
+export default function DrawerMenu() {
   return (
     <Drawer>
       <DrawerTrigger>
@@ -36,9 +42,29 @@ export default function drawerDemo() {
               {siteConfig.header.map((item, index) => (
                 <li key={index} className="my-3">
                   {item.trigger ? (
-                    <span className="font-semibold">{item.trigger}</span>
+                    <Accordion type="single" collapsible>
+                      <AccordionItem value={`item-${index}`}>
+                        <AccordionTrigger className="font-semibold">
+                          {item.trigger}
+                        </AccordionTrigger>
+                        <AccordionContent>
+                          {item.content?.items?.map((subItem, subIndex) => (
+                            <Link
+                              key={subIndex}
+                              href={subItem.href}
+                              className="block py-2 hover:opacity-80"
+                            >
+                              {subItem.title}
+                            </Link>
+                          ))}
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
                   ) : (
-                    <Link href={item.href || ""} className="font-semibold">
+                    <Link
+                      href={item.href || ""}
+                      className="block w-full font-semibold hover:opacity-80"
+                    >
                       {item.label}
                     </Link>
                   )}
