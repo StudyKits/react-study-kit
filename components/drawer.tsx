@@ -1,4 +1,6 @@
+import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { IoMenuSharp } from "react-icons/io5";
 
 import { Icons } from "@/components/icons";
@@ -8,7 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { buttonVariants } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Drawer,
   DrawerContent,
@@ -20,6 +22,8 @@ import { siteConfig } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 export default function DrawerMenu() {
+  const router = useRouter();
+
   return (
     <Drawer>
       <DrawerTrigger>
@@ -74,12 +78,26 @@ export default function DrawerMenu() {
           </nav>
         </DrawerHeader>
         <DrawerFooter>
-          <Link
-            href="/login"
-            className={buttonVariants({ variant: "outline" })}
-          >
-            Login
-          </Link>
+          <SignedIn>
+            <UserButton userProfileMode="modal" />
+            <Button
+              variant={"outline"}
+              className=""
+              onClick={() => {
+                router.push("/dashboard");
+              }}
+            >
+              Dashboard
+            </Button>
+          </SignedIn>
+
+          <SignedOut>
+            <SignInButton mode="modal">
+              <Button variant={"outline"} className="">
+                Login
+              </Button>
+            </SignInButton>
+          </SignedOut>
           <Link
             href="/library"
             className={cn(
