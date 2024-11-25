@@ -4,12 +4,22 @@ import { Lock } from "lucide-react";
 
 import PricingButton from "@/components/pricing-button";
 
-export function PremiumChallengeOverlay() {
+interface PremiumOverlayProps {
+  label?: string;
+  buttonText?: string;
+  className?: string;
+}
+
+export function PremiumOverlay({
+  label = "Premium content",
+  buttonText = "Upgrade to Premium",
+  className = "",
+}: PremiumOverlayProps) {
   return (
     <div
-      className="group absolute inset-0 z-10 overflow-hidden rounded-lg"
+      className={`group absolute inset-0 z-10 overflow-hidden rounded-lg ${className}`}
       role="region"
-      aria-label="Premium content overlay"
+      aria-label={`${label} overlay`}
     >
       {/* Subtle overlay */}
       <div className="absolute inset-0 bg-background/20 backdrop-blur-[1px] transition-all duration-200 group-hover:bg-background/30" />
@@ -26,7 +36,7 @@ export function PremiumChallengeOverlay() {
           variant="default"
           className="transform bg-primary text-primary-foreground transition-all duration-200 hover:bg-primary/90"
         >
-          Unlock this challenge
+          {buttonText}
         </PricingButton>
       </div>
     </div>

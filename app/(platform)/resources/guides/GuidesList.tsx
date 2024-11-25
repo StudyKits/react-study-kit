@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { ChevronDown, ChevronUp, Search, X } from "lucide-react";
 import Link from "next/link";
 
+import { PremiumOverlay } from "@/components/premium-overlay";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,22 +17,12 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import SparklesText from "@/components/ui/sparkles-text";
-
-interface GuidesFrontmatter {
-  title: string;
-  description: string;
-  tags: string[];
-}
-
-interface Guides {
-  slug: string;
-  frontmatter: GuidesFrontmatter;
-}
+import { Guide } from "@/lib/mdx";
 
 export default function GuidesList({
   initialGuides,
 }: {
-  initialGuides: Guides[];
+  initialGuides: Guide[];
 }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -46,19 +37,34 @@ export default function GuidesList({
   const visibleTags = showAllTags ? allTags : allTags.slice(0, 10);
 
   const filteredGuides = useMemo(() => {
-    return initialGuides.filter((sheet) => {
-      const matchesSearch =
-        sheet.frontmatter.title
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase()) ||
-        sheet.frontmatter.description
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase());
-      const matchesTags =
-        selectedTags.length === 0 ||
-        selectedTags.every((tag) => sheet.frontmatter.tags.includes(tag));
-      return matchesSearch && matchesTags;
-    });
+    return initialGuides
+      .filter((sheet) => {
+        const matchesSearch =
+          sheet.frontmatter.title
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase()) ||
+          sheet.frontmatter.description
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase());
+        const matchesTags =
+          selectedTags.length === 0 ||
+          selectedTags.every((tag) => sheet.frontmatter.tags.includes(tag));
+        return matchesSearch && matchesTags;
+      })
+      .sort((a, b) => {
+        // Sort free guides first
+        if (
+          a.frontmatter.accessLevel === "free" &&
+          b.frontmatter.accessLevel === "premium"
+        )
+          return -1;
+        if (
+          a.frontmatter.accessLevel === "premium" &&
+          b.frontmatter.accessLevel === "free"
+        )
+          return 1;
+        return 0;
+      });
   }, [initialGuides, searchQuery, selectedTags]);
 
   const toggleTag = (tag: string) => {
@@ -154,21 +160,29 @@ export default function GuidesList({
               <Link
                 key={sheet.slug}
                 href={`/resources/guides/${sheet.slug}`}
-                className="block"
+                className="relative block"
               >
                 <Card className="h-full transition-shadow duration-200 hover:shadow-lg">
+                  {sheet.frontmatter.accessLevel === "premium" && (
+                    <PremiumOverlay label="Premium" buttonText="Upgrade" />
+                  )}
                   <CardHeader>
-                    <CardTitle className="text-xl">
-                      {sheet.frontmatter.title}
+                    <CardTitle className="line-clamp-1 text-xl">
+                      {sheet.frontmatter.title} -{" "}
+                      {sheet.frontmatter.accessLevel}
                     </CardTitle>
-                    <CardDescription>
+                    <CardDescription className="line-clamp-2">
                       {sheet.frontmatter.description}
                     </CardDescription>
                   </CardHeader>
                   <CardContent>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex h-[4.5rem] flex-wrap gap-2 overflow-hidden">
                       {sheet.frontmatter.tags.map((tag) => (
-                        <Badge key={tag} variant="secondary">
+                        <Badge
+                          key={tag}
+                          variant="secondary"
+                          className="h-7 rounded-full px-3 py-1 text-sm font-medium"
+                        >
                           {tag}
                         </Badge>
                       ))}
