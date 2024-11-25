@@ -65,7 +65,14 @@ export default function CircuitsWithData() {
 
       return matchesSearch && matchesDifficulty && matchesTags;
     })
-    .sort((a, b) => a.order - b.order);
+    .sort((a, b) => {
+      // First sort by access level (free first)
+      if (a.accessLevel !== b.accessLevel) {
+        return a.accessLevel === "free" ? -1 : 1;
+      }
+      // Then sort by order
+      return a.order - b.order;
+    });
 
   const toggleDifficulty = (difficulty: string) => {
     setSelectedDifficulties((prev) =>
@@ -179,15 +186,6 @@ export default function CircuitsWithData() {
           <h3 className="font-medium transition-colors group-hover:text-primary">
             {circuit.title}
           </h3>
-          {circuit.accessLevel === "premium" && (
-            <div className="flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              <span className="text-xs font-medium text-primary">Premium</span>
-            </div>
-          )}
-          <Badge className={cn(getDifficultyColor(circuit.difficulty))}>
-            {circuit.difficulty}
-          </Badge>
         </div>
         <p className="mt-1 text-sm text-muted-foreground">
           {circuit.description}
@@ -207,7 +205,7 @@ export default function CircuitsWithData() {
           ))}
         </div>
       </div>
-      {circuit.accessLevel === "free" && !isSubscribed && (
+      {circuit.accessLevel === "premium" && !isSubscribed && (
         <PremiumCircuitOverlay />
       )}
     </div>

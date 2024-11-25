@@ -73,14 +73,11 @@ export default function Header() {
                 <PulsatingButton
                   className=""
                   onClick={() => {
-                    document.getElementById("pricing")?.scrollIntoView({
-                      behavior: "smooth",
-                      block: "start",
-                    });
+                    router.push("/challenges");
                   }}
                   pulseColor="rgb(53, 186, 93)"
                 >
-                  See Plans
+                  Get Started
                 </PulsatingButton>
               ) : (
                 <Button

@@ -30,7 +30,9 @@ export default async function PlatformLayout({
           </div>
           <AppTimer />
         </header>
-        <div className="flex flex-1 flex-col gap-2 p-2 pt-0">{children}</div>
+        <div className="flex max-h-[calc(100vh-64px)] flex-1 flex-col gap-2 p-2 pt-0">
+          {children}
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );

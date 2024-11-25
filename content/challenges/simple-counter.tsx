@@ -1,5 +1,11 @@
 import { ChallengeConfiguration } from "@/lib/types";
 
+import { StateFlow } from "../animations/state-flow";
+
+// ============================================================================
+// Code Snippets
+// ============================================================================
+
 const appCode = `import React from 'react';
 import Counter from './Counter';
 import './tailwind-config.ts';
@@ -13,6 +19,94 @@ const App = () => {
 };
 
 export default App;
+`;
+
+const appTestCode = `import React from 'react';
+import { render, fireEvent, screen } from '@testing-library/react';
+import "@testing-library/jest-dom";
+import Counter from './Counter';
+
+describe('Counter Component', () => {
+  test('increments, decrements, and resets the count correctly', () => {
+    render(<Counter />);
+
+    const incrementButton = screen.getByText('Increment');
+    const decrementButton = screen.getByText('Decrement');
+    const resetButton = screen.getByText('Reset');
+    const countDisplay = screen.getByText(/Count:/);
+
+    // Check initial state
+    expect(countDisplay).toHaveTextContent('Count: 0');
+
+    // Increment the count
+    fireEvent.click(incrementButton);
+    expect(countDisplay).toHaveTextContent('Count: 1');
+
+    // Decrement the count
+    fireEvent.click(decrementButton);
+    expect(countDisplay).toHaveTextContent('Count: 0');
+
+    // Decrement should not go below 0
+    fireEvent.click(decrementButton);
+    expect(countDisplay).toHaveTextContent('Count: 0');
+
+    // Increment and reset
+    fireEvent.click(incrementButton);
+    fireEvent.click(resetButton);
+    expect(countDisplay).toHaveTextContent('Count: 0');
+  });
+});
+`;
+
+const solutionCode = `import React, { useState } from 'react';
+
+// Counter Component
+const Counter = () => {
+  const [count, setCount] = useState(0);
+
+  const increment = () => {
+    setCount(count + 1);
+  };
+
+  const decrement = () => {
+    setCount((prevCount) => Math.max(0, prevCount - 1));
+  };
+
+  const reset = () => {
+    setCount(0);
+  };
+
+  return (
+    <div className="bg-white p-8 rounded-lg shadow-lg w-80 text-center border border-gray-200">
+      <h2 className="text-2xl font-bold text-gray-800 mb-4">React Counter</h2>
+      <p className="text-lg text-gray-600 mb-6">
+        Count: <span className="font-semibold text-gray-800">{count}</span>
+      </p>
+      <div className="space-y-3">
+        <button
+          onClick={increment}
+          className="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300"
+        >
+          Increment
+        </button>
+        <button
+          onClick={decrement}
+          className="w-full bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition duration-300"
+        >
+          Decrement
+        </button>
+        <button
+          onClick={reset}
+          className="w-full bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition duration-300"
+        >
+          Reset
+        </button>
+      </div>
+    </div>
+  );
+};
+
+export default Counter;
 `;
 
 const starterCode = `import React, { useState } from 'react';
@@ -70,94 +164,6 @@ const Counter = () => {
 export default Counter;
 `;
 
-const solutionCode = `import React, { useState } from 'react';
-
-// Counter Component
-const Counter = () => {
-  const [count, setCount] = useState(0);
-
-  const increment = () => {
-    setCount(count + 1);
-  };
-
-  const decrement = () => {
-    setCount((prevCount) => Math.max(0, prevCount - 1));
-  };
-
-  const reset = () => {
-    setCount(0);
-  };
-
-  return (
-    <div className="bg-white p-8 rounded-lg shadow-lg w-80 text-center border border-gray-200">
-      <h2 className="text-2xl font-bold text-gray-800 mb-4">React Counter</h2>
-      <p className="text-lg text-gray-600 mb-6">
-        Count: <span className="font-semibold text-gray-800">{count}</span>
-      </p>
-      <div className="space-y-3">
-        <button
-          onClick={increment}
-          className="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition duration-300"
-        >
-          Increment
-        </button>
-        <button
-          onClick={decrement}
-          className="w-full bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition duration-300"
-        >
-          Decrement
-        </button>
-        <button
-          onClick={reset}
-          className="w-full bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition duration-300"
-        >
-          Reset
-        </button>
-      </div>
-    </div>
-  );
-};
-
-export default Counter;
-`;
-
-const testCode = `import React from 'react';
-import { render, fireEvent, screen } from '@testing-library/react';
-import "@testing-library/jest-dom";
-import Counter from './Counter';
-
-describe('Counter Component', () => {
-  test('increments, decrements, and resets the count correctly', () => {
-    render(<Counter />);
-
-    const incrementButton = screen.getByText('Increment');
-    const decrementButton = screen.getByText('Decrement');
-    const resetButton = screen.getByText('Reset');
-    const countDisplay = screen.getByText(/Count:/);
-
-    // Check initial state
-    expect(countDisplay).toHaveTextContent('Count: 0');
-
-    // Increment the count
-    fireEvent.click(incrementButton);
-    expect(countDisplay).toHaveTextContent('Count: 1');
-
-    // Decrement the count
-    fireEvent.click(decrementButton);
-    expect(countDisplay).toHaveTextContent('Count: 0');
-
-    // Decrement should not go below 0
-    fireEvent.click(decrementButton);
-    expect(countDisplay).toHaveTextContent('Count: 0');
-
-    // Increment and reset
-    fireEvent.click(incrementButton);
-    fireEvent.click(resetButton);
-    expect(countDisplay).toHaveTextContent('Count: 0');
-  });
-});
-`;
-
 const tailwindCode = `import type { Config } from 'tailwindcss'
 
 const config = {
@@ -170,6 +176,10 @@ const config = {
 
 export default config;
 `;
+
+// ============================================================================
+// Components
+// ============================================================================
 
 export const Description: React.FC = () => {
   return (
@@ -301,6 +311,9 @@ export const Solutions: React.FC = () => {
         </p>
       </div>
 
+      {/* Visual State Flow */}
+      <StateFlow />
+
       {/* State Explanation */}
       <div className="space-y-3">
         <h4 className="font-medium">1️⃣ Understanding State</h4>
@@ -410,21 +423,25 @@ export const Solutions: React.FC = () => {
   );
 };
 
+// ============================================================================
+// Challenge Configuration
+// ============================================================================
+
 export const challengeConfiguration: ChallengeConfiguration = {
   files: {
+    "/App.test.tsx": { code: appTestCode, readOnly: true },
     "/App.tsx": { code: appCode, readOnly: true },
     "/Counter.tsx": { code: starterCode, readOnly: false },
-    "/App.test.tsx": { code: testCode, readOnly: true },
     "/tailwind-config.ts": { code: tailwindCode, readOnly: true },
   },
   customSetup: {
     dependencies: {
+      "@testing-library/jest-dom": "^6.0.0",
+      "@testing-library/react": "^14.0.0",
+      "@testing-library/user-event": "^14.0.0",
       react: "^18.2.0",
       "react-dom": "^18.2.0",
       "react-scripts": "latest",
-      "@testing-library/react": "^14.0.0",
-      "@testing-library/jest-dom": "^6.0.0",
-      "@testing-library/user-event": "^14.0.0",
       tailwindcss: "^3.3.0",
       typescript: "latest",
     },

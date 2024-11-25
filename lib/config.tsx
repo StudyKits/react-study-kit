@@ -1,7 +1,6 @@
+import { FileCode } from "lucide-react";
 import { FaDiscord } from "react-icons/fa";
 import { FaYoutube } from "react-icons/fa6";
-
-import { Icons } from "@/components/icons";
 
 export const BLUR_FADE_DELAY = 0.15;
 
@@ -38,46 +37,24 @@ export const siteConfig = {
   },
   header: [
     {
-      trigger: "Practical Tools",
-      content: {
-        main: {
-          icon: <Icons.logo className="h-6 w-6" />,
-          title: "Complete React Learning Suite",
-          description: "All the tools you need to excel in React development.",
-          href: "/",
-        },
-        items: [
-          {
-            href: "/challenges",
-            title: "Interactive Code Editor",
-            description:
-              "Practice React with immediate feedback on your solutions.",
-          },
-          {
-            href: "/flashcards",
-            title: "Custom Flashcard Decks",
-            description:
-              "Master React concepts with customizable study materials.",
-          },
-          {
-            href: "/flashcards",
-            title: "Community Collaboration",
-            description:
-              "Share decks and learn together with fellow developers. (Coming Soon)",
-          },
-        ],
-      },
+      href: "/challenges",
+      label: "Challenges",
+    },
+    {
+      href: "/flashcards",
+      label: "Flashcards",
     },
     {
       trigger: "Cheat Sheets",
       content: {
+        main: {
+          icon: <FileCode className="h-6 w-6" />,
+          title: "Quick References",
+          description:
+            "Concise, practical cheat sheets to speed up your development workflow.",
+          href: "/cheat-sheets",
+        },
         items: [
-          {
-            title: "HTML",
-            href: "/resources/cheat-sheets/html",
-            description:
-              "Essential HTML elements, semantic markup, and document structure.",
-          },
           {
             title: "CSS Flexbox",
             href: "/resources/cheat-sheets/css-flexbox",
@@ -95,18 +72,6 @@ export const siteConfig = {
             href: "/resources/cheat-sheets/typescript-basics",
             description:
               "Fundamental TypeScript types, interfaces, and functions.",
-          },
-          {
-            title: "React Hooks",
-            href: "/resources/cheat-sheets/react-hooks",
-            description:
-              "Quick reference for built-in React hooks and custom hooks.",
-          },
-          {
-            title: "TypeScript Compiler",
-            href: "/resources/cheat-sheets/typescript-compiler-options",
-            description:
-              "Common TypeScript compiler options and configurations.",
           },
         ],
       },
