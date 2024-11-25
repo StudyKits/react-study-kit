@@ -3,8 +3,9 @@
 import { useMemo, useState } from "react";
 
 import { ChevronDown, ChevronUp, Search, X } from "lucide-react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 
+import { PremiumOverlay } from "@/components/premium-overlay";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,23 +17,17 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import WordFadeIn from "@/components/ui/word-fade-in";
-
-interface CheatSheetFrontmatter {
-  title: string;
-  description: string;
-  tags: string[];
-}
-
-interface CheatSheet {
-  slug: string;
-  frontmatter: CheatSheetFrontmatter;
-}
+import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
+import { CheatSheet } from "@/lib/mdx";
+import { cn } from "@/lib/utils";
 
 export default function CheatSheetList({
   initialCheatSheets,
 }: {
   initialCheatSheets: CheatSheet[];
 }) {
+  const router = useRouter();
+  const { isSubscribed } = useIsSubscribed();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [showAllTags, setShowAllTags] = useState(false);
@@ -46,19 +41,34 @@ export default function CheatSheetList({
   const visibleTags = showAllTags ? allTags : allTags.slice(0, 10);
 
   const filteredCheatSheets = useMemo(() => {
-    return initialCheatSheets.filter((sheet) => {
-      const matchesSearch =
-        sheet.frontmatter.title
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase()) ||
-        sheet.frontmatter.description
-          .toLowerCase()
-          .includes(searchQuery.toLowerCase());
-      const matchesTags =
-        selectedTags.length === 0 ||
-        selectedTags.every((tag) => sheet.frontmatter.tags.includes(tag));
-      return matchesSearch && matchesTags;
-    });
+    return initialCheatSheets
+      .filter((sheet) => {
+        const matchesSearch =
+          sheet.frontmatter.title
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase()) ||
+          sheet.frontmatter.description
+            .toLowerCase()
+            .includes(searchQuery.toLowerCase());
+        const matchesTags =
+          selectedTags.length === 0 ||
+          selectedTags.every((tag) => sheet.frontmatter.tags.includes(tag));
+        return matchesSearch && matchesTags;
+      })
+      .sort((a, b) => {
+        // Sort free cheat sheets first
+        if (
+          a.frontmatter.accessLevel === "free" &&
+          b.frontmatter.accessLevel === "premium"
+        )
+          return -1;
+        if (
+          a.frontmatter.accessLevel === "premium" &&
+          b.frontmatter.accessLevel === "free"
+        )
+          return 1;
+        return 0;
+      });
   }, [initialCheatSheets, searchQuery, selectedTags]);
 
   const toggleTag = (tag: string) => {
@@ -151,21 +161,36 @@ export default function CheatSheetList({
         ) : (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filteredCheatSheets.map((sheet) => (
-              <Link
+              <div
                 key={sheet.slug}
-                href={`/resources/cheat-sheets/${sheet.slug}`}
-                className="block"
+                className={cn(
+                  "group relative h-full cursor-pointer",
+                  sheet.frontmatter.accessLevel === "premium" &&
+                    !isSubscribed &&
+                    "hover:shadow-primary/5",
+                )}
+                onClick={() => {
+                  if (
+                    sheet.frontmatter.accessLevel === "premium" &&
+                    !isSubscribed
+                  ) {
+                    return;
+                  }
+                  router.push(`/resources/cheat-sheets/${sheet.slug}`);
+                }}
               >
-                <Card className="h-full transition-shadow duration-200 hover:shadow-lg">
+                <Card className="flex h-full flex-col">
                   <CardHeader>
-                    <CardTitle className="text-xl">
-                      {sheet.frontmatter.title}
-                    </CardTitle>
-                    <CardDescription>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="text-xl">
+                        {sheet.frontmatter.title}
+                      </CardTitle>
+                    </div>
+                    <CardDescription className="line-clamp-2">
                       {sheet.frontmatter.description}
                     </CardDescription>
                   </CardHeader>
-                  <CardContent>
+                  <CardContent className="mt-auto">
                     <div className="flex flex-wrap gap-2">
                       {sheet.frontmatter.tags.map((tag) => (
                         <Badge key={tag} variant="secondary">
@@ -175,7 +200,15 @@ export default function CheatSheetList({
                     </div>
                   </CardContent>
                 </Card>
-              </Link>
+                {sheet.frontmatter.accessLevel === "premium" &&
+                  !isSubscribed && (
+                    <PremiumOverlay
+                      label="Premium cheat sheet"
+                      buttonText="Unlock premium cheat sheets"
+                      className="rounded-lg"
+                    />
+                  )}
+              </div>
             ))}
           </div>
         )}

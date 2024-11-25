@@ -17,6 +17,7 @@ interface BaseFrontmatter {
   title: string;
   description: string;
   tags: string[];
+  accessLevel?: string;
 }
 
 // Specific interfaces now extend the base
@@ -75,6 +76,7 @@ async function getContentBySlug<T extends BaseFrontmatter>(
         title: data.title || frontmatter.title || "",
         description: data.description || frontmatter.description || "",
         tags: data.tags || frontmatter.tags || [],
+        accessLevel: data.accessLevel || frontmatter.accessLevel || "free",
       } as T,
       content: mdxContent,
     };

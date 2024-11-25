@@ -18,6 +18,7 @@ import {
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
+import { PremiumOverlay } from "@/components/premium-overlay";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -45,9 +46,8 @@ import SparklesText from "@/components/ui/sparkles-text";
 import { challengesList } from "@/content/challenges/challengesList";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
+import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 import { cn } from "@/lib/utils";
-
-import { PremiumChallengeOverlay } from "./PremiumChallengeOverlay";
 
 export default function ChallengesWithData() {
   const router = useRouter();
@@ -214,6 +214,8 @@ export default function ChallengesWithData() {
         return "text-gray-500 bg-gray-500/10";
     }
   };
+
+  const isSubscribed = useIsSubscribed();
 
   return (
     <div className="h-full">
@@ -464,9 +466,11 @@ export default function ChallengesWithData() {
                   <div key={challenge.handle} className="relative">
                     <div
                       className="group flex cursor-pointer items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted/50"
-                      onClick={() =>
-                        router.push(`/challenges/${challenge.handle}`)
-                      }
+                      onClick={() => {
+                        if (challenge.accessLevel === "free" || isSubscribed) {
+                          router.push(`/challenges/${challenge.handle}`);
+                        }
+                      }}
                     >
                       <div className="flex-shrink-0">
                         {challenge.isCompleted ? (
@@ -546,8 +550,11 @@ export default function ChallengesWithData() {
                         </DropdownMenu>
                       )}
                     </div>
-                    {challenge.accessLevel === "premium" && (
-                      <PremiumChallengeOverlay />
+                    {challenge.accessLevel === "premium" && !isSubscribed && (
+                      <PremiumOverlay
+                        label="Premium challenge"
+                        buttonText="Unlock this challenge"
+                      />
                     )}
                   </div>
                 ))}
@@ -558,9 +565,11 @@ export default function ChallengesWithData() {
                   <div key={challenge.handle} className="relative">
                     <Card
                       className="group cursor-pointer transition-shadow hover:shadow-md"
-                      onClick={() =>
-                        router.push(`/challenges/${challenge.handle}`)
-                      }
+                      onClick={() => {
+                        if (challenge.accessLevel === "free" || isSubscribed) {
+                          router.push(`/challenges/${challenge.handle}`);
+                        }
+                      }}
                     >
                       <CardHeader className="p-4">
                         <div className="flex items-center justify-between">
@@ -649,8 +658,11 @@ export default function ChallengesWithData() {
                         )}
                       </CardFooter>
                     </Card>
-                    {challenge.accessLevel === "premium" && (
-                      <PremiumChallengeOverlay />
+                    {challenge.accessLevel === "premium" && !isSubscribed && (
+                      <PremiumOverlay
+                        label="Premium challenge"
+                        buttonText="Unlock this challenge"
+                      />
                     )}
                   </div>
                 ))}

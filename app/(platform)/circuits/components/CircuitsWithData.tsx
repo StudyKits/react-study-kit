@@ -6,6 +6,7 @@ import { CheckBadgeIcon } from "@heroicons/react/24/outline";
 import { ChevronDown, LayoutGrid, List, Search, Sparkles } from "lucide-react";
 import { useRouter } from "next/navigation";
 
+import { PremiumOverlay } from "@/components/premium-overlay";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -25,8 +26,6 @@ import SparklesText from "@/components/ui/sparkles-text";
 import { Circuit, circuitsList } from "@/content/challenges/circuitsList";
 import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 import { cn } from "@/lib/utils";
-
-import { PremiumCircuitOverlay } from "./PremiumCircuitOverlay";
 
 export default function CircuitsWithData() {
   const router = useRouter();
@@ -117,7 +116,7 @@ export default function CircuitsWithData() {
           "hover:shadow-primary/5",
       )}
       onClick={() => {
-        if (circuit.accessLevel === "premium" || isSubscribed) {
+        if (circuit.accessLevel === "free" || isSubscribed) {
           router.push(`/circuits/${circuit.id}`);
         }
       }}
@@ -161,7 +160,10 @@ export default function CircuitsWithData() {
         )}
       </CardFooter>
       {circuit.accessLevel === "premium" && !isSubscribed && (
-        <PremiumCircuitOverlay />
+        <PremiumOverlay
+          label="Premium circuit"
+          buttonText="Unlock this circuit"
+        />
       )}
     </Card>
   );
@@ -176,7 +178,7 @@ export default function CircuitsWithData() {
           "hover:shadow-primary/5",
       )}
       onClick={() => {
-        if (circuit.accessLevel === "premium" || isSubscribed) {
+        if (circuit.accessLevel === "free" || isSubscribed) {
           router.push(`/circuits/${circuit.id}`);
         }
       }}
@@ -206,7 +208,10 @@ export default function CircuitsWithData() {
         </div>
       </div>
       {circuit.accessLevel === "premium" && !isSubscribed && (
-        <PremiumCircuitOverlay />
+        <PremiumOverlay
+          label="Premium circuit"
+          buttonText="Unlock this circuit"
+        />
       )}
     </div>
   );
