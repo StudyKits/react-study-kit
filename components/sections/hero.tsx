@@ -102,7 +102,7 @@ function HeroCTA() {
             "flex w-full gap-2 text-background sm:w-auto",
           )}
         >
-          Get Started
+          Start Learning
         </Link>
       </motion.div>
       <motion.p

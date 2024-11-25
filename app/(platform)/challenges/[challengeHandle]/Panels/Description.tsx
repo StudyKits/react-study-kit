@@ -7,13 +7,7 @@ import { useParams } from "next/navigation";
 import SVGIcon from "@/components/SVGIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { challengesList } from "@/content/challenges/challengesList";
 import { joinDiscord } from "@/lib/constants";
 
@@ -50,58 +44,47 @@ const Description = ({}: DescriptionProps) => {
     <Card className="flex size-full flex-col overflow-auto rounded-none border-none">
       <CardHeader>
         <div className="flex flex-col gap-6">
-          <div className="flex flex-col gap-6">
-            <div className="flex flex-col gap-4 sm:items-start md:flex-row">
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0">
-                  <SVGIcon name={"react"} size={70} />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <CardTitle className="mb-2 flex items-center gap-2 break-words">
-                    {challengeData?.title}
-                  </CardTitle>
-                  <CardDescription className="flex items-center gap-4">
-                    <span className="capitalize">
-                      {challengeData?.accessLevel}
-                    </span>
-                    <span>•</span>
-                    <span
-                      className={`capitalize ${difficultyColors[challengeData?.difficulty as keyof typeof difficultyColors] || "text-gray-500"}`}
+          <div>
+            <CardTitle className="mb-3">{challengeData?.title}</CardTitle>
+            <div className="flex flex-wrap items-center gap-4">
+              <SVGIcon name={"react"} size={16} />
+              <span
+                className={`capitalize ${difficultyColors[challengeData?.difficulty as keyof typeof difficultyColors] || "text-gray-500"}`}
+              >
+                {challengeData?.difficulty}
+              </span>
+              <span className="scrollbar-none flex max-w-[100%] overflow-x-auto">
+                <span className="flex gap-2 px-0.5">
+                  {challengeData?.tags?.slice(1).map((tag) => (
+                    <Badge
+                      key={tag}
+                      variant="secondary"
+                      className="shrink-0 text-xxs"
                     >
-                      {challengeData?.difficulty}
-                    </span>
-                  </CardDescription>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {challengeData?.tags.map((tag) => (
-                      <Badge key={tag} variant="secondary">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex-shrink-0">
-                <div className="text-xs text-muted-foreground">
-                  Stuck or have questions?
-                </div>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="group mt-2 gap-2 border-[#5865F2]/30 bg-[#5865F2]/10 text-[#5865F2] transition-all hover:border-[#5865F2]/50 hover:bg-[#5865F2]/20"
-                  asChild
-                >
-                  <a
-                    href={joinDiscord}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <DiscordLogoIcon className="h-5 w-5 transition-transform group-hover:scale-110" />
-                    <span>Discuss in Discord</span>
-                  </a>
-                </Button>
-              </div>
+                      {tag}
+                    </Badge>
+                  ))}
+                </span>
+              </span>
             </div>
+          </div>
+
+          <div className="flex flex-col items-center gap-4 rounded-md bg-muted/50 p-2.5 text-xs sm:flex-row sm:justify-between">
+            <span className="text-center text-muted-foreground sm:text-left">
+              We&apos;re just getting started! Every piece of feedback helps us
+              grow ❤️
+            </span>
+            <Button
+              variant="outline"
+              size="xs"
+              className="group w-full gap-2 border-[#5865F2]/30 bg-[#5865F2]/10 text-[#5865F2] transition-all hover:border-[#5865F2]/50 hover:bg-[#5865F2]/20 sm:w-auto"
+              asChild
+            >
+              <a href={joinDiscord} target="_blank" rel="noopener noreferrer">
+                <DiscordLogoIcon className="h-3.5 w-3.5 transition-transform group-hover:scale-110" />
+                <span>Discord</span>
+              </a>
+            </Button>
           </div>
         </div>
       </CardHeader>
