@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { CheckBadgeIcon } from "@heroicons/react/24/outline";
-import { ChevronDown, LayoutGrid, List, Search, Sparkles } from "lucide-react";
+import { ChevronDown, LayoutGrid, List, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { PremiumOverlay } from "@/components/premium-overlay";
@@ -126,12 +126,6 @@ export default function CircuitsWithData() {
           <h3 className="font-medium group-hover:text-primary">
             {circuit.title}
           </h3>
-          {circuit.accessLevel === "premium" && (
-            <div className="flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
-              <span className="text-xs font-medium text-primary">Premium</span>
-            </div>
-          )}
         </div>
       </CardHeader>
       <CardContent className="px-4 pb-2">
@@ -142,8 +136,6 @@ export default function CircuitsWithData() {
           <span>{circuit.challengeCount} challenges</span>
           <span>•</span>
           <span>{circuit.estimatedHours}h</span>
-          <span>•</span>
-          <span>{circuit.completionPercentageRequired}% to complete</span>
         </div>
       </CardContent>
       <CardFooter className="flex flex-wrap gap-2 px-4 py-3">
@@ -196,8 +188,6 @@ export default function CircuitsWithData() {
           <span>{circuit.challengeCount} challenges</span>
           <span>•</span>
           <span>{circuit.estimatedHours}h</span>
-          <span>•</span>
-          <span>{circuit.completionPercentageRequired}% to complete</span>
         </div>
         <div className="mt-2 flex flex-wrap gap-1">
           {circuit.tags.map((tag) => (
