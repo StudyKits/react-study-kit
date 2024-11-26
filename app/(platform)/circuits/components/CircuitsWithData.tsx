@@ -69,7 +69,7 @@ export default function CircuitsWithData() {
 
       const matchesTags =
         selectedTags.length === 0 ||
-        selectedTags.every((tag) => circuit.tags.includes(tag));
+        selectedTags.every((tag) => circuit.tags.includes(tag as never));
 
       return matchesSearch && matchesDifficulty && matchesTags;
     })

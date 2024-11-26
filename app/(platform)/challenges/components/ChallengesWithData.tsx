@@ -68,6 +68,7 @@ export default function ChallengesWithData() {
   const [viewMode, setViewMode] = useState<"grid" | "list">("list");
   const [showNewStudylistDialog, setShowNewStudylistDialog] = useState(false);
   const [isMobileFilters, setIsMobileFilters] = useState(false);
+  const [selectedCircuits, setSelectedCircuits] = useState<string[]>([]);
 
   // Mutations
   const createStudylist = useMutation(api.studylist.createStudylist);
@@ -89,6 +90,12 @@ export default function ChallengesWithData() {
     return Array.from(
       new Set(data.flatMap((challenge) => challenge.tags || [])),
     ).sort();
+  }, [data]);
+
+  const allCircuits = useMemo(() => {
+    return Array.from(new Set(data.map((challenge) => challenge.circuit?.id)))
+      .filter(Boolean)
+      .sort() as string[];
   }, [data]);
 
   const filteredData = useMemo(() => {
@@ -116,8 +123,16 @@ export default function ChallengesWithData() {
             ?.find((s) => s._id === selectedStudylist)
             ?.studylistChallenges?.includes(challenge.handle);
 
+        const matchesCircuits =
+          selectedCircuits.length === 0 ||
+          selectedCircuits.includes(challenge.circuit?.id || "");
+
         return (
-          matchesSearch && matchesTags && matchesDifficulty && matchesStudylist
+          matchesSearch &&
+          matchesTags &&
+          matchesDifficulty &&
+          matchesStudylist &&
+          matchesCircuits
         );
       })
       .sort((a, b) => {
@@ -135,6 +150,7 @@ export default function ChallengesWithData() {
     selectedDifficulties,
     selectedStudylist,
     studylists,
+    selectedCircuits,
   ]);
 
   // Handlers
@@ -152,11 +168,20 @@ export default function ChallengesWithData() {
     );
   };
 
+  const toggleCircuit = (circuit: string) => {
+    setSelectedCircuits((prev) =>
+      prev.includes(circuit)
+        ? prev.filter((c) => c !== circuit)
+        : [...prev, circuit],
+    );
+  };
+
   const clearFilters = () => {
     setSearch("");
     setSelectedTags([]);
     setSelectedDifficulties([]);
     setSelectedStudylist(null);
+    setSelectedCircuits([]);
   };
 
   const handleAddStudylist = async () => {
@@ -214,6 +239,15 @@ export default function ChallengesWithData() {
   };
 
   const isSubscribed = useIsSubscribed();
+
+  // Helper function to format circuit name
+  const formatCircuitName = (circuitId: string) => {
+    return circuitId
+      .split("-")
+      .slice(0, -1) // Remove the '-circuit' suffix
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+  };
 
   return (
     <div className="size-full">
@@ -322,10 +356,56 @@ export default function ChallengesWithData() {
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
+
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs text-muted-foreground">Circuits:</span>
+              {allCircuits.slice(0, 3).map((circuit) => (
+                <Button
+                  key={circuit}
+                  variant={
+                    selectedCircuits.includes(circuit) ? "default" : "secondary"
+                  }
+                  size="sm"
+                  onClick={() => toggleCircuit(circuit)}
+                  className="h-7 px-2 text-xs"
+                >
+                  {formatCircuitName(circuit)}
+                </Button>
+              ))}
+              {allCircuits.length > 3 && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      className="h-7 px-2 text-xs"
+                    >
+                      More Circuits <ChevronDown className="ml-1 h-3 w-3" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    {allCircuits.slice(3).map((circuit) => (
+                      <DropdownMenuItem
+                        key={circuit}
+                        onClick={() => toggleCircuit(circuit)}
+                        className="text-sm"
+                      >
+                        {formatCircuitName(circuit)}
+                        {selectedCircuits.includes(circuit) && (
+                          <Check className="ml-2 h-3 w-3" />
+                        )}
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
+            </div>
           </div>
 
           {/* Active Filters - Only show if filters are active */}
-          {(selectedTags.length > 0 || selectedDifficulties.length > 0) && (
+          {(selectedTags.length > 0 ||
+            selectedDifficulties.length > 0 ||
+            selectedCircuits.length > 0) && (
             <div className="flex flex-wrap gap-1.5">
               {selectedDifficulties.map((difficulty) => (
                 <Badge
@@ -350,6 +430,19 @@ export default function ChallengesWithData() {
                   <X
                     className="h-3 w-3 cursor-pointer"
                     onClick={() => toggleTag(tag)}
+                  />
+                </Badge>
+              ))}
+              {selectedCircuits.map((circuit) => (
+                <Badge
+                  key={circuit}
+                  variant="secondary"
+                  className="flex items-center gap-1 text-xs"
+                >
+                  {formatCircuitName(circuit)}
+                  <X
+                    className="h-3 w-3 cursor-pointer"
+                    onClick={() => toggleCircuit(circuit)}
                   />
                 </Badge>
               ))}
@@ -613,6 +706,23 @@ export default function ChallengesWithData() {
                     onClick={() => toggleTag(tag)}
                   >
                     {tag}
+                  </Button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="mb-2 font-medium">Circuits</h3>
+              <div className="flex flex-wrap gap-2">
+                {allCircuits.map((circuit) => (
+                  <Button
+                    key={circuit}
+                    variant={
+                      selectedCircuits.includes(circuit) ? "default" : "outline"
+                    }
+                    size="sm"
+                    onClick={() => toggleCircuit(circuit)}
+                  >
+                    {formatCircuitName(circuit)}
                   </Button>
                 ))}
               </div>
