@@ -165,9 +165,9 @@ export const siteConfig = {
       href: "#",
       price: "$9",
       devPriceId: "price_1QPHI5RLbFJacLPaH2cgcELF",
-      prodPriceId: "price_1QPHjvRLbFJacLPacPcw2cpR",
+      prodPriceId: "price_1QPIGjRLbFJacLPaicetz2pU",
       period: "month",
-      billed: "$99 billed yearly",
+      billed: "$108 billed yearly",
       features: [
         "Save $10 per month ($120 savings)",
         "Interactive Code Challenges",

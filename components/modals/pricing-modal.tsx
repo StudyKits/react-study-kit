@@ -1,5 +1,6 @@
 "use client";
 
+import { SignInButton, useAuth } from "@clerk/nextjs";
 import { useAction } from "convex/react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
@@ -24,6 +25,7 @@ interface PricingModalProps {
 const isProd = process.env.NODE_ENV === "production";
 
 export default function PricingModal({ isOpen, onClose }: PricingModalProps) {
+  const { isSignedIn } = useAuth();
   const { isDesktop } = useWindowSize();
   const pay = useAction(api.stripe.pay);
   const handleManagePlan = useManagePlan();
@@ -32,6 +34,10 @@ export default function PricingModal({ isOpen, onClose }: PricingModalProps) {
   const userPriceId = useUserPriceId();
 
   async function handleSubscribeClick(plan: (typeof siteConfig.pricing)[0]) {
+    if (!isSignedIn) {
+      return;
+    }
+
     const priceId = isProd ? plan.prodPriceId : plan.devPriceId;
     const url = await pay({ priceId });
     router.push(url);
@@ -151,17 +157,27 @@ export default function PricingModal({ isOpen, onClose }: PricingModalProps) {
                       userPriceId !==
                         (isProd ? plan.prodPriceId : plan.devPriceId)
                     }
-                    onClick={() =>
+                    onClick={() => {
+                      if (!isSignedIn) {
+                        return;
+                      }
+
                       userPriceId ===
                       (isProd ? plan.prodPriceId : plan.devPriceId)
                         ? handleManagePlan()
-                        : handleSubscribeClick(plan)
-                    }
+                        : handleSubscribeClick(plan);
+                    }}
                   >
-                    {userPriceId ===
-                    (isProd ? plan.prodPriceId : plan.devPriceId)
-                      ? "Manage Plan"
-                      : plan.buttonText}
+                    {!isSignedIn ? (
+                      <SignInButton mode="modal">
+                        Sign in to Subscribe
+                      </SignInButton>
+                    ) : userPriceId ===
+                      (isProd ? plan.prodPriceId : plan.devPriceId) ? (
+                      "Manage Plan"
+                    ) : (
+                      plan.buttonText
+                    )}
                   </Button>
                   <p className="mt-6 text-xs leading-5 text-muted-foreground">
                     {plan.description}
