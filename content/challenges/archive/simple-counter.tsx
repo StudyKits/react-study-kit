@@ -1,6 +1,6 @@
 import { ChallengeConfiguration } from "@/lib/types";
 
-import { StateFlow } from "../animations/state-flow";
+import { StateFlow } from "../../animations/state-flow";
 
 // ============================================================================
 // Code Snippets

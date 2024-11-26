@@ -207,7 +207,7 @@ function MonacoEditor() {
         <MonacoEditorComponent
           width="100%"
           height="100%"
-          language="typescript"
+          language="javascript"
           theme={theme}
           key={sandpack.activeFile}
           value={code}
