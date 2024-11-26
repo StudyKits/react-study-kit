@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
 import { PremiumOverlay } from "@/components/premium-overlay";
+import SVGIcon from "@/components/SVGIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -496,11 +497,18 @@ export default function ChallengesWithData() {
                       </p>
                       <div className="mt-2 flex flex-wrap gap-2">
                         <div className="flex items-center gap-2">
+                          <div className="flex gap-1">
+                            {challenge.icons?.map((icon) => (
+                              <SVGIcon key={icon} name={icon} size={16} />
+                            ))}
+                          </div>
+                          <span className="text-muted-foreground">•</span>
                           <span
                             className={getDifficultyColor(challenge.difficulty)}
                           >
                             {challenge.difficulty}
                           </span>
+                          <span className="text-muted-foreground">•</span>
                           {challenge.tags?.map((tag) => (
                             <Badge
                               key={tag}
@@ -575,14 +583,6 @@ export default function ChallengesWithData() {
                           <h3 className="font-medium group-hover:text-primary">
                             {challenge.title}
                           </h3>
-                          {challenge.isCompleted && (
-                            <div className="flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-primary">
-                              <CheckBadgeIcon className="h-5 w-5" />
-                              <span className="text-xs font-medium">
-                                Completed
-                              </span>
-                            </div>
-                          )}
                         </div>
                         {isAuthenticated && (
                           <DropdownMenu>
@@ -634,11 +634,18 @@ export default function ChallengesWithData() {
                     </CardContent>
                     <CardFooter className="flex flex-wrap gap-2 px-4 py-3">
                       <div className="flex items-center gap-2">
+                        <div className="flex gap-1">
+                          {challenge.icons?.map((icon) => (
+                            <SVGIcon key={icon} name={icon} size={16} />
+                          ))}
+                        </div>
+                        <span className="text-muted-foreground">•</span>
                         <span
                           className={getDifficultyColor(challenge.difficulty)}
                         >
                           {challenge.difficulty}
                         </span>
+                        <span className="text-muted-foreground">•</span>
                         {challenge.tags?.slice(0, 2).map((tag) => (
                           <Badge
                             key={tag}
