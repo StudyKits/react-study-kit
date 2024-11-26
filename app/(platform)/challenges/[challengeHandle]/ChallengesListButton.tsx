@@ -11,7 +11,7 @@ import {
   DrawerTrigger,
 } from "@/components/ui/drawer";
 
-import ChallengesWithData from "./ChallengesWithData";
+import ChallengesWithData from "../components/ChallengesWithData";
 
 interface ChallengeListButtonProps {
   btnVariant?:

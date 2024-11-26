@@ -64,7 +64,7 @@ const config = {
         },
       },
       fontSize: {
-        xxs: ".6rem",
+        xxs: "0.625rem", // This is 10px when base is 16px
       },
       borderRadius: {
         lg: "var(--radius)",

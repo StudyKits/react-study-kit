@@ -4,8 +4,6 @@ import React, {
   createContext,
   useContext,
   useEffect,
-  useMemo,
-  useReducer,
   useRef,
   useState,
 } from "react";
@@ -40,6 +38,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
+import { cn } from "@/lib/utils";
 
 import { useLayout } from "./LayoutContext";
 import { AddTabPanel } from "./Panels/AddTab";
@@ -70,7 +69,7 @@ type TabContentType =
   | "saved-code"
   | "tests";
 type EditorLanguage = "javascript" | "typescript" | "html" | "css" | "react";
-type EditorTheme = "vs-dark" | "vs-light";
+export type EditorTheme = "vs-dark" | "vs-light";
 export type LayoutPreset =
   | "2-column"
   | "2x2-grid"
@@ -121,15 +120,15 @@ type Action =
   | { type: "LOAD_WORKSPACE"; payload: WorkspaceState }
   | { type: "SET_LAYOUT"; payload: { layout: Panel } };
 
-const WorkspaceContext = createContext<{
+export const WorkspaceContext = createContext<{
   state: WorkspaceState;
   dispatch: React.Dispatch<Action>;
 } | null>(null);
 
-function workspaceReducer(
+export const workspaceReducer = (
   state: WorkspaceState,
   action: Action,
-): WorkspaceState {
+): WorkspaceState => {
   switch (action.type) {
     case "ADD_TAB":
     case "OPEN_TAB": {
@@ -217,7 +216,7 @@ function workspaceReducer(
     default:
       return state;
   }
-}
+};
 
 // Helper functions
 function addTab(layout: Panel, panelId: string, newTab: Tab): Panel {
@@ -488,7 +487,7 @@ function PanelComponent({ panel }: { panel: Panel }) {
     <div ref={drop as any} className="flex size-full flex-col">
       <Tabs
         value={activeTabValue}
-        className="m-0 flex size-full flex-col"
+        className="m-0 flex size-full flex-col rounded-lg border border-border"
         onValueChange={handleTabChange}
       >
         <div ref={containerRef} className="flex w-full bg-card">
@@ -695,25 +694,29 @@ function TabContent({ tabId }: { tabId: string }) {
   }
 }
 
-function renderLayout(layout: Panel): React.ReactNode {
+function renderLayout(layout: Panel, isRoot = false): React.ReactNode {
   if (layout.children.every((child) => "title" in child)) {
     return <PanelComponent panel={layout} />;
   }
 
   return (
-    <ResizablePanelGroup direction={layout.type} className="min-h-0">
+    <ResizablePanelGroup
+      direction={layout.type}
+      className={cn("h-full", isRoot && "!border-0 !border-none")}
+    >
       {layout.children.map((child, index) => (
         <React.Fragment key={child.id}>
           <ResizablePanel
-            className="rounded-lg"
+            className="overflow-hidden"
+            style={{ border: "none" }}
             minSize={15}
             defaultSize={100 / layout.children.length}
           >
-            {renderLayout(child as Panel)}
+            {renderLayout(child as Panel, false)}
           </ResizablePanel>
           {index < layout.children.length - 1 && (
             <ResizableHandle
-              className={layout.type === "vertical" ? "my-1 h-2" : "w-2"}
+              className={layout.type === "vertical" ? "my-1 h-2" : "mx-1 w-2"}
             />
           )}
         </React.Fragment>
@@ -736,63 +739,24 @@ function findTabById(layout: Panel, tabId: string): Tab | null {
 
 export function AdvancedPlayground() {
   const { layout } = useLayout();
+  const workspaceContext = useContext(WorkspaceContext);
 
-  // Initialize state by checking localStorage first
-  const initialState = useMemo(() => {
-    const savedState = localStorage.getItem("workspaceState");
-    if (savedState) {
-      try {
-        const parsedState = JSON.parse(savedState);
-        return {
-          ...parsedState,
-          tabContents: new Map(Object.entries(parsedState.tabContents)),
-        };
-      } catch (error) {
-        console.error("Error loading workspace state:", error);
-      }
-    }
-    // Fall back to default state if no saved state exists
-    return {
-      layout: createPresetLayout(layout),
-      tabContents: new Map(),
-      editorTheme: "vs-dark",
-    };
-  }, []); // Empty dependency array as this should only run once
-
-  const [state, dispatch] = useReducer(workspaceReducer, initialState);
-  const contextValue = useMemo(() => ({ state, dispatch }), [state]);
-
-  // Save state changes to localStorage
   useEffect(() => {
-    localStorage.setItem(
-      "workspaceState",
-      JSON.stringify({
-        ...state,
-        tabContents: Object.fromEntries(state.tabContents),
-      }),
-    );
-  }, [state]);
-
-  // Only update layout when preset changes and no saved state exists
-  useEffect(() => {
-    const savedState = localStorage.getItem("workspaceState");
-    if (!savedState) {
-      dispatch({
-        type: "SET_LAYOUT",
-        payload: { layout: createPresetLayout(layout) },
-      });
-    }
+    workspaceContext?.dispatch({
+      type: "SET_LAYOUT",
+      payload: { layout: createPresetLayout(layout) },
+    });
   }, [layout]);
 
   return (
     <DndProvider backend={HTML5Backend}>
-      <WorkspaceContext.Provider value={contextValue}>
-        <div className="flex h-full w-full flex-col overflow-hidden bg-background text-foreground">
-          <div className="flex-grow overflow-hidden">
-            {renderLayout(state.layout)}
+      <div className="relative flex h-full flex-col overflow-hidden border-none">
+        {workspaceContext?.state.layout && (
+          <div className="h-full border-0">
+            {renderLayout(workspaceContext.state.layout, true)}
           </div>
-        </div>
-      </WorkspaceContext.Provider>
+        )}
+      </div>
     </DndProvider>
   );
 }
@@ -810,9 +774,13 @@ export function createPresetLayout(preset: LayoutPreset): Panel {
             children: [
               {
                 id: "tab1",
-                title: "Editor",
-                contentType: "editor",
-                language: "javascript",
+                title: "Description",
+                contentType: "description",
+              },
+              {
+                id: "tab2",
+                title: "Solutions",
+                contentType: "solutions",
               },
             ],
             activeTab: "tab1",
@@ -820,10 +788,46 @@ export function createPresetLayout(preset: LayoutPreset): Panel {
           {
             id: "right",
             type: "vertical",
+            children: [{ id: "tab3", title: "Editor", contentType: "editor" }],
+            activeTab: "tab3",
+          },
+        ],
+      };
+    case "3-column":
+      return {
+        id: "root",
+        type: "horizontal",
+        children: [
+          {
+            id: "left",
+            type: "vertical",
             children: [
-              { id: "tab2", title: "Preview", contentType: "preview" },
+              {
+                id: "tab1",
+                title: "Description",
+                contentType: "description",
+              },
+              {
+                id: "tab2",
+                title: "Solutions",
+                contentType: "solutions",
+              },
             ],
-            activeTab: "tab2",
+            activeTab: "tab1",
+          },
+          {
+            id: "middle",
+            type: "vertical",
+            children: [{ id: "tab3", title: "Editor", contentType: "editor" }],
+            activeTab: "tab3",
+          },
+          {
+            id: "right",
+            type: "vertical",
+            children: [
+              { id: "tab4", title: "Preview", contentType: "preview" },
+            ],
+            activeTab: "tab4",
           },
         ],
       };
@@ -842,121 +846,16 @@ export function createPresetLayout(preset: LayoutPreset): Panel {
                 children: [
                   {
                     id: "tab1",
-                    title: "Editor",
-                    contentType: "editor",
-                    language: "javascript",
-                  },
-                ],
-                activeTab: "tab1",
-              },
-              {
-                id: "top-right",
-                type: "vertical",
-                children: [
-                  { id: "tab2", title: "Preview", contentType: "preview" },
-                ],
-                activeTab: "tab2",
-              },
-            ],
-          },
-          {
-            id: "bottom",
-            type: "horizontal",
-            children: [
-              {
-                id: "bottom-left",
-                type: "vertical",
-                children: [
-                  { id: "tab3", title: "Console", contentType: "console" },
-                ],
-                activeTab: "tab3",
-              },
-              {
-                id: "bottom-right",
-                type: "vertical",
-                children: [
-                  {
-                    id: "tab4",
                     title: "Description",
                     contentType: "description",
                   },
-                ],
-                activeTab: "tab4",
-              },
-            ],
-          },
-        ],
-      };
-    case "3-column":
-      return {
-        id: "root",
-        type: "horizontal",
-        children: [
-          {
-            id: "left",
-            type: "vertical",
-            children: [
-              {
-                id: "tab1",
-                title: "Editor",
-                contentType: "editor",
-                language: "javascript",
-              },
-            ],
-            activeTab: "tab1",
-          },
-          {
-            id: "middle",
-            type: "vertical",
-            children: [
-              { id: "tab2", title: "Preview", contentType: "preview" },
-            ],
-            activeTab: "tab2",
-          },
-          {
-            id: "right",
-            type: "vertical",
-            children: [
-              { id: "tab3", title: "Console", contentType: "console" },
-            ],
-            activeTab: "tab3",
-          },
-        ],
-      };
-    case "3x3-grid":
-      return {
-        id: "root",
-        type: "vertical",
-        children: [
-          {
-            id: "top",
-            type: "horizontal",
-            children: [
-              {
-                id: "top-left",
-                type: "vertical",
-                children: [
                   {
-                    id: "tab1",
-                    title: "Editor 1",
-                    contentType: "editor",
-                    language: "javascript",
+                    id: "tab2",
+                    title: "Solutions",
+                    contentType: "solutions",
                   },
                 ],
                 activeTab: "tab1",
-              },
-              {
-                id: "top-middle",
-                type: "vertical",
-                children: [
-                  {
-                    id: "tab2",
-                    title: "Editor 2",
-                    contentType: "editor",
-                    language: "html",
-                  },
-                ],
-                activeTab: "tab2",
               },
               {
                 id: "top-right",
@@ -964,46 +863,11 @@ export function createPresetLayout(preset: LayoutPreset): Panel {
                 children: [
                   {
                     id: "tab3",
-                    title: "Editor 3",
-                    contentType: "editor",
-                    language: "css",
-                  },
-                ],
-                activeTab: "tab3",
-              },
-            ],
-          },
-          {
-            id: "middle",
-            type: "horizontal",
-            children: [
-              {
-                id: "middle-left",
-                type: "vertical",
-                children: [
-                  { id: "tab4", title: "Preview", contentType: "preview" },
-                ],
-                activeTab: "tab4",
-              },
-              {
-                id: "middle-middle",
-                type: "vertical",
-                children: [
-                  { id: "tab5", title: "Console", contentType: "console" },
-                ],
-                activeTab: "tab5",
-              },
-              {
-                id: "middle-right",
-                type: "vertical",
-                children: [
-                  {
-                    id: "tab6",
                     title: "Whiteboard",
                     contentType: "whiteboard",
                   },
                 ],
-                activeTab: "tab6",
+                activeTab: "tab3",
               },
             ],
           },
@@ -1015,33 +879,21 @@ export function createPresetLayout(preset: LayoutPreset): Panel {
                 id: "bottom-left",
                 type: "vertical",
                 children: [
-                  {
-                    id: "tab7",
-                    title: "Description",
-                    contentType: "description",
-                  },
+                  { id: "tab4", title: "Editor", contentType: "editor" },
                 ],
-                activeTab: "tab7",
-              },
-              {
-                id: "bottom-middle",
-                type: "vertical",
-                children: [
-                  { id: "tab8", title: "Solutions", contentType: "solutions" },
-                ],
-                activeTab: "tab8",
+                activeTab: "tab4",
               },
               {
                 id: "bottom-right",
                 type: "vertical",
                 children: [
                   {
-                    id: "tab9",
-                    title: "Notes",
-                    contentType: "editor",
+                    id: "tab5",
+                    title: "Preview",
+                    contentType: "preview",
                   },
                 ],
-                activeTab: "tab9",
+                activeTab: "tab5",
               },
             ],
           },
