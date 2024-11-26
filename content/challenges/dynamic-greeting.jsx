@@ -1,5 +1,3 @@
-import { ChallengeConfiguration } from "@/lib/types";
-
 import { PropsFlow } from "../animations/props-flow";
 
 // ============================================================================
@@ -8,7 +6,6 @@ import { PropsFlow } from "../animations/props-flow";
 
 const appCode = `import React from 'react';
 import Greeting from './Greeting';
-import './tailwind-config.ts';
 
 const App = () => {
   return (
@@ -24,7 +21,7 @@ export default App;
 
 const appTestCode = `import React from 'react';
 import { render, screen } from '@testing-library/react';
-import "@testing-library/jest-dom";
+import '@testing-library/jest-dom';
 import Greeting from './Greeting';
 
 describe('Greeting Component', () => {
@@ -40,12 +37,7 @@ describe('Greeting Component', () => {
 
 const solutionCode = `import React from 'react';
 
-interface GreetingProps {
-  name: string;
-  timeOfDay: 'morning' | 'afternoon' | 'evening';
-}
-
-const Greeting = ({ name, timeOfDay }: GreetingProps) => {
+const Greeting = ({ name, timeOfDay }) => {
   return (
     <div className="text-center bg-white p-4 rounded-lg shadow-md border border-gray-300">
       <h1 className="text-2xl font-bold text-gray-800">
@@ -60,21 +52,13 @@ export default Greeting;
 
 const starterCode = `import React from 'react';
 
-type GreetingProps = {
-  name: string;  // The person's name (e.g., "Alex", "Taylor")
-  timeOfDay: 'morning' | 'afternoon' | 'evening';  // Time of day for greeting
-}
-
-const Greeting = ({ name, timeOfDay }: GreetingProps) => {
-  // TODO: Return a greeting that combines the name and timeOfDay
-  // Example outputs:
-  // - "Good morning, Alex!"
-  // - "Good evening, Taylor!"
+// Greeting Component
+const Greeting = ({ name, timeOfDay }) => {
+  // TODO: Replace the placeholder message with a personalized greeting
+  // Example: "Good morning, Alex!" or "Good evening, Taylor!"
   return (
     <div className="text-center bg-white p-4 rounded-lg shadow-md border border-gray-300">
-      <h1 className="text-2xl font-bold text-gray-800">
-        Hello, World!
-      </h1>
+      <h1 className="text-2xl font-bold text-gray-800">Hello, World!</h1>
     </div>
   );
 };
@@ -82,24 +66,20 @@ const Greeting = ({ name, timeOfDay }: GreetingProps) => {
 export default Greeting;
 `;
 
-const tailwindCode = `import type { Config } from 'tailwindcss'
-
-const config = {
+const tailwindCode = `module.exports = {
   content: [],
   theme: {
     extend: {},
   },
   plugins: [],
-} satisfies Config
-
-export default config;
+};
 `;
 
 // ============================================================================
 // Components
 // ============================================================================
 
-export const Description: React.FC = () => {
+export const Description = () => {
   return (
     <div className="space-y-8">
       {/* Quick Overview */}
@@ -168,7 +148,7 @@ export const Description: React.FC = () => {
   );
 };
 
-export const Solutions: React.FC = () => {
+export const Solutions = () => {
   return (
     <div className="space-y-8">
       {/* Introduction */}
@@ -182,33 +162,20 @@ export const Solutions: React.FC = () => {
       {/* Visual Props Flow */}
       <PropsFlow />
 
-      {/* State Explanation */}
+      {/* Explanation */}
       <div className="space-y-3">
-        <h4 className="font-medium">1️⃣ Define Props</h4>
+        <h4 className="font-medium">1️⃣ Using Props</h4>
         <div className="ml-4 rounded-lg bg-blue-50 p-4">
           <pre className="text-sm">
-            <code>{`interface GreetingProps {
-  name: string;
-  timeOfDay: 'morning' | 'afternoon' | 'evening';
-}`}</code>
-          </pre>
-          <p className="mt-2 text-sm text-muted-foreground">
-            This interface ensures the component knows what to expect.
-          </p>
-        </div>
-      </div>
-
-      {/* Component Implementation */}
-      <div className="space-y-3">
-        <h4 className="font-medium">2️⃣ Implement Greeting Component</h4>
-        <div className="ml-4 rounded-lg p-4">
-          <pre className="text-sm">
-            <code>{`const Greeting = ({ name, timeOfDay }: GreetingProps) => {
-  return <h1>Good {timeOfDay}, {name}!</h1>;
+            <code>{`const Greeting = ({ name, timeOfDay }) => {
+  return (
+    <h1>Good {timeOfDay}, {name}!</h1>
+  );
 };`}</code>
           </pre>
           <p className="mt-2 text-sm text-muted-foreground">
-            Here, props are destructured to make the component dynamic.
+            The props <code>name</code> and <code>timeOfDay</code> are
+            destructured to create a dynamic greeting.
           </p>
         </div>
       </div>
@@ -218,32 +185,9 @@ export const Solutions: React.FC = () => {
         <h4 className="font-medium">🎨 Complete Solution</h4>
         <div className="ml-4">
           <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded-lg border bg-muted p-4">
-            <code className="text-sm">{`const Greeting = ({ name, timeOfDay }: GreetingProps) => {
-  return (
-    <div className="text-center bg-white p-4 rounded-lg shadow-md border border-gray-300">
-      <h1 className="text-2xl font-bold text-gray-800">
-        Good {timeOfDay}, {name}!
-      </h1>
-    </div>
-  );
-};`}</code>
+            <code className="text-sm">{solutionCode}</code>
           </pre>
         </div>
-      </div>
-
-      {/* Common Mistakes */}
-      <div className="space-y-3">
-        <h4 className="font-medium">⚠️ Watch Out For</h4>
-        <ul className="ml-4 space-y-2 text-sm text-muted-foreground">
-          <li className="flex items-center gap-2">
-            <span className="text-red-500">•</span>
-            Forgetting to destructure props correctly.
-          </li>
-          <li className="flex items-center gap-2">
-            <span className="text-red-500">•</span>
-            Passing incorrect or undefined props.
-          </li>
-        </ul>
       </div>
     </div>
   );
@@ -253,12 +197,12 @@ export const Solutions: React.FC = () => {
 // Challenge Configuration
 // ============================================================================
 
-export const challengeConfiguration: ChallengeConfiguration = {
+export const challengeConfiguration = {
   files: {
-    "/App.test.tsx": { code: appTestCode, readOnly: true },
-    "/App.tsx": { code: appCode, readOnly: true },
-    "/Greeting.tsx": { code: starterCode, readOnly: false },
-    "/tailwind-config.ts": { code: tailwindCode, readOnly: true },
+    "/App.test.js": { code: appTestCode, readOnly: true },
+    "/App.js": { code: appCode, readOnly: true },
+    "/Greeting.js": { code: starterCode, readOnly: false },
+    "/tailwind-config.js": { code: tailwindCode, readOnly: true },
   },
   customSetup: {
     dependencies: {
@@ -269,13 +213,12 @@ export const challengeConfiguration: ChallengeConfiguration = {
       "react-dom": "^18.2.0",
       "react-scripts": "latest",
       tailwindcss: "^3.3.0",
-      typescript: "latest",
     },
   },
   options: {
-    visibleFiles: ["/Greeting.tsx"],
-    activeFile: "/Greeting.tsx",
+    visibleFiles: ["/Greeting.js"],
+    activeFile: "/Greeting.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },
-  template: "react-ts",
+  template: "react",
 };

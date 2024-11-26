@@ -46,7 +46,8 @@ export default defineSchema({
     .index("by_userId", ["userId"])
     .index("by_deckId", ["deckId"]),
   users: defineTable({
-    completedChallenges: v.optional(v.any()), // TODO: update this with record validator once added
+    completedChallenges: v.optional(v.any()),
+    credits: v.optional(v.number()),
     firstName: v.string(),
     lastName: v.string(),
     email: v.string(),
