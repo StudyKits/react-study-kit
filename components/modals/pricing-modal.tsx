@@ -21,6 +21,8 @@ interface PricingModalProps {
   onClose: () => void;
 }
 
+const isProd = process.env.NODE_ENV === "production";
+
 export default function PricingModal({ isOpen, onClose }: PricingModalProps) {
   const { isDesktop } = useWindowSize();
   const pay = useAction(api.stripe.pay);
@@ -29,7 +31,8 @@ export default function PricingModal({ isOpen, onClose }: PricingModalProps) {
   const { isSubscribed } = useIsSubscribed();
   const userPriceId = useUserPriceId();
 
-  async function handleSubscribeClick(priceId: string) {
+  async function handleSubscribeClick(plan: (typeof siteConfig.pricing)[0]) {
+    const priceId = isProd ? plan.prodPriceId : plan.devPriceId;
     const url = await pay({ priceId });
     router.push(url);
   }
@@ -137,18 +140,26 @@ export default function PricingModal({ isOpen, onClose }: PricingModalProps) {
                       plan.isPopular
                         ? "bg-primary text-white"
                         : "bg-white text-black",
-                      isSubscribed && userPriceId !== plan.devPriceId
+                      isSubscribed &&
+                        userPriceId !==
+                          (isProd ? plan.prodPriceId : plan.devPriceId)
                         ? "cursor-not-allowed opacity-50 hover:bg-white hover:text-black hover:ring-0"
                         : "",
                     )}
-                    disabled={isSubscribed && userPriceId !== plan.devPriceId}
+                    disabled={
+                      isSubscribed &&
+                      userPriceId !==
+                        (isProd ? plan.prodPriceId : plan.devPriceId)
+                    }
                     onClick={() =>
-                      userPriceId === plan.devPriceId
+                      userPriceId ===
+                      (isProd ? plan.prodPriceId : plan.devPriceId)
                         ? handleManagePlan()
-                        : handleSubscribeClick(plan.devPriceId)
+                        : handleSubscribeClick(plan)
                     }
                   >
-                    {userPriceId === plan.devPriceId
+                    {userPriceId ===
+                    (isProd ? plan.prodPriceId : plan.devPriceId)
                       ? "Manage Plan"
                       : plan.buttonText}
                   </Button>

@@ -37,9 +37,10 @@ export const pay = action({
         priceId: args.priceId,
       },
       mode: "subscription",
-      success_url: `${domain}`,
+      success_url: `${domain}/dashboard`,
       cancel_url: `${domain}`,
       automatic_tax: { enabled: true },
+      allow_promotion_codes: true,
     });
 
     return session.url!;

@@ -126,7 +126,8 @@ export const siteConfig = {
       name: "Monthly plan",
       href: "#",
       price: "$19",
-      devPriceId: "price_1QNlcYDDPbCyuAiHbvgpWN4Z",
+      devPriceId: "price_1QPHDtRLbFJacLPaOKTj82Pr",
+      prodPriceId: "price_1QPHjzRLbFJacLPahKaSuUvm",
       period: "month",
       billed: "$19 billed monthly",
       features: [
@@ -144,7 +145,8 @@ export const siteConfig = {
       name: "Quarterly plan",
       href: "#",
       price: "$14",
-      devPriceId: "price_1QNlcwDDPbCyuAiHHUbeJHJj",
+      devPriceId: "price_1QPHEtRLbFJacLPaIsZ204Dg",
+      prodPriceId: "price_1QPHjxRLbFJacLPa07g6k3gI",
       period: "month",
       billed: "$42 billed quarterly",
       features: [
@@ -162,7 +164,8 @@ export const siteConfig = {
       name: "Yearly plan",
       href: "#",
       price: "$9",
-      devPriceId: "price_1QNldMDDPbCyuAiHMm0XQq1H",
+      devPriceId: "price_1QPHI5RLbFJacLPaH2cgcELF",
+      prodPriceId: "price_1QPHjvRLbFJacLPacPcw2cpR",
       period: "month",
       billed: "$99 billed yearly",
       features: [
