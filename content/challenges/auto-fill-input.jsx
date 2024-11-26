@@ -211,9 +211,87 @@ export const Solutions = () => {
       <div>
         <h3 className="mb-2 font-medium">🎯 Solution Walkthrough</h3>
         <p className="text-muted-foreground">
-          Learn how to implement an auto-fill feature in an input field using
-          React&apos;s state management.
+          Let’s explore how to create an input field with an auto-fill feature
+          step by step.
         </p>
+      </div>
+
+      {/* Explanation */}
+      <div className="space-y-3">
+        <h4 className="font-medium">1️⃣ Setting Up the State</h4>
+        <div className="ml-4 rounded-lg bg-blue-50 p-4">
+          <pre className="text-sm">
+            <code>{`const [inputValue, setInputValue] = useState('');
+const [suggestion, setSuggestion] = useState('');`}</code>
+          </pre>
+          <p className="mt-2 text-sm text-muted-foreground">
+            We&apos;re using <code>useState</code> to manage two pieces of
+            information: the current value the user has typed (
+            <code>inputValue</code>) and the suggestion we want to display (
+            <code>suggestion</code>). Think of these as
+            &ldquo;scratchpads&rdquo; where we store and update the user&apos;s
+            typing and our prediction.
+          </p>
+        </div>
+
+        <h4 className="font-medium">2️⃣ Handling User Input</h4>
+        <div className="ml-4 rounded-lg bg-blue-50 p-4">
+          <pre className="text-sm">
+            <code>{`const handleChange = (e) => {
+  const value = e.target.value;
+  setInputValue(value);
+};`}</code>
+          </pre>
+          <p className="mt-2 text-sm text-muted-foreground">
+            The <code>handleChange</code> function runs every time the user
+            types something in the input field. The
+            <code>e.target.value</code> gives us the current text, which we
+            store in <code>inputValue</code> using
+            <code>setInputValue</code>. This ensures that React knows what the
+            user typed.
+          </p>
+        </div>
+
+        <h4 className="font-medium">3️⃣ Implementing the Auto-Fill Logic</h4>
+        <div className="ml-4 rounded-lg bg-blue-50 p-4">
+          <pre className="text-sm">
+            <code>{`if (value && predefinedValue.startsWith(value)) {
+  setSuggestion(predefinedValue);
+} else {
+  setSuggestion('');
+}`}</code>
+          </pre>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Here&apos;s the &ldquo;smart&rdquo; part! We check if the current
+            input matches the beginning of a predefined value (in this case,
+            &ldquo;Test&rdquo;). If it does, we show the predefined value as the
+            suggestion. Otherwise, we clear the suggestion. It&apos;s like
+            saying, &ldquo;Does what you typed match the start of a word I
+            know?&rdquo;
+          </p>
+        </div>
+
+        <h4 className="font-medium">4️⃣ Rendering the Input and Suggestion</h4>
+        <div className="ml-4 rounded-lg bg-blue-50 p-4">
+          <pre className="text-sm">
+            <code>{`<input
+  type="text"
+  value={inputValue}
+  onChange={handleChange}
+  placeholder="Type here"
+  className="w-full p-2 border rounded"
+/>
+<p data-testid="suggestion" className="text-gray-500 italic mt-2">
+  {suggestion}
+</p>`}</code>
+          </pre>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Finally, we display the input field and the suggestion text. The
+            input’s <code>value</code> is tied to <code>inputValue</code>,
+            meaning it always shows what the user has typed. The suggestion
+            paragraph displays whatever is stored in <code>suggestion</code>.
+          </p>
+        </div>
       </div>
 
       {/* Complete Solution */}
@@ -230,8 +308,17 @@ export const Solutions = () => {
       <div>
         <h4 className="font-medium">💡 Pro Tips</h4>
         <ul className="ml-6 space-y-2 text-sm text-muted-foreground">
-          <li>• Add multiple predefined values for better user experience.</li>
-          <li>• Use regex to match patterns for advanced suggestions.</li>
+          <li>
+            • Try adding more predefined values and offering multiple
+            suggestions.
+          </li>
+          <li>
+            • Use a dropdown for suggestions to give the user more options.
+          </li>
+          <li>
+            • Validate the input to handle case sensitivity or special
+            characters.
+          </li>
         </ul>
       </div>
 
@@ -243,8 +330,7 @@ export const Solutions = () => {
             • Forgetting to reset the suggestion when the input is cleared.
           </li>
           <li>
-            • Not handling edge cases where the input doesn&apos;t match any
-            suggestion.
+            • Not handling inputs that partially match but don’t start the word.
           </li>
         </ul>
       </div>
