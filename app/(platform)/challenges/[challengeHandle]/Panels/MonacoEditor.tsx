@@ -184,10 +184,12 @@ function MonacoEditor() {
   return (
     <SandpackStack style={{ height: "100%", margin: 0, position: "relative" }}>
       <div className="flex items-center justify-between bg-card">
-        <FileTabs />
+        <div className="flex items-center gap-2 px-2">
+          Files: <FileTabs className="text-xs" />
+        </div>
         <div className="flex items-center gap-2">
           <Select value={theme} onValueChange={setTheme}>
-            <SelectTrigger className="border-1 w-[180px]">
+            <SelectTrigger className="border-1 h-7 w-[180px]">
               <SelectValue placeholder="Select theme" />
             </SelectTrigger>
             <SelectContent>

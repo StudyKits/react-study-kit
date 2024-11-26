@@ -7,11 +7,9 @@ import { useMutation, useQuery } from "convex/react";
 import {
   Check,
   ChevronDown,
-  Filter,
   LayoutGrid,
   List,
   MoreVertical,
-  Plus,
   Search,
   X,
 } from "lucide-react";
@@ -205,298 +203,211 @@ export default function ChallengesWithData() {
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty.toLowerCase()) {
       case "easy":
-        return "text-green-500 bg-green-500/10";
+        return "text-green-500 text-xs font-medium";
       case "medium":
-        return "text-yellow-500 bg-yellow-500/10";
+        return "text-yellow-500 text-xs font-medium";
       case "hard":
-        return "text-red-500 bg-red-500/10";
+        return "text-red-500 text-xs font-medium";
       default:
-        return "text-gray-500 bg-gray-500/10";
+        return "text-gray-500 text-xs font-medium";
     }
   };
 
   const isSubscribed = useIsSubscribed();
 
   return (
-    <div className="h-full">
-      <div className="flex h-full">
-        <div className="flex-1">
-          {/* Fixed Header */}
-          <div className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-            <div className="flex items-center justify-between p-4">
-              <div className="flex items-center gap-4">
-                <h1 className="text-2xl font-bold">
-                  <SparklesText text="Challenges" sparklesCount={10} />
-                </h1>
-              </div>
+    <div className="size-full">
+      <div className="flex h-full flex-col">
+        {/* Compact Header */}
+        <div className="sticky top-0 z-20 space-y-2 bg-background/95 p-3 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+          {/* Title Row - Made smaller */}
+          <div className="flex items-center justify-between">
+            <h1 className="text-2xl font-bold">
+              <SparklesText text="Challenges" sparklesCount={10} />
+            </h1>
 
-              {isAuthenticated && (
-                <>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        variant={selectedStudylist ? "default" : "outline"}
-                        className="flex items-center gap-2"
-                      >
-                        <List className="h-4 w-4" />
-                        {selectedStudylist
-                          ? studylists?.find((s) => s._id === selectedStudylist)
-                              ?.studylistName
-                          : "Study Lists"}
-                        <ChevronDown className="h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-[200px]">
-                      <DropdownMenuItem
-                        onClick={() => setSelectedStudylist(null)}
-                        className="flex items-center justify-between"
-                      >
-                        All Challenges
-                        {!selectedStudylist && <Check className="h-4 w-4" />}
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      {studylists?.map((list) => (
-                        <DropdownMenuItem
-                          key={list._id}
-                          onClick={() => setSelectedStudylist(list._id)}
-                          className="flex items-center justify-between"
-                        >
-                          {list.studylistName}
-                          {selectedStudylist === list._id && (
-                            <Check className="h-4 w-4" />
-                          )}
-                        </DropdownMenuItem>
-                      ))}
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem
-                        onClick={() => setShowNewStudylistDialog(true)}
-                      >
-                        <Plus className="mr-2 h-4 w-4" />
-                        Create New List
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </>
-              )}
+            {/* View Toggle moved to top right */}
+            <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setViewMode("grid")}
+                className={cn("h-8 w-8 p-0", viewMode === "grid" && "bg-muted")}
+              >
+                <LayoutGrid className="h-4 w-4" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setViewMode("list")}
+                className={cn("h-8 w-8 p-0", viewMode === "list" && "bg-muted")}
+              >
+                <List className="h-4 w-4" />
+              </Button>
             </div>
-
-            {/* Search & Filters - Desktop */}
-            <div className="flex items-center gap-4 border-t p-4">
-              {/* Search */}
-              <div className="relative w-[320px]">
-                <Search
-                  className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                  size={18}
-                />
-                <Input
-                  type="search"
-                  placeholder="Search challenges..."
-                  className="pl-10"
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                />
-              </div>
-
-              {/* Filters */}
-              <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-muted-foreground">
-                    Difficulty:
-                  </span>
-                  {["Easy", "Medium", "Hard"].map((diff) => (
-                    <Button
-                      key={diff}
-                      variant={
-                        selectedDifficulties.includes(diff)
-                          ? "default"
-                          : "secondary"
-                      }
-                      size="sm"
-                      onClick={() => toggleDifficulty(diff)}
-                      className="h-8"
-                    >
-                      {diff}
-                    </Button>
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-muted-foreground">Tags:</span>
-                  {allTags.slice(0, 5).map((tag) => (
-                    <Button
-                      key={tag}
-                      variant={
-                        selectedTags.includes(tag) ? "default" : "secondary"
-                      }
-                      size="sm"
-                      onClick={() => toggleTag(tag)}
-                      className="h-8"
-                    >
-                      {tag}
-                    </Button>
-                  ))}
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="secondary" size="sm" className="h-8">
-                        More Tags <ChevronDown className="ml-1 h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-[200px]">
-                      {allTags.slice(5).map((tag) => (
-                        <DropdownMenuItem
-                          key={tag}
-                          onClick={() => toggleTag(tag)}
-                          className="flex items-center justify-between"
-                        >
-                          {tag}
-                          {selectedTags.includes(tag) && (
-                            <Check className="h-4 w-4" />
-                          )}
-                        </DropdownMenuItem>
-                      ))}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-              </div>
-
-              {/* View Toggle */}
-              <div className="ml-auto flex items-center gap-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setViewMode("grid")}
-                  className={cn(
-                    "h-8 w-8 p-0",
-                    viewMode === "grid" && "bg-muted",
-                  )}
-                >
-                  <LayoutGrid className="h-4 w-4" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setViewMode("list")}
-                  className={cn(
-                    "h-8 w-8 p-0",
-                    viewMode === "list" && "bg-muted",
-                  )}
-                >
-                  <List className="h-4 w-4" />
-                </Button>
-              </div>
-            </div>
-
-            {/* Search & Filters - Mobile */}
-            <div className="border-t md:hidden">
-              <div className="space-y-2 p-4">
-                <div className="relative">
-                  <Search
-                    className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                    size={18}
-                  />
-                  <Input
-                    type="search"
-                    placeholder="Search challenges..."
-                    className="pl-10"
-                    value={search}
-                    onChange={(e) => setSearch(e.target.value)}
-                  />
-                </div>
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={() => setIsMobileFilters(true)}
-                >
-                  <Filter className="mr-2 h-4 w-4" />
-                  Filters{" "}
-                  {(selectedTags.length > 0 ||
-                    selectedDifficulties.length > 0) &&
-                    `(${selectedTags.length + selectedDifficulties.length})`}
-                </Button>
-              </div>
-            </div>
-
-            {/* Active Filters */}
-            {(selectedTags.length > 0 || selectedDifficulties.length > 0) && (
-              <div className="flex flex-wrap gap-2 border-t px-4 py-2">
-                {selectedDifficulties.map((difficulty) => (
-                  <Badge
-                    key={difficulty}
-                    variant="secondary"
-                    className="flex items-center gap-1"
-                  >
-                    {difficulty}
-                    <X
-                      className="h-3 w-3 cursor-pointer"
-                      onClick={() => toggleDifficulty(difficulty)}
-                    />
-                  </Badge>
-                ))}
-                {selectedTags.map((tag) => (
-                  <Badge
-                    key={tag}
-                    variant="secondary"
-                    className="flex items-center gap-1"
-                  >
-                    {tag}
-                    <X
-                      className="h-3 w-3 cursor-pointer"
-                      onClick={() => toggleTag(tag)}
-                    />
-                  </Badge>
-                ))}
-                <Button variant="ghost" size="sm" onClick={clearFilters}>
-                  Clear all
-                </Button>
-              </div>
-            )}
           </div>
 
-          {/* Scrollable Content */}
-          <div className="h-[calc(100vh-8rem)] overflow-y-auto p-4">
-            {filteredData.length === 0 ? (
-              <div className="flex flex-col items-center justify-center py-12">
-                <p className="text-center text-muted-foreground">
-                  No challenges found. Try adjusting your search or filters.
-                </p>
-              </div>
-            ) : viewMode === "list" ? (
-              <div className="space-y-2">
-                {filteredData.map((challenge) => (
-                  <div key={challenge.handle} className="relative">
-                    <div
-                      className="group flex cursor-pointer items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted/50"
-                      onClick={() => {
-                        if (challenge.accessLevel === "free" || isSubscribed) {
-                          router.push(`/challenges/${challenge.handle}`);
-                        }
-                      }}
+          {/* Search Row - Compact */}
+          <div className="relative">
+            <Search
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+              size={16}
+            />
+            <Input
+              type="search"
+              placeholder="Search challenges..."
+              className="h-9 pl-9"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+          {/* Filters Row - Compact */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs text-muted-foreground">Difficulty:</span>
+              {["Easy", "Medium", "Hard"].map((diff) => (
+                <Button
+                  key={diff}
+                  variant={
+                    selectedDifficulties.includes(diff)
+                      ? "default"
+                      : "secondary"
+                  }
+                  size="sm"
+                  onClick={() => toggleDifficulty(diff)}
+                  className="h-7 px-2 text-xs"
+                >
+                  {diff}
+                </Button>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs text-muted-foreground">Tags:</span>
+              {allTags.slice(0, 3).map((tag) => (
+                <Button
+                  key={tag}
+                  variant={selectedTags.includes(tag) ? "default" : "secondary"}
+                  size="sm"
+                  onClick={() => toggleTag(tag)}
+                  className="h-7 px-2 text-xs"
+                >
+                  {tag}
+                </Button>
+              ))}
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="h-7 px-2 text-xs"
+                  >
+                    More Tags <ChevronDown className="ml-1 h-3 w-3" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  {allTags.slice(3).map((tag) => (
+                    <DropdownMenuItem
+                      key={tag}
+                      onClick={() => toggleTag(tag)}
+                      className="text-sm"
                     >
-                      <div className="flex-shrink-0">
-                        {challenge.isCompleted ? (
-                          <CheckBadgeIcon className="h-6 w-6 text-primary" />
-                        ) : (
-                          <div className="h-6 w-6" />
-                        )}
+                      {tag}
+                      {selectedTags.includes(tag) && (
+                        <Check className="ml-2 h-3 w-3" />
+                      )}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </div>
+
+          {/* Active Filters - Only show if filters are active */}
+          {(selectedTags.length > 0 || selectedDifficulties.length > 0) && (
+            <div className="flex flex-wrap gap-1.5">
+              {selectedDifficulties.map((difficulty) => (
+                <Badge
+                  key={difficulty}
+                  variant="secondary"
+                  className="flex items-center gap-1 text-xs"
+                >
+                  {difficulty}
+                  <X
+                    className="h-3 w-3 cursor-pointer"
+                    onClick={() => toggleDifficulty(difficulty)}
+                  />
+                </Badge>
+              ))}
+              {selectedTags.map((tag) => (
+                <Badge
+                  key={tag}
+                  variant="secondary"
+                  className="flex items-center gap-1 text-xs"
+                >
+                  {tag}
+                  <X
+                    className="h-3 w-3 cursor-pointer"
+                    onClick={() => toggleTag(tag)}
+                  />
+                </Badge>
+              ))}
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={clearFilters}
+                className="h-6 px-2 text-xs"
+              >
+                Clear all
+              </Button>
+            </div>
+          )}
+        </div>
+
+        {/* Content area */}
+        <div className="flex-1 overflow-y-auto p-3">
+          {filteredData.length === 0 ? (
+            <div className="flex flex-col items-center justify-center py-12">
+              <p className="text-center text-muted-foreground">
+                No challenges found. Try adjusting your search or filters.
+              </p>
+            </div>
+          ) : viewMode === "list" ? (
+            <div className="space-y-2">
+              {filteredData.map((challenge) => (
+                <div key={challenge.handle} className="relative">
+                  <div
+                    className="group flex cursor-pointer items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted/50"
+                    onClick={() => {
+                      if (challenge.accessLevel === "free" || isSubscribed) {
+                        router.push(`/challenges/${challenge.handle}`);
+                      }
+                    }}
+                  >
+                    <div className="flex-shrink-0">
+                      {challenge.isCompleted ? (
+                        <CheckBadgeIcon className="h-6 w-6 text-primary" />
+                      ) : (
+                        <div className="h-6 w-6" />
+                      )}
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <h3 className="font-medium transition-colors group-hover:text-primary">
+                          {challenge.title}
+                        </h3>
                       </div>
-                      <div className="flex-1">
+                      <p className="mt-1 text-sm text-muted-foreground">
+                        {challenge.description}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-2">
                         <div className="flex items-center gap-2">
-                          <h3 className="font-medium transition-colors group-hover:text-primary">
-                            {challenge.title}
-                          </h3>
-                          <Badge
-                            className={cn(
-                              "ml-2",
-                              getDifficultyColor(challenge.difficulty),
-                            )}
+                          <span
+                            className={getDifficultyColor(challenge.difficulty)}
                           >
                             {challenge.difficulty}
-                          </Badge>
-                        </div>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          {challenge.description}
-                        </p>
-                        <div className="mt-2 flex flex-wrap gap-1">
+                          </span>
                           {challenge.tags?.map((tag) => (
                             <Badge
                               key={tag}
@@ -508,167 +419,160 @@ export default function ChallengesWithData() {
                           ))}
                         </div>
                       </div>
-                      {isAuthenticated && (
-                        <DropdownMenu>
-                          <DropdownMenuTrigger asChild>
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={(e) => e.stopPropagation()}
-                              className="opacity-0 transition-opacity group-hover:opacity-100"
+                    </div>
+                    {isAuthenticated && (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={(e) => e.stopPropagation()}
+                            className="opacity-0 transition-opacity group-hover:opacity-100"
+                          >
+                            <MoreVertical className="h-4 w-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          {studylists?.map((list) => (
+                            <DropdownMenuItem
+                              key={list._id}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleAddToStudylist(challenge, list._id);
+                              }}
                             >
-                              <MoreVertical className="h-4 w-4" />
-                            </Button>
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent align="end">
-                            {studylists?.map((list) => (
+                              Add to {list.studylistName}
+                            </DropdownMenuItem>
+                          ))}
+                          {selectedStudylist && (
+                            <>
+                              <DropdownMenuSeparator />
                               <DropdownMenuItem
-                                key={list._id}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  handleAddToStudylist(challenge, list._id);
+                                  handleRemoveFromStudylist(challenge);
                                 }}
+                                className="text-destructive"
                               >
-                                Add to {list.studylistName}
+                                Remove from list
                               </DropdownMenuItem>
-                            ))}
-                            {selectedStudylist && (
-                              <>
-                                <DropdownMenuSeparator />
-                                <DropdownMenuItem
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    handleRemoveFromStudylist(challenge);
-                                  }}
-                                  className="text-destructive"
-                                >
-                                  Remove from list
-                                </DropdownMenuItem>
-                              </>
-                            )}
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      )}
-                    </div>
-                    {challenge.accessLevel === "premium" && !isSubscribed && (
-                      <PremiumOverlay
-                        label="Premium challenge"
-                        buttonText="Unlock this challenge"
-                      />
+                            </>
+                          )}
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     )}
                   </div>
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {filteredData.map((challenge) => (
-                  <div key={challenge.handle} className="relative">
-                    <Card
-                      className="group cursor-pointer transition-shadow hover:shadow-md"
-                      onClick={() => {
-                        if (challenge.accessLevel === "free" || isSubscribed) {
-                          router.push(`/challenges/${challenge.handle}`);
-                        }
-                      }}
-                    >
-                      <CardHeader className="p-4">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <h3 className="font-medium group-hover:text-primary">
-                              {challenge.title}
-                            </h3>
-                            {challenge.isCompleted && (
-                              <div className="flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-primary">
-                                <CheckBadgeIcon className="h-5 w-5" />
-                                <span className="text-xs font-medium">
-                                  Completed
-                                </span>
-                              </div>
-                            )}
-                          </div>
-                          {isAuthenticated && (
-                            <DropdownMenu>
-                              <DropdownMenuTrigger asChild>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  onClick={(e) => e.stopPropagation()}
-                                  className="opacity-0 group-hover:opacity-100"
-                                >
-                                  <MoreVertical className="h-4 w-4" />
-                                </Button>
-                              </DropdownMenuTrigger>
-                              <DropdownMenuContent align="end">
-                                {studylists?.map((list) => (
-                                  <DropdownMenuItem
-                                    key={list._id}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      handleAddToStudylist(challenge, list._id);
-                                    }}
-                                  >
-                                    Add to {list.studylistName}
-                                  </DropdownMenuItem>
-                                ))}
-                                {selectedStudylist && (
-                                  <>
-                                    <DropdownMenuSeparator />
-                                    <DropdownMenuItem
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        handleRemoveFromStudylist(challenge);
-                                      }}
-                                      className="text-destructive"
-                                    >
-                                      Remove from list
-                                    </DropdownMenuItem>
-                                  </>
-                                )}
-                              </DropdownMenuContent>
-                            </DropdownMenu>
+                  {challenge.accessLevel === "premium" && !isSubscribed && (
+                    <PremiumOverlay
+                      label="Premium challenge"
+                      buttonText="Unlock this challenge"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {filteredData.map((challenge) => (
+                <div key={challenge.handle} className="relative">
+                  <Card className="group h-full cursor-pointer transition-shadow hover:shadow-md">
+                    <CardHeader className="p-4">
+                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex items-center gap-2">
+                          <h3 className="font-medium group-hover:text-primary">
+                            {challenge.title}
+                          </h3>
+                          {challenge.isCompleted && (
+                            <div className="flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-primary">
+                              <CheckBadgeIcon className="h-5 w-5" />
+                              <span className="text-xs font-medium">
+                                Completed
+                              </span>
+                            </div>
                           )}
                         </div>
-                      </CardHeader>
-                      <CardContent className="px-4 pb-2">
-                        <p className="line-clamp-2 text-sm text-muted-foreground">
-                          {challenge.description}
-                        </p>
-                      </CardContent>
-                      <CardFooter className="flex flex-wrap gap-2 px-4 py-3">
-                        <Badge
-                          className={cn(
-                            getDifficultyColor(challenge.difficulty),
-                          )}
+                        {isAuthenticated && (
+                          <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={(e) => e.stopPropagation()}
+                                className="opacity-0 group-hover:opacity-100"
+                              >
+                                <MoreVertical className="h-4 w-4" />
+                              </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                              {studylists?.map((list) => (
+                                <DropdownMenuItem
+                                  key={list._id}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleAddToStudylist(challenge, list._id);
+                                  }}
+                                >
+                                  Add to {list.studylistName}
+                                </DropdownMenuItem>
+                              ))}
+                              {selectedStudylist && (
+                                <>
+                                  <DropdownMenuSeparator />
+                                  <DropdownMenuItem
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      handleRemoveFromStudylist(challenge);
+                                    }}
+                                    className="text-destructive"
+                                  >
+                                    Remove from list
+                                  </DropdownMenuItem>
+                                </>
+                              )}
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        )}
+                      </div>
+                    </CardHeader>
+                    <CardContent className="px-4 pb-2">
+                      <p className="line-clamp-2 text-sm text-muted-foreground">
+                        {challenge.description}
+                      </p>
+                    </CardContent>
+                    <CardFooter className="flex flex-wrap gap-2 px-4 py-3">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className={getDifficultyColor(challenge.difficulty)}
                         >
                           {challenge.difficulty}
-                        </Badge>
+                        </span>
                         {challenge.tags?.slice(0, 2).map((tag) => (
                           <Badge
                             key={tag}
                             variant="outline"
-                            className="text-xs"
+                            className="text-xxs"
                           >
                             {tag}
                           </Badge>
                         ))}
                         {(challenge.tags?.length || 0) > 2 && (
-                          <Badge variant="outline" className="text-xs">
+                          <Badge variant="outline" className="text-xxs">
                             +{challenge.tags!.length - 2}
                           </Badge>
                         )}
-                      </CardFooter>
-                    </Card>
-                    {challenge.accessLevel === "premium" && !isSubscribed && (
-                      <PremiumOverlay
-                        label="Premium challenge"
-                        buttonText="Unlock this challenge"
-                      />
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
+                      </div>
+                    </CardFooter>
+                  </Card>
+                  {challenge.accessLevel === "premium" && !isSubscribed && (
+                    <PremiumOverlay
+                      label="Premium challenge"
+                      buttonText="Unlock this challenge"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

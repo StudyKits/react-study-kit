@@ -1,6 +1,6 @@
 import { Card } from "@/components/ui/card";
 
-import ChallengesWithData from "../ChallengesWithData";
+import ChallengesWithData from "../../components/ChallengesWithData";
 
 interface ChallengesProps {}
 

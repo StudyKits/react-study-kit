@@ -3,7 +3,7 @@ export const challengesList = [
     id: 1,
     description:
       "Build a reusable Greeting component that personalizes messages based on props.",
-    difficulty: "easy",
+    difficulty: "Easy",
     handle: "dynamic-greeting",
     fileName: "dynamic-greeting",
     title: "Dynamic Greeting",
@@ -18,7 +18,7 @@ export const challengesList = [
     id: 1,
     description:
       "Implement a simple counter component with increment and decrement buttons.",
-    difficulty: "easy",
+    difficulty: "Easy",
     handle: "simple-counter",
     fileName: "simple-counter",
     title: "Simple Counter",
@@ -33,7 +33,7 @@ export const challengesList = [
     id: 2,
     description:
       "Build a toggle switch component that updates its state when clicked.",
-    difficulty: "medium",
+    difficulty: "Medium",
     handle: "toggle-switch",
     fileName: "react-toggle-switch",
     title: "Toggle Switch",
@@ -48,7 +48,7 @@ export const challengesList = [
     id: 3,
     description:
       "Write a function to reverse a string and log the result to the console.",
-    difficulty: "easy",
+    difficulty: "Easy",
     handle: "reverse-string",
     fileName: "javascript-reverse-string",
     title: "Reverse String",
@@ -63,7 +63,7 @@ export const challengesList = [
     id: 4,
     description:
       "Fetch data from a public API and display the results in a list.",
-    difficulty: "medium",
+    difficulty: "Medium",
     handle: "fetch-data",
     fileName: "javascript-fetch-data",
     title: "Fetch Data",
@@ -78,7 +78,7 @@ export const challengesList = [
     id: 6,
     description:
       "Create a utility type that makes all object properties optional.",
-    difficulty: "medium",
+    difficulty: "Medium",
     handle: "optional-properties",
     fileName: "typescript-optional-properties",
     title: "Optional Properties",
@@ -92,7 +92,7 @@ export const challengesList = [
   {
     id: 7,
     description: "Use CSS flexbox to create a responsive navigation bar.",
-    difficulty: "easy",
+    difficulty: "Easy",
     handle: "flexbox-navbar",
     fileName: "css-flexbox-navbar",
     title: "Flexbox Navbar",
@@ -106,7 +106,7 @@ export const challengesList = [
   {
     id: 8,
     description: "Create a photo gallery layout using CSS grid.",
-    difficulty: "medium",
+    difficulty: "Medium",
     handle: "grid-gallery",
     fileName: "css-grid-gallery",
     title: "Grid Gallery",
@@ -120,7 +120,7 @@ export const challengesList = [
   {
     id: 9,
     description: "Build a contact form with semantic HTML tags.",
-    difficulty: "easy",
+    difficulty: "Easy",
     handle: "contact-form",
     fileName: "html-contact-form",
     title: "Contact Form",
@@ -134,7 +134,7 @@ export const challengesList = [
   {
     id: 10,
     description: "Structure a blog post layout using semantic HTML5 elements.",
-    difficulty: "medium",
+    difficulty: "Medium",
     handle: "blog-layout",
     fileName: "html-blog-layout",
     title: "Blog Layout",
@@ -149,7 +149,7 @@ export const challengesList = [
     id: 11,
     description:
       "Create a React component that dynamically renders a table based on provided column and row data.",
-    difficulty: "hard",
+    difficulty: "Hard",
     handle: "dynamic-table",
     fileName: "react-dynamic-table",
     title: "Dynamic Table",
@@ -164,7 +164,7 @@ export const challengesList = [
     id: 12,
     description:
       "Write a JavaScript function to implement a debouncing mechanism for search input.",
-    difficulty: "hard",
+    difficulty: "Hard",
     handle: "debounce-search",
     fileName: "javascript-debounce-search",
     title: "Debounce Search",
