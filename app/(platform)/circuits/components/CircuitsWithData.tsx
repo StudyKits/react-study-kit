@@ -22,7 +22,15 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
 import SparklesText from "@/components/ui/sparkles-text";
+import { challengesList } from "@/content/challenges/challengesList";
 import { Circuit, circuitsList } from "@/content/challenges/circuitsList";
 import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 import { cn } from "@/lib/utils";
@@ -38,6 +46,7 @@ export default function CircuitsWithData() {
   );
   const [viewMode, setViewMode] = useState<"grid" | "list">("list");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [selectedCircuit, setSelectedCircuit] = useState<Circuit | null>(null);
 
   // Get all unique tags across circuits
   const allTags = Array.from(
@@ -106,6 +115,12 @@ export default function CircuitsWithData() {
     }
   };
 
+  const handleCircuitClick = (circuit: Circuit) => {
+    if (circuit.accessLevel === "free" || isSubscribed) {
+      setSelectedCircuit(circuit);
+    }
+  };
+
   const renderCircuitCard = (circuit: Circuit) => (
     <Card
       key={circuit.id}
@@ -115,11 +130,7 @@ export default function CircuitsWithData() {
           !isSubscribed &&
           "hover:shadow-primary/5",
       )}
-      onClick={() => {
-        if (circuit.accessLevel === "free" || isSubscribed) {
-          router.push(`/circuits/${circuit.id}`);
-        }
-      }}
+      onClick={() => handleCircuitClick(circuit)}
     >
       <CardHeader className="p-4">
         <div className="flex items-center justify-between">
@@ -169,11 +180,7 @@ export default function CircuitsWithData() {
           !isSubscribed &&
           "hover:shadow-primary/5",
       )}
-      onClick={() => {
-        if (circuit.accessLevel === "free" || isSubscribed) {
-          router.push(`/circuits/${circuit.id}`);
-        }
-      }}
+      onClick={() => handleCircuitClick(circuit)}
     >
       <div className="flex-1">
         <div className="flex items-center gap-2">
@@ -205,6 +212,11 @@ export default function CircuitsWithData() {
       )}
     </div>
   );
+
+  // Helper function to get challenge details from handle
+  const getChallengeDetails = (handle: string) => {
+    return challengesList.find((challenge) => challenge.handle === handle);
+  };
 
   return (
     <div className="min-h-screen">
@@ -362,6 +374,71 @@ export default function CircuitsWithData() {
           </div>
         </div>
       </div>
+
+      <Sheet
+        open={selectedCircuit !== null}
+        onOpenChange={() => setSelectedCircuit(null)}
+      >
+        <SheetContent className="w-[400px] overflow-y-auto sm:w-[540px]">
+          <SheetHeader>
+            <SheetTitle>{selectedCircuit?.title}</SheetTitle>
+            <SheetDescription>{selectedCircuit?.description}</SheetDescription>
+          </SheetHeader>
+
+          <div className="mt-6">
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h3 className="font-semibold">Challenges</h3>
+                <p className="text-sm text-muted-foreground">
+                  Complete {selectedCircuit?.completionPercentageRequired}% to
+                  earn the badge
+                </p>
+              </div>
+              <Button
+                onClick={() => router.push(`/circuits/${selectedCircuit?.id}`)}
+              >
+                Start Circuit
+              </Button>
+            </div>
+
+            <div className="space-y-4">
+              {selectedCircuit?.challengeHandles.map((handle, index) => {
+                const challenge = getChallengeDetails(handle);
+                return (
+                  <div
+                    key={handle}
+                    className="flex items-center gap-4 rounded-lg border p-4"
+                  >
+                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-muted">
+                      {index + 1}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <h4 className="font-medium">{challenge?.title}</h4>
+                      <p className="truncate text-sm text-muted-foreground">
+                        {challenge?.description}
+                      </p>
+                      <div className="mt-2 flex flex-wrap gap-1">
+                        <Badge variant="secondary" className="text-xs">
+                          {challenge?.difficulty}
+                        </Badge>
+                        {challenge?.tags.slice(0, 2).map((tag) => (
+                          <Badge
+                            key={tag}
+                            variant="outline"
+                            className="text-xs"
+                          >
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }
