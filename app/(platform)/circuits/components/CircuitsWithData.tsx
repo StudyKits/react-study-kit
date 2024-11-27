@@ -3,10 +3,12 @@
 import { useState } from "react";
 
 import { CheckBadgeIcon } from "@heroicons/react/24/outline";
+import { useQuery } from "convex/react";
 import { ChevronDown, LayoutGrid, List, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { PremiumOverlay } from "@/components/premium-overlay";
+import SVGIcon from "@/components/SVGIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -32,8 +34,23 @@ import {
 import SparklesText from "@/components/ui/sparkles-text";
 import { challengesList } from "@/content/challenges/challengesList";
 import { Circuit, circuitsList } from "@/content/challenges/circuitsList";
+import { api } from "@/convex/_generated/api";
 import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 import { cn } from "@/lib/utils";
+
+// Add this helper function at the top with other functions
+const getDifficultyColor = (difficulty: string) => {
+  switch (difficulty.toLowerCase()) {
+    case "easy":
+      return "text-green-500 text-xs font-medium";
+    case "medium":
+      return "text-yellow-500 text-xs font-medium";
+    case "hard":
+      return "text-red-500 text-xs font-medium";
+    default:
+      return "text-gray-500 text-xs font-medium";
+  }
+};
 
 export default function CircuitsWithData() {
   const router = useRouter();
@@ -100,19 +117,6 @@ export default function CircuitsWithData() {
     setSearch("");
     setSelectedDifficulties([]);
     setSelectedTags([]);
-  };
-
-  const getDifficultyColor = (difficulty: string) => {
-    switch (difficulty) {
-      case "beginner":
-        return "text-green-500 bg-green-500/10";
-      case "intermediate":
-        return "text-yellow-500 bg-yellow-500/10";
-      case "advanced":
-        return "text-red-500 bg-red-500/10";
-      default:
-        return "text-gray-500 bg-gray-500/10";
-    }
   };
 
   const handleCircuitClick = (circuit: Circuit) => {
@@ -217,6 +221,9 @@ export default function CircuitsWithData() {
   const getChallengeDetails = (handle: string) => {
     return challengesList.find((challenge) => challenge.handle === handle);
   };
+
+  // Add this query near the top with other hooks
+  const convexUser = useQuery(api.users.current);
 
   return (
     <div className="min-h-screen">
@@ -389,47 +396,110 @@ export default function CircuitsWithData() {
             <div className="mb-4 flex items-center justify-between">
               <div>
                 <h3 className="font-semibold">Challenges</h3>
-                <p className="text-sm text-muted-foreground">
-                  Complete {selectedCircuit?.completionPercentageRequired}% to
-                  earn the badge
-                </p>
+                {convexUser && (
+                  <p className="text-sm text-muted-foreground">
+                    {selectedCircuit?.challengeHandles.filter(
+                      (handle) => convexUser?.completedChallenges?.[handle],
+                    ).length || 0}
+                    {" / "}
+                    {selectedCircuit?.challengeHandles.length} completed
+                  </p>
+                )}
               </div>
               <Button
-                onClick={() => router.push(`/circuits/${selectedCircuit?.id}`)}
+                onClick={() => {
+                  if (!selectedCircuit?.challengeHandles) return;
+
+                  // Find the first incomplete challenge
+                  const nextChallengeHandle =
+                    selectedCircuit.challengeHandles.find(
+                      (handle) => !convexUser?.completedChallenges?.[handle],
+                    );
+
+                  // If all challenges are complete, go to first challenge
+                  // Otherwise go to the next incomplete challenge
+                  const targetHandle =
+                    nextChallengeHandle || selectedCircuit.challengeHandles[0];
+                  router.push(`/challenges/${targetHandle}`);
+                }}
               >
-                Start Circuit
+                {selectedCircuit?.challengeHandles.some(
+                  (handle) => convexUser?.completedChallenges?.[handle],
+                )
+                  ? "Continue Circuit"
+                  : "Start Circuit"}
               </Button>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-2">
               {selectedCircuit?.challengeHandles.map((handle, index) => {
                 const challenge = getChallengeDetails(handle);
+                const isCompleted =
+                  convexUser?.completedChallenges?.[handle] || false;
+
                 return (
                   <div
                     key={handle}
-                    className="flex items-center gap-4 rounded-lg border p-4"
+                    onClick={() => router.push(`/challenges/${handle}`)}
+                    className={cn(
+                      "group flex cursor-pointer items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted/50",
+                      isCompleted && "border-primary/50 bg-primary/5", // Highlight completed challenges
+                    )}
                   >
-                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-muted">
+                    <div
+                      className={cn(
+                        "flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full",
+                        isCompleted ? "bg-primary/10 text-primary" : "bg-muted",
+                      )}
+                    >
                       {index + 1}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h4 className="font-medium">{challenge?.title}</h4>
-                      <p className="truncate text-sm text-muted-foreground">
+                      <div className="flex items-center gap-2">
+                        <h4 className="font-medium group-hover:text-primary">
+                          {challenge?.title}
+                        </h4>
+                        {isCompleted && (
+                          <div className="flex items-center gap-1.5 rounded-full bg-primary/10 px-2 py-0.5 text-xs text-primary">
+                            <CheckBadgeIcon className="h-4 w-4" />
+                            Completed
+                          </div>
+                        )}
+                      </div>
+                      <p className="text-sm text-muted-foreground">
                         {challenge?.description}
                       </p>
-                      <div className="mt-2 flex flex-wrap gap-1">
-                        <Badge variant="secondary" className="text-xs">
+                      <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <div className="flex flex-row gap-1">
+                          {challenge?.icons?.map((icon) => (
+                            <SVGIcon
+                              key={icon}
+                              name={icon}
+                              size={16}
+                              className="shrink-0"
+                            />
+                          ))}
+                        </div>
+                        <span className="text-muted-foreground">•</span>
+                        <span
+                          className={getDifficultyColor(
+                            challenge?.difficulty || "",
+                          )}
+                        >
                           {challenge?.difficulty}
-                        </Badge>
-                        {challenge?.tags.slice(0, 2).map((tag) => (
-                          <Badge
-                            key={tag}
-                            variant="outline"
-                            className="text-xs"
-                          >
-                            {tag}
-                          </Badge>
-                        ))}
+                        </span>
+                        <span className="text-muted-foreground">•</span>
+                        <div className="flex flex-wrap gap-1">
+                          {challenge?.tags.map((tag) => (
+                            <Badge
+                              key={tag}
+                              variant="outline"
+                              className="text-xs"
+                            >
+                              {tag}
+                            </Badge>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>

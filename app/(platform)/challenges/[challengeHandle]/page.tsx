@@ -2,6 +2,12 @@
 
 import { useMemo, useReducer } from "react";
 
+import { useParams } from "next/dist/client/components/navigation";
+
+import { PremiumModal } from "@/components/premium-modal";
+import { challengesList } from "@/content/challenges/challengesList";
+import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
+
 import {
   AdvancedPlayground,
   createPresetLayout,
@@ -20,28 +26,36 @@ type WorkspaceState = {
 };
 
 export default function Playground() {
-  // Move the workspace state management here
+  const { challengeHandle } = useParams<{
+    challengeHandle: string;
+  }>();
+  const { isSubscribed } = useIsSubscribed();
+  const challenge = challengesList.find((c) => c.handle === challengeHandle);
+  const isPremiumChallenge = challenge?.accessLevel === "premium";
+  const hasAccess = !isPremiumChallenge || isSubscribed;
   const initialState: WorkspaceState = {
     layout: createPresetLayout("2-column"),
     tabContents: new Map(),
     editorTheme: "vs-dark",
   };
 
-  type Action = { type: string; payload?: any };
-
   const [state, dispatch] = useReducer(workspaceReducer, initialState);
   const contextValue = useMemo(() => ({ state, dispatch }), [state]);
 
   return (
     <LayoutProvider>
-      <SandpackProviderWrapper>
-        <WorkspaceContext.Provider value={contextValue}>
-          <div className="flex size-full flex-col gap-2 p-1">
-            <AdvancedPlayground />
-            <Footer />
-          </div>
-        </WorkspaceContext.Provider>
-      </SandpackProviderWrapper>
+      {hasAccess ? (
+        <SandpackProviderWrapper>
+          <WorkspaceContext.Provider value={contextValue}>
+            <div className="flex size-full flex-col gap-2 p-1">
+              <AdvancedPlayground />
+              <Footer />
+            </div>
+          </WorkspaceContext.Provider>
+        </SandpackProviderWrapper>
+      ) : (
+        <PremiumModal isOpen={true} challenge={challenge} />
+      )}
     </LayoutProvider>
   );
 }

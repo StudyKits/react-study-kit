@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 
-import { CheckBadgeIcon } from "@heroicons/react/24/outline";
+import { CheckBadgeIcon, LockClosedIcon } from "@heroicons/react/24/outline";
 import { useMutation, useQuery } from "convex/react";
 import {
   Check,
@@ -16,7 +16,6 @@ import {
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 
-import { PremiumOverlay } from "@/components/premium-overlay";
 import SVGIcon from "@/components/SVGIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -37,11 +36,11 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
-import SparklesText from "@/components/ui/sparkles-text";
 import { challengesList } from "@/content/challenges/challengesList";
 import { api } from "@/convex/_generated/api";
 import { Id } from "@/convex/_generated/dataModel";
@@ -100,50 +99,41 @@ export default function ChallengesWithData() {
   }, [data]);
 
   const filteredData = useMemo(() => {
-    return data
-      .filter((challenge) => {
-        const matchesSearch =
-          challenge.title.toLowerCase().includes(search.toLowerCase()) ||
-          challenge.tags?.some((tag) =>
-            tag.toLowerCase().includes(search.toLowerCase()),
-          );
-
-        const matchesTags =
-          selectedTags.length === 0 ||
-          selectedTags.every((tag) => challenge.tags?.includes(tag));
-
-        const matchesDifficulty =
-          selectedDifficulties.length === 0 ||
-          selectedDifficulties.some(
-            (diff) => diff.toLowerCase() === challenge.difficulty.toLowerCase(),
-          );
-
-        const matchesStudylist =
-          !selectedStudylist ||
-          studylists
-            ?.find((s) => s._id === selectedStudylist)
-            ?.studylistChallenges?.includes(challenge.handle);
-
-        const matchesCircuits =
-          selectedCircuits.length === 0 ||
-          selectedCircuits.includes(challenge.circuit?.id || "");
-
-        return (
-          matchesSearch &&
-          matchesTags &&
-          matchesDifficulty &&
-          matchesStudylist &&
-          matchesCircuits
+    return data.filter((challenge) => {
+      const matchesSearch =
+        challenge.title.toLowerCase().includes(search.toLowerCase()) ||
+        challenge.tags?.some((tag) =>
+          tag.toLowerCase().includes(search.toLowerCase()),
         );
-      })
-      .sort((a, b) => {
-        // Sort by access level first (free problems come first)
-        if (a.accessLevel === "free" && b.accessLevel === "premium") return -1;
-        if (a.accessLevel === "premium" && b.accessLevel === "free") return 1;
 
-        // If access level is the same, maintain the original order
-        return 0;
-      });
+      const matchesTags =
+        selectedTags.length === 0 ||
+        selectedTags.every((tag) => challenge.tags?.includes(tag));
+
+      const matchesDifficulty =
+        selectedDifficulties.length === 0 ||
+        selectedDifficulties.some(
+          (diff) => diff.toLowerCase() === challenge.difficulty.toLowerCase(),
+        );
+
+      const matchesStudylist =
+        !selectedStudylist ||
+        studylists
+          ?.find((s) => s._id === selectedStudylist)
+          ?.studylistChallenges?.includes(challenge.handle);
+
+      const matchesCircuits =
+        selectedCircuits.length === 0 ||
+        selectedCircuits.includes(challenge.circuit?.id || "");
+
+      return (
+        matchesSearch &&
+        matchesTags &&
+        matchesDifficulty &&
+        matchesStudylist &&
+        matchesCircuits
+      );
+    });
   }, [
     data,
     search,
@@ -239,8 +229,8 @@ export default function ChallengesWithData() {
     }
   };
 
-  const isSubscribed = useIsSubscribed();
-
+  const { isSubscribed } = useIsSubscribed();
+  console.log(isSubscribed);
   // Helper function to format circuit name
   const formatCircuitName = (circuitId: string) => {
     return circuitId
@@ -251,15 +241,25 @@ export default function ChallengesWithData() {
   };
 
   return (
-    <div className="size-full">
+    <div className="size-full overflow-hidden">
       <div className="flex h-full flex-col">
         {/* Compact Header */}
-        <div className="sticky top-0 z-20 space-y-2 bg-background/95 p-3 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-          {/* Title Row - Made smaller */}
-          <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold">
-              <SparklesText text="Challenges" sparklesCount={10} />
-            </h1>
+        <div className="sticky top-0 z-20 flex-shrink-0 space-y-2 bg-background/95 p-3 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+          {/* Search Row - Compact */}
+          <div className="flex flex-1 items-center gap-2">
+            <div className="relative flex-1">
+              <Search
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                size={16}
+              />
+              <Input
+                type="search"
+                placeholder="Search challenges..."
+                className="h-9 pl-9"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+            </div>
 
             {/* View Toggle moved to top right */}
             <div className="flex items-center gap-2">
@@ -282,24 +282,9 @@ export default function ChallengesWithData() {
             </div>
           </div>
 
-          {/* Search Row - Compact */}
-          <div className="relative">
-            <Search
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-              size={16}
-            />
-            <Input
-              type="search"
-              placeholder="Search challenges..."
-              className="h-9 pl-9"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-            />
-          </div>
-
           {/* Filters Row - Compact */}
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5">
+          <div className="flex max-w-full flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-muted-foreground">Difficulty:</span>
               {["Easy", "Medium", "Hard"].map((diff) => (
                 <Button
@@ -311,14 +296,14 @@ export default function ChallengesWithData() {
                   }
                   size="sm"
                   onClick={() => toggleDifficulty(diff)}
-                  className="h-7 px-2 text-xs"
+                  className="h-7 whitespace-nowrap px-2 text-xs"
                 >
                   {diff}
                 </Button>
               ))}
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-muted-foreground">Tags:</span>
               {allTags.slice(0, 3).map((tag) => (
                 <Button
@@ -358,7 +343,7 @@ export default function ChallengesWithData() {
               </DropdownMenu>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-muted-foreground">Circuits:</span>
               {allCircuits.slice(0, 3).map((circuit) => (
                 <Button
@@ -459,8 +444,8 @@ export default function ChallengesWithData() {
           )}
         </div>
 
-        {/* Content area */}
-        <div className="flex-1 overflow-y-auto p-3">
+        {/* Content area - add pb-20 for extra bottom padding */}
+        <div className="flex-1 overflow-y-auto p-3 pb-20">
           {filteredData.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-12">
               <p className="text-center text-muted-foreground">
@@ -474,14 +459,15 @@ export default function ChallengesWithData() {
                   <div
                     className="group flex cursor-pointer items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted/50"
                     onClick={() => {
-                      if (challenge.accessLevel === "free" || isSubscribed) {
-                        router.push(`/challenges/${challenge.handle}`);
-                      }
+                      router.push(`/challenges/${challenge.handle}`);
                     }}
                   >
                     <div className="flex-shrink-0">
                       {challenge.isCompleted ? (
                         <CheckBadgeIcon className="h-6 w-6 text-primary" />
+                      ) : challenge.accessLevel === "premium" &&
+                        !isSubscribed ? (
+                        <LockClosedIcon className="h-6 w-6 text-orange-500" />
                       ) : (
                         <div className="h-6 w-6" />
                       )}
@@ -489,35 +475,41 @@ export default function ChallengesWithData() {
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
                         <h3 className="font-medium transition-colors group-hover:text-primary">
-                          {challenge.title}
+                          {challenge.title} - {challenge.accessLevel}
                         </h3>
                       </div>
                       <p className="mt-1 text-sm text-muted-foreground">
                         {challenge.description}
                       </p>
                       <div className="mt-2 flex flex-wrap gap-2">
-                        <div className="flex items-center gap-2">
-                          <div className="flex gap-1">
-                            {challenge.icons?.map((icon) => (
-                              <SVGIcon key={icon} name={icon} size={16} />
-                            ))}
-                          </div>
-                          <span className="text-muted-foreground">•</span>
-                          <span
-                            className={getDifficultyColor(challenge.difficulty)}
-                          >
-                            {challenge.difficulty}
-                          </span>
-                          <span className="text-muted-foreground">•</span>
-                          {challenge.tags?.map((tag) => (
-                            <Badge
-                              key={tag}
-                              variant="outline"
-                              className="text-xs"
+                        <div className="flex flex-wrap items-center gap-2">
+                          <div className="flex max-w-full items-center gap-2 overflow-hidden">
+                            <div className="flex flex-wrap gap-1">
+                              {challenge.icons?.map((icon) => (
+                                <SVGIcon key={icon} name={icon} size={16} />
+                              ))}
+                            </div>
+                            <span className="text-muted-foreground">•</span>
+                            <span
+                              className={getDifficultyColor(
+                                challenge.difficulty,
+                              )}
                             >
-                              {tag}
-                            </Badge>
-                          ))}
+                              {challenge.difficulty}
+                            </span>
+                            <span className="text-muted-foreground">•</span>
+                            <div className="flex flex-wrap gap-1">
+                              {challenge.tags?.map((tag) => (
+                                <Badge
+                                  key={tag}
+                                  variant="outline"
+                                  className="text-xs"
+                                >
+                                  {tag}
+                                </Badge>
+                              ))}
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -534,8 +526,11 @@ export default function ChallengesWithData() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Your Studylists</DropdownMenuLabel>
+                          <DropdownMenuSeparator />
                           {studylists?.map((list) => (
                             <DropdownMenuItem
+                              className="cursor-pointer"
                               key={list._id}
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -563,113 +558,125 @@ export default function ChallengesWithData() {
                       </DropdownMenu>
                     )}
                   </div>
-                  {challenge.accessLevel === "premium" && !isSubscribed && (
-                    <PremiumOverlay
-                      label="Premium challenge"
-                      buttonText="Unlock this challenge"
-                    />
-                  )}
                 </div>
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {filteredData.map((challenge) => (
-                <div key={challenge.handle} className="relative">
-                  <Card className="group h-full cursor-pointer transition-shadow hover:shadow-md">
-                    <CardHeader className="p-4">
-                      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                        <div className="flex items-center gap-2">
-                          <h3 className="font-medium group-hover:text-primary">
-                            {challenge.title}
-                          </h3>
-                        </div>
-                        {isAuthenticated && (
-                          <DropdownMenu>
-                            <DropdownMenuTrigger asChild>
-                              <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={(e) => e.stopPropagation()}
-                                className="opacity-0 group-hover:opacity-100"
+                <Card
+                  key={challenge.handle}
+                  className="group h-full min-w-0 cursor-pointer transition-shadow hover:shadow-md"
+                  onClick={() => {
+                    router.push(`/challenges/${challenge.handle}`);
+                  }}
+                >
+                  <CardHeader className="min-w-0 p-4">
+                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex items-center gap-2">
+                        {challenge.accessLevel === "premium" &&
+                          !isSubscribed && (
+                            <LockClosedIcon className="h-6 w-6 text-orange-500" />
+                          )}
+                        <h3 className="font-medium group-hover:text-primary">
+                          {challenge.title}
+                        </h3>
+                      </div>
+                      {isAuthenticated && (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={(e) => e.stopPropagation()}
+                              className="opacity-0 group-hover:opacity-100"
+                            >
+                              <MoreVertical className="h-4 w-4" />
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                            <DropdownMenuLabel>
+                              Your Studylists
+                            </DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            {studylists?.map((list) => (
+                              <DropdownMenuItem
+                                className="cursor-pointer"
+                                key={list._id}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleAddToStudylist(challenge, list._id);
+                                }}
                               >
-                                <MoreVertical className="h-4 w-4" />
-                              </Button>
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
-                              {studylists?.map((list) => (
+                                Add to {list.studylistName}
+                              </DropdownMenuItem>
+                            ))}
+                            {selectedStudylist && (
+                              <>
+                                <DropdownMenuSeparator />
                                 <DropdownMenuItem
-                                  key={list._id}
                                   onClick={(e) => {
                                     e.stopPropagation();
-                                    handleAddToStudylist(challenge, list._id);
+                                    handleRemoveFromStudylist(challenge);
                                   }}
+                                  className="text-destructive"
                                 >
-                                  Add to {list.studylistName}
+                                  Remove from list
                                 </DropdownMenuItem>
-                              ))}
-                              {selectedStudylist && (
-                                <>
-                                  <DropdownMenuSeparator />
-                                  <DropdownMenuItem
-                                    onClick={(e) => {
-                                      e.stopPropagation();
-                                      handleRemoveFromStudylist(challenge);
-                                    }}
-                                    className="text-destructive"
-                                  >
-                                    Remove from list
-                                  </DropdownMenuItem>
-                                </>
-                              )}
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        )}
-                      </div>
-                    </CardHeader>
-                    <CardContent className="px-4 pb-2">
-                      <p className="line-clamp-2 text-sm text-muted-foreground">
-                        {challenge.description}
-                      </p>
-                    </CardContent>
-                    <CardFooter className="flex flex-wrap gap-2 px-4 py-3">
-                      <div className="flex items-center gap-2">
-                        <div className="flex gap-1">
+                              </>
+                            )}
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </div>
+                  </CardHeader>
+                  <CardContent className="min-w-0 px-4 pb-2">
+                    <p className="line-clamp-2 text-sm text-muted-foreground">
+                      {challenge.description}
+                    </p>
+                  </CardContent>
+                  <CardFooter className="flex min-w-0 gap-2 px-4 py-3">
+                    <div className="flex w-full flex-col gap-2">
+                      {/* Icons row - fixed height, no wrap, truncate if needed */}
+                      <div className="flex items-center gap-2 overflow-hidden">
+                        <div className="flex flex-row gap-1">
                           {challenge.icons?.map((icon) => (
-                            <SVGIcon key={icon} name={icon} size={16} />
+                            <SVGIcon
+                              key={icon}
+                              name={icon}
+                              size={16}
+                              className="shrink-0"
+                            />
                           ))}
                         </div>
-                        <span className="text-muted-foreground">•</span>
+                        <span className="shrink-0 text-muted-foreground">
+                          •
+                        </span>
                         <span
-                          className={getDifficultyColor(challenge.difficulty)}
+                          className={cn(
+                            getDifficultyColor(challenge.difficulty),
+                            "shrink-0",
+                          )}
                         >
                           {challenge.difficulty}
                         </span>
-                        <span className="text-muted-foreground">•</span>
-                        {challenge.tags?.slice(0, 2).map((tag) => (
+                      </div>
+
+                      {/* Badges - explicit min-height for two rows */}
+                      <div className="flex flex-wrap gap-1">
+                        {challenge.tags?.map((tag) => (
                           <Badge
                             key={tag}
                             variant="outline"
-                            className="text-xxs"
+                            className="text-xs"
                           >
                             {tag}
                           </Badge>
                         ))}
-                        {(challenge.tags?.length || 0) > 2 && (
-                          <Badge variant="outline" className="text-xxs">
-                            +{challenge.tags!.length - 2}
-                          </Badge>
-                        )}
                       </div>
-                    </CardFooter>
-                  </Card>
-                  {challenge.accessLevel === "premium" && !isSubscribed && (
-                    <PremiumOverlay
-                      label="Premium challenge"
-                      buttonText="Unlock this challenge"
-                    />
-                  )}
-                </div>
+                    </div>
+                  </CardFooter>
+                </Card>
               ))}
             </div>
           )}
