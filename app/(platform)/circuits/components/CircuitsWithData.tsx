@@ -7,7 +7,6 @@ import { useQuery } from "convex/react";
 import { ChevronDown, LayoutGrid, List, Search } from "lucide-react";
 import { useRouter } from "next/navigation";
 
-import { PremiumOverlay } from "@/components/premium-overlay";
 import SVGIcon from "@/components/SVGIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -120,102 +119,102 @@ export default function CircuitsWithData() {
   };
 
   const handleCircuitClick = (circuit: Circuit) => {
-    if (circuit.accessLevel === "free" || isSubscribed) {
-      setSelectedCircuit(circuit);
-    }
+    setSelectedCircuit(circuit);
   };
 
-  const renderCircuitCard = (circuit: Circuit) => (
-    <Card
-      key={circuit.id}
-      className={cn(
-        "group relative cursor-pointer transition-shadow hover:shadow-md",
-        circuit.accessLevel === "premium" &&
-          !isSubscribed &&
-          "hover:shadow-primary/5",
-      )}
-      onClick={() => handleCircuitClick(circuit)}
-    >
-      <CardHeader className="p-4">
-        <div className="flex items-center justify-between">
-          <h3 className="font-medium group-hover:text-primary">
-            {circuit.title}
-          </h3>
-        </div>
-      </CardHeader>
-      <CardContent className="px-4 pb-2">
-        <p className="line-clamp-2 text-sm text-muted-foreground">
-          {circuit.description}
-        </p>
-        <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-          <span>{circuit.challengeCount} challenges</span>
-          <span>•</span>
-          <span>{circuit.estimatedHours}h</span>
-        </div>
-      </CardContent>
-      <CardFooter className="flex flex-wrap gap-2 px-4 py-3">
-        <Badge className={cn(getDifficultyColor(circuit.difficulty))}>
-          {circuit.difficulty}
-        </Badge>
-        {circuit.tags.slice(0, 2).map((tag: string) => (
-          <Badge key={tag} variant="outline">
-            {tag}
-          </Badge>
-        ))}
-        {circuit.tags.length > 2 && (
-          <Badge variant="outline">+{circuit.tags.length - 2}</Badge>
+  const renderCircuitCard = (circuit: Circuit) => {
+    return (
+      <Card
+        key={circuit.id}
+        className={cn(
+          "group relative cursor-pointer transition-shadow hover:shadow-md",
         )}
-      </CardFooter>
-      {circuit.accessLevel === "premium" && !isSubscribed && (
-        <PremiumOverlay
-          label="Premium circuit"
-          buttonText="Unlock this circuit"
-        />
-      )}
-    </Card>
-  );
-
-  const renderCircuitListItem = (circuit: Circuit) => (
-    <div
-      key={circuit.id}
-      className={cn(
-        "group relative flex cursor-pointer items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted/50",
-        circuit.accessLevel === "premium" &&
-          !isSubscribed &&
-          "hover:shadow-primary/5",
-      )}
-      onClick={() => handleCircuitClick(circuit)}
-    >
-      <div className="flex-1">
-        <div className="flex items-center gap-2">
-          <h3 className="font-medium transition-colors group-hover:text-primary">
-            {circuit.title}
-          </h3>
-        </div>
-        <p className="mt-1 text-sm text-muted-foreground">
-          {circuit.description}
-        </p>
-        <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
-          <span>{circuit.challengeCount} challenges</span>
-          <span>•</span>
-          <span>{circuit.estimatedHours}h</span>
-        </div>
-        <div className="mt-2 flex flex-wrap gap-1">
-          {circuit.tags.map((tag) => (
+        onClick={() => handleCircuitClick(circuit)}
+      >
+        {circuit.challengeCount === 0 && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/50 text-lg font-bold text-white">
+            Coming Soon
+          </div>
+        )}
+        <CardHeader className="p-4">
+          <div className="flex items-center justify-between">
+            <h3 className="font-medium group-hover:text-primary">
+              {circuit.title}
+            </h3>
+            {circuit.accessLevel === "premium" && !isSubscribed && (
+              <span className="text-xs text-orange-500">Premium</span>
+            )}
+          </div>
+        </CardHeader>
+        <CardContent className="px-4 pb-2">
+          <p className="line-clamp-2 text-sm text-muted-foreground">
+            {circuit.description}
+          </p>
+          <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+            <span>{circuit.challengeCount} challenges</span>
+            <span>•</span>
+            <span>{circuit.estimatedHours}h</span>
+          </div>
+        </CardContent>
+        <CardFooter className="flex flex-wrap gap-2 px-4 py-3">
+          <Badge className={cn(getDifficultyColor(circuit.difficulty))}>
+            {circuit.difficulty}
+          </Badge>
+          {circuit.tags.slice(0, 2).map((tag: string) => (
             <Badge key={tag} variant="outline">
               {tag}
             </Badge>
           ))}
+          {circuit.tags.length > 2 && (
+            <Badge variant="outline">+{circuit.tags.length - 2}</Badge>
+          )}
+        </CardFooter>
+      </Card>
+    );
+  };
+
+  const renderCircuitListItem = (circuit: Circuit) => {
+    return (
+      <div
+        key={circuit.id}
+        className={cn(
+          "group relative flex cursor-pointer items-center gap-4 rounded-lg border p-4 transition-colors hover:bg-muted/50",
+        )}
+        onClick={() => handleCircuitClick(circuit)}
+      >
+        {circuit.challengeCount === 0 && (
+          <div className="absolute inset-0 flex items-center justify-center bg-black/50 text-lg font-bold text-white">
+            Coming Soon
+          </div>
+        )}
+        <div className="flex-1">
+          <div className="flex items-center gap-2">
+            <h3 className="font-medium transition-colors group-hover:text-primary">
+              {circuit.title}
+            </h3>
+            {circuit.accessLevel === "premium" && !isSubscribed && (
+              <span className="text-xs text-orange-500">Premium</span>
+            )}
+          </div>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {circuit.description}
+          </p>
+          <div className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
+            <span>{circuit.challengeCount} challenges</span>
+            <span>•</span>
+            <span>{circuit.estimatedHours}h</span>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1">
+            {circuit.tags.map((tag) => (
+              <Badge key={tag} variant="outline">
+                {tag}
+              </Badge>
+            ))}
+          </div>
         </div>
       </div>
-      {circuit.accessLevel === "premium" && !isSubscribed && (
-        <PremiumOverlay
-          label="Premium circuit"
-          buttonText="Unlock this circuit"
-        />
-      )}
-    </div>
-  );
+    );
+  };
 
   // Helper function to get challenge details from handle
   const getChallengeDetails = (handle: string) => {

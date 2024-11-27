@@ -9,7 +9,7 @@ import QuickLinks from "./components/Quicklinks";
 
 export default function DashboardPage() {
   const { user } = useClerk();
-  const { isSubscribed } = useIsSubscribed();
+  const { isSubscribed, isLoading } = useIsSubscribed();
 
   return (
     <div className="container mx-auto h-[calc(100vh-65px)] space-y-6 overflow-auto p-2">
@@ -21,13 +21,19 @@ export default function DashboardPage() {
           <p className="mt-1 text-muted-foreground">
             Let&apos;s dive deeper into your learning adventure!
           </p>
-          <p
-            className={`mt-2 text-sm ${isSubscribed ? "font-semibold text-green-600" : "text-red-600"}`}
-          >
-            {isSubscribed
-              ? "🎉 Thank you for being a premium subscriber! Enjoy your exclusive content! 🎉"
-              : "You are not subscribed. Consider upgrading to enjoy premium features."}
-          </p>
+          {isLoading ? (
+            <p className="mt-2 text-sm text-gray-400">
+              Loading subscription status...
+            </p>
+          ) : (
+            <p
+              className={`mt-2 text-sm ${isSubscribed ? "font-semibold text-green-600" : "text-red-600"}`}
+            >
+              {isSubscribed
+                ? "🎉 Thank you for being a premium subscriber! Enjoy your exclusive content! 🎉"
+                : "You are not subscribed. Consider upgrading to enjoy premium features."}
+            </p>
+          )}
         </div>
       </div>
 

@@ -268,15 +268,15 @@ export const siteConfig = {
         { href: "/company/sponsors", text: "Sponsors", icon: null },
       ],
     },
-    {
-      title: "Resources",
-      links: [
-        { href: "#", text: "Community", icon: null },
-        { href: "#", text: "Contact", icon: null },
-        { href: "#", text: "Support", icon: null },
-        { href: "#", text: "Status", icon: null },
-      ],
-    },
+    // {
+    //   title: "Resources",
+    //   links: [
+    //     { href: "#", text: "Community", icon: null },
+    //     { href: "#", text: "Contact", icon: null },
+    //     { href: "#", text: "Support", icon: null },
+    //     { href: "#", text: "Status", icon: null },
+    //   ],
+    // },
     {
       title: "Social",
       links: [
