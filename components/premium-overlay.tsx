@@ -2,8 +2,6 @@
 
 import { Lock } from "lucide-react";
 
-import PricingButton from "@/components/pricing-button";
-
 interface PremiumOverlayProps {
   label?: string;
   buttonText?: string;
@@ -32,12 +30,12 @@ export function PremiumOverlay({
 
       {/* Centered button that only shows on hover */}
       <div className="relative flex h-full flex-col items-center justify-center opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-        <PricingButton
-          variant="default"
-          className="transform bg-primary text-primary-foreground transition-all duration-200 hover:bg-primary/90"
+        <button
+          onClick={() => (window.location.href = "/pricing")}
+          className="inline-flex transform items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-all duration-200 hover:bg-primary/90"
         >
           {buttonText}
-        </PricingButton>
+        </button>
       </div>
     </div>
   );
