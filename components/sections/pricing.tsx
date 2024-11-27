@@ -1,6 +1,6 @@
 "use client";
 
-import { SignInButton, useAuth } from "@clerk/nextjs";
+import { useAuth, useClerk } from "@clerk/nextjs";
 import { useAction } from "convex/react";
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
@@ -20,6 +20,7 @@ import { cn } from "@/lib/utils";
 const isProd = process.env.NODE_ENV === "production";
 
 export default function PricingSection() {
+  const { openSignIn } = useClerk();
   const { isDesktop } = useWindowSize();
   const pay = useAction(api.stripe.pay);
   const handleManagePlan = useManagePlan();
@@ -78,7 +79,13 @@ export default function PricingSection() {
             }}
             className={cn(
               `relative rounded-2xl border-[1px] bg-background p-6 text-center lg:flex lg:flex-col lg:justify-center`,
-              plan.isPopular ? "border-[2px] border-primary" : "border-border",
+              plan.isPopular &&
+                userPriceId !== (isProd ? plan.prodPriceId : plan.devPriceId)
+                ? "border-[1px] border-border"
+                : "border-border",
+              userPriceId === (isProd ? plan.prodPriceId : plan.devPriceId)
+                ? "border-2 border-green-500 bg-green-500/5"
+                : "",
               isDesktop &&
                 (index === 0 || index === siteConfig.pricing.length - 1)
                 ? "-translate-z-[50px] rotate-y-[10deg] z-0 translate-x-0 translate-y-0 transform"
@@ -87,24 +94,28 @@ export default function PricingSection() {
               index === siteConfig.pricing.length - 1 &&
                 isDesktop &&
                 "origin-left",
+              isSubscribed &&
+                userPriceId !== (isProd ? plan.prodPriceId : plan.devPriceId) &&
+                "cursor-not-allowed opacity-40 saturate-50",
             )}
           >
-            {plan.isPopular && (
-              <div className="absolute right-0 top-0 flex items-center rounded-bl-xl rounded-tr-xl bg-primary px-2 py-0.5">
-                <FaStar className="text-white" />
-                <span className="ml-1 font-sans font-semibold text-white">
-                  Popular
-                </span>
-              </div>
-            )}
             {userPriceId === (isProd ? plan.prodPriceId : plan.devPriceId) && (
-              <div className="absolute left-0 top-0 flex items-center rounded-br-xl rounded-tl-xl bg-green-500 px-2 py-0.5">
-                <Check className="text-white" />
-                <span className="ml-1 font-sans font-semibold text-white">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-green-500 px-3 py-1 text-sm font-medium text-white">
+                <div className="flex items-center gap-1">
+                  <Check className="h-4 w-4" />
                   Current Plan
-                </span>
+                </div>
               </div>
             )}
+            {plan.isPopular &&
+              userPriceId !== (isProd ? plan.prodPriceId : plan.devPriceId) && (
+                <div className="absolute right-0 top-0 flex items-center rounded-bl-xl rounded-tr-xl bg-primary px-2 py-0.5">
+                  <FaStar className="text-white" />
+                  <span className="ml-1 font-sans font-semibold text-white">
+                    Popular
+                  </span>
+                </div>
+              )}
             <div>
               <p className="text-base font-semibold text-muted-foreground">
                 {plan.name}
@@ -145,15 +156,14 @@ export default function PricingSection() {
                   plan.isPopular
                     ? "bg-primary text-white"
                     : "bg-white text-black",
-                  isSubscribed &&
-                    userPriceId !==
-                      (isProd ? plan.prodPriceId : plan.devPriceId)
-                    ? "cursor-not-allowed opacity-50 hover:bg-white hover:text-black hover:ring-0"
-                    : "",
                 )}
+                disabled={
+                  isSubscribed &&
+                  userPriceId !== (isProd ? plan.prodPriceId : plan.devPriceId)
+                }
                 onClick={() => {
                   if (!isSignedIn) {
-                    return;
+                    openSignIn();
                   }
 
                   userPriceId === (isProd ? plan.prodPriceId : plan.devPriceId)
@@ -161,20 +171,14 @@ export default function PricingSection() {
                     : handleSubscribeClick(plan);
                 }}
               >
-                {!isSignedIn ? (
-                  <SignInButton
-                    mode="modal"
-                    forceRedirectUrl="/pricing"
-                    signUpForceRedirectUrl="/pricing"
-                  >
-                    Sign in to Subscribe
-                  </SignInButton>
-                ) : userPriceId ===
-                  (isProd ? plan.prodPriceId : plan.devPriceId) ? (
-                  "Manage Plan"
-                ) : (
-                  plan.buttonText
-                )}
+                {!isSignedIn
+                  ? "Sign in to Subscribe"
+                  : userPriceId ===
+                      (isProd ? plan.prodPriceId : plan.devPriceId)
+                    ? "Manage Plan"
+                    : isSubscribed
+                      ? "Cancel Current Plan First"
+                      : plan.buttonText}
               </Button>
               <p className="mt-6 text-xs leading-5 text-muted-foreground">
                 {plan.description}
