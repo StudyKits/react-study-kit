@@ -97,6 +97,14 @@ export default function PricingSection() {
                 </span>
               </div>
             )}
+            {userPriceId === (isProd ? plan.prodPriceId : plan.devPriceId) && (
+              <div className="absolute left-0 top-0 flex items-center rounded-br-xl rounded-tl-xl bg-green-500 px-2 py-0.5">
+                <Check className="text-white" />
+                <span className="ml-1 font-sans font-semibold text-white">
+                  Current Plan
+                </span>
+              </div>
+            )}
             <div>
               <p className="text-base font-semibold text-muted-foreground">
                 {plan.name}
@@ -141,7 +149,6 @@ export default function PricingSection() {
                     ? "cursor-not-allowed opacity-50 hover:bg-white hover:text-black hover:ring-0"
                     : "",
                 )}
-                disabled={isSubscribed && userPriceId !== plan.devPriceId}
                 onClick={() => {
                   if (!isSignedIn) {
                     return;
