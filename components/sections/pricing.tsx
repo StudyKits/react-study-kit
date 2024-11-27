@@ -153,7 +153,9 @@ export default function PricingSection() {
                 }}
               >
                 {!isSignedIn ? (
-                  <SignInButton mode="modal">Sign in to Subscribe</SignInButton>
+                  <SignInButton mode="modal" forceRedirectUrl="/pricing">
+                    Sign in to Subscribe
+                  </SignInButton>
                 ) : userPriceId ===
                   (isProd ? plan.prodPriceId : plan.devPriceId) ? (
                   "Manage Plan"
