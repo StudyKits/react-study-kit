@@ -145,7 +145,9 @@ export default function PricingSection() {
                   plan.isPopular
                     ? "bg-primary text-white"
                     : "bg-white text-black",
-                  isSubscribed && userPriceId !== plan.devPriceId
+                  isSubscribed &&
+                    userPriceId !==
+                      (isProd ? plan.prodPriceId : plan.devPriceId)
                     ? "cursor-not-allowed opacity-50 hover:bg-white hover:text-black hover:ring-0"
                     : "",
                 )}
