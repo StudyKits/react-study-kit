@@ -290,7 +290,7 @@ export const circuitsList = {
     estimatedHours: 0,
     difficulty: "intermediate",
     tags: ["fetch", "axios", "rest-api", "error-handling", "data-fetching"],
-    challengeCount: 10,
+    challengeCount: 0,
     completionPercentageRequired: 80,
     badgeId: "api-master",
     version: "1.0.0",
