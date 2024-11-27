@@ -106,7 +106,9 @@ export const SaveProgressDialog = ({
           <DialogTitle>Save Progress</DialogTitle>
           <DialogDescription>
             This will save your progress to the cloud. You will be able to view
-            these in the Saved Code tab (Add a new tab {"->"} Saved Code).
+            these in the Saved Code tab
+            <br />
+            (Add a new tab {"->"} Saved Code).
           </DialogDescription>
         </DialogHeader>
         <Form {...form}>

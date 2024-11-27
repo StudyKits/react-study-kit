@@ -14,7 +14,7 @@ export default function CtaSection() {
     >
       <div className="flex w-full flex-col items-center justify-center space-y-4 pt-4 sm:flex-row sm:space-x-4 sm:space-y-0">
         <Link
-          href="/challenges/simple-counter"
+          href="/challenges/hello-react"
           className={cn(
             buttonVariants({ variant: "default" }),
             "flex w-full gap-2 text-background sm:w-auto",
