@@ -2,6 +2,7 @@
 
 import { List } from "lucide-react";
 
+import ChallengesWithData from "@/components/ChallengesWithData";
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
@@ -10,8 +11,6 @@ import {
   DrawerFooter,
   DrawerTrigger,
 } from "@/components/ui/drawer";
-
-import ChallengesWithData from "../components/ChallengesWithData";
 
 interface ChallengeListButtonProps {
   btnVariant?:
