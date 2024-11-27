@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import PricingButton from "./pricing-button";
+import { Button } from "./ui/button";
 
 interface PremiumModalProps {
   isOpen: boolean;
@@ -77,12 +77,13 @@ export function PremiumModal({ isOpen, challenge }: PremiumModalProps) {
         </div>
 
         <DialogFooter className="flex flex-col gap-2">
-          <PricingButton
+          <Button
             variant="default"
-            className="w-full transform bg-emerald-500 py-6 text-base font-semibold text-white transition-all duration-200 hover:bg-emerald-600"
+            className="w-full"
+            onClick={() => router.push("/pricing")}
           >
             Upgrade to Premium
-          </PricingButton>
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
