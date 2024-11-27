@@ -82,7 +82,7 @@ const features = [
         <Ripple className="absolute -bottom-full" />
         <Safari
           src={`/codePlaygroundMarketingPage.png`}
-          url="https://acme.ai"
+          url="https://reactstudykit.com/challengesi"
           className="-mb-32 mt-4 max-h-64 w-full select-none px-4 drop-shadow-[0_0_28px_rgba(0,0,0,.1)] transition-all duration-300 group-hover:translate-y-[-10px]"
         />
       </>
