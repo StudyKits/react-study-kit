@@ -6,7 +6,7 @@ export const BLUR_FADE_DELAY = 0.15;
 
 export const siteConfig = {
   name: "ReactStudyKit",
-  description: "A learning platform for React developers",
+  description: "Keep Your React Skills Fresh AF",
   url: process.env.NEXT_PUBLIC_APP_URL || "http://localhost:4000",
   keywords: [
     "Next.js",
