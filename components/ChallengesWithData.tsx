@@ -10,6 +10,7 @@ import {
   LayoutGrid,
   List,
   MoreVertical,
+  Plus,
   Search,
   X,
 } from "lucide-react";
@@ -385,6 +386,73 @@ export default function ChallengesWithData() {
                 </DropdownMenu>
               )}
             </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="text-xs text-muted-foreground">Studylist:</span>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="h-7 px-2 text-xs"
+                  >
+                    {selectedStudylist
+                      ? studylists.find((s) => s._id === selectedStudylist)
+                          ?.studylistName
+                      : "Select studylist"}
+                    <ChevronDown className="ml-1 h-3 w-3" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" className="w-[200px]">
+                  <DropdownMenuLabel>Your Studylists</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  {studylists.map((studylist) => (
+                    <DropdownMenuItem
+                      key={studylist._id}
+                      onClick={() => setSelectedStudylist(studylist._id)}
+                      className="flex items-center justify-between"
+                    >
+                      {studylist.studylistName}
+                      {selectedStudylist === studylist._id && (
+                        <Check className="h-4 w-4" />
+                      )}
+                    </DropdownMenuItem>
+                  ))}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem
+                    onClick={() => setShowNewStudylistDialog(true)}
+                    className="text-primary"
+                  >
+                    <Plus className="mr-2 h-4 w-4" />
+                    Create new studylist
+                  </DropdownMenuItem>
+                  {selectedStudylist && (
+                    <DropdownMenuItem
+                      onClick={() => setSelectedStudylist(null)}
+                      className="text-muted-foreground"
+                    >
+                      <X className="mr-2 h-4 w-4" />
+                      Clear selection
+                    </DropdownMenuItem>
+                  )}
+                </DropdownMenuContent>
+              </DropdownMenu>
+              {selectedStudylist && (
+                <Badge
+                  variant="secondary"
+                  className="flex items-center gap-1 text-xs"
+                >
+                  {
+                    studylists.find((s) => s._id === selectedStudylist)
+                      ?.studylistName
+                  }
+                  <X
+                    className="h-3 w-3 cursor-pointer"
+                    onClick={() => setSelectedStudylist(null)}
+                  />
+                </Badge>
+              )}
+            </div>
           </div>
 
           {/* Active Filters - Only show if filters are active */}
@@ -532,18 +600,30 @@ export default function ChallengesWithData() {
                         <DropdownMenuContent align="end">
                           <DropdownMenuLabel>Your Studylists</DropdownMenuLabel>
                           <DropdownMenuSeparator />
-                          {studylists?.map((list) => (
+                          {studylists.length > 0 ? (
+                            studylists.map((list) => (
+                              <DropdownMenuItem
+                                className="cursor-pointer"
+                                key={list._id}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleAddToStudylist(challenge, list._id);
+                                }}
+                              >
+                                Add to {list.studylistName}
+                              </DropdownMenuItem>
+                            ))
+                          ) : (
                             <DropdownMenuItem
-                              className="cursor-pointer"
-                              key={list._id}
                               onClick={(e) => {
                                 e.stopPropagation();
-                                handleAddToStudylist(challenge, list._id);
+                                setShowNewStudylistDialog(true);
                               }}
+                              className="text-muted"
                             >
-                              Add to {list.studylistName}
+                              No studylists found. Create a new one.
                             </DropdownMenuItem>
-                          ))}
+                          )}
                           {selectedStudylist && (
                             <>
                               <DropdownMenuSeparator />
@@ -608,18 +688,30 @@ export default function ChallengesWithData() {
                               Your Studylists
                             </DropdownMenuLabel>
                             <DropdownMenuSeparator />
-                            {studylists?.map((list) => (
+                            {studylists.length > 0 ? (
+                              studylists.map((list) => (
+                                <DropdownMenuItem
+                                  className="cursor-pointer"
+                                  key={list._id}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    handleAddToStudylist(challenge, list._id);
+                                  }}
+                                >
+                                  Add to {list.studylistName}
+                                </DropdownMenuItem>
+                              ))
+                            ) : (
                               <DropdownMenuItem
-                                className="cursor-pointer"
-                                key={list._id}
                                 onClick={(e) => {
                                   e.stopPropagation();
-                                  handleAddToStudylist(challenge, list._id);
+                                  setShowNewStudylistDialog(true);
                                 }}
+                                className="text-muted"
                               >
-                                Add to {list.studylistName}
+                                No studylists found. Create a new one.
                               </DropdownMenuItem>
-                            ))}
+                            )}
                             {selectedStudylist && (
                               <>
                                 <DropdownMenuSeparator />
@@ -771,22 +863,41 @@ export default function ChallengesWithData() {
           <DialogHeader>
             <DialogTitle>Create New Study List</DialogTitle>
           </DialogHeader>
-          <div className="space-y-4 py-4">
-            <Input
-              value={newStudylistName}
-              onChange={(e) => setNewStudylistName(e.target.value)}
-              placeholder="Enter list name..."
-            />
-          </div>
-          <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => setShowNewStudylistDialog(false)}
-            >
-              Cancel
-            </Button>
-            <Button onClick={handleAddStudylist}>Create</Button>
-          </DialogFooter>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              handleAddStudylist();
+            }}
+            className="space-y-4"
+          >
+            <div className="space-y-2">
+              <label htmlFor="studylist-name" className="text-sm font-medium">
+                Name
+              </label>
+              <Input
+                id="studylist-name"
+                value={newStudylistName}
+                onChange={(e) => setNewStudylistName(e.target.value)}
+                placeholder="Enter a name for your study list..."
+                autoFocus
+              />
+            </div>
+            <DialogFooter>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  setNewStudylistName("");
+                  setShowNewStudylistDialog(false);
+                }}
+              >
+                Cancel
+              </Button>
+              <Button type="submit" disabled={!newStudylistName.trim()}>
+                Create
+              </Button>
+            </DialogFooter>
+          </form>
         </DialogContent>
       </Dialog>
     </div>
