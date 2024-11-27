@@ -212,7 +212,10 @@ export default function PricingModal({ isOpen, onClose }: PricingModalProps) {
                 <p>Prices shown in USD. VAT may apply in certain regions.</p>
                 <p className="mt-2">
                   By subscribing, you agree to our{" "}
-                  <a href="/terms" className="underline hover:text-primary">
+                  <a
+                    href="legal/terms"
+                    className="underline hover:text-primary"
+                  >
                     Terms of Service
                   </a>
                 </p>

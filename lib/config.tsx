@@ -263,8 +263,7 @@ export const siteConfig = {
       title: "Company",
       links: [
         { href: "/company/about", text: "About Us", icon: null },
-        { href: "/company/legal", text: "Legal", icon: null },
-        { href: "/company/terms", text: "Terms", icon: null },
+        { href: "/legal/terms", text: "Terms", icon: null },
         { href: "/company/sponsors", text: "Sponsors", icon: null },
       ],
     },
