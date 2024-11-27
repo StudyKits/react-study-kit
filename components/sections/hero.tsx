@@ -128,7 +128,7 @@ function HeroImage() {
       <HeroVideoDialog
         animationStyle="from-center"
         videoSrc="https://www.youtube.com/embed/qh3NGpYRG3I?si=4rb-zSdDkVK9qxxb"
-        thumbnailSrc="/flashcardsScreenshot2.png"
+        thumbnailSrc="/youtube-preview.png"
         thumbnailAlt="Hero Video"
         className="mt-16 max-w-screen-lg rounded-lg border shadow-lg"
       />

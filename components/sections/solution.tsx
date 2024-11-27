@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 import FlickeringGrid from "@/components/magicui/flickering-grid";
 import Ripple from "@/components/magicui/ripple";
@@ -10,40 +11,44 @@ import { cn } from "@/lib/utils";
 
 const features = [
   {
-    title: "Interactive Learning Tools",
+    title: "Cheat Sheets & Quick Guides",
     description:
-      "Build strong web development fundamentals through interactive flashcards, cheatsheets, and hands-on coding challenges covering HTML, CSS, React, TypeScript, and JavaScript.",
+      "Access comprehensive cheat sheets and quick reference guides covering essential React concepts, hooks, patterns, and best practices. Perfect for both quick lookups during development and exam preparation.",
     className: "hover:bg-red-500/10 transition-all duration-500 ease-out",
     content: (
       <>
-        <Safari
-          src={`/codePlaygroundMarketingPage.png`}
-          url="https://acme.ai"
+        <Image
+          src="/guide-preview.png"
+          alt="Guide preview"
+          width={800}
+          height={600}
           className="-mb-32 mt-4 max-h-64 w-full select-none px-4 drop-shadow-[0_0_28px_rgba(0,0,0,.1)] transition-all duration-300 group-hover:translate-y-[-10px]"
         />
       </>
     ),
   },
   {
-    title: "Industry-Aligned Content",
+    title: "Interactive Flashcards",
     description:
-      "Stay current with the latest web development trends and best practices. Our content is curated to reflect what's actually being used in modern development teams.",
+      "Learn React concepts through engaging digital flashcards that combine theory with hands-on learning. Test your knowledge, reinforce key concepts, and build confidence through active recall.",
     className:
       "order-3 xl:order-none hover:bg-blue-500/10 transition-all duration-500 ease-out",
     content: (
-      <Safari
-        src={`/flashcardsScreenshot2.png`}
-        url="https://acme.ai"
+      <Image
+        src="/flashcards-preview.png"
+        alt="Flashcards preview"
+        width={800}
+        height={600}
         className="-mb-32 mt-4 max-h-64 w-full select-none px-4 drop-shadow-[0_0_28px_rgba(0,0,0,.1)] transition-all duration-300 group-hover:translate-y-[-10px]"
       />
     ),
   },
   {
-    title: "Hands-on Practice",
+    title: "Structured Learning Circuits",
     description:
-      "Sharpen your skills with our code playground, debug challenges, and code organization puzzles. Practice in an environment that helps you think like a professional developer.",
+      "Progress through focused learning paths called Circuits, each designed to master specific areas of React development. From state management to performance optimization, follow a clear roadmap to expertise.",
     className:
-      "md:row-span-2 hover:bg-orange-500/10 transition-all duration-500 ease-out",
+      "md:row-span-2 hover:bg-orange-500/10 transition-all duration-500 ease-out min-h-[800px]",
     content: (
       <>
         <FlickeringGrid
@@ -56,18 +61,20 @@ const features = [
           height={800}
           width={800}
         />
-        <Safari
-          src={`/flashcardsScreenshot2.png`}
-          url="https://acme.ai"
-          className="-mb-48 ml-12 mt-16 h-full select-none px-4 drop-shadow-[0_0_28px_rgba(0,0,0,.1)] transition-all duration-300 group-hover:translate-x-[-10px]"
+        <Image
+          src="/circuits-preview.png"
+          alt="Circuits preview"
+          width={800}
+          height={600}
+          className="mt-8 h-auto w-full select-none transition-all duration-300 group-hover:translate-x-[-10px]"
         />
       </>
     ),
   },
   {
-    title: "Practical Learning Format",
+    title: "Weekly Updated Content",
     description:
-      "Learn through bite-sized, focused content that fits into your busy schedule. Perfect for both keeping your skills sharp and filling knowledge gaps in core web technologies.",
+      "New challenges and Circuit content added weekly, keeping you up-to-date with the evolving React ecosystem. Learn at your own pace with bite-sized, focused modules.",
     className:
       "flex-row order-4 md:col-span-2 md:flex-row xl:order-none hover:bg-green-500/10 transition-all duration-500 ease-out",
     content: (
@@ -117,7 +124,7 @@ export default function Component() {
               <p className="text-foreground">{feature.description}</p>
             </div>
             {feature.content}
-            <div className="pointer-events-none absolute bottom-0 left-0 h-32 w-full bg-gradient-to-t from-neutral-50 dark:from-neutral-900"></div>
+            <div className="pointer-events-none absolute bottom-0 left-0 h-16 w-full bg-gradient-to-t from-neutral-50 dark:from-neutral-900"></div>
           </motion.div>
         ))}
       </div>
