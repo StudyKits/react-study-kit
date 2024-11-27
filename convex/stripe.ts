@@ -15,9 +15,7 @@ type Metadata = {
 export const pay = action({
   args: { priceId: v.string() },
   handler: async (ctx, args) => {
-    console.log("Starting payment process for priceId:", args.priceId);
     const user = await ctx.auth.getUserIdentity();
-    console.log("User details:", user);
 
     if (!user) {
       throw new Error("you must be logged in to subscribe");
@@ -44,7 +42,6 @@ export const pay = action({
       automatic_tax: { enabled: true },
       allow_promotion_codes: true,
     });
-    console.log("Stripe session created:", session);
 
     return session.url!;
   },
@@ -53,9 +50,6 @@ export const pay = action({
 export const fulfill = internalAction({
   args: { signature: v.string(), payload: v.string() },
   handler: async (ctx, args) => {
-    console.log("Webhook received - Processing payment fulfillment");
-    console.log("Webhook payload:", args.payload);
-
     const stripe = new Stripe(process.env.STRIPE_KEY!, {
       apiVersion: "2024-04-10",
     });
@@ -67,19 +61,15 @@ export const fulfill = internalAction({
         args.signature,
         webhookSecret,
       );
-      console.log("Webhook event type:", event.type);
-      console.log("Event data:", event.data.object);
 
       const completedEvent = event.data.object as Stripe.Checkout.Session & {
         metadata: Metadata;
       };
 
       if (event.type === "checkout.session.completed") {
-        console.log("Processing completed checkout session");
         const subscription = await stripe.subscriptions.retrieve(
           completedEvent.subscription as string,
         );
-        console.log("Retrieved subscription details:", subscription);
 
         const userId = completedEvent.metadata.userId;
 
@@ -93,11 +83,9 @@ export const fulfill = internalAction({
       }
 
       if (event.type === "invoice.payment_succeeded") {
-        console.log("Processing successful invoice payment");
         const subscription = await stripe.subscriptions.retrieve(
           completedEvent.subscription as string,
         );
-        console.log("Updated subscription details:", subscription);
 
         await ctx.runMutation(internal.users.updateSubscriptionBySubId, {
           subscriptionId: subscription.id,
@@ -107,7 +95,6 @@ export const fulfill = internalAction({
 
       return { success: true };
     } catch (err) {
-      console.error("Webhook processing error:", err);
       return { success: false, error: (err as { message: string }).message };
     }
   },
@@ -116,9 +103,7 @@ export const fulfill = internalAction({
 export const createPortalLink = action({
   args: {},
   handler: async (ctx) => {
-    console.log("Creating portal link");
     const user = await getConvexUser(ctx);
-    console.log("User details for portal:", user);
 
     if (!user?.stripeCustomerId) {
       throw new Error("No Stripe customer ID found");
