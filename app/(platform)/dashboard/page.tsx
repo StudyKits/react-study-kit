@@ -1,41 +1,17 @@
 "use client";
 
 import { useClerk } from "@clerk/nextjs";
-import { useQuery } from "convex/react";
 
-import { ActivityList } from "@/components/ActivityList";
-import DashboardChallengesTable from "@/components/dashboardChallengesTable";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { challengesList } from "@/content/challenges/challengesList";
-import { api } from "@/convex/_generated/api";
-import { Challenge } from "@/lib/types";
+import ChallengesWithData from "@/components/ChallengesWithData";
 
 import ChallengeProgress from "./components/ChallengeProgress";
 import QuickLinks from "./components/Quicklinks";
 
 export default function DashboardPage() {
   const { user } = useClerk();
-  const convexUser = useQuery(api.users.current);
-
-  const challenges = challengesList?.map<Challenge>((challenge) => {
-    const isCompleted =
-      convexUser?.completedChallenges?.[`${challenge.handle}`];
-    return {
-      id: challenge.id,
-      description: challenge.description,
-      difficulty: challenge.difficulty,
-      handle: challenge.handle,
-      title: challenge.title,
-      lastUpdated: challenge.lastUpdated,
-      tags: challenge.tags,
-      accessLevel: challenge.accessLevel,
-      status: challenge.status,
-      isCompleted,
-    };
-  });
 
   return (
-    <div className="container mx-auto h-[calc(100vh-65px)] space-y-6 overflow-hidden p-2">
+    <div className="container mx-auto h-[calc(100vh-65px)] space-y-6 overflow-auto p-2">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">
@@ -55,18 +31,20 @@ export default function DashboardPage() {
         <QuickLinks />
       </div>
 
-      <div className="grid grid-cols-1 gap-2 lg:grid-cols-3">
+      <div>
+        <ChallengesWithData />
+      </div>
+
+      {/* <div className="grid grid-cols-1 gap-2 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <Card className="h-full">
             <CardHeader>
               <CardTitle>Challenges</CardTitle>
             </CardHeader>
-            <CardContent className="max-h-[600px] overflow-auto">
-              {challenges && <DashboardChallengesTable data={challenges} />}
-            </CardContent>
+            <CardContent className=""></CardContent>
           </Card>
-        </div>
-        <div>
+        </div> */}
+      {/* <div>
           <Card className="h-full">
             <CardHeader>
               <CardTitle>Recent Activity</CardTitle>
@@ -75,8 +53,8 @@ export default function DashboardPage() {
               <ActivityList />
             </CardContent>
           </Card>
-        </div>
-      </div>
+        </div> */}
+      {/* </div> */}
     </div>
   );
 }

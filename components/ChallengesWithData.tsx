@@ -475,7 +475,7 @@ export default function ChallengesWithData() {
                     <div className="flex-1">
                       <div className="flex items-center gap-2">
                         <h3 className="font-medium transition-colors group-hover:text-primary">
-                          {challenge.title} - {challenge.accessLevel}
+                          {challenge.title}
                         </h3>
                       </div>
                       <p className="mt-1 text-sm text-muted-foreground">
