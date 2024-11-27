@@ -7,7 +7,6 @@ import {
   SignedOut,
   SignInButton,
   useClerk,
-  UserProfile,
   useUser,
 } from "@clerk/nextjs";
 import { DiscordLogoIcon } from "@radix-ui/react-icons";
@@ -34,13 +33,6 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -145,7 +137,7 @@ export function AppSidebar() {
   const router = useRouter();
   const { isMobile } = useSidebar();
   const { user } = useUser();
-  const { signOut } = useClerk();
+  const { signOut, openUserProfile } = useClerk();
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (url: string) => pathname.startsWith(url);
@@ -357,7 +349,10 @@ export function AppSidebar() {
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
                       {isSubscribed ? (
-                        <DropdownMenuItem onSelect={handleManagePlan}>
+                        <DropdownMenuItem
+                          onSelect={handleManagePlan}
+                          className="cursor-pointer"
+                        >
                           <CreditCard className="mr-2 h-4 w-4" />
                           <span>Manage Subscription</span>
                         </DropdownMenuItem>
@@ -371,13 +366,17 @@ export function AppSidebar() {
                       )}
                     </DropdownMenuGroup>
                     <DropdownMenuGroup>
-                      <DropdownMenuItem onSelect={() => setIsProfileOpen(true)}>
+                      <DropdownMenuItem
+                        onSelect={() => openUserProfile()}
+                        className="cursor-pointer"
+                      >
                         <User className="mr-2 h-4 w-4" />
                         <span>Account</span>
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
+                      className="cursor-pointer"
                       onSelect={() => signOut({ redirectUrl: "/" })}
                     >
                       <LogOut className="mr-2 h-4 w-4" />
@@ -403,29 +402,6 @@ export function AppSidebar() {
         </SidebarFooter>
         <SidebarRail />
       </Sidebar>
-      <Dialog
-        open={isProfileOpen}
-        onOpenChange={(open) => {
-          if (!open) {
-            setIsProfileOpen(false);
-          }
-        }}
-      >
-        <DialogContent
-          className="max-h-[90vh] w-[100vw] overflow-y-auto sm:max-w-[95vw] md:max-w-[90vw] lg:max-w-[80vw] xl:max-w-[70vw]"
-          onInteractOutside={(e) => {
-            e.preventDefault();
-          }}
-        >
-          <DialogHeader>
-            <DialogTitle>Account</DialogTitle>
-            <DialogDescription>
-              Manage your account settings here.
-            </DialogDescription>
-          </DialogHeader>
-          <UserProfile routing="hash" />
-        </DialogContent>
-      </Dialog>
     </>
   );
 }
