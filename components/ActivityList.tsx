@@ -6,6 +6,8 @@ import { api } from "@/convex/_generated/api";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 
+const COMING_SOON = true;
+
 export const ActivityList = () => {
   const {
     loadMore,
@@ -20,6 +22,14 @@ export const ActivityList = () => {
   const handleLoadMoreClick = () => {
     loadMore(10);
   };
+
+  if (COMING_SOON) {
+    return (
+      <div className="flex size-full items-center justify-center">
+        <p className="text-lg text-muted-foreground">Coming Soon</p>
+      </div>
+    );
+  }
 
   return (
     <div className="size-full overflow-auto">
