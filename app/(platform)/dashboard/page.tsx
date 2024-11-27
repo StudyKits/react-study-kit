@@ -3,12 +3,13 @@
 import { useClerk } from "@clerk/nextjs";
 
 import ChallengesWithData from "@/components/ChallengesWithData";
+import { useIsSubscribed } from "@/lib/hooks/useIsSubscribed";
 
-import ChallengeProgress from "./components/ChallengeProgress";
 import QuickLinks from "./components/Quicklinks";
 
 export default function DashboardPage() {
   const { user } = useClerk();
+  const { isSubscribed } = useIsSubscribed();
 
   return (
     <div className="container mx-auto h-[calc(100vh-65px)] space-y-6 overflow-auto p-2">
@@ -20,12 +21,19 @@ export default function DashboardPage() {
           <p className="mt-1 text-muted-foreground">
             Let&apos;s dive deeper into your learning adventure!
           </p>
+          <p
+            className={`mt-2 text-sm ${isSubscribed ? "font-semibold text-green-600" : "text-red-600"}`}
+          >
+            {isSubscribed
+              ? "🎉 Thank you for being a premium subscriber! Enjoy your exclusive content! 🎉"
+              : "You are not subscribed. Consider upgrading to enjoy premium features."}
+          </p>
         </div>
       </div>
 
-      <div className="rounded-xl bg-card p-2">
+      {/* <div className="rounded-xl bg-card p-2">
         <ChallengeProgress />
-      </div>
+      </div> */}
 
       <div className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-4">
         <QuickLinks />

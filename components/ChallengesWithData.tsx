@@ -230,7 +230,6 @@ export default function ChallengesWithData() {
   };
 
   const { isSubscribed } = useIsSubscribed();
-  console.log(isSubscribed);
   // Helper function to format circuit name
   const formatCircuitName = (circuitId: string) => {
     return circuitId
@@ -477,6 +476,11 @@ export default function ChallengesWithData() {
                         <h3 className="font-medium transition-colors group-hover:text-primary">
                           {challenge.title}
                         </h3>
+                        {challenge.accessLevel === "premium" && (
+                          <span className="ml-2 text-xs text-orange-500">
+                            Premium
+                          </span>
+                        )}
                       </div>
                       <p className="mt-1 text-sm text-muted-foreground">
                         {challenge.description}
@@ -581,6 +585,11 @@ export default function ChallengesWithData() {
                         <h3 className="font-medium group-hover:text-primary">
                           {challenge.title}
                         </h3>
+                        {challenge.accessLevel === "premium" && (
+                          <span className="ml-2 text-xs text-orange-500">
+                            Premium
+                          </span>
+                        )}
                       </div>
                       {isAuthenticated && (
                         <DropdownMenu>
