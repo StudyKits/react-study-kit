@@ -343,7 +343,7 @@ export default function ChallengesWithData() {
               </DropdownMenu>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5">
+            {/* <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-muted-foreground">Circuits:</span>
               {allCircuits.slice(0, 3).map((circuit) => (
                 <Button
@@ -385,7 +385,7 @@ export default function ChallengesWithData() {
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
-            </div>
+            </div> */}
 
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-xs text-muted-foreground">Studylist:</span>
