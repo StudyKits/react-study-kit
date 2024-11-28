@@ -21,7 +21,7 @@ export interface Circuit {
 }
 
 export const circuitsList = {
-  FUNDAMENTALS_CIRCUIT: {
+  "fundamentals-circuit": {
     id: "fundamentals-circuit",
     title: "Fundamentals Circuit",
     description: "Practice the basics of React",
@@ -55,7 +55,7 @@ export const circuitsList = {
       "children-props",
     ],
   },
-  JSX_CIRCUIT: {
+  "jsx-circuit": {
     id: "jsx-circuit",
     title: "JSX Circuit",
     description: "Practice JSX",
@@ -84,7 +84,7 @@ export const circuitsList = {
       "jsx-spread-attributes",
     ],
   },
-  STATE_MANAGEMENT_CIRCUIT: {
+  "state-management-circuit": {
     id: "state-management-circuit",
     title: "State Management Circuit",
     description: "Practice State Management",
@@ -128,7 +128,7 @@ export const circuitsList = {
       "real-time-search",
     ],
   },
-  CONTROLLING_INPUTS_CIRCUIT: {
+  "controlling-inputs-circuit": {
     id: "controlling-inputs-circuit",
     title: "Controlling Inputs Circuit",
     description: "Practice Controlling Inputs",
@@ -167,14 +167,14 @@ export const circuitsList = {
       "custom-validation-rules",
     ],
   },
-  FORMS_CIRCUIT: {
+  "forms-circuit": {
     id: "forms-circuit",
     title: "Forms Circuit",
     description: "Practice Forms",
     order: 5,
     accessLevel: "premium",
     prerequisites: ["controlling-inputs-circuit"],
-    estimatedHours: 0,
+    estimatedHours: 6,
     difficulty: "intermediate",
     tags: [
       "form-validation",
@@ -182,15 +182,36 @@ export const circuitsList = {
       "error-handling",
       "form-state",
     ],
-    challengeCount: 0,
+    challengeCount: 20,
     completionPercentageRequired: 80,
     badgeId: "forms-master",
     version: "1.0.0",
     status: "active",
     lastUpdated: "2024-03-20",
-    challengeHandles: [],
+    challengeHandles: [
+      "basic-registration-form",
+      "validation-feedback",
+      "password-confirmation",
+      "disable-submit",
+      "focus-management",
+      "dynamic-error-messages",
+      "required-checkbox",
+      "prefill-data",
+      "clear-form",
+      "basic-dropdown-form",
+      "multi-step-form",
+      "dynamic-validation-rules",
+      "conditional-inputs",
+      "file-upload-preview",
+      "custom-date-picker",
+      "form-with-progress-bar",
+      "dependent-dropdowns-form",
+      "nested-fields-form",
+      "live-validation-errors",
+      "form-local-storage",
+    ],
   },
-  ROUTING_CIRCUIT: {
+  "routing-circuit": {
     id: "routing-circuit",
     title: "Routing Circuit",
     description: "Practice Routing",
@@ -214,7 +235,7 @@ export const circuitsList = {
     lastUpdated: "2024-03-20",
     challengeHandles: [],
   },
-  HOOKS_CIRCUIT: {
+  "hooks-circuit": {
     id: "hooks-circuit",
     title: "Hooks Circuit",
     description: "Practice React Hooks",
@@ -232,7 +253,7 @@ export const circuitsList = {
     lastUpdated: "2024-03-20",
     challengeHandles: [],
   },
-  STYLING_CIRCUIT: {
+  "styling-circuit": {
     id: "styling-circuit",
     title: "Styling Circuit",
     description: "Practice Styling",
@@ -256,7 +277,7 @@ export const circuitsList = {
     lastUpdated: "2024-03-20",
     challengeHandles: [],
   },
-  COMPONENTS_CIRCUIT: {
+  "components-circuit": {
     id: "components-circuit",
     title: "Components Circuit",
     description: "Practice Components",
@@ -280,7 +301,7 @@ export const circuitsList = {
     lastUpdated: "2024-03-20",
     challengeHandles: [],
   },
-  API_CIRCUIT: {
+  "api-circuit": {
     id: "api-circuit",
     title: "API Circuit",
     description: "Practice API",
@@ -298,7 +319,7 @@ export const circuitsList = {
     lastUpdated: "2024-03-20",
     challengeHandles: [],
   },
-  TESTING_CIRCUIT: {
+  "testing-circuit": {
     id: "testing-circuit",
     title: "Testing Circuit",
     description: "Practice Testing",
@@ -322,7 +343,7 @@ export const circuitsList = {
     lastUpdated: "2024-03-20",
     challengeHandles: [],
   },
-  PERFORMANCE_CIRCUIT: {
+  "performance-circuit": {
     id: "performance-circuit",
     title: "Performance Circuit",
     description: "Practice Performance",
@@ -346,7 +367,7 @@ export const circuitsList = {
     lastUpdated: "2024-03-20",
     challengeHandles: [],
   },
-  ACCESSIBILITY_CIRCUIT: {
+  "accessibility-circuit": {
     id: "accessibility-circuit",
     title: "Accessibility Circuit",
     description: "Practice Accessibility",
@@ -370,7 +391,7 @@ export const circuitsList = {
     lastUpdated: "2024-03-20",
     challengeHandles: [],
   },
-  PROJECT_CIRCUIT: {
+  "project-circuit": {
     id: "project-circuit",
     title: "Project Circuit",
     description: "Practice Project",

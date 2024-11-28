@@ -141,7 +141,7 @@ export default function CircuitsWithData() {
             <h3 className="font-medium group-hover:text-primary">
               {circuit.title}
             </h3>
-            {circuit.accessLevel === "premium" && !isSubscribed && (
+            {circuit.accessLevel === "premium" && (
               <span className="text-xs text-orange-500">Premium</span>
             )}
           </div>
@@ -192,7 +192,7 @@ export default function CircuitsWithData() {
             <h3 className="font-medium transition-colors group-hover:text-primary">
               {circuit.title}
             </h3>
-            {circuit.accessLevel === "premium" && !isSubscribed && (
+            {circuit.accessLevel === "premium" && (
               <span className="text-xs text-orange-500">Premium</span>
             )}
           </div>
