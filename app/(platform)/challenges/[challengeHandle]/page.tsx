@@ -29,10 +29,11 @@ export default function Playground() {
   const { challengeHandle } = useParams<{
     challengeHandle: string;
   }>();
-  const { isSubscribed } = useIsSubscribed();
+  const { isSubscribed, isLoading } = useIsSubscribed();
   const challenge = challengesList.find((c) => c.handle === challengeHandle);
   const isPremiumChallenge = challenge?.accessLevel === "premium";
   const hasAccess = !isPremiumChallenge || isSubscribed;
+
   const initialState: WorkspaceState = {
     layout: createPresetLayout("2-column"),
     tabContents: new Map(),
@@ -41,6 +42,10 @@ export default function Playground() {
 
   const [state, dispatch] = useReducer(workspaceReducer, initialState);
   const contextValue = useMemo(() => ({ state, dispatch }), [state]);
+
+  if (isLoading) {
+    return null;
+  }
 
   return (
     <LayoutProvider>
