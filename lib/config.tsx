@@ -256,7 +256,6 @@ export const siteConfig = {
       links: [
         { href: "#features", text: "Features", icon: null },
         { href: "#pricing", text: "Pricing", icon: null },
-        { href: "#documentation", text: "Documentation", icon: null },
       ],
     },
     {

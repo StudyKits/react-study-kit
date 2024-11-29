@@ -40,8 +40,11 @@ export default function Home() {
   };
 
   const handleMarkCompleted = () => {
-    if (!completedCards.includes(flashcards[currentCardIndex].id)) {
-      setCompletedCards([...completedCards, flashcards[currentCardIndex].id]);
+    const currentCardId = flashcards[currentCardIndex].id;
+    if (completedCards.includes(currentCardId)) {
+      setCompletedCards(completedCards.filter((id) => id !== currentCardId));
+    } else {
+      setCompletedCards([...completedCards, currentCardId]);
     }
   };
 
@@ -91,8 +94,17 @@ export default function Home() {
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
-          <Button onClick={handleMarkCompleted} variant="default">
-            Mark Completed
+          <Button
+            onClick={handleMarkCompleted}
+            variant={
+              completedCards.includes(flashcards[currentCardIndex].id)
+                ? "destructive"
+                : "default"
+            }
+          >
+            {completedCards.includes(flashcards[currentCardIndex].id)
+              ? "Mark Incomplete"
+              : "Mark Completed"}
           </Button>
           <Button
             onClick={handleNextCard}
