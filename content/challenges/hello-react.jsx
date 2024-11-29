@@ -75,9 +75,9 @@ export const Description = () => {
       <div>
         <h3 className="mb-2 font-medium">📝 Description</h3>
         <p className="text-muted-foreground">
-          Let&apos;s start simple. Create a <strong>HelloReact</strong>{" "}
-          component that introduces you to the basics of React. You'll use JSX
-          to display a friendly greeting!
+          Let&rsquo;s start simple. Create a <strong>HelloReact</strong>{" "}
+          component that introduces you to the basics of React. You&rsquo;ll use
+          JSX to display a friendly greeting!
         </p>
       </div>
 
@@ -143,7 +143,7 @@ export const Solutions = () => {
         <h3 className="mb-2 font-medium">🎯 Solution Walkthrough</h3>
         <p className="text-muted-foreground">
           The <strong>HelloReact</strong> component introduces React basics like
-          JSX and components. Let&apos;s build it step-by-step.
+          JSX and components. Let&rsquo;s build it step-by-step.
         </p>
       </div>
 
