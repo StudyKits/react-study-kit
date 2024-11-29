@@ -34,15 +34,10 @@ type FeedbackForm = z.infer<typeof feedbackFormSchema>;
 
 const parseHandleFromPathname = (pathname: string) => {
   const parts = pathname.split("/").filter((part) => part !== "");
-
-  const challengeHandle =
-    parts.length > 2 && parts[0] === "topics" ? parts[2] : undefined;
-  const resourceHandle =
-    parts.length > 2 && parts[0] === "resources" ? parts[2] : undefined;
-  const topicHandle =
-    parts.length > 1 && parts[0] === "topics" ? parts[1] : undefined;
-
-  return { challengeHandle, resourceHandle, topicHandle };
+  return {
+    challengeHandle:
+      parts.length > 1 && parts[0] === "challenges" ? parts[1] : undefined,
+  };
 };
 
 export const FeedbackDialog = ({ children }: PropsWithChildren) => {
@@ -58,8 +53,7 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
     defaultValues: { message: "" },
   });
 
-  const { challengeHandle, resourceHandle, topicHandle } =
-    parseHandleFromPathname(pathname);
+  const { challengeHandle } = parseHandleFromPathname(pathname);
 
   const handleChange = () => {
     if (isError) {
@@ -73,8 +67,6 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
         challengeHandle,
         message: values.message,
         pathname,
-        resourceHandle,
-        topicHandle,
         userAgent: navigator.userAgent,
         windowDimensions: {
           height: window.innerHeight,
@@ -83,6 +75,8 @@ export const FeedbackDialog = ({ children }: PropsWithChildren) => {
         status: "New",
         date: new Date().toISOString(),
         userEmail: user?.primaryEmailAddress?.emailAddress,
+        userFirstName: user?.firstName ?? "",
+        userLastName: user?.lastName ?? "",
       });
 
       form.reset();

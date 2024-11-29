@@ -230,6 +230,15 @@ const MultiStepFormWithNavigation = () => {
 export default MultiStepFormWithNavigation;
 `;
 
+const tailwindCode = `module.exports = {
+  content: [],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+`;
+
 // ============================================================================
 // Components
 // ============================================================================
@@ -370,6 +379,7 @@ export const challengeConfiguration = {
       code: starterCode,
       readOnly: false,
     },
+    "/tailwind-config.js": { code: tailwindCode, readOnly: true },
   },
   customSetup: {
     dependencies: {
@@ -379,11 +389,13 @@ export const challengeConfiguration = {
       react: "^18.2.0",
       "react-dom": "^18.2.0",
       "react-scripts": "latest",
+      tailwindcss: "^3.3.0",
     },
   },
   options: {
     visibleFiles: ["/multi-step-form-with-navigation.js"],
     activeFile: "/multi-step-form-with-navigation.js",
+    externalResources: ["https://cdn.tailwindcss.com"],
   },
   template: "react",
 };

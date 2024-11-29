@@ -154,6 +154,15 @@ const PrefillDataForm = ({ userData }) => {
 export default PrefillDataForm;
 `;
 
+const tailwindCode = `module.exports = {
+  content: [],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
+};
+`;
+
 // ============================================================================
 // Components
 // ============================================================================
@@ -294,6 +303,7 @@ export const challengeConfiguration = {
     "/App.test.js": { code: appTestCode, readOnly: true },
     "/App.js": { code: appCode, readOnly: true },
     "/prefill-data.js": { code: starterCode, readOnly: false },
+    "/tailwind-config.js": { code: tailwindCode, readOnly: true },
   },
   customSetup: {
     dependencies: {
@@ -303,11 +313,13 @@ export const challengeConfiguration = {
       react: "^18.2.0",
       "react-dom": "^18.2.0",
       "react-scripts": "latest",
+      tailwindcss: "^3.3.0",
     },
   },
   options: {
     visibleFiles: ["/prefill-data.js"],
     activeFile: "/prefill-data.js",
+    externalResources: ["https://cdn.tailwindcss.com"],
   },
   template: "react",
 };

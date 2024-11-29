@@ -4,6 +4,7 @@ import { DiscordLogoIcon } from "@radix-ui/react-icons";
 import dynamic from "next/dynamic";
 import { useParams } from "next/navigation";
 
+import { FeedbackDialog } from "@/components/FeedbackDialog";
 import SVGIcon from "@/components/SVGIcon";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -70,8 +71,13 @@ const Solutions = ({}: SolutionsProps) => {
 
           <div className="flex flex-col items-center gap-4 rounded-md bg-muted/50 p-2.5 text-xs sm:flex-row sm:justify-between">
             <span className="text-center text-muted-foreground sm:text-left">
-              We&apos;re just getting started! Every piece of feedback helps us
-              grow ❤️
+              We&apos;re just getting started! Every piece of{" "}
+              <FeedbackDialog>
+                <span className="cursor-pointer text-blue-600 underline">
+                  feedback
+                </span>
+              </FeedbackDialog>{" "}
+              helps us grow ❤️
             </span>
             <Button
               variant="outline"

@@ -59,19 +59,6 @@ npm run dev
 
 ---
 
-### Add a new challenge
-
-1. Create a new folder in '/content/challenges/[topic]/[challenge-handle]'
-2. Copy contents from another challenge folder (this is easiest to ensure files and format are consistent)
-3. Add new challenge data in '/seed-data/challenges.ts' file
-4. Run seed command to update db
-
-```
-npm run convex:seed-challenges
-```
-
----
-
 ### Release to Production
 
 _Note: If db changes to schema, ensure ability to push changes without modifying all records (TBD - more in depth instructions on this as we develop seed file etc)._
