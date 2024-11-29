@@ -47,33 +47,32 @@ export default function CircuitButtonGroup() {
 
   return (
     <div className="flex flex-row items-center justify-between gap-2">
+      <Button
+        variant="outline"
+        onClick={handlePrevious}
+        disabled={!hasPrevious}
+        size="xs"
+      >
+        <ChevronLeft className="mr-2 h-4 w-4" />
+        Previous
+      </Button>
       <div className="text-center text-sm text-muted-foreground">
         <span className="font-medium">{currentCircuit.title}</span>
-        <span className="mx-2">•</span>
         <span>
-          Challenge {currentIndex + 1} of {circuitChallenges.length}
+          {" "}
+          {currentIndex + 1} of {circuitChallenges.length}
         </span>
       </div>
-      <div className="flex gap-2">
-        <Button
-          variant="outline"
-          onClick={handlePrevious}
-          disabled={!hasPrevious}
-          size="xs"
-        >
-          <ChevronLeft className="mr-2 h-4 w-4" />
-          Previous Challenge
-        </Button>
-        <Button
-          variant="outline"
-          onClick={handleNext}
-          disabled={!hasNext}
-          size="xs"
-        >
-          Next Challenge
-          <ChevronRight className="ml-2 h-4 w-4" />
-        </Button>
-      </div>
+
+      <Button
+        variant="outline"
+        onClick={handleNext}
+        disabled={!hasNext}
+        size="xs"
+      >
+        Next
+        <ChevronRight className="ml-2 h-4 w-4" />
+      </Button>
     </div>
   );
 }
