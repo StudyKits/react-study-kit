@@ -2,6 +2,7 @@ import { v } from "convex/values";
 
 import { cleanObject } from "@/lib/utils";
 
+import { Id } from "./_generated/dataModel";
 import { internalAction } from "./_generated/server";
 import { feedbackSchema } from "./feedback";
 
@@ -82,103 +83,116 @@ const generateGithubIssueLink = ({
   return githubIssueLink;
 };
 
+const createFeedbackEmbed = (args: {
+  userEmail?: string;
+  userFirstName?: string;
+  userLastName?: string;
+  userProfileImage?: string;
+  userProfileUrl?: string;
+  userId?: Id<"users">;
+  userAgent?: string;
+  windowDimensions?: { width: number; height: number };
+  pathname?: string;
+  challengeHandle?: string;
+  message?: string;
+}) => {
+  const { deviceType, deviceModel } = args.userAgent
+    ? getDeviceInfo(args.userAgent)
+    : { deviceType: undefined, deviceModel: undefined };
+
+  const userName =
+    args.userFirstName && args.userLastName
+      ? `${args.userFirstName} ${args.userLastName}`
+      : args.userEmail
+        ? args.userEmail
+        : "Anonymous User";
+
+  return {
+    title: `New Feedback on ${args.challengeHandle ?? "Unknown Challenge"}`,
+    description: args.message
+      ? `>>> ${args.message}\n\n`
+      : "_No message provided_\n\n",
+    color: 0x16a34a,
+    timestamp: new Date().toISOString(),
+    fields: [
+      {
+        name: "🎯 Challenge",
+        value: formatFieldMessage(args.challengeHandle ?? "None"),
+        inline: true,
+      },
+      {
+        name: "📍 Path",
+        value: formatFieldMessage(args.pathname, "code"),
+        inline: true,
+      },
+      {
+        name: "👤 User Details",
+        value: [
+          `**Name**: ${userName}`,
+          `**Email**: ${formatFieldMessage(args.userEmail ?? "Not provided")}`,
+          `**ID**: ${formatFieldMessage(args.userId)}`,
+          `**Device**: ${formatFieldMessage(
+            args.userAgent
+              ? `${deviceType}${deviceModel ? ` (${deviceModel})` : ""}`
+              : deviceType,
+          )}`,
+          `**Window**: ${formatFieldMessage(
+            JSON.stringify(args.windowDimensions),
+            "code",
+          )}`,
+        ].join("\n"),
+      },
+      {
+        name: "🌐 User Agent",
+        value: formatFieldMessage(args.userAgent),
+      },
+      {
+        name: "📝 Create Issue",
+        value: generateGithubIssueLink({
+          email: args.userEmail,
+          message: args.message ?? "",
+        }),
+      },
+    ],
+  };
+};
+
 export const sendFeedbackToChannel = internalAction({
   args: {
     ...feedbackSchema,
     userEmail: v.optional(v.string()),
+    userFirstName: v.optional(v.string()),
+    userLastName: v.optional(v.string()),
     userProfileImage: v.optional(v.string()),
     userProfileUrl: v.optional(v.string()),
     userId: v.optional(v.id("users")),
+    userAgent: v.optional(v.string()),
+    windowDimensions: v.optional(
+      v.object({
+        width: v.number(),
+        height: v.number(),
+      }),
+    ),
+    pathname: v.optional(v.string()),
+    challengeHandle: v.optional(v.string()),
+    message: v.optional(v.string()),
   },
   handler: async (_ctx, args) => {
-    const { deviceType, deviceModel } = args.userAgent
-      ? getDeviceInfo(args.userAgent)
-      : { deviceType: undefined, deviceModel: undefined };
-    const feedbackEmbed = {
-      title: "Feedback",
-      description: args.message ? `>>> ${args.message}` : "_",
-      author: args.userEmail
-        ? cleanObject({
-            name: args.userEmail,
-            icon_url: args.userProfileImage,
-            url: args.userProfileUrl,
-          })
-        : undefined,
-      color: 1483594, // Hex color converted to decimal
-      timestamp: new Date(),
-      fields: [
-        {
-          name: "Path",
-          value: formatFieldMessage(args.pathname, "code"),
-        },
-        {
-          name: "Topic",
-          value: formatFieldMessage(args.topicHandle),
-          inline: true,
-        },
-        {
-          name: "Challenge",
-          value: formatFieldMessage(args.challengeHandle),
-          inline: true,
-        },
-        {
-          name: "Resource",
-          value: formatFieldMessage(args.resourceHandle),
-          inline: true,
-        },
-        {
-          name: "User ID",
-          value: formatFieldMessage(args.userId),
-        },
-        {
-          name: "User Agent",
-          value: formatFieldMessage(args.userAgent),
-        },
-        {
-          name: "Device Type",
-          value: formatFieldMessage(
-            args.userAgent
-              ? `${deviceType}${deviceModel ? ` (${deviceModel})` : ""}`
-              : deviceType,
-          ),
-        },
-        {
-          name: "Window Dimensions",
-          value: formatFieldMessage(
-            JSON.stringify(args.windowDimensions),
-            "code",
-          ),
-        },
-        {
-          name: "Create Issue",
-          value: generateGithubIssueLink({
-            email: args.userEmail,
-            message: args.message,
-          }),
-        },
-      ],
-    };
-
     const discordFeedbackWebhook = process.env.DISCORD_FEEDBACK_WEBHOOK;
+    if (!discordFeedbackWebhook) return;
 
-    if (discordFeedbackWebhook) {
-      try {
-        const response = await fetch(discordFeedbackWebhook, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            embeds: [cleanObject(feedbackEmbed)],
-          }),
-        });
+    try {
+      const response = await fetch(discordFeedbackWebhook, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          embeds: [cleanObject(createFeedbackEmbed(args))],
+        }),
+      });
 
-        if (!response.ok) {
-          throw response;
-        }
-      } catch (error) {
-        console.error(error);
-      }
+      if (!response.ok) throw response;
+    } catch (error) {
+      console.error("Failed to send feedback to Discord:", error);
     }
   },
 });

@@ -199,7 +199,7 @@ export const circuitsList = {
       "prefill-data",
       "clear-form",
       "basic-dropdown-form",
-      "multi-step-form",
+      "multi-step-form-with-navigation",
       "dynamic-validation-rules",
       "conditional-inputs",
       "file-upload-preview",

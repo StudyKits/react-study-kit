@@ -2,14 +2,12 @@ import { v } from "convex/values";
 
 import { internal } from "./_generated/api";
 import { mutation, query } from "./_generated/server";
-import { getConvexUser, getUser } from "./util";
+import { getConvexUser } from "./util";
 
 export const feedbackSchema = {
   challengeHandle: v.optional(v.string()),
   message: v.string(),
   pathname: v.string(),
-  resourceHandle: v.optional(v.string()),
-  topicHandle: v.optional(v.string()),
   userAgent: v.string(),
   userId: v.optional(v.string()),
   windowDimensions: v.object({ height: v.number(), width: v.number() }),
@@ -18,6 +16,8 @@ export const feedbackSchema = {
   githubIssue: v.optional(v.string()),
   note: v.optional(v.string()),
   userEmail: v.optional(v.string()),
+  userFirstName: v.optional(v.string()),
+  userLastName: v.optional(v.string()),
 };
 
 export const sendFeedback = mutation({
@@ -32,11 +32,6 @@ export const sendFeedback = mutation({
         user = undefined;
       }
 
-      const feedbackData = {
-        ...args,
-        date: new Date().toISOString(),
-      };
-
       const feedbackId = user
         ? await ctx.db.insert("feedback", {
             ...args,
@@ -48,15 +43,13 @@ export const sendFeedback = mutation({
           });
 
       if (feedbackId) {
-        const clerkUser = await getUser(ctx);
         await ctx.scheduler.runAfter(
           0,
           internal.discord.sendFeedbackToChannel,
           {
             ...args,
-            userEmail: clerkUser?.email,
-            userProfileImage: clerkUser?.pictureUrl,
-            userProfileUrl: clerkUser?.profileUrl,
+            userProfileImage: undefined,
+            userProfileUrl: undefined,
             userId: user?._id,
           },
         );

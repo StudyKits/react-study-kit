@@ -138,7 +138,6 @@ export function AppSidebar() {
   const { isMobile } = useSidebar();
   const { user } = useUser();
   const { signOut, openUserProfile } = useClerk();
-  const [isProfileOpen, setIsProfileOpen] = useState(false);
   const pathname = usePathname();
   const isActive = (url: string) => pathname.startsWith(url);
   const { isSubscribed } = useIsSubscribed();

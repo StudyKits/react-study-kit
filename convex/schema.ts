@@ -24,8 +24,6 @@ export default defineSchema({
     challengeHandle: v.optional(v.string()),
     message: v.string(),
     pathname: v.string(),
-    resourceHandle: v.optional(v.string()),
-    topicHandle: v.optional(v.string()),
     userAgent: v.string(),
     userId: v.optional(v.string()),
     windowDimensions: v.object({ height: v.number(), width: v.number() }),
@@ -34,6 +32,8 @@ export default defineSchema({
     githubIssue: v.optional(v.string()),
     note: v.optional(v.string()),
     userEmail: v.optional(v.string()),
+    userFirstName: v.optional(v.string()),
+    userLastName: v.optional(v.string()),
   }),
   flashcards: defineTable({
     answer: v.string(),
