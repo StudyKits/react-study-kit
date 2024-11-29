@@ -57,9 +57,6 @@ export default function CircuitsWithData() {
 
   // State
   const [search, setSearch] = useState("");
-  const [selectedDifficulties, setSelectedDifficulties] = useState<string[]>(
-    [],
-  );
   const [viewMode, setViewMode] = useState<"grid" | "list">("list");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [selectedCircuit, setSelectedCircuit] = useState<Circuit | null>(null);
@@ -79,15 +76,11 @@ export default function CircuitsWithData() {
           tag.toLowerCase().includes(search.toLowerCase()),
         );
 
-      const matchesDifficulty =
-        selectedDifficulties.length === 0 ||
-        selectedDifficulties.includes(circuit.difficulty);
-
       const matchesTags =
         selectedTags.length === 0 ||
         selectedTags.every((tag) => circuit.tags.includes(tag as never));
 
-      return matchesSearch && matchesDifficulty && matchesTags;
+      return matchesSearch && matchesTags;
     })
     .sort((a, b) => {
       // First sort by access level (free first)
@@ -98,14 +91,6 @@ export default function CircuitsWithData() {
       return a.order - b.order;
     });
 
-  const toggleDifficulty = (difficulty: string) => {
-    setSelectedDifficulties((prev) =>
-      prev.includes(difficulty)
-        ? prev.filter((d) => d !== difficulty)
-        : [...prev, difficulty],
-    );
-  };
-
   const toggleTag = (tag: string) => {
     setSelectedTags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
@@ -114,7 +99,6 @@ export default function CircuitsWithData() {
 
   const clearFilters = () => {
     setSearch("");
-    setSelectedDifficulties([]);
     setSelectedTags([]);
   };
 
@@ -236,32 +220,6 @@ export default function CircuitsWithData() {
                   <SparklesText text="Learning Circuits" sparklesCount={10} />
                 </h1>
               </div>
-
-              {/* View Toggle */}
-              <div className="flex items-center gap-2">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setViewMode("grid")}
-                  className={cn(
-                    "h-8 w-8 p-0",
-                    viewMode === "grid" && "bg-muted",
-                  )}
-                >
-                  <LayoutGrid className="h-4 w-4" />
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setViewMode("list")}
-                  className={cn(
-                    "h-8 w-8 p-0",
-                    viewMode === "list" && "bg-muted",
-                  )}
-                >
-                  <List className="h-4 w-4" />
-                </Button>
-              </div>
             </div>
 
             {/* Search & Filters */}
@@ -281,34 +239,16 @@ export default function CircuitsWithData() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="flex items-center gap-2">
-                  <span className="text-sm text-muted-foreground">
-                    Difficulty:
-                  </span>
-                  {["beginner", "intermediate", "advanced"].map((diff) => (
-                    <Button
-                      key={diff}
-                      variant={
-                        selectedDifficulties.includes(diff)
-                          ? "default"
-                          : "secondary"
-                      }
-                      size="sm"
-                      onClick={() => toggleDifficulty(diff)}
-                      className="h-8 capitalize"
-                    >
-                      {diff}
-                    </Button>
-                  ))}
-                </div>
-
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="outline" size="sm" className="h-8">
                       Tags <ChevronDown className="ml-1 h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-[200px]">
+                  <DropdownMenuContent
+                    align="end"
+                    className="max-h-[300px] w-[200px] overflow-y-auto"
+                  >
                     {allTags.map((tag) => (
                       <DropdownMenuItem
                         key={tag}
@@ -323,27 +263,38 @@ export default function CircuitsWithData() {
                     ))}
                   </DropdownMenuContent>
                 </DropdownMenu>
+
+                {/* View Toggle */}
+                <div className="flex items-center gap-2">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setViewMode("grid")}
+                    className={cn(
+                      "h-8 w-8 p-0",
+                      viewMode === "grid" && "bg-muted",
+                    )}
+                  >
+                    <LayoutGrid className="h-4 w-4" />
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setViewMode("list")}
+                    className={cn(
+                      "h-8 w-8 p-0",
+                      viewMode === "list" && "bg-muted",
+                    )}
+                  >
+                    <List className="h-4 w-4" />
+                  </Button>
+                </div>
               </div>
             </div>
 
             {/* Active Filters */}
-            {(selectedDifficulties.length > 0 || selectedTags.length > 0) && (
+            {selectedTags.length > 0 && (
               <div className="flex flex-wrap gap-2 border-t px-4 py-2">
-                {selectedDifficulties.map((difficulty) => (
-                  <Badge
-                    key={difficulty}
-                    variant="secondary"
-                    className="flex items-center gap-1 capitalize"
-                  >
-                    {difficulty}
-                    <button
-                      onClick={() => toggleDifficulty(difficulty)}
-                      className="ml-1 rounded-full hover:bg-muted"
-                    >
-                      ×
-                    </button>
-                  </Badge>
-                ))}
                 {selectedTags.map((tag) => (
                   <Badge
                     key={tag}
