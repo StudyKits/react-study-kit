@@ -4,6 +4,7 @@ import Hero from "@/components/sections/hero";
 import Pricing from "@/components/sections/pricing";
 import Problem from "@/components/sections/problem";
 import Solution from "@/components/sections/solution";
+import { Stats } from "@/components/sections/stats";
 import Trends from "@/components/sections/trends";
 
 export default function MarketingPage() {
@@ -17,6 +18,7 @@ export default function MarketingPage() {
       {/* <TestimonialsCarousel /> */}
       {/* <Features /> */}
       {/* <Testimonials /> */}
+      <Stats />
       <Pricing />
       <FAQ />
       <Trends />
