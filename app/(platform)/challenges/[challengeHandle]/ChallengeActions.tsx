@@ -1,5 +1,6 @@
 import { useState } from "react";
 
+import { useClerk } from "@clerk/clerk-react";
 import { useSandpack } from "@codesandbox/sandpack-react";
 import { useConvexAuth, useMutation, useQuery } from "convex/react";
 import { CheckCircle2, Save, Undo2, XCircle } from "lucide-react";
@@ -8,6 +9,13 @@ import { toast } from "sonner";
 import { useLocalStorage } from "usehooks-ts";
 
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import {
   Tooltip,
   TooltipContent,
@@ -32,10 +40,12 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
   );
   const [isSaveProgressDialogOpen, setIsSaveProgressDialogOpen] =
     useState(false);
+  const [showAuthDialog, setShowAuthDialog] = useState(false);
 
   const { sandpack } = useSandpack();
 
   const { isAuthenticated } = useConvexAuth();
+  const { openSignIn } = useClerk();
 
   const markAsCompleted = useMutation(api.users.addCompletedChallenge);
   const markAsIncomplete = useMutation(api.users.removeCompletedChallenge);
@@ -82,83 +92,96 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
     toast.success(`Code playground reset`);
   };
 
+  const handleUnauthenticatedAction = () => {
+    setShowAuthDialog(true);
+  };
+
   return (
-    <div className="hidden gap-4 sm:flex">
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant={"outline"}
-            size={"xs"}
-            onClick={handleReset}
-            disabled={sandpack?.status === "idle"}
-            className="hover:bg-destructive/10"
-          >
-            <Undo2 className="mr-2 h-4 w-4" /> Reset
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>Reset all challenge files to their initial state</p>
-        </TooltipContent>
-      </Tooltip>
+    <>
+      <div className="hidden gap-4 sm:flex">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              variant={"outline"}
+              size={"xs"}
+              onClick={handleReset}
+              disabled={sandpack?.status === "idle"}
+              className="hover:bg-destructive/10"
+            >
+              <Undo2 className="mr-2 h-4 w-4" /> Reset
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>
+            <p>Reset all challenge files to their initial state</p>
+          </TooltipContent>
+        </Tooltip>
 
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant={"outline"}
-            size={"xs"}
-            disabled={!isAuthenticated}
-            onClick={handleMarkAsCompletedClick}
-            className={
-              isCompleted ? "hover:bg-destructive/10" : "hover:bg-green-500/10"
-            }
-          >
-            {isCompleted ? (
-              <XCircle className="mr-2 h-4 w-4 text-red-500" />
-            ) : (
-              <CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />
-            )}
-            {isCompleted ? "Mark as Incomplete" : "Mark as Complete"}
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>
-            {isCompleted
-              ? "Mark this challenge as incomplete"
-              : "Mark this challenge as complete"}
-          </p>
-          {!isAuthenticated && (
-            <p className="text-sm text-yellow-500">*Must be logged in</p>
+        <Button
+          variant={"outline"}
+          size={"xs"}
+          onClick={
+            isAuthenticated
+              ? handleMarkAsCompletedClick
+              : handleUnauthenticatedAction
+          }
+          className={
+            isCompleted ? "hover:bg-destructive/10" : "hover:bg-green-500/10"
+          }
+        >
+          {isCompleted ? (
+            <XCircle className="mr-2 h-4 w-4 text-red-500" />
+          ) : (
+            <CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />
           )}
-        </TooltipContent>
-      </Tooltip>
+          {isCompleted ? "Mark as Incomplete" : "Mark as Complete"}
+        </Button>
 
-      <Tooltip>
-        <TooltipTrigger asChild>
-          <Button
-            variant={"outline"}
-            size={"xs"}
-            onClick={() => setIsSaveProgressDialogOpen(true)}
-            disabled={!isAuthenticated}
-            className="hover:bg-blue-500/10"
-          >
-            <Save className="mr-2 h-4 w-4" /> Save to cloud
-          </Button>
-        </TooltipTrigger>
-        <TooltipContent>
-          <p>Save your current progress to the cloud</p>
-          <p className="text-xs text-muted-foreground">
-            Local changes are saved automatically
-          </p>
-          {!isAuthenticated && (
-            <p className="text-sm text-yellow-500">*Must be logged in</p>
-          )}
-        </TooltipContent>
-      </Tooltip>
+        <Button
+          variant={"outline"}
+          size={"xs"}
+          onClick={
+            isAuthenticated
+              ? () => setIsSaveProgressDialogOpen(true)
+              : handleUnauthenticatedAction
+          }
+          className="hover:bg-blue-500/10"
+        >
+          <Save className="mr-2 h-4 w-4" /> Save to cloud
+        </Button>
+      </div>
+
       <SaveProgressDialog
         open={isSaveProgressDialogOpen}
         onOpenChange={setIsSaveProgressDialogOpen}
         files={sandpack.files}
       />
-    </div>
+
+      <Dialog open={showAuthDialog} onOpenChange={setShowAuthDialog}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Sign in required</DialogTitle>
+            <DialogDescription>
+              Please sign in to:
+              <ul className="mt-2 list-disc pl-6">
+                <li>Track your progress</li>
+                <li>Save your solutions</li>
+                <li>Mark challenges as complete</li>
+              </ul>
+            </DialogDescription>
+          </DialogHeader>
+          <div className="flex justify-end gap-2">
+            <Button
+              variant="default"
+              onClick={() => {
+                setShowAuthDialog(false);
+                openSignIn();
+              }}
+            >
+              Sign in
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 }
