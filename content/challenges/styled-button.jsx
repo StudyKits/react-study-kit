@@ -129,7 +129,7 @@ export const Description = () => {
         <h3 className="mb-2 font-medium">📚 Resources</h3>
         <div className="ml-6 space-y-2">
           <a
-            href="https://react.dev/learn/rendering-html#applying-styles"
+            href="https://react.dev/reference/react-dom/components/common#applying-css-styles"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-blue-600 hover:text-blue-800"
