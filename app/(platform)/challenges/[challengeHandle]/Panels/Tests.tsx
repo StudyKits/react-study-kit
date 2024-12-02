@@ -16,7 +16,7 @@ const Tests = ({}: TestsProps) => {
       {showAlert && (
         <Alert
           dismissible
-          variant="destructive"
+          variant="info"
           className="m-2 w-[98%]"
           onDismiss={() => setShowAlert(false)}
         >
@@ -24,8 +24,8 @@ const Tests = ({}: TestsProps) => {
           <AlertTitle>Test Runner Issues</AlertTitle>
           <AlertDescription>
             We are currently experiencing some issues with the test runner.
-            We&apos;re working to resolve this. In the meantime, refreshing the
-            page may help.
+            We&apos;re working to resolve this. In the meantime, you can try
+            refreshing the page to see if the test runner loads successfully.
           </AlertDescription>
         </Alert>
       )}

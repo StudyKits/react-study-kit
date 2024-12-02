@@ -35,7 +35,6 @@ export default function LayoutsButtonGroup({
   const workspaceContext = useContext(WorkspaceContext);
 
   if (!workspaceContext) {
-    console.error("WorkspaceContext is null");
     return null;
   }
 
@@ -55,7 +54,6 @@ export default function LayoutsButtonGroup({
         value={currentPreset || ""}
         onValueChange={(value) => {
           if (value) {
-            console.log("Setting new layout:", value);
             setLayout(value as LayoutPreset);
             // Also update the workspace context directly
             workspaceContext.dispatch({

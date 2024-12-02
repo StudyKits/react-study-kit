@@ -70,12 +70,7 @@ type TabContentType =
   | "tests";
 type EditorLanguage = "javascript" | "typescript" | "html" | "css" | "react";
 export type EditorTheme = "vs-dark" | "vs-light";
-export type LayoutPreset =
-  | "2-column"
-  | "2x2-grid"
-  | "3-column"
-  | "3x3-grid"
-  | "mobile";
+export type LayoutPreset = "2-column" | "2x2-grid" | "3-column" | "mobile";
 
 interface Tab {
   id: string;
@@ -740,13 +735,53 @@ function findTabById(layout: Panel, tabId: string): Tab | null {
 export function AdvancedPlayground() {
   const { layout } = useLayout();
   const workspaceContext = useContext(WorkspaceContext);
+  const isInitialMount = useRef(true);
 
+  // Initial layout setup
   useEffect(() => {
-    workspaceContext?.dispatch({
-      type: "SET_LAYOUT",
-      payload: { layout: createPresetLayout(layout) },
-    });
-  }, [layout]);
+    if (!isInitialMount.current) return;
+    isInitialMount.current = false;
+
+    // Check if there's a saved layout in localStorage
+    const savedLayout = localStorage.getItem("workspaceLayout");
+
+    if (savedLayout) {
+      try {
+        // If we have a saved layout, use it
+        const parsedLayout = JSON.parse(savedLayout);
+
+        workspaceContext?.dispatch({
+          type: "SET_LAYOUT",
+          payload: { layout: parsedLayout },
+        });
+      } catch (error) {
+        console.error("Error parsing saved layout:", error);
+        workspaceContext?.dispatch({
+          type: "SET_LAYOUT",
+          payload: { layout: createPresetLayout(layout) },
+        });
+      }
+    } else {
+      workspaceContext?.dispatch({
+        type: "SET_LAYOUT",
+        payload: { layout: createPresetLayout(layout) },
+      });
+    }
+  }, [workspaceContext]); // Only run once on mount
+
+  // Save layout changes to localStorage
+  useEffect(() => {
+    if (!workspaceContext?.state.layout || isInitialMount.current) return;
+
+    const layoutToSave = workspaceContext.state.layout;
+
+    // Debounce the save operation
+    const timeoutId = setTimeout(() => {
+      localStorage.setItem("workspaceLayout", JSON.stringify(layoutToSave));
+    }, 500); // Wait 500ms before saving
+
+    return () => clearTimeout(timeoutId);
+  }, [workspaceContext?.state.layout]);
 
   return (
     <DndProvider backend={HTML5Backend}>
