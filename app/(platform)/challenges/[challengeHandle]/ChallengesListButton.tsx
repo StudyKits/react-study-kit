@@ -1,6 +1,6 @@
 "use client";
 
-import { List } from "lucide-react";
+import { Target } from "lucide-react";
 
 import ChallengesWithData from "@/components/ChallengesWithData";
 import { Button } from "@/components/ui/button";
@@ -31,7 +31,7 @@ export default function ChallengesListButton({
     <Drawer>
       <DrawerTrigger asChild>
         <Button variant={btnVariant} size={"xs"}>
-          <List className="mr-2 h-4 w-4" /> Challenge list
+          <Target className="mr-2 h-4 w-4" /> Challenges
         </Button>
       </DrawerTrigger>
       <DrawerContent className="z-[101] h-4/5">

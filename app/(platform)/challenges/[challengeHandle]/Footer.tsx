@@ -7,11 +7,17 @@ interface FooterProps {}
 
 export default function Footer({}: FooterProps) {
   return (
-    <div className="relative flex w-full items-center justify-between">
-      <CircuitButtonGroup />
-      <ChallengesListButton btnVariant={"outline"} />
-      <LayoutsButtonGroup />
-      <ChallengeActions />
+    <div className="relative grid w-full grid-cols-3">
+      <div className="flex items-center gap-2">
+        <LayoutsButtonGroup />
+        <ChallengesListButton btnVariant={"outline"} />
+      </div>
+      <div className="flex justify-center">
+        <CircuitButtonGroup />
+      </div>
+      <div className="flex justify-end">
+        <ChallengeActions />
+      </div>
     </div>
   );
 }

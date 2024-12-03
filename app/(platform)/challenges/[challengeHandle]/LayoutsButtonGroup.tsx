@@ -49,7 +49,7 @@ export default function LayoutsButtonGroup({
   return (
     <div className={cn("hidden items-center gap-1 sm:flex", className)}>
       <ToggleGroup
-        size="sm"
+        size="xs"
         type="single"
         value={currentPreset || ""}
         onValueChange={(value) => {

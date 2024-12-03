@@ -121,6 +121,19 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
           size={"xs"}
           onClick={
             isAuthenticated
+              ? () => setIsSaveProgressDialogOpen(true)
+              : handleUnauthenticatedAction
+          }
+          className="hover:bg-blue-500/10"
+        >
+          <Save className="mr-2 h-4 w-4" /> Save to cloud
+        </Button>
+
+        <Button
+          variant={"outline"}
+          size={"xs"}
+          onClick={
+            isAuthenticated
               ? handleMarkAsCompletedClick
               : handleUnauthenticatedAction
           }
@@ -134,19 +147,6 @@ export default function ChallengeActions({}: ChallengeActionsProps) {
             <CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />
           )}
           {isCompleted ? "Mark as Incomplete" : "Mark as Complete"}
-        </Button>
-
-        <Button
-          variant={"outline"}
-          size={"xs"}
-          onClick={
-            isAuthenticated
-              ? () => setIsSaveProgressDialogOpen(true)
-              : handleUnauthenticatedAction
-          }
-          className="hover:bg-blue-500/10"
-        >
-          <Save className="mr-2 h-4 w-4" /> Save to cloud
         </Button>
       </div>
 
