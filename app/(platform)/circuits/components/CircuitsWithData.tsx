@@ -213,7 +213,7 @@ export default function CircuitsWithData() {
       <div className="flex h-full">
         <div className="flex-1">
           {/* Fixed Header */}
-          <div className="sticky top-0 z-20 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+          <div className="sticky top-0 z-20 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
             <div className="flex items-center justify-between p-4">
               <div className="flex items-center gap-4">
                 <h1 className="text-2xl font-bold">
@@ -223,7 +223,7 @@ export default function CircuitsWithData() {
             </div>
 
             {/* Search & Filters */}
-            <div className="flex items-center gap-4 border-t p-4">
+            <div className="flex items-center gap-4 p-4">
               <div className="relative w-[320px]">
                 <Search
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"

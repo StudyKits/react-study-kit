@@ -389,7 +389,6 @@ export default function ChallengesWithData() {
         {/* Results Count */}
         <div className="-mt-4 text-sm text-muted-foreground">
           {filteredData.length} challenge{filteredData.length !== 1 ? "s" : ""}{" "}
-          found
         </div>
 
         {/* Challenge List */}
