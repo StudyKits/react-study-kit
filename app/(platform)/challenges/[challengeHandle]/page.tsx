@@ -52,7 +52,7 @@ export default function Playground() {
       {hasAccess ? (
         <SandpackProviderWrapper>
           <WorkspaceContext.Provider value={contextValue}>
-            <div className="flex size-full flex-col gap-4 p-2">
+            <div className="flex size-full flex-col">
               <AdvancedPlayground />
               <Footer />
             </div>
