@@ -106,7 +106,7 @@ export default function FlashcardsPage() {
   };
 
   return (
-    <main className="flex flex-col items-center justify-between bg-neutral-950 p-4 text-white md:p-6">
+    <main className="flex flex-col items-center justify-between md:p-6">
       <div className="flex w-full max-w-6xl flex-col items-center">
         <div className="mb-8 flex items-center gap-4">
           <h1 className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
@@ -117,7 +117,7 @@ export default function FlashcardsPage() {
             onChange={(e) =>
               handleCategoryChange(e.target.value as keyof typeof flashcardSets)
             }
-            className="rounded-lg border bg-neutral-800 px-4 py-2"
+            className="rounded-lg border px-4 py-2"
           >
             {Object.entries(flashcardSets).map(([key, value]) => (
               <option key={key} value={key}>
@@ -147,8 +147,15 @@ export default function FlashcardsPage() {
           <Flashcard card={currentDeck.cards[currentCardIndex]} />
         </div>
       </div>
-      <div className="flex w-full max-w-4xl flex-col items-center">
-        <div className="mb-4 flex justify-center space-x-4">
+      <div className="flex w-full max-w-4xl items-center justify-between">
+        <Button
+          onClick={() => setShowList(!showList)}
+          variant="outline"
+          size="icon"
+        >
+          <List className="h-4 w-4" />
+        </Button>
+        <div className="flex justify-center space-x-4">
           <Button
             onClick={handlePrevCard}
             disabled={currentCardIndex === 0}
@@ -176,13 +183,6 @@ export default function FlashcardsPage() {
             size="icon"
           >
             <ChevronRight className="h-4 w-4" />
-          </Button>
-          <Button
-            onClick={() => setShowList(!showList)}
-            variant="outline"
-            size="icon"
-          >
-            <List className="h-4 w-4" />
           </Button>
         </div>
         <Button

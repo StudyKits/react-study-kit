@@ -2,11 +2,14 @@
 
 import { useEffect, useState } from "react";
 
+import { useTheme } from "next-themes";
+
 import { LoadingSpinner } from "@/components/ui/loading-spinner";
 
 export default function Whiteboard() {
   const [Excalidraw, setExcalidraw] = useState(null);
   const [excalidrawAPI, setExcalidrawAPI] = useState(null);
+  const { theme } = useTheme();
 
   useEffect(() => {
     import("@excalidraw/excalidraw").then((comp) =>
@@ -30,17 +33,7 @@ export default function Whiteboard() {
             className="bg-primary"
             UIOptions={UIOptions}
             excalidrawAPI={(api) => setExcalidrawAPI(api)}
-            // renderTopRightUI={() => {
-            //   return (
-            //     <Button
-            //       variant={"destructive"}
-            //       onClick={handleClear}
-            //       className="max-sm ml-4"
-            //     >
-            //       Clear
-            //     </Button>
-            //   );
-            // }}
+            theme={theme === "dark" ? "dark" : "light"}
           />
         </div>
       ) : (
