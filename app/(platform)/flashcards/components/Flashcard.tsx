@@ -5,10 +5,10 @@ import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Flashcardv2 } from "@/lib/types";
 
-import type { Flashcard } from "../data/flashcards";
 interface FlashcardProps {
-  card: Flashcard;
+  card: Flashcardv2;
 }
 
 export default function Flashcard({ card }: FlashcardProps) {
@@ -41,7 +41,7 @@ export default function Flashcard({ card }: FlashcardProps) {
             <TabsTrigger value="tips">Tips</TabsTrigger>
             <TabsTrigger value="resources">Resources</TabsTrigger>
           </TabsList>
-          <div className="mt-2 h-48 overflow-y-auto rounded-lg bg-neutral-800 p-2">
+          <div className="mt-2 h-96 overflow-y-auto rounded-lg bg-neutral-800 p-2">
             <TabsContent value="code">
               {card.code && (
                 <SyntaxHighlighter

@@ -149,3 +149,25 @@ export type TabContentType =
   | "file-explorer"
   | "saved-code"
   | "tests";
+
+export interface Flashcardv2 {
+  id: number;
+  question: string;
+  answer: string;
+  code?: string;
+  explanation: string;
+  tips: string[];
+  resources: Array<{ title: string; url: string }>;
+}
+
+export interface FlashcardTopic {
+  id: string;
+  title: string;
+  description: string;
+  icon: string; // Lucide icon name
+  gradient: {
+    from: string;
+    to: string;
+  };
+  flashcards: Flashcardv2[];
+}
