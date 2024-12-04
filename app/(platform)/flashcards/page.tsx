@@ -4,6 +4,13 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, List, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { cssFlashcards } from "@/content/flashcards/css";
 import { htmlFlashcards } from "@/content/flashcards/html";
 import { javascriptFlashcards } from "@/content/flashcards/javascript";
@@ -108,23 +115,27 @@ export default function FlashcardsPage() {
   return (
     <main className="flex flex-col items-center justify-between md:p-6">
       <div className="flex w-full max-w-6xl flex-col items-center">
-        <div className="mb-8 flex items-center gap-4">
+        <div className="mb-8 flex items-center gap-6">
           <h1 className="bg-gradient-to-r from-blue-500 to-purple-600 bg-clip-text text-3xl font-bold text-transparent md:text-4xl">
             Flashcards
           </h1>
-          <select
+          <Select
             value={selectedCategory}
-            onChange={(e) =>
-              handleCategoryChange(e.target.value as keyof typeof flashcardSets)
+            onValueChange={(value) =>
+              handleCategoryChange(value as keyof typeof flashcardSets)
             }
-            className="rounded-lg border px-4 py-2"
           >
-            {Object.entries(flashcardSets).map(([key, value]) => (
-              <option key={key} value={key}>
-                {value.title}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger className="w-[180px]">
+              <SelectValue placeholder="Select a category" />
+            </SelectTrigger>
+            <SelectContent>
+              {Object.entries(flashcardSets).map(([key, value]) => (
+                <SelectItem key={key} value={key}>
+                  {value.title}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
         <ProgressBar
           current={completedCards.length}
