@@ -232,7 +232,7 @@ export const Description = () => {
         <h3 className="mb-2 font-medium">📚 Resources</h3>
         <div className="ml-6 space-y-2">
           <a
-            href="https://react.dev/learn/handling-events"
+            href="https://react.dev/learn/thinking-in-react#step-5-add-inverse-data-flow"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-blue-600 hover:text-blue-800"
@@ -240,7 +240,7 @@ export const Description = () => {
             <span>• React Docs: Handling Events</span>
           </a>
           <a
-            href="https://react.dev/learn/forms"
+            href="https://react.dev/learn/preserving-and-resetting-state#resetting-a-form-with-a-key"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-blue-600 hover:text-blue-800"

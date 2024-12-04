@@ -241,7 +241,7 @@ export const Description = () => {
             <span>• React Docs: Conditional Rendering</span>
           </a>
           <a
-            href="https://react.dev/learn/forms"
+            href="https://react.dev/learn/preserving-and-resetting-state#resetting-a-form-with-a-key"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 text-blue-600 hover:text-blue-800"
