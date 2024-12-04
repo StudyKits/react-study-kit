@@ -19,18 +19,20 @@ export default function Flashcard({ card }: FlashcardProps) {
     <Card className="flex h-full w-full flex-col bg-neutral-900 text-white shadow-lg">
       <CardContent className="flex h-full flex-col p-4">
         <div
-          className="perspective mb-4 w-full flex-grow cursor-pointer"
+          className="mb-4 w-full flex-grow cursor-pointer [perspective:1000px]"
           onClick={() => setIsFlipped(!isFlipped)}
         >
           <div
-            className={`transform-style-3d relative h-full w-full transition-transform duration-500 ${isFlipped ? "rotate-y-180" : ""}`}
+            className={`relative h-full w-full transition-transform duration-500 [transform-style:preserve-3d] ${
+              isFlipped ? "[transform:rotateY(180deg)]" : ""
+            }`}
           >
-            <div className="backface-hidden absolute flex h-full w-full items-center justify-center overflow-y-auto rounded-lg bg-neutral-800 p-4">
+            <div className="absolute flex h-full w-full items-center justify-center overflow-y-auto rounded-lg bg-neutral-800 p-4 [backface-visibility:hidden]">
               <h2 className="text-center text-2xl font-semibold">
                 {card.question}
               </h2>
             </div>
-            <div className="backface-hidden rotate-y-180 absolute flex h-full w-full items-center justify-center overflow-y-auto rounded-lg bg-neutral-700 p-4">
+            <div className="absolute flex h-full w-full items-center justify-center overflow-y-auto rounded-lg bg-neutral-700 p-4 [backface-visibility:hidden] [transform:rotateY(180deg)]">
               <p className="text-center text-lg">{card.answer}</p>
             </div>
           </div>
