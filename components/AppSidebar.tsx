@@ -14,6 +14,7 @@ import {
   BarChart2,
   BookMarked,
   Bug,
+  ChevronRight,
   ChevronsUpDown,
   CircuitBoard,
   CreditCard,
@@ -27,7 +28,6 @@ import {
   Target,
   User,
   UserX,
-  Webhook,
 } from "lucide-react";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
@@ -53,6 +53,9 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarRail,
   useSidebar,
 } from "@/components/ui/sidebar";
@@ -62,6 +65,11 @@ import { useManagePlan } from "@/lib/hooks/useManagePlan";
 
 import { FeedbackDialog } from "./FeedbackDialog";
 import { ThemeToggle } from "./ThemeToggle";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "./ui/collapsible";
 
 const platformItems = [
   {
@@ -83,11 +91,14 @@ const platformItems = [
     title: "Flashcards",
     url: "/flashcards",
     icon: FlaskConical,
-  },
-  {
-    title: "React Hooks",
-    url: "/react-hooks",
-    icon: Webhook,
+    // items: [
+    //   { title: "CSS", url: "/flashcards/css" },
+    //   { title: "React", url: "/flashcards/react" },
+    //   { title: "HTML", url: "/flashcards/html" },
+    //   { title: "React Hooks", url: "/flashcards/react-hooks" },
+    //   { title: "TypeScript", url: "/flashcards/typescript" },
+    //   { title: "JavaScript", url: "/flashcards/javascript" },
+    // ],
   },
 ];
 
@@ -177,7 +188,7 @@ export function AppSidebar() {
           </SidebarMenuButton>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarGroup>
+          {/* <SidebarGroup>
             <SidebarGroupLabel>Platform</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
@@ -197,6 +208,58 @@ export function AppSidebar() {
                 ))}
               </SidebarMenu>
             </SidebarGroupContent>
+          </SidebarGroup> */}
+          <SidebarGroup>
+            <SidebarGroupLabel>Platform</SidebarGroupLabel>
+            <SidebarMenu>
+              {platformItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  {"items" in item ? (
+                    <Collapsible
+                      defaultOpen={true}
+                      className="group/collapsible"
+                    >
+                      <CollapsibleTrigger asChild>
+                        <SidebarMenuButton
+                          tooltip={item.title}
+                          className={isActive(item.url) ? "text-primary" : ""}
+                        >
+                          {item.icon && <item.icon />}
+                          <span>{item.title}</span>
+                          <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
+                        </SidebarMenuButton>
+                      </CollapsibleTrigger>
+                      <CollapsibleContent>
+                        <SidebarMenuSub>
+                          {(
+                            item.items as Array<{ title: string; url: string }>
+                          ).map((subItem) => (
+                            <SidebarMenuSubItem key={subItem.title}>
+                              <SidebarMenuSubButton asChild>
+                                <a href={subItem.url}>
+                                  <span>{subItem.title}</span>
+                                </a>
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          ))}
+                        </SidebarMenuSub>
+                      </CollapsibleContent>
+                    </Collapsible>
+                  ) : (
+                    <SidebarMenuButton
+                      asChild
+                      tooltip={item.title}
+                      className={isActive(item.url) ? "text-primary" : ""}
+                    >
+                      <a href={item.url}>
+                        {item.icon && <item.icon />}
+                        <span>{item.title}</span>
+                      </a>
+                    </SidebarMenuButton>
+                  )}
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
           </SidebarGroup>
           <SidebarGroup>
             <SidebarGroupLabel>Community</SidebarGroupLabel>

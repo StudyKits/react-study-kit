@@ -5,10 +5,11 @@ import { vscDarkPlus } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import Whiteboard from "@/components/Whiteboard";
+import { Flashcardv2 } from "@/lib/types";
 
-import type { Flashcard } from "../data/flashcards";
 interface FlashcardProps {
-  card: Flashcard;
+  card: Flashcardv2;
 }
 
 export default function Flashcard({ card }: FlashcardProps) {
@@ -34,14 +35,18 @@ export default function Flashcard({ card }: FlashcardProps) {
             </div>
           </div>
         </div>
-        <Tabs defaultValue="code" className="w-full flex-shrink-0">
-          <TabsList className="grid w-full grid-cols-4">
+        <Tabs defaultValue="whiteboard" className="w-full flex-shrink-0">
+          <TabsList className="grid w-full grid-cols-5">
+            <TabsTrigger value="whiteboard">Whiteboard</TabsTrigger>
             <TabsTrigger value="code">Code</TabsTrigger>
             <TabsTrigger value="explanation">Explanation</TabsTrigger>
             <TabsTrigger value="tips">Tips</TabsTrigger>
             <TabsTrigger value="resources">Resources</TabsTrigger>
           </TabsList>
-          <div className="mt-2 h-48 overflow-y-auto rounded-lg bg-neutral-800 p-2">
+          <div className="mt-2 h-96 overflow-y-auto rounded-lg bg-neutral-800 p-2">
+            <TabsContent value="whiteboard" className="size-full">
+              <Whiteboard />
+            </TabsContent>
             <TabsContent value="code">
               {card.code && (
                 <SyntaxHighlighter
