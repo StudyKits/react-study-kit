@@ -1,11 +1,10 @@
 import React from "react";
 
 import { Button } from "@/components/ui/button";
-
-import { Flashcard } from "../data/flashcards";
+import { Flashcardv2 } from "@/lib/types";
 
 interface FlashcardListProps {
-  flashcards: Flashcard[];
+  flashcards: Flashcardv2[];
   onSelectCard: (index: number) => void;
   currentCardIndex: number;
 }

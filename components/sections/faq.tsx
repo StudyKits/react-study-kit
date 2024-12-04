@@ -11,18 +11,14 @@ export default function FAQ() {
   return (
     <Section title="FAQ" subtitle="Frequently asked questions">
       <div className="mx-auto my-12 md:max-w-[800px]">
-        <Accordion
-          type="single"
-          collapsible
-          className="flex w-full flex-col items-center justify-center space-y-2"
-        >
+        <Accordion type="single" collapsible className="w-full space-y-2">
           {siteConfig.faqs.map((faq, idx) => (
             <AccordionItem
               key={idx}
               value={faq.question}
-              className="w-full overflow-hidden rounded-lg border"
+              className="w-full rounded-lg border text-left"
             >
-              <AccordionTrigger className="px-4">
+              <AccordionTrigger className="w-full px-4 text-left">
                 {faq.question}
               </AccordionTrigger>
               <AccordionContent className="px-4">{faq.answer}</AccordionContent>
