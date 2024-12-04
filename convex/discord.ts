@@ -44,43 +44,70 @@ const getDeviceInfo = (userAgent: string) => {
   return { deviceType, deviceModel };
 };
 
-const generateGithubIssueLink = ({
-  email,
-  message,
-}: {
-  email?: string;
+const generateGithubIssueLink = (args: {
+  userEmail?: string;
+  userFirstName?: string;
+  userLastName?: string;
+  userId?: Id<"users">;
+  userAgent?: string;
+  windowDimensions?: { width: number; height: number };
+  pathname?: string;
+  challengeHandle?: string;
   message: string;
 }) => {
-  let feedbackMessage = message.trim();
-  let feedbackSnippet = feedbackMessage.substring(0, 40).trim();
+  const { deviceType, deviceModel } = args.userAgent
+    ? getDeviceInfo(args.userAgent)
+    : { deviceType: undefined, deviceModel: undefined };
 
-  if (feedbackMessage.length > feedbackSnippet.length) {
+  const userName =
+    args.userFirstName && args.userLastName
+      ? `${args.userFirstName} ${args.userLastName}`
+      : args.userEmail
+        ? args.userEmail
+        : "Anonymous User";
+
+  const bodyContent = [
+    `### Message`,
+    args.message.trim() || "_No message provided_",
+    "",
+    `### Challenge`,
+    args.challengeHandle ?? "None",
+    "",
+    `### Path`,
+    `\`${args.pathname ?? "_"}\``,
+    "",
+    `### User Details`,
+    `**Name**: ${userName}`,
+    `**Email**: ${args.userEmail ?? "Not provided"}`,
+    `**ID**: ${args.userId ?? "_"}`,
+    `**Device**: ${args.userAgent ? `${deviceType}${deviceModel ? ` (${deviceModel})` : ""}` : (deviceType ?? "_")}`,
+    `**Window**: \`${JSON.stringify(args.windowDimensions ?? "_")}\``,
+    "",
+    `### User Agent`,
+    args.userAgent ?? "_",
+  ].join("\n");
+
+  let feedbackSnippet = args.message.trim().substring(0, 40).trim();
+  if (args.message.trim().length > feedbackSnippet.length) {
     feedbackSnippet += "...";
-  }
-
-  if (email) {
-    feedbackMessage = `${encodeURIComponent(`Email: ${email}`)}\n\n${feedbackMessage}`;
   }
 
   const issueTitle = `Feedback - ${feedbackSnippet}`;
   let linkPrefix = `[link](https://github.com/StudyKits/react-study-kit/issues/new?title=${encodeURIComponent(issueTitle)}&labels=feedback&projects=StudyKits/1&body=`;
   let linkSuffix = `)`;
   let maxBodyLength = 1024 - (linkPrefix.length + linkSuffix.length);
-  let encodedFeedback = encodeURIComponent(feedbackMessage);
+  let encodedFeedback = encodeURIComponent(bodyContent);
 
   // Truncating message to ensure that the url stays within 1024 characters
   if (encodedFeedback.length > maxBodyLength) {
     let safeCutOff = maxBodyLength - 3;
-
     if (encodedFeedback.lastIndexOf("%", safeCutOff) > safeCutOff - 3) {
       safeCutOff = encodedFeedback.lastIndexOf("%", safeCutOff);
     }
-
     encodedFeedback = encodedFeedback.substring(0, safeCutOff) + "...";
   }
 
-  const githubIssueLink = linkPrefix + encodedFeedback + linkSuffix;
-  return githubIssueLink;
+  return linkPrefix + encodedFeedback + linkSuffix;
 };
 
 const createFeedbackEmbed = (args: {
@@ -149,8 +176,8 @@ const createFeedbackEmbed = (args: {
       {
         name: "📝 Create Issue",
         value: generateGithubIssueLink({
-          email: args.userEmail,
-          message: args.message ?? "",
+          ...args,
+          message: args.message ?? "No message provided",
         }),
       },
     ],
