@@ -154,8 +154,8 @@ export const Solutions = () => {
         <h3 className="mb-2 font-medium">🎯 Solution Walkthrough</h3>
         <p className="text-muted-foreground">
           The <strong>children</strong> prop allows components to accept and
-          render nested content. Here's how to implement the Wrapper component
-          step by step.
+          render nested content. Here&apos;s how to implement the Wrapper
+          component step by step.
         </p>
       </div>
 
@@ -165,7 +165,7 @@ export const Solutions = () => {
         <p className="ml-4 text-sm text-muted-foreground">
           In React, the <code>children</code> prop is a special prop
           automatically passed to components. It represents everything nested
-          inside the component's opening and closing tags.
+          inside the component&apos;s opening and closing tags.
         </p>
         <div className="ml-4">
           <pre className="overflow-x-auto whitespace-pre-wrap">
@@ -205,8 +205,8 @@ export const Solutions = () => {
         <ul className="ml-4 space-y-2 text-sm text-muted-foreground">
           <li className="flex items-center gap-2">
             <span className="text-red-500">•</span>
-            Forgetting to include <code>{`{children}`}</code> in the component's
-            return statement.
+            Forgetting to include <code>{`{children}`}</code> in the
+            component&apos;s return statement.
           </li>
           <li className="flex items-center gap-2">
             <span className="text-red-500">•</span>
