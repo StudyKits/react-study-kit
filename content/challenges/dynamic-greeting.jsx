@@ -216,7 +216,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/Greeting.js"],
+    visibleFiles: ["/Greeting.js", "/App.js"],
     activeFile: "/Greeting.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },
