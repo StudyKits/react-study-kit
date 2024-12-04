@@ -51,7 +51,7 @@ export const circuitsList = {
       "controlled-button",
       "dynamic-styling",
       "default-props",
-      "prop-type-validation",
+      "typescript-prop-validation",
       "children-props",
     ],
   },
