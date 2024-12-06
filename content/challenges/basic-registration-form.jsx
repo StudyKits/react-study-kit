@@ -307,7 +307,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/basic-registration-form.js"],
+    visibleFiles: ["/basic-registration-form.js", "/App.js"],
     activeFile: "/basic-registration-form.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

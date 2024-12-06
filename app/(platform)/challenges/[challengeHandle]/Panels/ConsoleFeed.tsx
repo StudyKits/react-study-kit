@@ -47,8 +47,6 @@ const ConsoleFeed: React.FC<ConsoleFeedProps> = () => {
   const [searchKeyword, setSearchKeyword] = useState<string>("");
   const [filterType, setFilterType] = useState<Methods>("all");
 
-  console.log(logs);
-
   // Filter out logs that contain any of the excluded error messages
   const filteredLogs = logs.filter((log: any) =>
     log.data.every(

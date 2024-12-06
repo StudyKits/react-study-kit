@@ -99,7 +99,7 @@ export default function DrawerMenu() {
             </SignInButton>
           </SignedOut>
           <Link
-            href="/library"
+            href="/challenges"
             className={cn(
               buttonVariants({ variant: "default" }),
               "flex w-full gap-2 text-background sm:w-auto",

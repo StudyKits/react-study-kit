@@ -361,7 +361,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/AutoFillInput.js"],
+    visibleFiles: ["/AutoFillInput.js", "/App.js"],
     activeFile: "/AutoFillInput.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

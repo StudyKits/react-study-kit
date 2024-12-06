@@ -274,7 +274,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/ClickCounter.js"],
+    visibleFiles: ["/ClickCounter.js", "/App.js"],
     activeFile: "/ClickCounter.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

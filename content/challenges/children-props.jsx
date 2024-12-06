@@ -246,7 +246,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/Container.js"],
+    visibleFiles: ["/Container.js", "/App.js"],
     activeFile: "/Container.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },
