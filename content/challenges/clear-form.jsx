@@ -361,7 +361,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/clear-form.js"],
+    visibleFiles: ["/clear-form.js", "/App.js"],
     activeFile: "/clear-form.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

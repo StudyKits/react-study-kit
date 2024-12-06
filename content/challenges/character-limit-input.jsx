@@ -197,7 +197,7 @@ export const Solutions = () => {
         <h3 className="mb-2 font-medium">🎯 Solution Walkthrough</h3>
         <p className="text-muted-foreground">
           A character limit input field ensures the user does not exceed the
-          allowed length. Here's how to implement it:
+          allowed length. Here&apos;s how to implement it:
         </p>
       </div>
 
@@ -259,7 +259,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/CharacterLimitInput.js"],
+    visibleFiles: ["/CharacterLimitInput.js", "/App.js"],
     activeFile: "/CharacterLimitInput.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

@@ -194,7 +194,7 @@ export const Solutions = () => {
         <h3 className="mb-2 font-medium">🎯 Solution Walkthrough</h3>
         <p className="text-muted-foreground">
           A controlled input field lets you manage its value dynamically through
-          React state. Here's how to build one:
+          React state. Here&apos;s how to build one:
         </p>
       </div>
 
@@ -254,7 +254,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/BasicInputField.js"],
+    visibleFiles: ["/BasicInputField.js", "/App.js"],
     activeFile: "/BasicInputField.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

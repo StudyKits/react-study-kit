@@ -260,7 +260,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/basic-timer.js"],
+    visibleFiles: ["/basic-timer.js", "/App.js"],
     activeFile: "/basic-timer.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

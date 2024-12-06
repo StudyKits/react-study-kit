@@ -167,7 +167,7 @@ export const Solutions = () => {
 export const challengeConfiguration = {
   files: {
     "/App.test.js": { code: appTestCode, readOnly: true },
-    "/App.js": { code: appCode, readOnly: true },
+    "/App.js": { code: appCode, readOnly: false },
     "/HelloReact.js": { code: starterCode, readOnly: false },
     "/tailwind-config.js": { code: tailwindCode, readOnly: true },
   },
@@ -183,7 +183,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/HelloReact.js"],
+    visibleFiles: ["/HelloReact.js", "/App.js"],
     activeFile: "/HelloReact.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

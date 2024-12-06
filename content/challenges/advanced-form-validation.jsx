@@ -321,7 +321,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/AdvancedForm.js"],
+    visibleFiles: ["/AdvancedForm.js", "/App.js"],
     activeFile: "/AdvancedForm.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

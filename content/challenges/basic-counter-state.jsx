@@ -287,7 +287,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/Counter.js"],
+    visibleFiles: ["/Counter.js", "/App.js"],
     activeFile: "/Counter.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

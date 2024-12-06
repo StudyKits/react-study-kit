@@ -309,7 +309,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/basic-dropdown-form.js"],
+    visibleFiles: ["/basic-dropdown-form.js", "/App.js"],
     activeFile: "/basic-dropdown-form.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },

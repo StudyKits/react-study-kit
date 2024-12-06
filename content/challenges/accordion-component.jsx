@@ -163,7 +163,7 @@ export const Solutions = () => {
         <h3 className="mb-2 font-medium">🎯 Solution Walkthrough</h3>
         <p className="text-muted-foreground">
           Managing the state of an accordion requires conditionally rendering
-          the content based on user interaction. Here's how to approach it:
+          the content based on user interaction. Here&apos;s how to approach it:
         </p>
       </div>
       <div className="space-y-3">
@@ -185,7 +185,7 @@ export const Solutions = () => {
         </div>
         <h4 className="font-medium">3️⃣ Conditional Rendering</h4>
         <p className="ml-4 text-sm text-muted-foreground">
-          Render the panel's content only if it matches the active index:
+          Render the panel&apos;s content only if it matches the active index:
         </p>
         <div className="ml-4 rounded-md p-4">
           <code className="text-sm">{`{activeIndex === index && (
@@ -220,7 +220,7 @@ export const challengeConfiguration = {
     },
   },
   options: {
-    visibleFiles: ["/Accordion.js"],
+    visibleFiles: ["/Accordion.js", "/App.js"],
     activeFile: "/Accordion.js",
     externalResources: ["https://cdn.tailwindcss.com"],
   },
