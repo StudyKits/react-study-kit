@@ -240,6 +240,14 @@ export default function ChallengesWithData() {
       .join(" ");
   };
 
+  const getSelectedStudylistName = (id: string | null) => {
+    if (id) {
+      const selected = studylists.find((studylist) => studylist._id === id);
+      return selected ? selected.studylistName : "Study Lists";
+    }
+    return "Study Lists";
+  };
+
   return (
     <div className="size-full overflow-hidden p-2">
       <div className="flex h-full flex-col space-y-6">
@@ -322,7 +330,7 @@ export default function ChallengesWithData() {
                 <ChevronDown className="ml-2 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-[200px] p-2">
+            <DropdownMenuContent className="max-h-[300px] w-[200px] overflow-y-auto p-2">
               <div className="grid grid-cols-1 gap-1">
                 {allTags.map((tag) => (
                   <Button
@@ -346,7 +354,7 @@ export default function ChallengesWithData() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm" className="h-10">
-                Study Lists
+                {getSelectedStudylistName(selectedStudylist)}
                 <ChevronDown className="ml-2 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
