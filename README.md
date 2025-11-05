@@ -8,7 +8,7 @@ Prod: https://reactstudykit.com/
 
 - [Next.js](https://nextjs.org/) - Full-stack React framework
 - [Tailwind CSS](https://tailwindcss.com/) - utility-first CSS framework
-- [Tailwind UI](https://tailwindui.com/) - components and templates designed by Tailwind CSS team (paid version - Hemesh)
+- [Tailwind UI](https://tailwindui.com/) - components and templates designed by Tailwind CSS team
 - [shadcn/ui](https://app.clickup.com/t/86az6140a) - open source component library
 - [Magic UI](https://magicui.design/) - open source animated component library
 - [usehooks-ts](https://usehooks-ts.com/) - react hooks library, ready to use, written in Typescript
@@ -33,15 +33,26 @@ Prod: https://reactstudykit.com/
 
 ### Prerequisites
 
-1. Clone [react-study-kit repo](https://github.com/StudyKits/react-study-kit)
-2. Create a .env.local file in root
-3. Ask Hemesh for env file details
+1. Clone the repository
+2. Create a `.env.local` file in the root directory with the following environment variables:
+   - `NEXT_PUBLIC_CONVEX_URL` - Your Convex deployment URL
+   - `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` - Your Clerk publishable key
+   - `CLERK_SECRET_KEY` - Your Clerk secret key
+   - `NEXT_PUBLIC_POSTHOG_KEY` - Your PostHog key (optional)
+   - `NEXT_PUBLIC_POSTHOG_HOST` - Your PostHog host (optional)
+   - `STRIPE_KEY` - Your Stripe secret key (for Convex functions)
+   - `STRIPE_WEBHOOKS_SECRET` - Your Stripe webhook secret (for Convex functions)
+   - `CLERK_WEBHOOK_SECRET` - Your Clerk webhook secret (for Convex functions)
+   - `CLERK_JWT_ISSUER_DOMAIN` - Your Clerk JWT issuer domain (for Convex)
+   - `HOSTING_URL` - Your hosting URL (for Stripe callbacks)
+   - `NEXT_PUBLIC_APP_URL` - Your app URL
+   - `NEXT_PUBLIC_URL` - Your public URL
 
 ---
 
 ### Run local dev environment
 
-_Note: Ensure you have your .env.local file set up (Ask Hemesh for details)_
+_Note: Ensure you have your `.env.local` file set up with all required environment variables_
 
 1. Install dependencies
 
@@ -61,16 +72,16 @@ npm run dev
 
 ### Release to Production
 
-_Note: If db changes to schema, ensure ability to push changes without modifying all records (TBD - more in depth instructions on this as we develop seed file etc)._
+_Note: If database schema changes, ensure ability to push changes without modifying all records._
 
-1. Navigate to [releases](https://github.com/StudyKits/react-study-kit/releases)
-2. Click 'Draft a new release
+1. Navigate to your repository's releases page
+2. Click 'Draft a new release'
 3. Click 'Choose a tag' dropdown and create a new tag in sequence starting with 'v' (Ex. v0.0.15 - you should see the option to 'Create new tag: v0.0.15 on publish')
 4. Target: main - this should be autopopulated
 5. Click 'Generate release notes'
-6. Ensure everything looks good (excpected changes are going to production)
+6. Ensure everything looks good (expected changes are going to production)
 7. Click 'Publish release'
-8. Navigate to [Actions](https://github.com/StudyKits/react-study-kit/actions) and monitor release
+8. Navigate to Actions and monitor the release
 
 ---
 
