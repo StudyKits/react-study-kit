@@ -54,7 +54,7 @@
     "@tiptap/extension-code-block": "^2.10.3",
     "@tiptap/extension-color": "^2.4.0",
     "@tiptap/extension-highlight": "^2.6.4",
-    "@tiptap/extension-link": "^2.4.0",
+    "@tiptap/extension-link": "^2.10.4",
     "@tiptap/extension-paragraph": "^2.4.0",
     "@tiptap/extension-placeholder": "^2.9.1",
     "@tiptap/extension-text": "^2.10.3",
